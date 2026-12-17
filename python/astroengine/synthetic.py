@@ -740,13 +740,18 @@ def _add_state6(a, b):
     )
 
 
-def evaluate_synthetic_system6(sys, t_days, external_state_fn=None):
+def evaluate_synthetic_system6(sys, t_days, external_state_fn=None, origin_id=None):
     """Evaluate every node in a (possibly hierarchical) SyntheticSystem to its
     6D inertial state (x, y, z, vx, vy, vz) in system ecliptic J2000 (AU, AU/day).
 
     When a node references a parentId outside sys['bodies'] (e.g. 'earth' or
     'mars'), `external_state_fn(parent_id, t_days)` supplies the parent's 6D
     inertial state.
+
+    When `origin_id` is given, that node (or external parent) is pinned to
+    ZERO_STATE6 while preserving the full node registry (spin orientations and
+    masses), so descendants of `origin_id` evaluate directly relative to it
+    without heliocentric floating-point cancellation.
     """
     reg, _ordered, _dups = _collect_node_registry(sys)
     order, cycle_ids = _topo_order(sys, reg)
@@ -757,6 +762,8 @@ def evaluate_synthetic_system6(sys, t_days, external_state_fn=None):
 
     def parent_state(pid):
         if pid is None:
+            return ZERO_STATE6
+        if origin_id is not None and pid == origin_id:
             return ZERO_STATE6
         if pid in states:
             return states[pid]
@@ -769,6 +776,9 @@ def evaluate_synthetic_system6(sys, t_days, external_state_fn=None):
     for b in order:
         bid = b["id"]
         mode = b["mode"]
+        if origin_id is not None and bid == origin_id and mode != "binary_pair":
+            states[bid] = ZERO_STATE6
+            continue
         pid = b.get("parentId")
         p_state = parent_state(pid)
 
@@ -838,16 +848,37 @@ def evaluate_synthetic_system6(sys, t_days, external_state_fn=None):
             if not (_is_finite(q) and 0.0 < q < 1.0):
                 raise ValueError(f"binary_pair '{bid}': secondaryMassFraction must be in (0, 1)")
             one_m_q = 1.0 - q
-            states[bid] = p_state
-            states[b["primary"]["id"]] = (
-                p_state[0] - q * rel[0], p_state[1] - q * rel[1], p_state[2] - q * rel[2],
-                p_state[3] - q * rel[3], p_state[4] - q * rel[4], p_state[5] - q * rel[5],
-            )
-            states[b["secondary"]["id"]] = (
-                p_state[0] + one_m_q * rel[0], p_state[1] + one_m_q * rel[1],
-                p_state[2] + one_m_q * rel[2], p_state[3] + one_m_q * rel[3],
-                p_state[4] + one_m_q * rel[4], p_state[5] + one_m_q * rel[5],
-            )
+            prim_id = b["primary"]["id"]
+            sec_id = b["secondary"]["id"]
+            if origin_id is not None and bid == origin_id:
+                p_state = ZERO_STATE6
+            if origin_id is not None and prim_id == origin_id:
+                states[prim_id] = ZERO_STATE6
+                states[bid] = (
+                    q * rel[0], q * rel[1], q * rel[2],
+                    q * rel[3], q * rel[4], q * rel[5],
+                )
+                states[sec_id] = rel
+            elif origin_id is not None and sec_id == origin_id:
+                states[sec_id] = ZERO_STATE6
+                states[bid] = (
+                    -one_m_q * rel[0], -one_m_q * rel[1], -one_m_q * rel[2],
+                    -one_m_q * rel[3], -one_m_q * rel[4], -one_m_q * rel[5],
+                )
+                states[prim_id] = (
+                    -rel[0], -rel[1], -rel[2], -rel[3], -rel[4], -rel[5],
+                )
+            else:
+                states[bid] = p_state
+                states[prim_id] = (
+                    p_state[0] - q * rel[0], p_state[1] - q * rel[1], p_state[2] - q * rel[2],
+                    p_state[3] - q * rel[3], p_state[4] - q * rel[4], p_state[5] - q * rel[5],
+                )
+                states[sec_id] = (
+                    p_state[0] + one_m_q * rel[0], p_state[1] + one_m_q * rel[1],
+                    p_state[2] + one_m_q * rel[2], p_state[3] + one_m_q * rel[3],
+                    p_state[4] + one_m_q * rel[4], p_state[5] + one_m_q * rel[5],
+                )
             continue
 
         raise ValueError(f"unknown synthetic body mode {mode!r}")

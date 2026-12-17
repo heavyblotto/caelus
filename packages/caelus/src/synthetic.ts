@@ -972,9 +972,17 @@ function addState6(a: State6, b: State6): State6 {
  *
  * When a node references an external `parentId` (e.g. `"earth"` or `"mars"`),
  * `externalStateFn(parentId, tDays)` supplies the parent's 6D inertial state.
+ *
+ * When `originId` is given, that node (or external parent) is pinned to
+ * `ZERO_STATE6` while preserving the full node registry (spin orientations and
+ * masses), so descendants of `originId` evaluate directly relative to it
+ * without heliocentric floating-point cancellation.
  */
 export function evaluateSyntheticSystem6(
-  sys: SyntheticSystem, tDays: number, externalStateFn?: ExternalState6Fn,
+  sys: SyntheticSystem,
+  tDays: number,
+  externalStateFn?: ExternalState6Fn,
+  originId?: string,
 ): Record<string, State6> {
   const { reg } = collectNodeRegistry(sys);
   const { order, cycleIds } = topoOrder(sys);
@@ -986,6 +994,7 @@ export function evaluateSyntheticSystem6(
 
   const parentState = (pid: string | undefined): State6 => {
     if (pid === undefined) return ZERO_STATE6;
+    if (originId !== undefined && pid === originId) return ZERO_STATE6;
     if (pid in states) return states[pid];
     if (externalStateFn) {
       const ext = externalStateFn(pid, tDays);
@@ -995,6 +1004,10 @@ export function evaluateSyntheticSystem6(
   };
 
   for (const b of order) {
+    if (originId !== undefined && b.id === originId && b.mode !== "binary_pair") {
+      states[b.id] = ZERO_STATE6;
+      continue;
+    }
     const pState = parentState(b.parentId);
 
     if (b.mode === "placement") {
@@ -1072,15 +1085,36 @@ export function evaluateSyntheticSystem6(
         throw new RangeError(`binary_pair '${b.id}': secondaryMassFraction must be in (0, 1)`);
       }
       const oneMQ = 1.0 - q;
-      states[b.id] = pState;
-      states[b.primary.id] = [
-        pState[0] - q * rel[0], pState[1] - q * rel[1], pState[2] - q * rel[2],
-        pState[3] - q * rel[3], pState[4] - q * rel[4], pState[5] - q * rel[5],
-      ];
-      states[b.secondary.id] = [
-        pState[0] + oneMQ * rel[0], pState[1] + oneMQ * rel[1], pState[2] + oneMQ * rel[2],
-        pState[3] + oneMQ * rel[3], pState[4] + oneMQ * rel[4], pState[5] + oneMQ * rel[5],
-      ];
+      const primId = b.primary.id;
+      const secId = b.secondary.id;
+      const effP = originId !== undefined && b.id === originId ? ZERO_STATE6 : pState;
+      if (originId !== undefined && primId === originId) {
+        states[primId] = ZERO_STATE6;
+        states[b.id] = [
+          q * rel[0], q * rel[1], q * rel[2],
+          q * rel[3], q * rel[4], q * rel[5],
+        ];
+        states[secId] = rel;
+      } else if (originId !== undefined && secId === originId) {
+        states[secId] = ZERO_STATE6;
+        states[b.id] = [
+          -oneMQ * rel[0], -oneMQ * rel[1], -oneMQ * rel[2],
+          -oneMQ * rel[3], -oneMQ * rel[4], -oneMQ * rel[5],
+        ];
+        states[primId] = [
+          -rel[0], -rel[1], -rel[2], -rel[3], -rel[4], -rel[5],
+        ];
+      } else {
+        states[b.id] = effP;
+        states[primId] = [
+          effP[0] - q * rel[0], effP[1] - q * rel[1], effP[2] - q * rel[2],
+          effP[3] - q * rel[3], effP[4] - q * rel[4], effP[5] - q * rel[5],
+        ];
+        states[secId] = [
+          effP[0] + oneMQ * rel[0], effP[1] + oneMQ * rel[1], effP[2] + oneMQ * rel[2],
+          effP[3] + oneMQ * rel[3], effP[4] + oneMQ * rel[4], effP[5] + oneMQ * rel[5],
+        ];
+      }
       continue;
     }
   }

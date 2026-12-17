@@ -12,7 +12,17 @@ import {
 import { starApparent } from "./stars.js";
 import { angularSeparation3d } from "./spherical.js";
 import { validatedSpanFor, deltaTSigma, jdYear } from "./ranges.js";
-import type { SyntheticRender } from "./synthetic.js";
+import {
+  registerSyntheticSystem,
+  type SyntheticRender,
+  type SyntheticSystem,
+} from "./synthetic.js";
+import {
+  EARTH_WORLD_FRAME,
+  isEarthBuiltinWorld,
+  worldApparentDirection,
+  type WorldFrame,
+} from "./world.js";
 import { hermeticLots, HERMETIC_LOTS } from "./lots.js";
 import * as H from "./houses.js";
 import type { AspectPhase } from "./electional.js"; // type-only: no runtime cycle
@@ -355,12 +365,53 @@ export class Engine {
   readonly minted = new Map<string, MintCertificate>();
   private renderAttrs = new Map<string, SyntheticRender>();
 
+  /** Observer world frame bound to this Engine (defaults to {@link EARTH_WORLD_FRAME}). */
+  readonly world: WorldFrame = EARTH_WORLD_FRAME;
+  /** Bound hierarchical {@link SyntheticSystem} when created via {@link Engine.withWorld}, if any. */
+  readonly worldSystem: SyntheticSystem | null = null;
+
   constructor(data: EngineData) {
     this.data = data;
     this.moonCheb = data.moonCheb ? new ChebSeries(data.moonCheb) : null;
     this.chironCheb = data.chiron ? new ChebSeries(data.chiron) : null;
     this.intpApog = data.intpApog ? new ChebSeries(data.intpApog) : null;
     this.earthCheb = data.earthPack ? new ChebSeries(data.earthPack) : null;
+  }
+
+  /**
+   * Return a lightweight, non-mutating {@link Engine} view bound to `world`
+   * (and an optional hierarchical {@link SyntheticSystem}). Shares the parent's
+   * {@link EngineData} and loaded Chebyshev/era packs without mutating the
+   * parent engine. Omitting `system` inherits any `worldSystem` bound on the
+   * parent view; passing `null` clears it.
+   */
+  withWorld(world: WorldFrame, system?: SyntheticSystem | null): Engine {
+    const view = Object.create(Engine.prototype) as Engine;
+    // Share immutable / read-through data & packs with parent
+    (view as { data: EngineData }).data = this.data;
+    view.moonCheb = this.moonCheb;
+    view.chironCheb = this.chironCheb;
+    view.intpApog = this.intpApog;
+    view.earthCheb = this.earthCheb;
+    view.earthEraCache = this.earthEraCache;
+    view.moonEraCache = this.moonEraCache;
+    view.eraPacksCache = this.eraPacksCache;
+    view.slabSets = this.slabSets;
+    // Copy mutable per-engine registries so binding `system` never mutates parent
+    view.packs = new Map(this.packs);
+    view.runtimeSources = new Map(this.runtimeSources);
+    (view as { minted: Map<string, MintCertificate> }).minted = new Map(this.minted);
+    view.renderAttrs = new Map(this.renderAttrs);
+    (view as { world: WorldFrame }).world = world;
+    if (system === undefined) {
+      (view as { worldSystem: SyntheticSystem | null }).worldSystem = this.worldSystem;
+    } else {
+      (view as { worldSystem: SyntheticSystem | null }).worldSystem = system;
+      if (system !== null) {
+        registerSyntheticSystem(view, system);
+      }
+    }
+    return view;
   }
 
   /**
@@ -743,6 +794,15 @@ export class Engine {
   private lonLatOnly(
     body: BodyId, jdUt: number, mode: string | null, topo: Observer | null,
   ): [number, number] {
+    if (!isEarthBuiltinWorld(this.world)) {
+      if (mode !== null) {
+        throw new RangeError("sidereal ayanamsa is only defined on Earth world frames");
+      }
+      const res = worldApparentDirection(this, body, jdUt, {
+        world: this.world, observer: topo, system: this.worldSystem,
+      });
+      return [res.lonRad / DEG, res.latRad / DEG];
+    }
     const jde = jdTT(jdUt);
     let [lon, lat, dist] = this.ecliptic(body, jde);
     if (topo !== null && dist !== null) {
@@ -856,6 +916,25 @@ export class Engine {
    * sources under one frame.
    */
   inertialState6(body: BodyId, jde: number): State6 {
+    if (this.runtimeSources.has(body)) {
+      const src = this.runtimeSources.get(body)!;
+      if (src.xyzVel) {
+        const [pos, vel] = src.xyzVel(jde);
+        return [pos[0], pos[1], pos[2], vel[0], vel[1], vel[2]];
+      }
+      const h = 1e-3;
+      const tm = jde - h;
+      const tp = jde + h;
+      const p = src.xyz(jde);
+      const pm = src.xyz(tm);
+      const pp = src.xyz(tp);
+      const inv = 1.0 / (tp - tm);
+      return [
+        p[0], p[1], p[2],
+        (pp[0] - pm[0]) * inv, (pp[1] - pm[1]) * inv, (pp[2] - pm[2]) * inv,
+      ];
+    }
+
     if (body === "sun") return [0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
     if (body === "earth") return this.earthState6(jde);
     if (body === "moon") {
@@ -889,25 +968,6 @@ export class Engine {
         e[3] + (pp[0] - pm[0]) * inv,
         e[4] + (pp[1] - pm[1]) * inv,
         e[5] + (pp[2] - pm[2]) * inv,
-      ];
-    }
-
-    if (this.runtimeSources.has(body)) {
-      const src = this.runtimeSources.get(body)!;
-      if (src.xyzVel) {
-        const [pos, vel] = src.xyzVel(jde);
-        return [pos[0], pos[1], pos[2], vel[0], vel[1], vel[2]];
-      }
-      const h = 1e-3;
-      const tm = jde - h;
-      const tp = jde + h;
-      const p = src.xyz(jde);
-      const pm = src.xyz(tm);
-      const pp = src.xyz(tp);
-      const inv = 1.0 / (tp - tm);
-      return [
-        p[0], p[1], p[2],
-        (pp[0] - pm[0]) * inv, (pp[1] - pm[1]) * inv, (pp[2] - pm[2]) * inv,
       ];
     }
 
@@ -1017,6 +1077,33 @@ export class Engine {
   position(body: BodyId, jdUt: number, opts: CalcOptions = {}): Position {
     const mode = parseZodiac(opts.zodiac ?? "tropical");
     const topo = opts.topocentric ? opts.observer ?? null : null;
+    if (!isEarthBuiltinWorld(this.world)) {
+      if (mode !== null) {
+        throw new RangeError("sidereal ayanamsa is only defined on Earth world frames");
+      }
+      const res = worldApparentDirection(this, body, jdUt, {
+        world: this.world, observer: topo, system: this.worldSystem,
+      });
+      const lon = res.lonRad / DEG;
+      const lat = res.latRad / DEG;
+      const h = 1e-3; // days; safe for rapid local satellites (e.g. Phobos P=0.319 d)
+      const r0 = worldApparentDirection(this, body, jdUt - h, {
+        world: this.world, observer: topo, system: this.worldSystem,
+      });
+      const r1 = worldApparentDirection(this, body, jdUt + h, {
+        world: this.world, observer: topo, system: this.worldSystem,
+      });
+      const l0 = r0.lonRad / DEG; const b0 = r0.latRad / DEG;
+      const l1 = r1.lonRad / DEG; const b1 = r1.latRad / DEG;
+      const speed = (mod(l1 - l0 + 540, 360) - 180) / (2 * h);
+      const latSpeed = (b1 - b0) / (2 * h);
+      return {
+        lon, speed, retrograde: speed < 0,
+        sign: SIGNS[Math.floor(lon / 30)], signDeg: mod(lon, 30),
+        lat, latSpeed, dist: res.dist,
+        ra: res.raRad / DEG, dec: res.decRad / DEG,
+      };
+    }
     const jde = jdTT(jdUt);
     let [lonR, latR, dist] = this.ecliptic(body, jde);
     if (topo !== null && dist !== null) {
@@ -1111,6 +1198,11 @@ export class Engine {
     jdUt: number, lat: number, lonEast: number,
     opts: HouseSystem | ChartOptions = "placidus",
   ): Chart {
+    if (!isEarthBuiltinWorld(this.world)) {
+      throw new RangeError(
+        "chart/houses are Earth-only in v0.27 (deferred for non-Earth WorldFrame)",
+      );
+    }
     if (!Number.isFinite(jdUt) || jdUt < JD_SANE_MIN || jdUt > JD_SANE_MAX) {
       throw new RangeError(
         `chart instant (jd ${jdUt}) is far outside the supported range; if you ` +

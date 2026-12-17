@@ -7,6 +7,11 @@ from .core import (Vsop, jd_tt, julian_day, planet_apparent, sun_apparent,
                    true_obliquity, nutation, DEG)
 from . import houses as H
 from .ranges import chart_warnings as _chart_warnings
+from .world import (
+    EARTH_WORLD_FRAME,
+    is_earth_builtin_world,
+    world_apparent_direction,
+)
 
 BODIES = ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn",
           "uranus", "neptune", "pluto", "chiron", "mean_node", "true_node"]
@@ -87,6 +92,9 @@ class _SlabSet:
         return self.packs[0].xyz_vel(jd)  # the canonical ValueError
 
 
+_KEEP = object()
+
+
 class Engine:
     def __init__(self, level="full"):
         self.vsop = Vsop(level)
@@ -96,6 +104,31 @@ class Engine:
         self._runtime = set()
         # certificates of bodies registered by astroengine.minted, by id
         self.minted = {}
+        self.world = EARTH_WORLD_FRAME
+        self._world_system = None
+
+    def with_world(self, world, system=_KEEP):
+        """Return a lightweight, non-mutating Engine view bound to `world`
+        (and optional hierarchical `SyntheticSystem`). Shares VSOP data and
+        loaded Chebyshev/era packs with the parent Engine without mutating it.
+        Omitting `system` inherits any `SyntheticSystem` bound on the parent
+        view; passing `system=None` clears it."""
+        view = Engine.__new__(Engine)
+        view.vsop = self.vsop
+        view._packs = dict(self._packs)
+        view._era_packs = self._era_packs
+        view._slab_sets = self._slab_sets
+        view._runtime = set(self._runtime)
+        view.minted = dict(self.minted)
+        view.world = world
+        if system is _KEEP:
+            view._world_system = self._world_system
+        else:
+            view._world_system = system
+            if system is not None:
+                from .synthetic import register_synthetic_system
+                register_synthetic_system(view, system)
+        return view
 
     def _has_pluto_pack(self):
         """True when a wide-range Pluto Chebyshev pack is available on disk."""
@@ -267,7 +300,29 @@ class Engine:
         from . import stars as ST
         return sorted(ST.catalog()["stars"])
 
+    @staticmethod
+    def _norm_observer(obs):
+        if obs is None:
+            return None
+        if isinstance(obs, dict):
+            return (
+                float(obs["lat"]),
+                float(obs.get("lonEast", obs.get("lon_east", 0.0))),
+                float(obs.get("altM", obs.get("alt_m", obs.get("elevationM", 0.0)))),
+            )
+        if len(obs) == 2:
+            return (float(obs[0]), float(obs[1]), 0.0)
+        return (float(obs[0]), float(obs[1]), float(obs[2]))
+
     def _lon_lat_only(self, body, jd_ut, mode, topo):
+        if not is_earth_builtin_world(self.world):
+            if mode is not None:
+                raise ValueError("sidereal ayanamsa is only defined on Earth world frames")
+            res = world_apparent_direction(
+                self, body, jd_ut, world=self.world,
+                observer=self._norm_observer(topo), system=self._world_system,
+            )
+            return res["lon_rad"] / DEG, res["lat_rad"] / DEG
         jde = jd_tt(jd_ut)
         lon, lat, dist = self._ecliptic(body, jde)
         if topo is not None and dist is not None:
@@ -334,6 +389,23 @@ class Engine:
         AU/day at TT Julian Day `jde`. Unifies built-in Solar System bodies
         (sun, earth, moon, Chebyshev packs, VSOP planets, Pluto, Chiron,
         asteroids, Uranians) and registered runtime/synthetic sources."""
+        if body in self._runtime:
+            src = self._packs[body]
+            if hasattr(src, "xyz_vel"):
+                pos, vel = src.xyz_vel(jde)
+                return (pos[0], pos[1], pos[2], vel[0], vel[1], vel[2])
+            h = 1e-3
+            tm = jde - h
+            tp = jde + h
+            p = src.xyz(jde)
+            pm = src.xyz(tm)
+            pp = src.xyz(tp)
+            inv = 1.0 / (tp - tm)
+            return (
+                p[0], p[1], p[2],
+                (pp[0] - pm[0]) * inv, (pp[1] - pm[1]) * inv, (pp[2] - pm[2]) * inv,
+            )
+
         if body == "sun":
             return (0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
         if body == "earth":
@@ -368,23 +440,6 @@ class Engine:
                 e[3] + (pp[0] - pm[0]) * inv,
                 e[4] + (pp[1] - pm[1]) * inv,
                 e[5] + (pp[2] - pm[2]) * inv,
-            )
-
-        if body in self._runtime:
-            src = self._packs[body]
-            if hasattr(src, "xyz_vel"):
-                pos, vel = src.xyz_vel(jde)
-                return (pos[0], pos[1], pos[2], vel[0], vel[1], vel[2])
-            h = 1e-3
-            tm = jde - h
-            tp = jde + h
-            p = src.xyz(jde)
-            pm = src.xyz(tm)
-            pp = src.xyz(tp)
-            inv = 1.0 / (tp - tm)
-            return (
-                p[0], p[1], p[2],
-                (pp[0] - pm[0]) * inv, (pp[1] - pm[1]) * inv, (pp[2] - pm[2]) * inv,
             )
 
         if body == "chiron":
@@ -453,6 +508,35 @@ class Engine:
         """Full position: lon/speed/retrograde/sign + lat, dist (AU), ra, dec."""
         mode = _parse_zodiac(zodiac)
         topo = observer if topocentric else None
+        if not is_earth_builtin_world(self.world):
+            if mode is not None:
+                raise ValueError("sidereal ayanamsa is only defined on Earth world frames")
+            obs_norm = self._norm_observer(topo)
+            res = world_apparent_direction(
+                self, body, jd_ut, world=self.world,
+                observer=obs_norm, system=self._world_system,
+            )
+            lon = res["lon_rad"] / DEG
+            lat = res["lat_rad"] / DEG
+            h = 1e-3  # days; safe for rapid local satellites (e.g. Phobos P=0.319 d)
+            r0 = world_apparent_direction(
+                self, body, jd_ut - h, world=self.world,
+                observer=obs_norm, system=self._world_system,
+            )
+            r1 = world_apparent_direction(
+                self, body, jd_ut + h, world=self.world,
+                observer=obs_norm, system=self._world_system,
+            )
+            l0, b0 = r0["lon_rad"] / DEG, r0["lat_rad"] / DEG
+            l1, b1 = r1["lon_rad"] / DEG, r1["lat_rad"] / DEG
+            speed = ((l1 - l0 + 540.0) % 360.0 - 180.0) / (2.0 * h)
+            lat_speed = (b1 - b0) / (2.0 * h)
+            return {
+                "lon": lon, "speed": speed, "retrograde": speed < 0,
+                "sign": SIGNS[int(lon // 30)], "sign_deg": lon % 30,
+                "lat": lat, "lat_speed": lat_speed, "dist": res["dist"],
+                "ra": res["ra_rad"] / DEG, "dec": res["dec_rad"] / DEG,
+            }
         jde = jd_tt(jd_ut)
         lon_r, lat_r, dist = self._ecliptic(body, jde)
         if topo is not None and dist is not None:
@@ -491,6 +575,10 @@ class Engine:
                  orbs=None, separation="longitude", aspects=None):
         """Full natal chart from a Julian Day (UT). Identical to ``chart`` but
         skips the calendar round-trip. East longitude positive."""
+        if not is_earth_builtin_world(self.world):
+            raise ValueError(
+                "chart/houses are Earth-only in v0.27 (deferred for non-Earth WorldFrame)"
+            )
         mode = _parse_zodiac(zodiac)
         observer = (lat, lon_east, 0.0) if topocentric else None
         names = BODIES + [b for b in (extra_bodies or []) if b not in BODIES]
