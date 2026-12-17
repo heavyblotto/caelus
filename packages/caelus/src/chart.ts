@@ -1,13 +1,13 @@
 /** astroengine chart -- public API: natal charts, aspects, retrogrades. */
 import type { MintCertificate } from "./minted.js";
 import {
-  DEG, mod, jdTT, julianDay, EngineData, ChebSeries,
+  DEG, mod, jdTT, julianDay, EngineData, ChebSeries, State6,
   planetApparent, sunApparent, moonApparentSeries, moonApparentPrecise,
-  plutoApparent, chironApparent, meanNode, trueNodeSeries, trueNodePrecise,
-  equatorial, ayanamsa, AYANAMSA_J2000, meanLilith, topocentricEcl,
-  oscApogeePrecise, oscApogeeSeries, KeplerOrbit, XyzSource,
+  moonGeometric, plutoApparent, chironApparent, meanNode, trueNodeSeries,
+  trueNodePrecise, equatorial, ayanamsa, AYANAMSA_J2000, meanLilith,
+  topocentricEcl, oscApogeePrecise, oscApogeeSeries, KeplerOrbit, XyzSource,
   trueObliquity, nutation, plutoHeliocentric, vsopHeliocentric, precessEcliptic,
-  J2000,
+  eclDateToEclJ2000, fk5Correction, earthState6J2000, J2000,
 } from "./core.js";
 import { starApparent } from "./stars.js";
 import { angularSeparation3d } from "./spherical.js";
@@ -344,6 +344,8 @@ export class Engine {
   private moonCheb: ChebSeries | null;
   private chironCheb: ChebSeries | null;
   private intpApog: ChebSeries | null;
+  private earthCheb: ChebSeries | null;
+  private earthEraCache: ChebSeries[] | null = null;
 
   private packs = new Map<string, XyzSource>();
   private runtimeSources = new Map<string, XyzSource>();
@@ -358,6 +360,7 @@ export class Engine {
     this.moonCheb = data.moonCheb ? new ChebSeries(data.moonCheb) : null;
     this.chironCheb = data.chiron ? new ChebSeries(data.chiron) : null;
     this.intpApog = data.intpApog ? new ChebSeries(data.intpApog) : null;
+    this.earthCheb = data.earthPack ? new ChebSeries(data.earthPack) : null;
   }
 
   /**
@@ -473,6 +476,12 @@ export class Engine {
             if (p.jd0 <= jd && jd <= p.jd1) return p.xyz(jd);
           }
           return packs[0].xyz(jd); // the canonical RangeError
+        },
+        xyzVel: (jd: number): [[number, number, number], [number, number, number]] => {
+          for (const p of packs) {
+            if (p.jd0 <= jd && jd <= p.jd1) return p.xyzVel(jd);
+          }
+          return packs[0].xyzVel(jd); // the canonical RangeError
         },
       };
       this.slabSets.set(body, set);
@@ -818,6 +827,170 @@ export class Engine {
       throw new Error(`no heliocentric position for '${body}'`);
     }
     return { lon: l / DEG, lat: b / DEG, dist: r };
+  }
+
+  private earthState6(jde: number): State6 {
+    if (this.earthCheb && this.earthCheb.jd0 <= jde && jde <= this.earthCheb.jd1) {
+      const [pos, vel] = this.earthCheb.xyzVel(jde);
+      return [pos[0], pos[1], pos[2], vel[0], vel[1], vel[2]];
+    }
+    if (this.data.earthEraPacks?.length) {
+      if (!this.earthEraCache) {
+        this.earthEraCache = this.data.earthEraPacks.map((d) => new ChebSeries(d));
+      }
+      for (const slab of this.earthEraCache) {
+        if (slab.jd0 <= jde && jde <= slab.jd1) {
+          const [pos, vel] = slab.xyzVel(jde);
+          return [pos[0], pos[1], pos[2], vel[0], vel[1], vel[2]];
+        }
+      }
+    }
+    return earthState6J2000(this.data, jde);
+  }
+
+  /**
+   * Heliocentric ecliptic-J2000 6D inertial state `[x, y, z, vx, vy, vz]` in
+   * AU and AU/day at a **TT** Julian Day `jde`. Unifies all built-in Solar
+   * System bodies (`sun`, `earth`, `moon`, Chebyshev-packed planets/asteroids,
+   * VSOP planets, Pluto, Chiron, Uranians) and runtime/hierarchical synthetic
+   * sources under one frame.
+   */
+  inertialState6(body: BodyId, jde: number): State6 {
+    if (body === "sun") return [0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
+    if (body === "earth") return this.earthState6(jde);
+    if (body === "moon") {
+      const e = this.earthState6(jde);
+      const mp = this.moonPackAt(jde);
+      if (mp) {
+        const [[mx, my, mz], [mvx, mvy, mvz]] = mp.xyzVel(jde);
+        const invAu = 1.0 / KM_PER_AU;
+        return [
+          e[0] + mx * invAu, e[1] + my * invAu, e[2] + mz * invAu,
+          e[3] + mvx * invAu, e[4] + mvy * invAu, e[5] + mvz * invAu,
+        ];
+      }
+      const moonJ2000 = (t: number): [number, number, number] => {
+        const [lon, lat, km] = moonGeometric(this.data, t);
+        const rAu = km / KM_PER_AU;
+        const cb = Math.cos(lat);
+        return eclDateToEclJ2000(
+          [rAu * cb * Math.cos(lon), rAu * cb * Math.sin(lon), rAu * Math.sin(lat)], t,
+        );
+      };
+      const h = 1e-3;
+      const tm = jde - h;
+      const tp = jde + h;
+      const p = moonJ2000(jde);
+      const pm = moonJ2000(tm);
+      const pp = moonJ2000(tp);
+      const inv = 1.0 / (tp - tm);
+      return [
+        e[0] + p[0], e[1] + p[1], e[2] + p[2],
+        e[3] + (pp[0] - pm[0]) * inv,
+        e[4] + (pp[1] - pm[1]) * inv,
+        e[5] + (pp[2] - pm[2]) * inv,
+      ];
+    }
+
+    if (this.runtimeSources.has(body)) {
+      const src = this.runtimeSources.get(body)!;
+      if (src.xyzVel) {
+        const [pos, vel] = src.xyzVel(jde);
+        return [pos[0], pos[1], pos[2], vel[0], vel[1], vel[2]];
+      }
+      const h = 1e-3;
+      const tm = jde - h;
+      const tp = jde + h;
+      const p = src.xyz(jde);
+      const pm = src.xyz(tm);
+      const pp = src.xyz(tp);
+      const inv = 1.0 / (tp - tm);
+      return [
+        p[0], p[1], p[2],
+        (pp[0] - pm[0]) * inv, (pp[1] - pm[1]) * inv, (pp[2] - pm[2]) * inv,
+      ];
+    }
+
+    if (body === "chiron") {
+      if (!this.chironCheb) throw new Error("chiron data not loaded");
+      const [pos, vel] = this.chironCheb.xyzVel(jde);
+      return [pos[0], pos[1], pos[2], vel[0], vel[1], vel[2]];
+    }
+
+    if (body === "pluto") {
+      if (this.data.chebPacks?.pluto || this.data.eraPacks?.pluto?.length) {
+        const src = this.packAt("pluto", jde);
+        if (src.xyzVel) {
+          const [pos, vel] = src.xyzVel(jde);
+          return [pos[0], pos[1], pos[2], vel[0], vel[1], vel[2]];
+        }
+      }
+      const plutoJ2000 = (t: number): [number, number, number] => {
+        const [l, b, r] = plutoHeliocentric(this.data, t);
+        const cb = Math.cos(b);
+        return [r * cb * Math.cos(l), r * cb * Math.sin(l), r * Math.sin(b)];
+      };
+      const h = 1e-3;
+      const tm = jde - h;
+      const tp = jde + h;
+      const p = plutoJ2000(jde);
+      const pm = plutoJ2000(tm);
+      const pp = plutoJ2000(tp);
+      const inv = 1.0 / (tp - tm);
+      return [
+        p[0], p[1], p[2],
+        (pp[0] - pm[0]) * inv, (pp[1] - pm[1]) * inv, (pp[2] - pm[2]) * inv,
+      ];
+    }
+
+    if (this.hasPack(body)) {
+      try {
+        const src = this.packAt(body, jde);
+        if (src.xyzVel) {
+          const [pos, vel] = src.xyzVel(jde);
+          return [pos[0], pos[1], pos[2], vel[0], vel[1], vel[2]];
+        }
+        const h = 1e-3;
+        const tm = jde - h;
+        const tp = jde + h;
+        const p = src.xyz(jde);
+        const pm = src.xyz(tm);
+        const pp = src.xyz(tp);
+        const inv = 1.0 / (tp - tm);
+        return [
+          p[0], p[1], p[2],
+          (pp[0] - pm[0]) * inv, (pp[1] - pm[1]) * inv, (pp[2] - pm[2]) * inv,
+        ];
+      } catch (err) {
+        // Fall through to VSOP series when a planet's Chebyshev pack does not cover jde.
+        if (!(VSOP_BODIES.has(body) && this.data.vsop[body])) throw err;
+      }
+    }
+
+    if (VSOP_BODIES.has(body) && this.data.vsop[body]) {
+      const series = this.data.vsop[body];
+      const vsopJ2000 = (t: number): [number, number, number] => {
+        let [L, B, R] = vsopHeliocentric(series, t);
+        [L, B] = fk5Correction(L, B, t);
+        const cb = Math.cos(B);
+        return eclDateToEclJ2000(
+          [R * cb * Math.cos(L), R * cb * Math.sin(L), R * Math.sin(B)], t,
+        );
+      };
+      const h = 1e-3;
+      const tm = jde - h;
+      const tp = jde + h;
+      const p = vsopJ2000(jde);
+      const pm = vsopJ2000(tm);
+      const pp = vsopJ2000(tp);
+      const inv = 1.0 / (tp - tm);
+      return [
+        p[0], p[1], p[2],
+        (pp[0] - pm[0]) * inv, (pp[1] - pm[1]) * inv, (pp[2] - pm[2]) * inv,
+      ];
+    }
+
+    throw new Error(`no inertial state for '${body}'`);
   }
 
   /**

@@ -80,6 +80,12 @@ class _SlabSet:
                 return p.xyz(jd)
         return self.packs[0].xyz(jd)  # the canonical ValueError
 
+    def xyz_vel(self, jd):
+        for p in self.packs:
+            if p.jd0 <= jd <= p.jd1:
+                return p.xyz_vel(jd)
+        return self.packs[0].xyz_vel(jd)  # the canonical ValueError
+
 
 class Engine:
     def __init__(self, level="full"):
@@ -322,6 +328,126 @@ class Engine:
         else:
             raise ValueError(f"no heliocentric position for {body!r}")
         return {"lon": l / DEG, "lat": b / DEG, "dist": r}
+
+    def inertial_state6(self, body, jde):
+        """Heliocentric ecliptic-J2000 6D state (x, y, z, vx, vy, vz) in AU and
+        AU/day at TT Julian Day `jde`. Unifies built-in Solar System bodies
+        (sun, earth, moon, Chebyshev packs, VSOP planets, Pluto, Chiron,
+        asteroids, Uranians) and registered runtime/synthetic sources."""
+        if body == "sun":
+            return (0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+        if body == "earth":
+            return core.earth_state6_j2000(self.vsop, jde)
+        if body == "moon":
+            e = core.earth_state6_j2000(self.vsop, jde)
+            mp = core.moon_pack_at(jde)
+            if mp is not None:
+                (mx, my, mz), (mvx, mvy, mvz) = mp.xyz_vel(jde)
+                inv_au = 1.0 / KM_PER_AU
+                return (
+                    e[0] + mx * inv_au, e[1] + my * inv_au, e[2] + mz * inv_au,
+                    e[3] + mvx * inv_au, e[4] + mvy * inv_au, e[5] + mvz * inv_au,
+                )
+
+            def _moon_j2000(t):
+                lon, lat, km = core.moon_geometric(t)
+                r_au = km / KM_PER_AU
+                cb = math.cos(lat)
+                v = (r_au * cb * math.cos(lon), r_au * cb * math.sin(lon), r_au * math.sin(lat))
+                return core.ecl_date_to_ecl_j2000(v, t)
+
+            h = 1e-3
+            tm = jde - h
+            tp = jde + h
+            p = _moon_j2000(jde)
+            pm = _moon_j2000(tm)
+            pp = _moon_j2000(tp)
+            inv = 1.0 / (tp - tm)
+            return (
+                e[0] + p[0], e[1] + p[1], e[2] + p[2],
+                e[3] + (pp[0] - pm[0]) * inv,
+                e[4] + (pp[1] - pm[1]) * inv,
+                e[5] + (pp[2] - pm[2]) * inv,
+            )
+
+        if body in self._runtime:
+            src = self._packs[body]
+            if hasattr(src, "xyz_vel"):
+                pos, vel = src.xyz_vel(jde)
+                return (pos[0], pos[1], pos[2], vel[0], vel[1], vel[2])
+            h = 1e-3
+            tm = jde - h
+            tp = jde + h
+            p = src.xyz(jde)
+            pm = src.xyz(tm)
+            pp = src.xyz(tp)
+            inv = 1.0 / (tp - tm)
+            return (
+                p[0], p[1], p[2],
+                (pp[0] - pm[0]) * inv, (pp[1] - pm[1]) * inv, (pp[2] - pm[2]) * inv,
+            )
+
+        if body == "chiron":
+            if core._CHIRON is None:
+                core.chiron_apparent(self.vsop, jde)
+            pos, vel = core._CHIRON.xyz_vel(jde)
+            return (pos[0], pos[1], pos[2], vel[0], vel[1], vel[2])
+
+        if body == "pluto":
+            if self._has_pluto_pack() or self._era_slabs("pluto"):
+                pos, vel = self._pack_at("pluto", jde).xyz_vel(jde)
+                return (pos[0], pos[1], pos[2], vel[0], vel[1], vel[2])
+
+            def _pluto_j2000(t):
+                l, b, r = core.pluto_heliocentric(t)
+                cb = math.cos(b)
+                return (r * cb * math.cos(l), r * cb * math.sin(l), r * math.sin(b))
+
+            h = 1e-3
+            tm = jde - h
+            tp = jde + h
+            p = _pluto_j2000(jde)
+            pm = _pluto_j2000(tm)
+            pp = _pluto_j2000(tp)
+            inv = 1.0 / (tp - tm)
+            return (
+                p[0], p[1], p[2],
+                (pp[0] - pm[0]) * inv, (pp[1] - pm[1]) * inv, (pp[2] - pm[2]) * inv,
+            )
+
+        if body in ASTEROIDS or body in URANIANS:
+            pos, vel = self._pack_at(body, jde).xyz_vel(jde)
+            return (pos[0], pos[1], pos[2], vel[0], vel[1], vel[2])
+
+        if body in PLANET_PACK_BODIES and (self._has_pack(body) or self._era_slabs(body)):
+            # Prefer covering Chebyshev slab; fall back to VSOP outside pack span
+            try:
+                pos, vel = self._pack_at(body, jde).xyz_vel(jde)
+                return (pos[0], pos[1], pos[2], vel[0], vel[1], vel[2])
+            except ValueError:
+                pass
+
+        if body in core.PLANET_NAMES:
+            def _vsop_j2000(t):
+                L, B, R = self.vsop.heliocentric(body, t)
+                L, B = core._fk5_correction(L, B, t)
+                cb = math.cos(B)
+                v = (R * cb * math.cos(L), R * cb * math.sin(L), R * math.sin(B))
+                return core.ecl_date_to_ecl_j2000(v, t)
+
+            h = 1e-3
+            tm = jde - h
+            tp = jde + h
+            p = _vsop_j2000(jde)
+            pm = _vsop_j2000(tm)
+            pp = _vsop_j2000(tp)
+            inv = 1.0 / (tp - tm)
+            return (
+                p[0], p[1], p[2],
+                (pp[0] - pm[0]) * inv, (pp[1] - pm[1]) * inv, (pp[2] - pm[2]) * inv,
+            )
+
+        raise ValueError(f"no inertial state for {body!r}")
 
     def position(self, body, jd_ut, zodiac="tropical", topocentric=False, observer=None):
         """Full position: lon/speed/retrograde/sign + lat, dist (AU), ra, dec."""

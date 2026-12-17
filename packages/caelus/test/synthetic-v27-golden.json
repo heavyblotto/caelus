@@ -1,0 +1,1490 @@
+{
+ "basis": "Python reference astroengine.synthetic + Engine.inertial_state6 (v0.27 Chunk 2)",
+ "cases": [
+  {
+   "id": "halley-grid",
+   "type": "halley",
+   "inputs": [
+    {
+     "m": -2.5,
+     "e": 0.0
+    },
+    {
+     "m": 0.42,
+     "e": 0.0167
+    },
+    {
+     "m": -1.1,
+     "e": 0.25
+    },
+    {
+     "m": 2.9,
+     "e": 0.72
+    },
+    {
+     "m": 0.015,
+     "e": 0.95
+    },
+    {
+     "m": -0.002,
+     "e": 0.99
+    }
+   ],
+   "result": [
+    -2.5,
+    0.426914878031643,
+    -1.3435739695622593,
+    3.0009378598098513,
+    0.250424227002149,
+    -0.14731110023202362
+   ]
+  },
+  {
+   "id": "khepri-state6-t0",
+   "type": "evaluate6",
+   "sys": {
+    "id": "khepri-binary",
+    "observer": "khepri",
+    "bodies": [
+     {
+      "id": "sol_pair",
+      "mode": "binary_pair",
+      "a": 0.14,
+      "e": 0.08,
+      "i": 1.5,
+      "node": 20.0,
+      "peri": 40.0,
+      "M0": 15.0,
+      "periodDays": 14.6,
+      "epoch": 2451545.0,
+      "secondaryMassFraction": 0.38,
+      "primary": {
+       "id": "sol_a",
+       "physical": {
+        "radiusKm": 696000.0,
+        "gmKm3S2": 120000000000.0,
+        "luminositySolar": 1.0
+       }
+      },
+      "secondary": {
+       "id": "sol_b",
+       "physical": {
+        "radiusKm": 520000.0,
+        "gmKm3S2": 73500000000.0,
+        "luminositySolar": 0.4
+       }
+      }
+     },
+     {
+      "id": "khepri",
+      "mode": "kepler",
+      "parentId": "sol_pair",
+      "a": 1.18,
+      "e": 0.03,
+      "i": 0.8,
+      "node": 10.0,
+      "peri": 55.0,
+      "M0": 120.0,
+      "periodDays": 412.5,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 5920.0,
+       "gmKm3S2": 320000.0
+      },
+      "spinOrientation": {
+       "obliquityDeg": 30.0,
+       "equinoxLonDeg": 45.0,
+       "precessionArcsecPerYr": 120.0,
+       "epochJd": 2451545.0
+      }
+     },
+     {
+      "id": "khonsu",
+      "mode": "kepler",
+      "parentId": "khepri",
+      "referencePlane": "parent_equator",
+      "aKm": 18500.0,
+      "e": 0.01,
+      "i": 0.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 35.0,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 820.0,
+       "gmKm3S2": 400.0
+      }
+     },
+     {
+      "id": "outer_bary",
+      "mode": "barycenter",
+      "parentId": "sol_pair",
+      "orbit": {
+       "a": 4.2,
+       "e": 0.05,
+       "i": 2.0,
+       "node": 80.0,
+       "peri": 10.0,
+       "M0": 200.0,
+       "periodDays": 2800.0,
+       "epoch": 2451545.0
+      }
+     }
+    ]
+   },
+   "t": 2451545.0,
+   "result": {
+    "sol_pair": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sol_a": [
+     -0.01053126938355286,
+     -0.04796012252415099,
+     -0.0010858219401168245,
+     0.024024489048548845,
+     -0.005836999844214495,
+     -0.00035879543508880675
+    ],
+    "sol_b": [
+     0.017182597415270458,
+     0.07825072622361477,
+     0.0017716042180853453,
+     -0.039197850552895486,
+     0.009523526061613123,
+     0.0005854030783027899
+    ],
+    "khepri": [
+     -1.1870429695872369,
+     -0.1651652469314654,
+     0.0006070207388239601,
+     0.0019888439213532286,
+     -0.017580565499584845,
+     -0.00024657989302342715
+    ],
+    "outer_bary": [
+     1.3688797238034232,
+     -4.179421998022444,
+     -0.07241982245763096,
+     0.008490534787366354,
+     0.0029403205178083194,
+     -0.000274161675711537
+    ],
+    "khonsu": [
+     -1.1870162973007676,
+     -0.1650509903109339,
+     0.0005712645841716637,
+     -0.00021268167500057165,
+     -0.017360920789361023,
+     -0.0012350184399644963
+    ]
+   }
+  },
+  {
+   "id": "khepri-state6-t1",
+   "type": "evaluate6",
+   "sys": {
+    "id": "khepri-binary",
+    "observer": "khepri",
+    "bodies": [
+     {
+      "id": "sol_pair",
+      "mode": "binary_pair",
+      "a": 0.14,
+      "e": 0.08,
+      "i": 1.5,
+      "node": 20.0,
+      "peri": 40.0,
+      "M0": 15.0,
+      "periodDays": 14.6,
+      "epoch": 2451545.0,
+      "secondaryMassFraction": 0.38,
+      "primary": {
+       "id": "sol_a",
+       "physical": {
+        "radiusKm": 696000.0,
+        "gmKm3S2": 120000000000.0,
+        "luminositySolar": 1.0
+       }
+      },
+      "secondary": {
+       "id": "sol_b",
+       "physical": {
+        "radiusKm": 520000.0,
+        "gmKm3S2": 73500000000.0,
+        "luminositySolar": 0.4
+       }
+      }
+     },
+     {
+      "id": "khepri",
+      "mode": "kepler",
+      "parentId": "sol_pair",
+      "a": 1.18,
+      "e": 0.03,
+      "i": 0.8,
+      "node": 10.0,
+      "peri": 55.0,
+      "M0": 120.0,
+      "periodDays": 412.5,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 5920.0,
+       "gmKm3S2": 320000.0
+      },
+      "spinOrientation": {
+       "obliquityDeg": 30.0,
+       "equinoxLonDeg": 45.0,
+       "precessionArcsecPerYr": 120.0,
+       "epochJd": 2451545.0
+      }
+     },
+     {
+      "id": "khonsu",
+      "mode": "kepler",
+      "parentId": "khepri",
+      "referencePlane": "parent_equator",
+      "aKm": 18500.0,
+      "e": 0.01,
+      "i": 0.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 35.0,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 820.0,
+       "gmKm3S2": 400.0
+      }
+     },
+     {
+      "id": "outer_bary",
+      "mode": "barycenter",
+      "parentId": "sol_pair",
+      "orbit": {
+       "a": 4.2,
+       "e": 0.05,
+       "i": 2.0,
+       "node": 80.0,
+       "peri": 10.0,
+       "M0": 200.0,
+       "periodDays": 2800.0,
+       "epoch": 2451545.0
+      }
+     }
+    ]
+   },
+   "t": 2461000.25,
+   "result": {
+    "sol_pair": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sol_a": [
+     -0.01974167892995338,
+     0.05203821431679748,
+     0.001457298327136669,
+     -0.019884018685335184,
+     -0.009065066396227199,
+     -4.4978014574004406e-05
+    ],
+    "sol_b": [
+     0.032210107727818675,
+     -0.08490445493793274,
+     -0.002377697270591407,
+     0.032442346276073196,
+     0.014790371488581219,
+     7.33851816733756e-05
+    ],
+    "khepri": [
+     -1.1128912436202232,
+     0.3987646264255694,
+     0.008182049269087024,
+     -0.006555399543271926,
+     -0.0166982292579049,
+     -0.00021372893197823964
+    ],
+    "outer_bary": [
+     1.8092236335622809,
+     3.5790513035804903,
+     -0.04051653382022742,
+     -0.008887125819383387,
+     0.00425762388450009,
+     0.0003314483547790438
+    ],
+    "khonsu": [
+     -1.1128376488254195,
+     0.39887271498869387,
+     0.00816079886333784,
+     -0.008552192261787484,
+     -0.015922653068208857,
+     -0.0013529236019914602
+    ]
+   }
+  },
+  {
+   "id": "khepri-state6-t2",
+   "type": "evaluate6",
+   "sys": {
+    "id": "khepri-binary",
+    "observer": "khepri",
+    "bodies": [
+     {
+      "id": "sol_pair",
+      "mode": "binary_pair",
+      "a": 0.14,
+      "e": 0.08,
+      "i": 1.5,
+      "node": 20.0,
+      "peri": 40.0,
+      "M0": 15.0,
+      "periodDays": 14.6,
+      "epoch": 2451545.0,
+      "secondaryMassFraction": 0.38,
+      "primary": {
+       "id": "sol_a",
+       "physical": {
+        "radiusKm": 696000.0,
+        "gmKm3S2": 120000000000.0,
+        "luminositySolar": 1.0
+       }
+      },
+      "secondary": {
+       "id": "sol_b",
+       "physical": {
+        "radiusKm": 520000.0,
+        "gmKm3S2": 73500000000.0,
+        "luminositySolar": 0.4
+       }
+      }
+     },
+     {
+      "id": "khepri",
+      "mode": "kepler",
+      "parentId": "sol_pair",
+      "a": 1.18,
+      "e": 0.03,
+      "i": 0.8,
+      "node": 10.0,
+      "peri": 55.0,
+      "M0": 120.0,
+      "periodDays": 412.5,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 5920.0,
+       "gmKm3S2": 320000.0
+      },
+      "spinOrientation": {
+       "obliquityDeg": 30.0,
+       "equinoxLonDeg": 45.0,
+       "precessionArcsecPerYr": 120.0,
+       "epochJd": 2451545.0
+      }
+     },
+     {
+      "id": "khonsu",
+      "mode": "kepler",
+      "parentId": "khepri",
+      "referencePlane": "parent_equator",
+      "aKm": 18500.0,
+      "e": 0.01,
+      "i": 0.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 35.0,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 820.0,
+       "gmKm3S2": 400.0
+      }
+     },
+     {
+      "id": "outer_bary",
+      "mode": "barycenter",
+      "parentId": "sol_pair",
+      "orbit": {
+       "a": 4.2,
+       "e": 0.05,
+       "i": 2.0,
+       "node": 80.0,
+       "peri": 10.0,
+       "M0": 200.0,
+       "periodDays": 2800.0,
+       "epoch": 2451545.0
+      }
+     }
+    ]
+   },
+   "t": 2461000.75,
+   "result": {
+    "sol_pair": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sol_a": [
+     -0.02921282485323042,
+     0.046475236908873604,
+     0.001405236364693421,
+     -0.017856303813585907,
+     -0.013138493383464542,
+     -0.00016337212356673183
+    ],
+    "sol_b": [
+     0.04766303002369174,
+     -0.075828018114478,
+     -0.002292754068710319,
+     0.029133969380061218,
+     0.021436489204600045,
+     0.00026655451739835193
+    ],
+    "khepri": [
+     -1.1161368239248928,
+     0.39040409445931984,
+     0.008074949917211912,
+     -0.00642687388837009,
+     -0.01674373275197376,
+     -0.00021466631065277376
+    ],
+    "outer_bary": [
+     1.8047787637698725,
+     3.5811775275834576,
+     -0.04035078039189913,
+     -0.008892351277226302,
+     0.004247270965341027,
+     0.00033156528019586274
+    ],
+    "khonsu": [
+     -1.1161614705686123,
+     0.39028752183964815,
+     0.008111605995351812,
+     -0.004249158358932701,
+     -0.01688717207155951,
+     0.0007453413849446073
+    ]
+   }
+  },
+  {
+   "id": "khepri-positions",
+   "type": "positions",
+   "sys": {
+    "id": "khepri-binary",
+    "observer": "khepri",
+    "bodies": [
+     {
+      "id": "sol_pair",
+      "mode": "binary_pair",
+      "a": 0.14,
+      "e": 0.08,
+      "i": 1.5,
+      "node": 20.0,
+      "peri": 40.0,
+      "M0": 15.0,
+      "periodDays": 14.6,
+      "epoch": 2451545.0,
+      "secondaryMassFraction": 0.38,
+      "primary": {
+       "id": "sol_a",
+       "physical": {
+        "radiusKm": 696000.0,
+        "gmKm3S2": 120000000000.0,
+        "luminositySolar": 1.0
+       }
+      },
+      "secondary": {
+       "id": "sol_b",
+       "physical": {
+        "radiusKm": 520000.0,
+        "gmKm3S2": 73500000000.0,
+        "luminositySolar": 0.4
+       }
+      }
+     },
+     {
+      "id": "khepri",
+      "mode": "kepler",
+      "parentId": "sol_pair",
+      "a": 1.18,
+      "e": 0.03,
+      "i": 0.8,
+      "node": 10.0,
+      "peri": 55.0,
+      "M0": 120.0,
+      "periodDays": 412.5,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 5920.0,
+       "gmKm3S2": 320000.0
+      },
+      "spinOrientation": {
+       "obliquityDeg": 30.0,
+       "equinoxLonDeg": 45.0,
+       "precessionArcsecPerYr": 120.0,
+       "epochJd": 2451545.0
+      }
+     },
+     {
+      "id": "khonsu",
+      "mode": "kepler",
+      "parentId": "khepri",
+      "referencePlane": "parent_equator",
+      "aKm": 18500.0,
+      "e": 0.01,
+      "i": 0.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 35.0,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 820.0,
+       "gmKm3S2": 400.0
+      }
+     },
+     {
+      "id": "outer_bary",
+      "mode": "barycenter",
+      "parentId": "sol_pair",
+      "orbit": {
+       "a": 4.2,
+       "e": 0.05,
+       "i": 2.0,
+       "node": 80.0,
+       "peri": 10.0,
+       "M0": 200.0,
+       "periodDays": 2800.0,
+       "epoch": 2451545.0
+      }
+     }
+    ]
+   },
+   "t": 2461000.25,
+   "result": {
+    "sol_pair": {
+     "lonDeg": 340.28668198795975,
+     "latDeg": -0.3965478886080438,
+     "r": 1.1822043365447163
+    },
+    "sol_a": {
+     "lonDeg": 342.40195516508425,
+     "latDeg": -0.3359686510944418,
+     "r": 1.146839307798429
+    },
+    "sol_b": {
+     "lonDeg": 337.10172673382067,
+     "latDeg": -0.48671455084339615,
+     "r": 1.2431027284070726
+    },
+    "khepri": {
+     "lonDeg": 160.28668198795975,
+     "latDeg": 0.3965478886080438,
+     "r": 1.1822043365447163
+    },
+    "outer_bary": {
+     "lonDeg": 47.422544407743764,
+     "latDeg": -0.6460207328434907,
+     "r": 4.319183980375843
+    },
+    "khonsu": {
+     "lonDeg": 63.625877506545535,
+     "latDeg": -9.989498639324475,
+     "r": 0.00012250354791949302
+    }
+   }
+  },
+  {
+   "id": "khepri-ephemeris-khonsu",
+   "type": "ephemeris",
+   "sys": {
+    "id": "khepri-binary",
+    "observer": "khepri",
+    "bodies": [
+     {
+      "id": "sol_pair",
+      "mode": "binary_pair",
+      "a": 0.14,
+      "e": 0.08,
+      "i": 1.5,
+      "node": 20.0,
+      "peri": 40.0,
+      "M0": 15.0,
+      "periodDays": 14.6,
+      "epoch": 2451545.0,
+      "secondaryMassFraction": 0.38,
+      "primary": {
+       "id": "sol_a",
+       "physical": {
+        "radiusKm": 696000.0,
+        "gmKm3S2": 120000000000.0,
+        "luminositySolar": 1.0
+       }
+      },
+      "secondary": {
+       "id": "sol_b",
+       "physical": {
+        "radiusKm": 520000.0,
+        "gmKm3S2": 73500000000.0,
+        "luminositySolar": 0.4
+       }
+      }
+     },
+     {
+      "id": "khepri",
+      "mode": "kepler",
+      "parentId": "sol_pair",
+      "a": 1.18,
+      "e": 0.03,
+      "i": 0.8,
+      "node": 10.0,
+      "peri": 55.0,
+      "M0": 120.0,
+      "periodDays": 412.5,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 5920.0,
+       "gmKm3S2": 320000.0
+      },
+      "spinOrientation": {
+       "obliquityDeg": 30.0,
+       "equinoxLonDeg": 45.0,
+       "precessionArcsecPerYr": 120.0,
+       "epochJd": 2451545.0
+      }
+     },
+     {
+      "id": "khonsu",
+      "mode": "kepler",
+      "parentId": "khepri",
+      "referencePlane": "parent_equator",
+      "aKm": 18500.0,
+      "e": 0.01,
+      "i": 0.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 35.0,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 820.0,
+       "gmKm3S2": 400.0
+      }
+     },
+     {
+      "id": "outer_bary",
+      "mode": "barycenter",
+      "parentId": "sol_pair",
+      "orbit": {
+       "a": 4.2,
+       "e": 0.05,
+       "i": 2.0,
+       "node": 80.0,
+       "peri": 10.0,
+       "M0": 200.0,
+       "periodDays": 2800.0,
+       "epoch": 2451545.0
+      }
+     }
+    ]
+   },
+   "body": "khonsu",
+   "ts": [
+    2461000.0,
+    2461000.1,
+    2461000.25
+   ],
+   "result": [
+    {
+     "lonDeg": 150.36712334435222,
+     "latDeg": -29.202989765694536,
+     "r": 0.00012392341473227113,
+     "speed": 1178.3913248383305,
+     "retrograde": false
+    },
+    {
+     "lonDeg": 254.51734094920255,
+     "latDeg": 15.474988632480898,
+     "r": 0.00012470716201339662,
+     "speed": 1066.1996055216491,
+     "retrograde": false
+    },
+    {
+     "lonDeg": 63.625877506545535,
+     "latDeg": -9.989498639324475,
+     "r": 0.00012250354791949302,
+     "speed": 1073.3633373417638,
+     "retrograde": false
+    }
+   ]
+  },
+  {
+   "id": "diagnose-khepri-valid",
+   "type": "diagnose",
+   "sys": {
+    "id": "khepri-binary",
+    "observer": "khepri",
+    "bodies": [
+     {
+      "id": "sol_pair",
+      "mode": "binary_pair",
+      "a": 0.14,
+      "e": 0.08,
+      "i": 1.5,
+      "node": 20.0,
+      "peri": 40.0,
+      "M0": 15.0,
+      "periodDays": 14.6,
+      "epoch": 2451545.0,
+      "secondaryMassFraction": 0.38,
+      "primary": {
+       "id": "sol_a",
+       "physical": {
+        "radiusKm": 696000.0,
+        "gmKm3S2": 120000000000.0,
+        "luminositySolar": 1.0
+       }
+      },
+      "secondary": {
+       "id": "sol_b",
+       "physical": {
+        "radiusKm": 520000.0,
+        "gmKm3S2": 73500000000.0,
+        "luminositySolar": 0.4
+       }
+      }
+     },
+     {
+      "id": "khepri",
+      "mode": "kepler",
+      "parentId": "sol_pair",
+      "a": 1.18,
+      "e": 0.03,
+      "i": 0.8,
+      "node": 10.0,
+      "peri": 55.0,
+      "M0": 120.0,
+      "periodDays": 412.5,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 5920.0,
+       "gmKm3S2": 320000.0
+      },
+      "spinOrientation": {
+       "obliquityDeg": 30.0,
+       "equinoxLonDeg": 45.0,
+       "precessionArcsecPerYr": 120.0,
+       "epochJd": 2451545.0
+      }
+     },
+     {
+      "id": "khonsu",
+      "mode": "kepler",
+      "parentId": "khepri",
+      "referencePlane": "parent_equator",
+      "aKm": 18500.0,
+      "e": 0.01,
+      "i": 0.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 35.0,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 820.0,
+       "gmKm3S2": 400.0
+      }
+     },
+     {
+      "id": "outer_bary",
+      "mode": "barycenter",
+      "parentId": "sol_pair",
+      "orbit": {
+       "a": 4.2,
+       "e": 0.05,
+       "i": 2.0,
+       "node": 80.0,
+       "peri": 10.0,
+       "M0": 200.0,
+       "periodDays": 2800.0,
+       "epoch": 2451545.0
+      }
+     }
+    ]
+   },
+   "emitterIds": [
+    "sol_a",
+    "sol_b",
+    "khonsu"
+   ],
+   "result": {
+    "valid": true,
+    "issues": [
+     {
+      "code": "kepler_third_law_mismatch",
+      "severity": "warning",
+      "targetId": "sol_pair",
+      "message": "body 'sol_pair': periodDays 14.6 differs from Kepler 3rd law (15.8455 d) by 7.9%",
+      "residual": 0.07860247149287007
+     },
+     {
+      "code": "kepler_third_law_mismatch",
+      "severity": "warning",
+      "targetId": "khepri",
+      "message": "body 'khepri': periodDays 412.5 differs from Kepler 3rd law (387.7363 d) by 6.4%",
+      "residual": 0.06386749974506704
+     },
+     {
+      "code": "roche_limit_breach",
+      "severity": "warning",
+      "targetId": "khonsu",
+      "message": "body 'khonsu': periapsis 18315.0 km is inside fluid Roche limit 18573.8 km",
+      "residual": 0.9860673567556466
+     },
+     {
+      "code": "kepler_third_law_mismatch",
+      "severity": "warning",
+      "targetId": "outer_bary",
+      "message": "body 'outer_bary': periodDays 2800 differs from Kepler 3rd law (2603.6805 d) by 7.5%",
+      "residual": 0.07540075359210106
+     }
+    ]
+   }
+  },
+  {
+   "id": "diagnose-broken-topo",
+   "type": "diagnose",
+   "sys": {
+    "id": "diag-broken",
+    "observer": "missing_obs",
+    "bodies": [
+     {
+      "id": "x",
+      "mode": "kepler",
+      "parentId": "y",
+      "a": 1.0,
+      "e": 0.1,
+      "i": 0,
+      "node": 0,
+      "peri": 0,
+      "M0": 0,
+      "periodDays": 100,
+      "epoch": 0
+     },
+     {
+      "id": "y",
+      "mode": "kepler",
+      "parentId": "x",
+      "a": 2.0,
+      "e": 0.1,
+      "i": 0,
+      "node": 0,
+      "peri": 0,
+      "M0": 0,
+      "periodDays": 200,
+      "epoch": 0
+     },
+     {
+      "id": "dup",
+      "mode": "kepler",
+      "parentId": "ghost",
+      "a": 1.0,
+      "aKm": 1000.0,
+      "e": 1.2,
+      "i": 0,
+      "node": 0,
+      "peri": 0,
+      "M0": 0,
+      "periodDays": -5,
+      "epoch": 0
+     },
+     {
+      "id": "dup",
+      "mode": "periodic",
+      "periodDays": 10,
+      "phaseDeg": 0
+     }
+    ]
+   },
+   "emitterIds": [
+    "missing_sun"
+   ],
+   "result": {
+    "valid": false,
+    "issues": [
+     {
+      "code": "duplicate_body_id",
+      "severity": "fatal",
+      "targetId": "dup",
+      "message": "duplicate body id 'dup'"
+     },
+     {
+      "code": "unknown_parent_id",
+      "severity": "fatal",
+      "targetId": "dup",
+      "message": "body 'dup': parentId 'ghost' is not defined in system or external bodies"
+     },
+     {
+      "code": "cycle_in_hierarchy",
+      "severity": "fatal",
+      "targetId": "x",
+      "message": "body 'x' participates in or depends on a parentId cycle"
+     },
+     {
+      "code": "cycle_in_hierarchy",
+      "severity": "fatal",
+      "targetId": "y",
+      "message": "body 'y' participates in or depends on a parentId cycle"
+     },
+     {
+      "code": "unknown_observer_body",
+      "severity": "fatal",
+      "targetId": "missing_obs",
+      "message": "observer 'missing_obs' is not a body in the system"
+     },
+     {
+      "code": "unknown_emitter_body",
+      "severity": "fatal",
+      "targetId": "missing_sun",
+      "message": "emitter 'missing_sun' is not defined in system or external bodies"
+     },
+     {
+      "code": "invalid_orbit_scale",
+      "severity": "fatal",
+      "targetId": "dup",
+      "message": "body 'dup': specify either 'a' (AU) or 'aKm' (km), not both"
+     },
+     {
+      "code": "invalid_eccentricity",
+      "severity": "fatal",
+      "targetId": "dup",
+      "message": "body 'dup': e must be in [0, 1) (got 1.2)"
+     },
+     {
+      "code": "invalid_orbit_scale",
+      "severity": "fatal",
+      "targetId": "dup",
+      "message": "body 'dup': periodDays must be > 0 (got -5)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "diagnose-physical-bounds",
+   "type": "diagnose",
+   "sys": {
+    "id": "diag-physical",
+    "bodies": [
+     {
+      "id": "crasher",
+      "mode": "kepler",
+      "parentId": "earth",
+      "aKm": 5000.0,
+      "e": 0.0,
+      "i": 0,
+      "node": 0,
+      "peri": 0,
+      "M0": 0,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 500.0
+      }
+     },
+     {
+      "id": "roche_moon",
+      "mode": "kepler",
+      "parentId": "earth",
+      "aKm": 12000.0,
+      "e": 0.0,
+      "i": 0,
+      "node": 0,
+      "peri": 0,
+      "M0": 0,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 1737.4,
+       "gmKm3S2": 4902.8
+      }
+     },
+     {
+      "id": "escaper",
+      "mode": "kepler",
+      "parentId": "earth",
+      "aKm": 2000000.0,
+      "e": 0.1,
+      "i": 0,
+      "node": 0,
+      "peri": 0,
+      "M0": 0,
+      "periodDays": 10.0,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 100.0
+      }
+     }
+    ]
+   },
+   "emitterIds": null,
+   "result": {
+    "valid": false,
+    "issues": [
+     {
+      "code": "inside_parent_surface",
+      "severity": "fatal",
+      "targetId": "crasher",
+      "message": "body 'crasher': periapsis 5000.0 km <= contact radius 6878.1 km",
+      "residual": 0.7269410306889788
+     },
+     {
+      "code": "roche_limit_breach",
+      "severity": "warning",
+      "targetId": "roche_moon",
+      "message": "body 'roche_moon': periapsis 12000.0 km is inside fluid Roche limit 18364.9 km",
+      "residual": 0.6534219791074385
+     },
+     {
+      "code": "kepler_third_law_mismatch",
+      "severity": "warning",
+      "targetId": "escaper",
+      "message": "body 'escaper': periodDays 10 differs from Kepler 3rd law (325.7934 d) by 96.9%",
+      "residual": 0.9693056977701744
+     },
+     {
+      "code": "hill_sphere_escape",
+      "severity": "warning",
+      "targetId": "escaper",
+      "message": "body 'escaper': apoapsis 2200000.0 km exceeds parent Hill radius 1471551.0 km",
+      "residual": 1.4950212063138655
+     }
+    ]
+   }
+  },
+  {
+   "id": "diagnose-hybrid-valid",
+   "type": "diagnose",
+   "sys": {
+    "id": "earth-moon-hybrid",
+    "bodies": [
+     {
+      "id": "syn_luna",
+      "mode": "kepler",
+      "parentId": "earth",
+      "aKm": 384400.0,
+      "e": 0.0549,
+      "i": 5.145,
+      "node": 125.08,
+      "peri": 318.15,
+      "M0": 135.27,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 1737.4,
+       "gmKm3S2": 4902.800118
+      }
+     },
+     {
+      "id": "syn_phobos",
+      "mode": "kepler",
+      "parentId": "mars",
+      "referencePlane": "parent_equator",
+      "aKm": 9376.0,
+      "e": 0.0151,
+      "i": 1.093,
+      "node": 46.0,
+      "peri": 150.0,
+      "M0": 20.0,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 11.27,
+       "gmKm3S2": 0.0007112
+      }
+     }
+    ]
+   },
+   "emitterIds": [
+    "sun",
+    "syn_luna"
+   ],
+   "result": {
+    "valid": true,
+    "issues": [
+     {
+      "code": "roche_limit_breach",
+      "severity": "warning",
+      "targetId": "syn_phobos",
+      "message": "body 'syn_phobos': periapsis 9234.4 km is inside fluid Roche limit 10778.6 km",
+      "residual": 0.8567406525176909
+     }
+    ]
+   }
+  },
+  {
+   "id": "inertial6-real-e0",
+   "type": "inertial6",
+   "jde": 2415099.4999800497,
+   "bodies": [
+    "sun",
+    "earth",
+    "moon",
+    "mars",
+    "jupiter",
+    "pluto",
+    "chiron",
+    "ceres",
+    "cupido"
+   ],
+   "result": {
+    "sun": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "earth": [
+     -0.996168550011782,
+     -0.023065682127932134,
+     -2.4626565113647573e-05,
+     0.00011162112684398053,
+     -0.0172588262008103,
+     -4.492613673148944e-06
+    ],
+    "moon": [
+     -0.9977558574384559,
+     -0.02517548352184189,
+     -0.00011269384614680174,
+     0.0005826268725336501,
+     -0.01758341346957104,
+     4.297310561865077e-05
+    ],
+    "mars": [
+     1.2717642290576223,
+     -0.5383142997666581,
+     -0.04279064308355709,
+     0.005997515200495114,
+     0.014075894797099222,
+     0.0001456643629886126
+    ],
+    "jupiter": [
+     -2.511810416338415,
+     -4.739259743209432,
+     0.0756268497479556,
+     0.00658521643371474,
+     -0.003181455963052584,
+     -0.00013479983467072304
+    ],
+    "pluto": [
+     10.126354899348964,
+     45.161875760893146,
+     -7.766086110664621,
+     -0.0021629020947528826,
+     0.00019960241315231233,
+     0.0006059757557478417
+    ],
+    "chiron": [
+     -1.6768799429008692,
+     -10.315074681360274,
+     0.9813075662969647,
+     0.005226175384380341,
+     -0.0026690098700661814,
+     0.000599915253146787
+    ],
+    "ceres": [
+     0.7321623157218985,
+     -2.801828601747827,
+     -0.20938899446697246,
+     0.009487443206043715,
+     0.001985306413685193,
+     -0.001710008455663873
+    ],
+    "cupido": [
+     -11.936225884262141,
+     39.41067291187733,
+     -0.31268860426185213,
+     -0.002560577793852956,
+     -0.0007716337287153255,
+     4.580642037517863e-05
+    ]
+   }
+  },
+  {
+   "id": "inertial6-real-e1",
+   "type": "inertial6",
+   "jde": 2451545.0,
+   "bodies": [
+    "sun",
+    "earth",
+    "moon",
+    "mars",
+    "jupiter",
+    "pluto",
+    "chiron",
+    "ceres",
+    "cupido"
+   ],
+   "result": {
+    "sun": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "earth": [
+     -0.17713504012678027,
+     0.9672413008618572,
+     -4.083428326064317e-06,
+     -0.017207592317001218,
+     -0.003158840671173938,
+     1.0419346095729481e-07
+    ],
+    "moon": [
+     -0.1790843289161798,
+     0.9654031687891149,
+     0.0002383754114302794,
+     -0.016835919119686123,
+     -0.003581021603433565,
+     -6.541422104853779e-06
+    ],
+    "mars": [
+     1.39071560965545,
+     -0.013416316244734827,
+     -0.03446765492356495,
+     0.0006714845507845729,
+     0.015187244696643886,
+     0.0003016520743241201
+    ],
+    "jupiter": [
+     4.001177189613675,
+     2.9385761584820997,
+     -0.10178527440810667,
+     -0.004568315828701247,
+     0.006443208448326336,
+     7.557994880527202e-05
+    ],
+    "pluto": [
+     -9.875352510691183,
+     -27.95879690244359,
+     5.850445921187379,
+     0.003028759048006043,
+     -0.0015377890970469494,
+     -0.0007122031182201822
+    ],
+    "chiron": [
+     -3.5295973076376326,
+     -9.127360828152968,
+     0.7572364804915299,
+     0.004971271180471933,
+     -0.0036554115498980606,
+     0.0006848591797594879
+    ],
+    "ceres": [
+     -2.379325348852446,
+     0.7954851539621546,
+     0.46300510657826444,
+     -0.0035844322115913883,
+     -0.010585821507555224,
+     0.00033389697006047984
+    ],
+    "cupido": [
+     -18.511030172931427,
+     -36.4668559445058,
+     0.7090797076157135,
+     0.002405819412573652,
+     -0.0012096473415478186,
+     -1.9366747570688408e-05
+    ]
+   }
+  },
+  {
+   "id": "inertial6-real-e2",
+   "type": "inertial6",
+   "jde": 2461207.0008003316,
+   "bodies": [
+    "sun",
+    "earth",
+    "moon",
+    "mars",
+    "jupiter",
+    "pluto",
+    "chiron",
+    "ceres",
+    "cupido"
+   ],
+   "result": {
+    "sun": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "earth": [
+     -0.10535494679711743,
+     -1.0102743565292691,
+     5.894435307617916e-05,
+     0.016840236001913242,
+     -0.0018490442264004585,
+     3.194279374416578e-07
+    ],
+    "moon": [
+     -0.10533322253931206,
+     -1.007892177073983,
+     0.00024494790191481385,
+     0.01620502506871535,
+     -0.0018343558532621588,
+     -2.497442168867673e-05
+    ],
+    "mars": [
+     1.2749384259472143,
+     0.6374218134509531,
+     -0.0179042076947767,
+     -0.005721896141072052,
+     0.013712135162339864,
+     0.0004276649716972825
+    ],
+    "jupiter": [
+     -2.8317156734109235,
+     4.445354273459715,
+     0.04488967896267013,
+     -0.006457774061824097,
+     -0.003705211226152548,
+     0.0001598764141595828
+    ],
+    "pluto": [
+     19.675402228131713,
+     -29.482844039114546,
+     -2.535431192709171,
+     0.0026934835853283444,
+     0.0010397959551278865,
+     -0.0008923274218507637
+    ],
+    "chiron": [
+     16.33745675309356,
+     8.278983940781128,
+     0.09410499377962915,
+     -0.00197430554079786,
+     0.002576397683436212,
+     -0.0003905502989980957
+    ],
+    "ceres": [
+     1.3554580541026693,
+     2.398810080878037,
+     -0.1737652107072248,
+     -0.00920722335199941,
+     0.004385323161692336,
+     0.0018350682434728567
+    ],
+    "cupido": [
+     6.816496585700138,
+     -40.24966559754133,
+     0.3956640918989678,
+     0.0026590119090542865,
+     0.0004548008183566693,
+     -4.332779177010806e-05
+    ]
+   }
+  },
+  {
+   "id": "hybrid-registered-state6",
+   "type": "hybrid_engine",
+   "sys": {
+    "id": "earth-moon-hybrid",
+    "bodies": [
+     {
+      "id": "syn_luna",
+      "mode": "kepler",
+      "parentId": "earth",
+      "aKm": 384400.0,
+      "e": 0.0549,
+      "i": 5.145,
+      "node": 125.08,
+      "peri": 318.15,
+      "M0": 135.27,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 1737.4,
+       "gmKm3S2": 4902.800118
+      }
+     },
+     {
+      "id": "syn_phobos",
+      "mode": "kepler",
+      "parentId": "mars",
+      "referencePlane": "parent_equator",
+      "aKm": 9376.0,
+      "e": 0.0151,
+      "i": 1.093,
+      "node": 46.0,
+      "peri": 150.0,
+      "M0": 20.0,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 11.27,
+       "gmKm3S2": 0.0007112
+      }
+     }
+    ]
+   },
+   "jdUt": 2461207.0,
+   "jde": 2461207.0008003316,
+   "bodies": [
+    "syn_luna",
+    "syn_phobos"
+   ],
+   "result": {
+    "state6": {
+     "syn_luna": [
+      -0.10574591519083124,
+      -1.01295134523531,
+      0.00022627948839994404,
+      0.01739281505129521,
+      -0.0019329720639538156,
+      -3.6053607998445103e-05
+     ],
+     "syn_phobos": [
+      1.274926680078716,
+      0.6373611667607368,
+      -0.017905296344872357,
+      -0.0046172755908266885,
+      0.013494828598426527,
+      0.0009755958670875874
+     ]
+    },
+    "position": {
+     "syn_luna": {
+      "lon": 262.06222803037275,
+      "speed": 11.837431670229307,
+      "retrograde": false,
+      "sign": "Sagittarius",
+      "sign_deg": 22.06222803037275,
+      "lat": 3.535944877090684,
+      "lat_speed": -0.7712786187504088,
+      "dist": 0.002710567656941856,
+      "ra": 261.58300566739024,
+      "dec": -19.67037395872603
+     },
+     "syn_phobos": {
+      "lon": 50.40884186173278,
+      "speed": 0.7333004262447957,
+      "retrograde": false,
+      "sign": "Taurus",
+      "sign_deg": 20.408841861732782,
+      "lat": -0.4763350303665275,
+      "lat_speed": 0.008074160989139822,
+      "dist": 2.1493759600280264,
+      "ra": 48.10193774635482,
+      "dec": 17.39015153112277
+     }
+    }
+   }
+  }
+ ]
+}

@@ -30,9 +30,16 @@ export type KeplerElements = {
   M0: number; n: number;
 };
 export type KeplerPack = { epoch: number; bodies: Record<string, KeplerElements> };
+/** 6D inertial state vector: [x, y, z, vx, vy, vz] in AU and AU/day. */
+export type State6 = [number, number, number, number, number, number];
+
 /** Anything that yields heliocentric ecliptic-J2000 xyz (AU) at a TT jd:
- *  ChebSeries (fitted small bodies) or KeplerOrbit (Uranian bodies). */
-export interface XyzSource { xyz(jd: number): [number, number, number] }
+ *  ChebSeries (fitted small bodies) or KeplerOrbit (Uranian bodies).
+ *  Sources may optionally expose analytic velocity via `xyzVel`. */
+export interface XyzSource {
+  xyz(jd: number): [number, number, number];
+  xyzVel?(jd: number): [[number, number, number], [number, number, number]];
+}
 
 export interface EngineData {
   vsop: Record<string, VsopSeries>; // mercury..neptune + earth
@@ -403,7 +410,7 @@ export function trueObliquity(data: EngineData, jde: number): number {
 }
 
 // ---------------------------------------------------------------- frame fix
-function fk5Correction(L: number, B: number, jde: number): [number, number] {
+export function fk5Correction(L: number, B: number, jde: number): [number, number] {
   const T = (jde - J2000) / 36525.0;
   const Lp = L - (1.397 + 0.00031 * T) * T * DEG;
   const dL = -0.09033 * ARCSEC
@@ -552,6 +559,59 @@ function eclJ2000ToEclDate(
     xt[0] * e[0] + xt[1] * e[1] + xt[2] * e[2],
     yt[0] * e[0] + yt[1] * e[1] + yt[2] * e[2],
     zt[0] * e[0] + zt[1] * e[1] + zt[2] * e[2],
+  ];
+}
+
+/** Rotate a vector from the mean ecliptic of date (Vondrak 2011) to the
+ *  ecliptic-J2000 data frame (obliquity 84381.448 arcsec). Exact inverse of
+ *  `eclJ2000ToEclDate`. */
+export function eclDateToEclJ2000(
+  v: [number, number, number], jde: number,
+): [number, number, number] {
+  const [vx, vy, vz] = v;
+  const [xf, yf, zf] = ltpEclMatrix(jde);
+  const ex = xf[0] * vx + yf[0] * vy + zf[0] * vz;
+  const ey = xf[1] * vx + yf[1] * vy + zf[1] * vz;
+  const ez = xf[2] * vx + yf[2] * vy + zf[2] * vz;
+  const s = Math.sin(EPS0_FRAME); const c = Math.cos(EPS0_FRAME);
+  return [ex, ey * c + ez * s, -ey * s + ez * c];
+}
+
+/** Heliocentric Earth 6D state [x, y, z, vx, vy, vz] in ecliptic J2000
+ *  (AU, AU/day). Uses analytic Chebyshev velocity when an Earth pack or era
+ *  slab covers `jde`; otherwise falls back to VSOP87D rotated to J2000 with
+ *  central-difference velocity (h = 1e-3 d). */
+export function earthState6J2000(data: EngineData, jde: number): State6 {
+  const modern = data.earthPack;
+  const eras = data.earthEraPacks ?? [];
+  if (modern || eras.length > 0) {
+    for (const slab of [modern, ...eras]) {
+      if (!slab) continue;
+      const end = slab.jd0 + slab.segments.length * slab.seg_days;
+      if (slab.jd0 <= jde && jde <= end) {
+        const [pos, vel] = new ChebSeries(slab).xyzVel(jde);
+        return [pos[0], pos[1], pos[2], vel[0], vel[1], vel[2]];
+      }
+    }
+  }
+  const posAt = (t: number): [number, number, number] => {
+    let [L, B, R] = vsopHeliocentric(data.vsop.earth, t);
+    [L, B] = fk5Correction(L, B, t);
+    const cb = Math.cos(B);
+    return eclDateToEclJ2000(
+      [R * cb * Math.cos(L), R * cb * Math.sin(L), R * Math.sin(B)], t,
+    );
+  };
+  const h = 1e-3;
+  const tm = jde - h;
+  const tp = jde + h;
+  const p = posAt(jde);
+  const pm = posAt(tm);
+  const pp = posAt(tp);
+  const inv = 1.0 / (tp - tm);
+  return [
+    p[0], p[1], p[2],
+    (pp[0] - pm[0]) * inv, (pp[1] - pm[1]) * inv, (pp[2] - pm[2]) * inv,
   ];
 }
 
@@ -930,6 +990,34 @@ export class KeplerOrbit implements XyzSource {
     const xp = xv * cw - yv * sw;
     const yp = xv * sw + yv * cw;
     return [xp * cn - yp * sn * ci, xp * sn + yp * cn * ci, yp * si];
+  }
+
+  xyzVel(jde: number): [[number, number, number], [number, number, number]] {
+    const { a, e, i, node, peri: w, M0, n } = this.els;
+    const M = M0 + n * (jde - this.epoch);
+    let E = M;
+    for (let k = 0; k < 30; k++) {
+      E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+    }
+    const cosE = Math.cos(E); const sinE = Math.sin(E);
+    const root = Math.sqrt(1 - e * e);
+    const b = a * root;
+    const denom = 1 - e * cosE;
+    const xv = a * (cosE - e);
+    const yv = b * sinE;
+    const vxv = -(n * a * sinE) / denom;
+    const vyv = (n * b * cosE) / denom;
+    const cw = Math.cos(w); const sw = Math.sin(w);
+    const cn = Math.cos(node); const sn = Math.sin(node);
+    const ci = Math.cos(i); const si = Math.sin(i);
+    const xp = xv * cw - yv * sw;
+    const yp = xv * sw + yv * cw;
+    const vxp = vxv * cw - vyv * sw;
+    const vyp = vxv * sw + vyv * cw;
+    return [
+      [xp * cn - yp * sn * ci, xp * sn + yp * cn * ci, yp * si],
+      [vxp * cn - vyp * sn * ci, vxp * sn + vyp * cn * ci, vyp * si],
+    ];
   }
 }
 

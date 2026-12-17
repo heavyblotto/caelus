@@ -276,6 +276,24 @@ class Vsop:
             Vsop._cache[key] = _load(f"vsop87d_{name}.{self.level}.json")
         return Vsop._cache[key]
 
+    def heliocentric_series(self, name, jde):
+        """Raw VSOP87D spherical coords of date (L rad, B rad, R au),
+        bypassing any Earth Chebyshev pack intercept."""
+        t = (jde - J2000) / 365250.0  # Julian millennia
+        s = self._planet(name)
+        out = []
+        for var in ("L", "B", "R"):
+            total, tn = 0.0, 1.0
+            for order_terms in s[var]:
+                acc = 0.0
+                for A, B, C in order_terms:
+                    acc += A * math.cos(B + C * t)
+                total += acc * tn
+                tn *= t
+            out.append(total)
+        L, B, R = out
+        return L % (2 * math.pi), B, R
+
     def heliocentric(self, name, jde):
         """Heliocentric ecliptic spherical coords of date: (L rad, B rad, R au).
 
@@ -600,6 +618,60 @@ def _ecl_j2000_to_ecl_date(v, jde):
             sum(zt[i] * e[i] for i in range(3)))
 
 
+def ecl_date_to_ecl_j2000(v, jde):
+    """Rotate a vector from the mean ecliptic of date (Vondrak 2011) to the
+    ecliptic-J2000 data frame (obliquity 84381.448 arcsec). Exact inverse of
+    _ecl_j2000_to_ecl_date."""
+    vx, vy, vz = v
+    xf, yf, zf = _ltp_ecl_matrix(jde)
+    # transpose multiply: mean ecliptic of date -> J2000 equatorial
+    ex = xf[0] * vx + yf[0] * vy + zf[0] * vz
+    ey = xf[1] * vx + yf[1] * vy + zf[1] * vz
+    ez = xf[2] * vx + yf[2] * vy + zf[2] * vz
+    s, c = math.sin(_EPS0_FRAME), math.cos(_EPS0_FRAME)
+    return (ex, ey * c + ez * s, -ey * s + ez * c)
+
+
+def earth_state6_j2000(vsop, jde):
+    """Heliocentric Earth 6D state (x, y, z, vx, vy, vz) in ecliptic J2000
+    (AU, AU/day). Uses analytic Chebyshev velocity when earth_cheb or an era
+    slab covers jde; otherwise falls back to VSOP87D rotated to J2000 with
+    central-difference velocity (h = 1e-3 d)."""
+    pack = _earth_cheb()
+    slabs = _earth_era_slabs()
+    if pack is not None or slabs:
+        covering = None
+        if pack is not None and pack.jd0 <= jde <= pack.jd1:
+            covering = pack
+        else:
+            for slab in slabs:
+                if slab.jd0 <= jde <= slab.jd1:
+                    covering = slab
+                    break
+        if covering is not None:
+            pos, vel = covering.xyz_vel(jde)
+            return (pos[0], pos[1], pos[2], vel[0], vel[1], vel[2])
+
+    def _pos(t):
+        L, B, R = vsop.heliocentric_series("earth", t)
+        L, B = _fk5_correction(L, B, t)
+        cb = math.cos(B)
+        v = (R * cb * math.cos(L), R * cb * math.sin(L), R * math.sin(B))
+        return ecl_date_to_ecl_j2000(v, t)
+
+    h = 1e-3
+    tm = jde - h
+    tp = jde + h
+    p = _pos(jde)
+    pm = _pos(tm)
+    pp = _pos(tp)
+    inv = 1.0 / (tp - tm)
+    return (
+        p[0], p[1], p[2],
+        (pp[0] - pm[0]) * inv, (pp[1] - pm[1]) * inv, (pp[2] - pm[2]) * inv,
+    )
+
+
 
 def true_node_precise(jde):
     """Osculating node from JPL-fit moon state (analytic Chebyshev derivative).
@@ -919,6 +991,33 @@ class KeplerOrbit:
         xp = xv * cw - yv * sw
         yp = xv * sw + yv * cw
         return (xp * cn - yp * sn * ci, xp * sn + yp * cn * ci, yp * si)
+
+    def xyz_vel(self, jde):
+        d = self.els
+        a, e, i = d["a"], d["e"], d["i"]
+        node, w, n = d["node"], d["peri"], d["n"]
+        M = d["M0"] + n * (jde - self.epoch)
+        E = M
+        for _ in range(30):
+            E = E - (E - e * math.sin(E) - M) / (1 - e * math.cos(E))
+        cos_e, sin_e = math.cos(E), math.sin(E)
+        root = math.sqrt(1.0 - e * e)
+        b = a * root
+        denom = 1.0 - e * cos_e
+        xv = a * (cos_e - e)
+        yv = b * sin_e
+        vxv = -(n * a * sin_e) / denom
+        vyv = (n * b * cos_e) / denom
+        cw, sw = math.cos(w), math.sin(w)
+        cn, sn = math.cos(node), math.sin(node)
+        ci, si = math.cos(i), math.sin(i)
+        xp = xv * cw - yv * sw
+        yp = xv * sw + yv * cw
+        vxp = vxv * cw - vyv * sw
+        vyp = vxv * sw + vyv * cw
+        pos = (xp * cn - yp * sn * ci, xp * sn + yp * cn * ci, yp * si)
+        vel = (vxp * cn - vyp * sn * ci, vxp * sn + vyp * cn * ci, vyp * si)
+        return pos, vel
 
 
 EARTH_RADIUS_AU = 6378.14 / 149597870.7
