@@ -399,6 +399,8 @@ def _uses_v27_features(sys):
             return True
         if b.get("aKm") is not None:
             return True
+        if b["mode"] == "periodic" and b.get("a") is not None:
+            return True
         if b["mode"] == "kepler" and b.get("periodDays") is None:
             return True
     return False
@@ -444,6 +446,12 @@ def diagnose_synthetic_system(
         if pid is not None and pid not in reg and pid not in external:
             add("unknown_parent_id", "fatal", bid,
                 f"body '{bid}': parentId '{pid}' is not defined in system or external bodies")
+        plane = (b.get("orbit") or {}).get("referencePlane") if b["mode"] == "barycenter" \
+            else b.get("referencePlane")
+        if plane == "parent_equator" and (pid is None or _resolve_spin_orientation(pid, reg) is None):
+            add("missing_parent_spin", "warning", bid,
+                f"body '{bid}': referencePlane 'parent_equator' has no effect because "
+                f"parent '{pid}' has no spinOrientation (orbit stays in the system plane)")
 
     _order, cycle_ids = _topo_order(sys, reg)
     for cid in cycle_ids:

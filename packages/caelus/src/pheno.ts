@@ -13,6 +13,7 @@ import {
 } from "./core.js";
 import { gast } from "./houses.js";
 import { Engine, BodyId } from "./chart.js";
+import { isEarthBuiltinWorld } from "./world.js";
 
 const TWO_PI = 2 * Math.PI;
 const KM_PER_AU = 149597870.7;
@@ -101,6 +102,9 @@ function magnitude(
  * ```
  */
 export function pheno(engine: Engine, body: BodyId, jdUt: number): Pheno {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("pheno is Earth-only in v0.27");
+  }
   if (DIAMETER_KM[body] === undefined) {
     throw new Error(`pheno not available for '${body}'`);
   }
@@ -142,6 +146,9 @@ export function pheno(engine: Engine, body: BodyId, jdUt: number): Pheno {
 
 /** Apparent minus mean solar time, minutes (Meeus ch. 28). */
 export function equationOfTime(engine: Engine, jdUt: number): number {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("equationOfTime is Earth-only in v0.27");
+  }
   const jde = jdTT(jdUt);
   const t = (jde - J2000) / 365250.0;
   const l0 = mod(280.4664567 + 360007.6982779 * t + 0.03032028 * t * t

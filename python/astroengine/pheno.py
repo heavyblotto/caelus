@@ -74,6 +74,9 @@ def _magnitude(body, a, r, dlt, jde, lon_deg, lat_deg):
 def pheno(engine, body, jd_ut):
     """Phase angle (deg), illuminated fraction, elongation (deg), apparent
     diameter (deg), apparent magnitude."""
+    from .world import EARTH_WORLD_FRAME, is_earth_builtin_world
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("pheno is Earth-only in v0.27")
     if body not in PHENO_BODIES:
         raise ValueError(f"pheno not available for {body!r}")
     jde = jd_tt(jd_ut)
@@ -108,6 +111,9 @@ def pheno(engine, body, jd_ut):
 
 def equation_of_time(engine, jd_ut):
     """Apparent minus mean solar time, minutes (Meeus ch. 28)."""
+    from .world import EARTH_WORLD_FRAME, is_earth_builtin_world
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("equation_of_time is Earth-only in v0.27")
     jde = jd_tt(jd_ut)
     t = (jde - J2000) / 365250.0
     l0 = (280.4664567 + 360007.6982779 * t + 0.03032028 * t * t

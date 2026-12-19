@@ -218,6 +218,9 @@ class Engine:
 
     def _ecliptic(self, body, jde):
         """Apparent geocentric (lon rad, lat rad, dist AU or None)."""
+        if not is_earth_builtin_world(self.world):
+            raise ValueError(
+                "ecliptic is Earth-only in v0.27; use position() or longitude() on a non-Earth WorldFrame")
         if body == "sun":
             return sun_apparent(self.vsop, jde)
         if body == "moon":
@@ -286,6 +289,8 @@ class Engine:
 
     def fixed_star(self, name, jd_ut, zodiac="tropical"):
         """Apparent place of a catalog star: lon/lat/ra/dec (deg), sign, mag."""
+        if not is_earth_builtin_world(self.world):
+            raise ValueError("fixed_star is Earth-only in v0.27")
         from . import stars as ST
         s = ST.catalog()["stars"][name]
         mode = _parse_zodiac(zodiac)

@@ -251,6 +251,8 @@ def lunar_phases(engine, jd_start, jd_end, max_hits=60):
     """New/first-quarter/full/last-quarter times in [jd_start, jd_end]:
     list of (jd_ut, phase) with phase in {new, first_quarter, full,
     last_quarter} (sun-moon elongation = 0/90/180/270)."""
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("lunar_phases is Earth-only in v0.27")
     def elong(t):
         return (engine.longitude("moon", t) - engine.longitude("sun", t)) % 360
 
@@ -301,6 +303,8 @@ def gauquelin_sector(engine, body, jd_ut, lat_deg, lon_deg):
     center with refraction (Swiss Ephemeris method 3). Sectors run from
     rise: 1-18 above the horizon, 19-36 below. None in polar
     no-rise/no-set conditions."""
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("gauquelin_sector is Earth-only in v0.27")
     def surrounding(kind):
         t = rise_set(engine, body, jd_ut - 1.3, lat_deg, lon_deg, kind=kind,
                      disc_center=True)

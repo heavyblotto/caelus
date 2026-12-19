@@ -229,11 +229,14 @@ export function inEclipse(
 // --------------------------------------------------------------- combinators
 function combine(op: (xs: number[]) => number, preds: Predicate[]): Predicate {
   const bodies = new Set<string>();
-  let usesSpin = false;
+  // undefined = unknown (a caller-built predicate with only `.bodies`): it must
+  // scan exactly as it would alone, so unknown propagates instead of becoming true.
+  let usesSpin: boolean | undefined = false;
   let usesSuns = false;
   for (const p of preds) {
     for (const b of p.bodies) bodies.add(b);
-    if (p.usesWorldSpin === undefined || p.usesWorldSpin) usesSpin = true;
+    if (p.usesWorldSpin) usesSpin = true;
+    else if (p.usesWorldSpin === undefined && usesSpin === false) usesSpin = undefined;
     if (p.usesWorldSuns) usesSuns = true;
   }
   return mk((engine, t) => op(preds.map((p) => p(engine, t))), bodies, {

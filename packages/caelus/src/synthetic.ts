@@ -234,6 +234,7 @@ export type WorldIssueCode =
   | "duplicate_body_id"
   | "cycle_in_hierarchy"
   | "unknown_parent_id"
+  | "missing_parent_spin"
   | "unknown_observer_body"
   | "unknown_emitter_body"
   | "invalid_orbit_scale"
@@ -599,6 +600,7 @@ function usesV27Features(sys: SyntheticSystem): boolean {
     if (b.parentId !== undefined) return true;
     if ((b.mode === "kepler" || b.mode === "periodic") && b.referencePlane === "parent_equator") return true;
     if ((b.mode === "kepler" || b.mode === "periodic") && b.aKm !== undefined) return true;
+    if (b.mode === "periodic" && b.a !== undefined) return true;
     if (b.mode === "kepler" && b.periodDays === undefined) return true;
   }
   return false;
@@ -775,6 +777,14 @@ export function diagnoseSyntheticSystem(
     if (pid !== undefined && !reg.has(pid) && !external.has(pid)) {
       add("unknown_parent_id", "fatal", b.id,
         `body '${b.id}': parentId '${pid}' is not defined in system or external bodies`);
+    }
+    const plane = b.mode === "barycenter"
+      ? b.orbit?.referencePlane
+      : b.mode === "placement" ? undefined : b.referencePlane;
+    if (plane === "parent_equator" && (pid === undefined || !resolveSpinOrientation(pid, reg))) {
+      add("missing_parent_spin", "warning", b.id,
+        `body '${b.id}': referencePlane 'parent_equator' has no effect because `
+        + `parent '${pid}' has no spinOrientation (orbit stays in the system plane)`);
     }
   }
 

@@ -865,8 +865,15 @@ def _world_scene_geometry(
         asc_deg = (asc_rad / DEG) % 360.0
     else:
         sf = world_surface_frame_ecl(w, jde, lat, lon_east, elevation_m, system=sys_bound)
+        # Ascendant: the ecliptic-horizon intersection on the east side.
         east_v = sf["east_ecl"]
-        asc_deg = (math.atan2(east_v[1], east_v[0]) / DEG) % 360.0
+        up_v = sf["up_ecl"]
+        ax, ay = -up_v[1], up_v[0]
+        if ax * east_v[0] + ay * east_v[1] < 0.0:
+            ax, ay = -ax, -ay
+        if ax == 0.0 and ay == 0.0:
+            ax, ay = east_v[0], east_v[1]
+        asc_deg = (math.atan2(ay, ax) / DEG) % 360.0
 
     nc = False
     if prev_jd_ut is not None and prev_jd_ut < jd_ut and dom is not None and not is_tl:
@@ -893,7 +900,16 @@ def _world_scene_geometry(
             if is_earth_builtin_world(w):
                 nc = _night_crossed(engine, prev_jd_ut, jd_ut, lon_east)
             else:
-                nc = _dom_midnight_phase(jd_ut) < _dom_midnight_phase(prev_jd_ut)
+                ori_nc = w["orientation"]
+                retro = (
+                    (ori_nc["mode"] == "authored_obliquity"
+                     and float(ori_nc["rotationPeriodDays"]) < 0.0)
+                    or (ori_nc["mode"] == "iau_icrf"
+                        and float(ori_nc["wDotDegPerDay"]) < 0.0)
+                )
+                ph_now = _dom_midnight_phase(jd_ut)
+                ph_prev = _dom_midnight_phase(prev_jd_ut)
+                nc = (ph_now > ph_prev) if retro else (ph_now < ph_prev)
 
     deadline_obj = None
     if deadline_jd_ut is not None:

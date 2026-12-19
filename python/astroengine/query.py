@@ -200,13 +200,18 @@ def in_eclipse(sun_id, occulter_id, lat, lon, elevation_m=0.0):
 # --------------------------------------------------------------- combinators
 def _combine(op, preds):
     bodies = set()
+    # None = unknown (a caller-built predicate with only `_bodies`): it must
+    # scan exactly as it would alone, so unknown propagates instead of
+    # becoming True.
     uses_spin = False
     uses_suns = False
     for p in preds:
         bodies |= getattr(p, "_bodies", set())
         ps = getattr(p, "_uses_world_spin", None)
-        if ps is None or ps:
+        if ps:
             uses_spin = True
+        elif ps is None and uses_spin is False:
+            uses_spin = None
         if getattr(p, "_uses_world_suns", False):
             uses_suns = True
 

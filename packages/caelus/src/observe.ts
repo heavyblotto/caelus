@@ -1260,7 +1260,7 @@ function worldSceneGeometry(
 
   const w = engine.world;
   const atm = w.atmosphere;
-  const isVacuum = atm === null;
+  const isVacuum = atm == null;
   const ori = w.orientation;
   const isTl = ori.mode === "authored_obliquity" && ori.rotationPeriodDays === "tidally_locked";
   const jde = worldTimeToJde(w, jdUt);
@@ -1568,7 +1568,18 @@ function worldSceneGeometry(
     ascDeg = mod(ascRad / DEG, 360.0);
   } else {
     const sf = worldSurfaceFrameEcl(w, jde, lat, lonEast, elevationM, engine.worldSystem);
-    ascDeg = mod(Math.atan2(sf.eastEcl[1], sf.eastEcl[0]) / DEG, 360.0);
+    // Ascendant: the ecliptic-horizon intersection on the east side.
+    let ax = -sf.upEcl[1];
+    let ay = sf.upEcl[0];
+    if (ax * sf.eastEcl[0] + ay * sf.eastEcl[1] < 0.0) {
+      ax = -ax;
+      ay = -ay;
+    }
+    if (ax === 0.0 && ay === 0.0) {
+      ax = sf.eastEcl[0];
+      ay = sf.eastEcl[1];
+    }
+    ascDeg = mod(Math.atan2(ay, ax) / DEG, 360.0);
   }
 
   let nc = false;
@@ -1599,7 +1610,11 @@ function worldSceneGeometry(
         const haD = mod(Math.atan2(-dot(uD, frD.eastEcl), dot(uD, uM)), TWO_PI);
         return mod(haD - Math.PI, TWO_PI);
       };
-      nc = domMidnightPhase(jdUt) < domMidnightPhase(prevJdUt);
+      const retro = (ori.mode === "authored_obliquity" && (ori.rotationPeriodDays as number) < 0.0)
+        || (ori.mode === "iau_icrf" && ori.wDotDegPerDay < 0.0);
+      const phNow = domMidnightPhase(jdUt);
+      const phPrev = domMidnightPhase(prevJdUt);
+      nc = retro ? phNow > phPrev : phNow < phPrev;
     }
   }
 
@@ -1967,7 +1982,7 @@ export function sceneGeometry(
   const atm = w.atmosphere;
   const earthFast = (
     isEarthBuiltinWorld(w)
-    && atm !== null
+    && atm != null
     && atm.model === "earth_saemundsson"
     && atm.twilight === undefined
     && !opts.includeDip

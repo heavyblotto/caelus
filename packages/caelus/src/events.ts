@@ -153,7 +153,7 @@ export function riseSet(
   const atm = w.atmosphere;
   const earthFast = (
     isEarthBuiltinWorld(w)
-    && atm !== null
+    && atm != null
     && atm.model === "earth_saemundsson"
     && !includeDip
   );
@@ -250,7 +250,7 @@ export function riseSet(
   }
 
   let hHorRad: number;
-  if (atm !== null && atm.model === "earth_saemundsson") {
+  if (atm != null && atm.model === "earth_saemundsson") {
     const scale = (pressure / 1010.0) * (283.0 / (273.0 + tempC));
     const dipRad = (
       worldHorizonAltitudeDeg(w, { elevationM: altM, includeDip })
@@ -333,6 +333,9 @@ export type PhaseName = "new" | "first_quarter" | "full" | "last_quarter";
 export function lunarPhases(
   engine: Engine, jdStart: number, jdEnd: number, maxHits = 60,
 ): Array<[number, PhaseName]> {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("lunarPhases is Earth-only in v0.27");
+  }
   const elong = (t: number): number =>
     mod(engine.longitude("moon", t) - engine.longitude("sun", t), 360);
   const names: Array<[number, PhaseName]> = [
@@ -396,6 +399,9 @@ export function stations(
 export function gauquelinSector(
   engine: Engine, body: BodyId, jdUt: number, latDeg: number, lonDeg: number,
 ): number | null {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("gauquelinSector is Earth-only in v0.27");
+  }
   const surrounding = (kind: RiseKind): [number | null, number | null] => {
     let t = riseSet(engine, body, jdUt - 1.3, latDeg, lonDeg, kind,
       { discCenter: true });

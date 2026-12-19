@@ -615,6 +615,11 @@ export class Engine {
    * @throws Error if no data is loaded for `body`.
    */
   ecliptic(body: BodyId, jde: number): [number, number, number | null] {
+    if (!isEarthBuiltinWorld(this.world)) {
+      throw new RangeError(
+        "ecliptic is Earth-only in v0.27; use position() or longitude() on a non-Earth WorldFrame",
+      );
+    }
     if (body === "sun") return sunApparent(this.data, jde);
     if (body === "moon") {
       const mp = this.moonPackAt(jde);
@@ -712,6 +717,9 @@ export class Engine {
     lon: number; lat: number; ra: number; dec: number; mag: number;
     sign: string; signDeg: number;
   } {
+    if (!isEarthBuiltinWorld(this.world)) {
+      throw new RangeError("fixedStar is Earth-only in v0.27");
+    }
     const s = this.data.fixedStars?.stars[name];
     if (!s) throw new Error(`no fixed-star catalog entry for '${name}'`);
     const mode = parseZodiac(opts.zodiac ?? "tropical");

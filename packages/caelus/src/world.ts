@@ -1,6 +1,6 @@
 /**
  * caelus world -- WorldFrame, dual-mode planetary orientation
- * (`earth_builtin` | `authored_obliquity` | `iau_icrf`), exact spherical-
+ * (`earth_builtin` | `authored_obliquity` | `iau_icrf`), closed-form spherical-
  * exponential (`erfcx`) refraction, and planetocentric topocentric coordinates.
  *
  * Mirror of the Python reference (`python/astroengine/world.py`).
@@ -44,7 +44,10 @@ const COS_EPS0 = Math.cos(EPS0_FRAME_RAD);
 const SIN_EPS0 = Math.sin(EPS0_FRAME_RAD);
 const SQRT_PI = Math.sqrt(Math.PI);
 const INV_SQRT_PI = 0.56418958354775628694807945156077;
-const TWO_MINUS_SQRT2 = 2.0 - Math.sqrt(2.0);
+/** Ray-curvature coefficient c in eta_eff = eta * (1 - c * beta). 2 * (sqrt 2 - 1)
+ *  reproduces the first-order horizon term (sqrt 2 - 1) * beta of a spherical
+ *  exponential atmosphere and matches a Snell ray trace at the horizon. */
+const CURVATURE_C = 2.0 * (Math.sqrt(2.0) - 1.0);
 
 /** Below-horizon smooth C1 Hermite taper width (degrees) for `exponential_erfcx`. */
 const BELOW_HORIZON_RAMP_DEG = 3.0;
@@ -448,7 +451,7 @@ function erfcxAtmParams(world: WorldFrame, elevationM: number): ErfcxParams {
       + "(rays curve faster than planet surface)",
     );
   }
-  const etaEff = eta * (1.0 - TWO_MINUS_SQRT2 * beta);
+  const etaEff = eta * (1.0 - CURVATURE_C * beta);
   const s2 = Math.sqrt(2.0 * etaEff);
   const r0Rad = kappa * (SQRT_PI / s2); // erfcx(0) === 1.0
   const r0Deg = r0Rad / DEG;
@@ -484,7 +487,7 @@ export function refractWorldApparentToTrue(
   altAppDeg: number, world: WorldFrame, opts: WorldRefractOptions = {},
 ): number {
   const atm = world.atmosphere;
-  if (atm === null) return altAppDeg;
+  if (atm == null) return altAppDeg;
   if (atm.model === "earth_saemundsson") {
     return earthRefractAppToTrue(altAppDeg, atm.pressureHpa ?? 1013.25, atm.tempC ?? 15.0);
   }
@@ -533,7 +536,7 @@ export function refractWorldTrueToApparent(
   altGeomDeg: number, world: WorldFrame, opts: WorldRefractOptions = {},
 ): number {
   const atm = world.atmosphere;
-  if (atm === null) return altGeomDeg;
+  if (atm == null) return altGeomDeg;
   if (atm.model === "earth_saemundsson") {
     return earthRefractTrueToApp(altGeomDeg, atm.pressureHpa ?? 1013.25, atm.tempC ?? 15.0);
   }
@@ -580,7 +583,7 @@ export function worldHorizonAltitudeDeg(
   const elevationM = opts.elevationM ?? 0.0;
   const dip = opts.includeDip ? horizonDipDeg(world, elevationM) : 0.0;
   const atm = world.atmosphere;
-  if (atm === null) return dip;
+  if (atm == null) return dip;
   if (atm.model === "earth_saemundsson") {
     const p = atm.pressureHpa ?? 1013.25;
     const tc = atm.tempC ?? 15.0;
@@ -785,8 +788,13 @@ export function worldSurfaceFrameEcl(
     let wDot: number;
     if (ori.rotationPeriodDays === "tidally_locked") {
       const [nodeD, periD, m0D, pOrb, epOrb, shift] = resolveTidalOrbit(world, system);
-      wDot = TWO_PI / pOrb;
-      wRad = w0Deg * DEG + (nodeD + periD + m0D) * DEG + wDot * (jde - epOrb) + shift;
+      // The orbit angles are measured from the system x-axis; W is measured
+      // from the equatorial x-axis at ecliptic longitude lamEq, so subtract it
+      // (and its precession rate) to keep the prime meridian on the parent.
+      const wInertial = TWO_PI / pOrb;
+      wDot = wInertial - lamDotRadDay;
+      wRad = w0Deg * DEG + (nodeD + periD + m0D) * DEG + wInertial * (jde - epOrb) + shift
+        - lamEqDeg * DEG;
     } else {
       const pRot = ori.rotationPeriodDays;
       if (pRot === 0.0) throw new RangeError("rotationPeriodDays cannot be 0");
@@ -1094,11 +1102,13 @@ export function topocentricWorldAzAlt(
   const dip = opts.includeDip ? horizonDipDeg(w, elevationM) : 0.0;
 
   if (isEarthBuiltinWorld(w)) {
-    const pos = engine.position(body, t, {
+    // Honour a `world` override on an engine bound to another world.
+    const eng = isEarthBuiltinWorld(engine.world) ? engine : engine.withWorld(w);
+    const pos = eng.position(body, t, {
       topocentric: true,
       observer: { lat: latDeg, lonEast: lonEastDeg, altM: elevationM },
     });
-    const [azDeg, altTrue] = earthAzAlt(engine.data, pos.lon, pos.lat, t, latDeg, lonEastDeg);
+    const [azDeg, altTrue] = earthAzAlt(eng.data, pos.lon, pos.lat, t, latDeg, lonEastDeg);
     const altApp = refractWorldTrueToApparent(altTrue, w, { elevationM });
     return {
       azimuthDeg: azDeg,
@@ -1367,7 +1377,7 @@ export function worldTwilightThresholds(
   world: WorldFrame, elevationM = 0.0,
 ): WorldTwilightThresholds | null {
   const atm = world.atmosphere;
-  if (atm === null) return null;
+  if (atm == null) return null;
   if (atm.twilight) {
     return {
       civilDeg: atm.twilight.civilDeg,
@@ -1516,7 +1526,7 @@ export function worldSunEmitters(
   const elevationM = opts.elevationM ?? 0.0;
   const includeDip = opts.includeDip ?? false;
   const thresholds = worldTwilightThresholds(w, elevationM);
-  const isVacuum = w.atmosphere === null;
+  const isVacuum = w.atmosphere == null;
   const sunIds = w.emitters.suns;
 
   const suns: SceneEmitterBody[] = [];
@@ -1589,7 +1599,7 @@ export function worldMoonEmitters(
   const w = engine.world;
   const elevationM = opts.elevationM ?? 0.0;
   const includeDip = opts.includeDip ?? false;
-  const isVacuum = w.atmosphere === null;
+  const isVacuum = w.atmosphere == null;
   const moonIds = w.emitters.moons;
   const sunIds = w.emitters.suns;
   if (moonIds.length === 0) return [];
@@ -1674,6 +1684,40 @@ export function worldMoonEmitters(
   return moons;
 }
 
+/**
+ * Orbital period (days) that carries the observer body around its sun: the
+ * period of the first body in the observer's parent chain whose parent is a
+ * sun emitter (or a binary pair holding one), else the outermost known period.
+ * A moon therefore reports its planet's year, not its own month.
+ */
+export function observerSolarPeriodDays(engine: Engine): number | null {
+  const w = engine.world;
+  const suns = new Set<string>(w.emitters?.suns ?? []);
+  let cur: string | undefined = w.observerBodyId;
+  const seen = new Set<string>();
+  let last: number | null = null;
+  while (cur !== undefined && !seen.has(cur)) {
+    seen.add(cur);
+    const p = resolveBodyPeriodDays(engine, cur);
+    const found = findSyntheticBodyEntry(engine, cur);
+    if (!found) {
+      if (cur === "moon") return STANDARD_PERIOD_DAYS.earth;
+      return p !== null && p > 0.0 ? p : last;
+    }
+    if (p !== null && p > 0.0) last = p;
+    const pid: string | undefined = found.node.parentId;
+    if (pid === undefined) break;
+    if (suns.has(pid)) break;
+    const foundP = findSyntheticBodyEntry(engine, pid);
+    if (foundP && foundP.node.mode === "binary_pair"
+      && (suns.has(foundP.node.primary.id) || suns.has(foundP.node.secondary.id))) {
+      break;
+    }
+    cur = pid;
+  }
+  return last;
+}
+
 /** Approximate local solar (synodic) day in days for `engine.world`. */
 export function worldSynodicDayDays(engine: Engine): number {
   const w = engine.world;
@@ -1683,8 +1727,7 @@ export function worldSynodicDayDays(engine: Engine): number {
   if (ori.mode === "authored_obliquity" && ori.rotationPeriodDays === "tidally_locked") {
     return pRot;
   }
-  const obsBody = w.observerBodyId;
-  const pOrb = obsBody === "moon" ? 365.25636 : resolveBodyPeriodDays(engine, obsBody);
+  const pOrb = observerSolarPeriodDays(engine);
   if (pOrb !== null && pOrb > 1.2 * pRot) {
     const isRetro = (ori.mode === "authored_obliquity" && (ori.rotationPeriodDays as number) < 0.0)
       || (ori.mode === "iau_icrf" && ori.wDotDegPerDay < 0.0);
@@ -1959,8 +2002,40 @@ export function validateWorldFrame(
     );
   }
 
-  const ori = world.orientation;
-  if (ori.mode === "earth_builtin") {
+  const ori = world.orientation as WorldOrientation | undefined;
+  const oriMode = ori?.mode;
+  if (oriMode !== "earth_builtin" && oriMode !== "authored_obliquity" && oriMode !== "iau_icrf") {
+    add(
+      "invalid_orbit_scale", "fatal", wid,
+      `world '${wid}': orientation.mode must be earth_builtin, authored_obliquity, or iau_icrf (got ${JSON.stringify(oriMode)})`,
+    );
+  }
+  if (ori && ori.mode === "authored_obliquity" && !isFiniteNum(ori.obliquityDeg)) {
+    add(
+      "invalid_orbit_scale", "fatal", wid,
+      `world '${wid}': orientation.obliquityDeg must be finite (got ${ori.obliquityDeg})`,
+    );
+  }
+  if (obsId && emitterIds.includes(obsId)) {
+    add(
+      "unknown_emitter_body", "fatal", obsId,
+      `world '${wid}': observerBodyId '${obsId}' cannot also be an emitter`,
+    );
+  }
+  const tw = world.atmosphere?.twilight;
+  if (tw !== undefined && tw !== null) {
+    const tc = tw.civilDeg; const tn = tw.nauticalDeg; const ta = tw.astronomicalDeg;
+    if (!(isFiniteNum(tc) && isFiniteNum(tn) && isFiniteNum(ta) && tc < 0.0 && tn < tc && ta < tn)) {
+      add(
+        "invalid_orbit_scale", "fatal", wid,
+        `world '${wid}': atmosphere.twilight thresholds must be negative and ordered `
+        + `civil > nautical > astronomical (got ${tc}, ${tn}, ${ta})`,
+      );
+    }
+  }
+  if (!ori) {
+    // nothing further to check on a missing orientation
+  } else if (ori.mode === "earth_builtin") {
     if (obsId !== "earth" || world.timescale !== "earth_ut_tt") {
       add(
         "invalid_orbit_scale", "fatal", wid,
@@ -2007,7 +2082,7 @@ export function validateWorldFrame(
   }
 
   const atm = world.atmosphere;
-  if (atm !== null && atm.model === "exponential_erfcx") {
+  if (atm != null && atm.model === "exponential_erfcx") {
     const p0 = atm.datumPressureHpa;
     const t0 = atm.datumTempK;
     const dnStp = atm.refractivityStp;

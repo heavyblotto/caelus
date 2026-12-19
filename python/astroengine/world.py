@@ -35,7 +35,10 @@ _COS_EPS0 = math.cos(EPS0_FRAME_RAD)
 _SIN_EPS0 = math.sin(EPS0_FRAME_RAD)
 _SQRT_PI = math.sqrt(math.pi)
 _INV_SQRT_PI = 0.56418958354775628694807945156077
-_TWO_MINUS_SQRT2 = 2.0 - math.sqrt(2.0)
+# Ray-curvature coefficient c in eta_eff = eta * (1 - c * beta). 2 * (sqrt 2 - 1)
+# reproduces the first-order horizon term (sqrt 2 - 1) * beta of a spherical
+# exponential atmosphere and matches a Snell ray trace at the horizon.
+_CURVATURE_C = 2.0 * (math.sqrt(2.0) - 1.0)
 
 # Below-horizon smooth C1 Hermite taper width (degrees) for exponential_erfcx.
 _BELOW_HORIZON_RAMP_DEG = 3.0
@@ -196,7 +199,7 @@ def horizon_dip_deg(world, elevation_m=0.0):
 
 def _erfcx_atm_params(world, elevation_m):
     """Compute (kappa, eta, beta, eta_eff, s2, r0_deg, y1p) for exponential_erfcx."""
-    atm = world["atmosphere"]
+    atm = world.get("atmosphere")
     a_w = world["ellipsoid"]["equatorialRadiusKm"]
     p0 = atm["datumPressureHpa"]
     t0 = atm["datumTempK"]
@@ -211,7 +214,7 @@ def _erfcx_atm_params(world, elevation_m):
             f"super_refractive_trapping: beta={beta:.4f} >= 1.0 "
             f"(rays curve faster than planet surface)"
         )
-    eta_eff = eta * (1.0 - _TWO_MINUS_SQRT2 * beta)
+    eta_eff = eta * (1.0 - _CURVATURE_C * beta)
     s2 = math.sqrt(2.0 * eta_eff)
     r0_rad = kappa * (_SQRT_PI / s2)  # erfcx(0) == 1.0
     r0_deg = r0_rad / DEG
@@ -240,7 +243,7 @@ def _erfcx_r_app_and_deriv(h_app_rad, kappa, s2):
 def refract_world_apparent_to_true(alt_app_deg, world, elevation_m=0.0):
     """Convert apparent altitude (deg) to true geometric altitude (deg) under
     `world.atmosphere` (null -> identity; earth_saemundsson -> Bennett;
-    exponential_erfcx -> exact spherical exponential erfcx + C1 below-horizon)."""
+    exponential_erfcx -> closed-form spherical exponential erfcx + C1 below-horizon)."""
     atm = world.get("atmosphere")
     if atm is None:
         return float(alt_app_deg)
@@ -519,12 +522,17 @@ def world_surface_frame_ecl(world, jde, lat_deg, lon_east_deg, elevation_m=0.0, 
         rot_p = ori["rotationPeriodDays"]
         if rot_p == "tidally_locked":
             node_d, peri_d, m0_d, p_orb, ep_orb, shift = _resolve_tidal_orbit(world, system)
-            w_dot = TWO_PI / p_orb
+            # The orbit angles are measured from the system x-axis; W is measured
+            # from the equatorial x-axis at ecliptic longitude lam_eq, so subtract
+            # it (and its precession rate) to keep the prime meridian on the parent.
+            w_inertial = TWO_PI / p_orb
+            w_dot = w_inertial - lam_dot_rad_d
             w_rad = (
                 w0_deg * DEG
                 + (node_d + peri_d + m0_d) * DEG
-                + w_dot * (jde - ep_orb)
+                + w_inertial * (jde - ep_orb)
                 + shift
+                - lam_eq_deg * DEG
             )
         else:
             p_rot = float(rot_p)
@@ -813,6 +821,9 @@ def topocentric_world_az_alt(
     dip = horizon_dip_deg(w, elevation_m) if include_dip else 0.0
 
     if is_earth_builtin_world(w):
+        # Honour a `world` override on an engine bound to another world.
+        if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+            engine = engine.with_world(w)
         pos = engine.position(
             body, t, topocentric=True, observer=(lat_deg, lon_east_deg, elevation_m)
         )
@@ -1340,6 +1351,40 @@ def world_moon_emitters(engine, t, lat_deg, lon_east_deg, elevation_m=0.0, inclu
     return moons
 
 
+def observer_solar_period_days(engine):
+    """Orbital period (days) that carries the observer body around its sun:
+    the period of the first body in the observer's parent chain whose parent
+    is a sun emitter (or a binary pair holding one), else the outermost known
+    period. A moon therefore reports its planet's year, not its own month."""
+    w = getattr(engine, "world", EARTH_WORLD_FRAME)
+    suns = set((w.get("emitters") or {}).get("suns") or ())
+    cur = w["observerBodyId"]
+    seen = set()
+    last = None
+    while cur is not None and cur not in seen:
+        seen.add(cur)
+        p = resolve_body_period_days(engine, cur)
+        found = _find_synthetic_body_entry(engine, cur)
+        if found is None:
+            if cur == "moon":
+                return STANDARD_PERIOD_DAYS["earth"]
+            return p if (p is not None and p > 0.0) else last
+        if p is not None and p > 0.0:
+            last = p
+        pid = found[2].get("parentId")
+        if pid is None:
+            break
+        if pid in suns:
+            break
+        found_p = _find_synthetic_body_entry(engine, pid)
+        if found_p is not None and found_p[2].get("mode") == "binary_pair":
+            pn = found_p[2]
+            if pn["primary"]["id"] in suns or pn["secondary"]["id"] in suns:
+                break
+        cur = pid
+    return last
+
+
 def world_synodic_day_days(engine):
     """Approximate local solar day (days) for `engine.world`."""
     w = getattr(engine, "world", EARTH_WORLD_FRAME)
@@ -1350,11 +1395,7 @@ def world_synodic_day_days(engine):
         return 1.0
     if ori["mode"] == "authored_obliquity" and ori.get("rotationPeriodDays") == "tidally_locked":
         return p_rot
-    obs_body = w["observerBodyId"]
-    if obs_body == "moon":
-        p_orb = 365.25636
-    else:
-        p_orb = resolve_body_period_days(engine, obs_body)
+    p_orb = observer_solar_period_days(engine)
     if p_orb is not None and p_orb > 1.2 * p_rot:
         # Prograde rotation: synodic day = 1 / |1/P_rot - 1/P_orb|; retrograde: 1 / (1/P_rot + 1/P_orb)
         is_retro = (
@@ -1605,6 +1646,30 @@ def validate_world_frame(
 
     ori = world.get("orientation") or {}
     ori_mode = ori.get("mode")
+    if ori_mode not in ("earth_builtin", "authored_obliquity", "iau_icrf"):
+        add(
+            "invalid_orbit_scale", "fatal", wid,
+            f"world '{wid}': orientation.mode must be earth_builtin, authored_obliquity, or iau_icrf (got {ori_mode!r})",
+        )
+    if ori_mode == "authored_obliquity" and not _is_finite(ori.get("obliquityDeg")):
+        add(
+            "invalid_orbit_scale", "fatal", wid,
+            f"world '{wid}': orientation.obliquityDeg must be finite (got {ori.get('obliquityDeg')})",
+        )
+    if obs_id and obs_id in emitter_ids:
+        add(
+            "unknown_emitter_body", "fatal", obs_id,
+            f"world '{wid}': observerBodyId '{obs_id}' cannot also be an emitter",
+        )
+    tw = (world.get("atmosphere") or {}).get("twilight")
+    if tw is not None:
+        tc, tn, ta = tw.get("civilDeg"), tw.get("nauticalDeg"), tw.get("astronomicalDeg")
+        if not (_is_finite(tc) and _is_finite(tn) and _is_finite(ta) and 0.0 > tc > tn > ta):
+            add(
+                "invalid_orbit_scale", "fatal", wid,
+                f"world '{wid}': atmosphere.twilight thresholds must be negative and ordered "
+                f"civil > nautical > astronomical (got {tc}, {tn}, {ta})",
+            )
     if ori_mode == "earth_builtin":
         if obs_id != "earth" or world.get("timescale", "earth_ut_tt") != "earth_ut_tt":
             add(
