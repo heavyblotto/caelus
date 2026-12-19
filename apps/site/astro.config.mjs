@@ -92,6 +92,7 @@ export default defineConfig({
           "app/instruments/eclipses/EclipsesIsland.tsx": "src/islands/web/EclipsesIsland.tsx",
           "app/instruments/first-visibility/FirstVisibilityIsland.tsx": "src/islands/web/FirstVisibilityIsland.tsx",
           "app/instruments/field-verifier/FieldVerifierIsland.tsx": "src/islands/web/FieldVerifierIsland.tsx",
+          "app/worlds/WorldsDemoIsland.tsx": "src/islands/web/WorldsDemoIsland.tsx",
           // Reads apps/web/content/api relative to process.cwd() in apps/web.
           "lib/api-docs.ts": { to: "src/lib/api-docs.ts", always: true },
         },

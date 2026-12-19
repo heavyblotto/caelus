@@ -1,0 +1,597 @@
+/**
+ * Standalone browser runtime for the Caelus x AstrobotanyJS live world showcase.
+ *
+ * Bundled by `scripts/build-astrobotany-demo.mjs` into
+ * `apps/web/public/demos/astrobotany-runtime.mjs` and lazy-loaded only on
+ * `/worlds`, so Three.js WebGPU and AstrobotanyJS add zero bytes to SSR,
+ * Cloudflare Workers, or any other page on the site.
+ *
+ * Procedural flora engine: AstrobotanyJS by Adam Sturrock (MIT).
+ * Earth tree kin recipes: ProcThreeTree by SamG-Coder (MIT).
+ * Sky, orbits, multi-sun vectors, eclipses, and seasons: Caelus v0.27 (MIT).
+ */
+import * as THREE from "three/webgpu";
+import { emissive, mrt, output, pass } from "three/tsl";
+import { bloom } from "three/addons/tsl/display/BloomNode.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import {
+  PLANETS,
+  clock,
+  plantWorld,
+  setSeason,
+  step,
+  world as astroWorld,
+  worldOf,
+} from "../../../third_party/astrobotanyjs/src/three/index.js";
+
+const DEG = Math.PI / 180;
+const SKY_RADIUS = 260;
+
+/**
+ * Convert Caelus topocentric horizontal coordinates (azimuth clockwise from North,
+ * altitude above horizon) into Three.js right-handed Y-up unit vector:
+ * East = +X, Up = +Y, North = -Z.
+ */
+function enuAzAltToVec3(azDeg, altDeg, out) {
+  const az = azDeg * DEG;
+  const alt = altDeg * DEG;
+  const cosAlt = Math.cos(alt);
+  return out.set(cosAlt * Math.sin(az), Math.sin(alt), -cosAlt * Math.cos(az));
+}
+
+/** Approximate blackbody RGB tint for stellar temperatures 2500..12000 K. */
+function tempToRgb(tempK, out) {
+  const t = Math.max(2200, Math.min(14000, tempK)) / 100;
+  let r;
+  let g;
+  let b;
+  if (t <= 66) {
+    r = 1;
+    g = Math.max(0, Math.min(1, (99.4708025861 * Math.log(t) - 161.1195681661) / 255));
+    b = t <= 19 ? 0 : Math.max(0, Math.min(1, (138.5177312231 * Math.log(t - 10) - 305.0447927307) / 255));
+  } else {
+    r = Math.max(0, Math.min(1, (329.698727446 * Math.pow(t - 60, -0.1332047592)) / 255));
+    g = Math.max(0, Math.min(1, (288.1221695283 * Math.pow(t - 60, -0.0755148492)) / 255));
+    b = 1;
+  }
+  return out.setRGB(r, g, b);
+}
+
+function clamp01(x) {
+  return x < 0 ? 0 : x > 1 ? 1 : x;
+}
+
+function smoothstep(edge0, edge1, x) {
+  const t = clamp01((x - edge0) / (edge1 - edge0));
+  return t * t * (3 - 2 * t);
+}
+
+/** Build a soft radial glow texture for stellar coronas on an offscreen canvas. */
+function makeGlowTexture() {
+  const size = 128;
+  const c = document.createElement("canvas");
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext("2d");
+  if (ctx) {
+    const g = ctx.createRadialGradient(size / 2, size / 2, 2, size / 2, size / 2, size / 2);
+    g.addColorStop(0.0, "rgba(255,255,255,1)");
+    g.addColorStop(0.18, "rgba(255,250,240,0.82)");
+    g.addColorStop(0.45, "rgba(255,235,210,0.22)");
+    g.addColorStop(1.0, "rgba(255,220,190,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/** Deterministic starfield on the celestial sphere. */
+function makeStarfield() {
+  const count = 680;
+  const positions = new Float32Array(count * 3);
+  const colors = new Float32Array(count * 3);
+  let state = 13374209;
+  const rand = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+  const col = new THREE.Color();
+  for (let i = 0; i < count; i++) {
+    const u = rand();
+    const v = rand();
+    const theta = u * Math.PI * 2;
+    const sinPhi = Math.max(0.03, v);
+    const cosPhi = Math.sqrt(Math.max(0, 1 - sinPhi * sinPhi));
+    const r = SKY_RADIUS * 1.06;
+    positions[i * 3] = r * cosPhi * Math.cos(theta);
+    positions[i * 3 + 1] = r * sinPhi;
+    positions[i * 3 + 2] = r * cosPhi * Math.sin(theta);
+    const temp = 3600 + rand() * 7400;
+    tempToRgb(temp, col);
+    const lum = 0.45 + 0.55 * Math.pow(rand(), 2);
+    colors[i * 3] = col.r * lum;
+    colors[i * 3 + 1] = col.g * lum;
+    colors[i * 3 + 2] = col.b * lum;
+  }
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  const material = new THREE.PointsNodeMaterial({
+    size: 2.2,
+    sizeAttenuation: false,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.2,
+    depthWrite: false,
+    fog: false,
+  });
+  const points = new THREE.Points(geom, material);
+  points.frustumCulled = false;
+  return { points, material };
+}
+
+export async function mountAstrobotanyStage(container) {
+  const width = Math.max(320, container.clientWidth || 960);
+  const height = Math.max(320, container.clientHeight || 560);
+
+  const renderer = new THREE.WebGPURenderer({ antialias: true });
+  await renderer.init();
+  const isWebGPU = Boolean(renderer.backend?.isWebGPUBackend);
+  const backend = isWebGPU ? "WebGPU" : "WebGL2";
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(width, height);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.02;
+  renderer.domElement.style.display = "block";
+  renderer.domElement.style.width = "100%";
+  renderer.domElement.style.height = "100%";
+  container.replaceChildren(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 600);
+  camera.position.set(0, 6.2, 27);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 3.0, 0);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.06;
+  controls.minDistance = 6;
+  controls.maxDistance = 72;
+  controls.maxPolarAngle = Math.PI * 0.492;
+  controls.update();
+
+  const bgColor = new THREE.Color("#0b0f1b");
+  const fogColor = new THREE.Color("#131a2c");
+  scene.background = bgColor;
+  const fog = new THREE.Fog(fogColor, 34, 155);
+  scene.fog = fog;
+
+  const hemiLight = new THREE.HemisphereLight("#89a9d4", "#1b1d24", 1.0);
+  scene.add(hemiLight);
+
+  const groundMat = new THREE.MeshStandardNodeMaterial({
+    color: "#22242a",
+    roughness: 0.94,
+    metalness: 0.04,
+  });
+  const groundMesh = new THREE.Mesh(
+    new THREE.CircleGeometry(180, 96).rotateX(-Math.PI / 2),
+    groundMat,
+  );
+  groundMesh.position.y = -0.02;
+  scene.add(groundMesh);
+
+  const glowTex = makeGlowTexture();
+  const { points: starPoints, material: starMat } = makeStarfield();
+  scene.add(starPoints);
+
+  const sunVisuals = [];
+  const sunGeom = new THREE.SphereGeometry(1, 24, 18);
+  for (let i = 0; i < 2; i++) {
+    const light = new THREE.DirectionalLight("#ffffff", i === 0 ? 3.0 : 0);
+    light.position.set(-20, 30, 15);
+    scene.add(light);
+
+    const discMat = new THREE.MeshBasicNodeMaterial({
+      color: "#fff8eb",
+      fog: false,
+      depthWrite: false,
+    });
+    const disc = new THREE.Mesh(sunGeom, discMat);
+    disc.visible = false;
+    disc.renderOrder = 1;
+    scene.add(disc);
+
+    const haloMat = new THREE.SpriteNodeMaterial({
+      map: glowTex,
+      color: "#ffd9a8",
+      transparent: true,
+      opacity: 0.72,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      fog: false,
+    });
+    const halo = new THREE.Sprite(haloMat);
+    halo.visible = false;
+    halo.renderOrder = 2;
+    scene.add(halo);
+
+    sunVisuals.push({ light, disc, discMat, halo, haloMat });
+  }
+
+  const moonVisuals = [];
+  const moonGeom = new THREE.SphereGeometry(1, 24, 18);
+  const rimGeom = new THREE.RingGeometry(1.0, 1.18, 40);
+  for (let i = 0; i < 2; i++) {
+    const discMat = new THREE.MeshBasicNodeMaterial({
+      color: "#2a2d38",
+      fog: false,
+    });
+    const disc = new THREE.Mesh(moonGeom, discMat);
+    disc.visible = false;
+    disc.renderOrder = 3;
+    scene.add(disc);
+
+    const rimMat = new THREE.MeshBasicNodeMaterial({
+      color: "#ff9b52",
+      transparent: true,
+      opacity: 0,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      fog: false,
+    });
+    const rim = new THREE.Mesh(rimGeom, rimMat);
+    rim.visible = false;
+    rim.renderOrder = 4;
+    scene.add(rim);
+
+    moonVisuals.push({ disc, discMat, rim, rimMat });
+  }
+
+  let pipeline = null;
+  try {
+    const rp = new THREE.RenderPipeline(renderer);
+    const view = pass(scene, camera, { samples: isWebGPU ? 4 : 1 });
+    view.setMRT(mrt({ output, emissive }));
+    const halo = bloom(view.getTextureNode("emissive"), 0.58, 0.55, 0);
+    rp.outputNode = view.getTextureNode("output").add(halo);
+    pipeline = rp;
+  } catch {
+    pipeline = null;
+  }
+
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const hitPt = new THREE.Vector3();
+  let lastStepMs = 0;
+
+  const onPointerMove = (e) => {
+    const now = performance.now();
+    if (now - lastStepMs < 90) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    if (raycaster.ray.intersectPlane(groundPlane, hitPt)) {
+      if (hitPt.lengthSq() < 1600) {
+        step(hitPt.x, hitPt.z, 0.9);
+        lastStepMs = now;
+      }
+    }
+  };
+  renderer.domElement.addEventListener("pointermove", onPointerMove, { passive: true });
+
+  let forestGroup = null;
+  let currentWorldDef = worldOf(PLANETS["Red dwarf jungle"]);
+  let disposed = false;
+
+  const disposeGroup = (group) => {
+    group.traverse((obj) => {
+      if (obj.geometry) obj.geometry.dispose();
+    });
+  };
+
+  const tmpVec = new THREE.Vector3();
+  const tmpSunCol = new THREE.Color();
+  const tmpSkyDay = new THREE.Color();
+  const tmpFogDay = new THREE.Color();
+  const tmpGround = new THREE.Color();
+  const tmpSkyNight = new THREE.Color("#050814");
+  const tmpTwilight = new THREE.Color("#c95a38");
+  const tmpEclipseSky = new THREE.Color("#0b1024");
+  const tmpEclipseTint = new THREE.Color("#d86128");
+  const tmpHemiGround = new THREE.Color();
+  const tmpMoonLit = new THREE.Color("#9aa3b8");
+  const tmpMoonDark = new THREE.Color("#090b12");
+  const defaultStaticSunDir = new THREE.Vector3(-0.62, 1.15, 0.75).normalize();
+
+  const applySky = (frame) => {
+    if (disposed) return;
+
+    tmpSkyDay.set(currentWorldDef.sky);
+    tmpFogDay.set(currentWorldDef.low);
+    tmpGround.set(currentWorldDef.ground);
+
+    if (frame.mode === "static") {
+      const night = frame.staticNight;
+      const T = currentWorldDef.planet.starTemperature ?? 5772;
+      sunVisuals[0].light.color.setRGB(
+        1,
+        Math.min(1, 0.6 + T / 15000),
+        Math.min(1, 0.35 + T / 9000),
+      );
+      sunVisuals[0].light.position.set(-20, 30, 15);
+      sunVisuals[0].light.intensity = night ? 0.2 : 3.0;
+      sunVisuals[0].disc.visible = false;
+      sunVisuals[0].halo.visible = false;
+
+      sunVisuals[1].light.intensity = 0;
+      sunVisuals[1].disc.visible = false;
+      sunVisuals[1].halo.visible = false;
+
+      for (const mv of moonVisuals) {
+        mv.disc.visible = false;
+        mv.rim.visible = false;
+      }
+
+      hemiLight.color.copy(tmpSkyDay);
+      hemiLight.groundColor.copy(tmpGround);
+      hemiLight.intensity = night ? 0.08 : 1.2;
+
+      bgColor.copy(night ? tmpSkyNight : tmpSkyDay);
+      fog.color.copy(night ? tmpSkyNight : tmpFogDay);
+      starMat.opacity = night ? 0.72 : 0.0;
+
+      astroWorld.sun.value.copy(defaultStaticSunDir);
+      astroWorld.glow.value = night ? 2.6 : 1.0;
+      setSeason(1);
+      return;
+    }
+
+    const dep = frame.effectiveDepressionDeg;
+    const dayFactor = 1 - smoothstep(-1.5, 11.5, dep);
+    const twilightPeak = Math.exp(-Math.pow((dep - 2.2) / 4.8, 2));
+    const ecl = clamp01(frame.eclipseFraction);
+    const eclDarken = smoothstep(0.05, 0.98, ecl);
+
+    let domSunIdx = -1;
+    let bestWeight = -1;
+    let totalAboveFlux = 0;
+
+    for (let i = 0; i < sunVisuals.length; i++) {
+      const sv = sunVisuals[i];
+      const s = frame.suns[i];
+      if (!s) {
+        sv.light.intensity = 0;
+        sv.disc.visible = false;
+        sv.halo.visible = false;
+        continue;
+      }
+
+      enuAzAltToVec3(s.azimuthDeg, s.altitudeApparentDeg, tmpVec);
+      sv.light.position.copy(tmpVec).multiplyScalar(80);
+
+      tempToRgb(s.effectiveTempK, tmpSunCol);
+      const lowAltFactor = 1 - smoothstep(0, 18, s.altitudeApparentDeg);
+      tmpSunCol.lerp(tmpTwilight, lowAltFactor * 0.45);
+      if (s.eclipseFraction > 0.25) {
+        tmpSunCol.lerp(tmpEclipseTint, smoothstep(0.25, 0.98, s.eclipseFraction) * 0.55);
+      }
+
+      const horizonFade = smoothstep(-2.0, 5.0, s.altitudeApparentDeg);
+      const unocculted = 1 - clamp01(s.eclipseFraction) * 0.96;
+      const intensity = 3.2 * Math.max(0.15, s.fluxWeight) * horizonFade * unocculted;
+
+      sv.light.color.copy(tmpSunCol);
+      sv.light.intensity = intensity;
+
+      if (s.aboveHorizon) {
+        totalAboveFlux += s.fluxWeight * unocculted;
+      }
+      if (s.fluxWeight * horizonFade > bestWeight) {
+        bestWeight = s.fluxWeight * horizonFade;
+        domSunIdx = i;
+      }
+
+      const visVisible = s.altitudeApparentDeg > -6;
+      sv.disc.visible = visVisible;
+      sv.halo.visible = visVisible;
+      if (visVisible) {
+        const angRad = Math.max(1.15, Math.min(8.5, s.angularDiameterDeg * 1.45)) * 0.5 * DEG;
+        const radius = SKY_RADIUS * Math.tan(angRad);
+        sv.disc.position.copy(tmpVec).multiplyScalar(SKY_RADIUS);
+        sv.disc.scale.setScalar(radius);
+        sv.discMat.color.copy(tmpSunCol).multiplyScalar(1.35);
+
+        sv.halo.position.copy(tmpVec).multiplyScalar(SKY_RADIUS - 2);
+        const haloScale = radius * (7.2 - 3.0 * clamp01(s.eclipseFraction));
+        sv.halo.scale.set(haloScale, haloScale, 1);
+        sv.haloMat.color.copy(tmpSunCol);
+        sv.haloMat.opacity = (0.78 - 0.35 * clamp01(s.eclipseFraction)) * smoothstep(-4, 2, s.altitudeApparentDeg);
+      }
+    }
+
+    if (domSunIdx >= 0) {
+      const ds = frame.suns[domSunIdx];
+      enuAzAltToVec3(ds.azimuthDeg, ds.altitudeApparentDeg, astroWorld.sun.value).normalize();
+    }
+
+    for (let i = 0; i < moonVisuals.length; i++) {
+      const mv = moonVisuals[i];
+      const m = frame.moons[i];
+      if (!m || m.altitudeApparentDeg < -6) {
+        mv.disc.visible = false;
+        mv.rim.visible = false;
+        continue;
+      }
+      enuAzAltToVec3(m.azimuthDeg, m.altitudeApparentDeg, tmpVec);
+      const moonR = SKY_RADIUS - 16;
+      const angRad = Math.max(1.25, Math.min(9.0, m.angularDiameterDeg * 1.45)) * 0.5 * DEG;
+      const radius = moonR * Math.tan(angRad);
+
+      mv.disc.visible = true;
+      mv.disc.position.copy(tmpVec).multiplyScalar(moonR);
+      mv.disc.scale.setScalar(radius);
+
+      const litShare = clamp01(m.illum) * (1 - eclDarken * 0.92);
+      mv.discMat.color.copy(tmpMoonDark).lerp(tmpMoonLit, litShare);
+
+      const showCorona = ecl > 0.35;
+      mv.rim.visible = showCorona;
+      if (showCorona) {
+        mv.rim.position.copy(tmpVec).multiplyScalar(moonR - 0.4);
+        mv.rim.scale.setScalar(radius);
+        mv.rim.lookAt(camera.position);
+        mv.rimMat.opacity = smoothstep(0.35, 0.96, ecl) * 0.72;
+      }
+    }
+
+    bgColor.copy(tmpSkyNight).lerp(tmpSkyDay, dayFactor);
+    bgColor.lerp(tmpTwilight, twilightPeak * 0.52 * (1 - eclDarken * 0.65));
+    bgColor.lerp(tmpEclipseSky, eclDarken * 0.88);
+
+    fog.color.copy(tmpSkyNight).lerp(tmpFogDay, dayFactor);
+    fog.color.lerp(tmpTwilight, twilightPeak * 0.6 * (1 - eclDarken * 0.6));
+    fog.color.lerp(tmpEclipseSky, eclDarken * 0.85);
+
+    hemiLight.color.copy(bgColor);
+    tmpHemiGround.copy(tmpGround).multiplyScalar(0.35 + 0.65 * dayFactor * (1 - eclDarken * 0.8));
+    hemiLight.groundColor.copy(tmpHemiGround);
+    hemiLight.intensity = 0.14 + 1.15 * dayFactor * (1 - eclDarken * 0.84) + 0.18 * twilightPeak;
+
+    const darkness = clamp01(Math.max(1 - dayFactor, eclDarken * 0.92, totalAboveFlux < 0.05 ? 0.85 : 0));
+    starMat.opacity = smoothstep(0.22, 0.88, darkness) * 0.88;
+
+    const boost = frame.glowBoost ?? 1.0;
+    astroWorld.glow.value = (0.72 + 2.35 * smoothstep(0.15, 0.92, darkness)) * boost;
+
+    setSeason(((frame.season % 4) + 4) % 4);
+  };
+
+  const loadPlanet = async (planetName, seed = 4) => {
+    const t0 = performance.now();
+    const planetSpec = PLANETS[planetName] ?? PLANETS["Red dwarf jungle"];
+    currentWorldDef = worldOf(planetSpec);
+
+    if (forestGroup) {
+      scene.remove(forestGroup);
+      disposeGroup(forestGroup);
+      forestGroup = null;
+    }
+
+    groundMat.color.set(currentWorldDef.ground);
+
+    await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+
+    const forest = plantWorld(currentWorldDef, 56, {
+      seed,
+      species: 7,
+      individuals: 2,
+      detail: 0.2,
+      density: 0.95,
+      gaps: 0.34,
+      most: 240,
+      triangles: 550_000,
+    });
+    scene.add(forest);
+    forestGroup = forest;
+
+    const ud = forest.userData ?? {};
+    const speciesList = (ud.species ?? []).map((s) => ({
+      common: s.genome.name.common,
+      latin: s.genome.name.latin,
+      family: s.genome.family,
+      copies: s.copies,
+      layer: s.layer,
+    }));
+
+    return {
+      planetName,
+      backend,
+      totalPlants: ud.copies ?? 0,
+      species: speciesList,
+      skyHex: currentWorldDef.sky,
+      groundHex: currentWorldDef.ground,
+      starTempK: currentWorldDef.planet.starTemperature ?? 5772,
+      gravityG: currentWorldDef.planet.gravity ?? 1,
+      buildMs: Math.round(performance.now() - t0),
+    };
+  };
+
+  const frameCameraToAzimuth = (azimuthDeg, elevationDeg = 12) => {
+    const az = (azimuthDeg + 180) * DEG;
+    const dist = 28;
+    const camX = dist * Math.sin(az);
+    const camZ = -dist * Math.cos(az);
+    camera.position.set(camX, 5.8, camZ);
+    const lookAz = azimuthDeg * DEG;
+    const lookY = 3.0 + Math.sin(Math.max(4, Math.min(32, elevationDeg)) * DEG) * 14;
+    controls.target.set(Math.sin(lookAz) * 10, lookY, -Math.cos(lookAz) * 10);
+    controls.update();
+  };
+
+  const setPaused = (paused) => {
+    clock.rate = paused ? 0 : 1;
+  };
+
+  const resize = () => {
+    if (disposed) return;
+    const w = Math.max(320, container.clientWidth || 960);
+    const h = Math.max(320, container.clientHeight || 560);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  };
+
+  const onResize = () => resize();
+  window.addEventListener("resize", onResize);
+
+  renderer.setAnimationLoop(() => {
+    if (disposed) return;
+    controls.update();
+    if (pipeline) {
+      try {
+        pipeline.render();
+      } catch {
+        pipeline = null;
+        renderer.render(scene, camera);
+      }
+    } else {
+      renderer.render(scene, camera);
+    }
+  });
+
+  const dispose = () => {
+    if (disposed) return;
+    disposed = true;
+    renderer.setAnimationLoop(null);
+    window.removeEventListener("resize", onResize);
+    renderer.domElement.removeEventListener("pointermove", onPointerMove);
+    controls.dispose();
+    if (forestGroup) {
+      scene.remove(forestGroup);
+      disposeGroup(forestGroup);
+      forestGroup = null;
+    }
+    glowTex.dispose();
+    sunGeom.dispose();
+    moonGeom.dispose();
+    rimGeom.dispose();
+    renderer.dispose();
+  };
+
+  return {
+    loadPlanet,
+    applySky,
+    frameCameraToAzimuth,
+    setPaused,
+    resize,
+    dispose,
+  };
+}

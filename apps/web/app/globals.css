@@ -5350,6 +5350,145 @@ a.tile:hover h3 {
   max-width: 100%;
 }
 
+/* ---- worlds showcase (/worlds · Caelus x AstrobotanyJS) ---- */
+.worlds-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.worlds-mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.worlds-stage-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(440px, 64vh, 660px);
+  background: #060913;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.worlds-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.worlds-hud {
+  position: absolute;
+  top: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-2) var(--sp-3);
+  background: color-mix(in oklch, var(--panel-inset) 88%, transparent);
+  border: 1px solid var(--line);
+  pointer-events: none;
+  max-width: min(460px, calc(100% - 2rem));
+  z-index: 4;
+}
+
+.worlds-hud--tl {
+  left: var(--sp-3);
+  align-items: flex-start;
+}
+
+.worlds-hud--tr {
+  right: var(--sp-3);
+  align-items: flex-end;
+  text-align: right;
+}
+
+.worlds-hud__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.worlds-hud__credit,
+.worlds-hud__meta {
+  font-size: var(--fs-xs);
+  color: var(--dim);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.worlds-overlay-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-5);
+  background: color-mix(in oklch, var(--panel-inset) 76%, transparent);
+  z-index: 6;
+}
+
+.worlds-overlay-box {
+  max-width: 34rem;
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--panel);
+  border: 1px solid var(--line2);
+  text-align: center;
+}
+
+.worlds-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  background: var(--panel);
+}
+
+.worlds-controls__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.worlds-scrubbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.worlds-scrubber {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.worlds-scrubber input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+@media (max-width: 780px) {
+  .worlds-hud--tr {
+    top: auto;
+    bottom: var(--sp-3);
+    left: var(--sp-3);
+    right: auto;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .worlds-scrubbers {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---- reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
   *,

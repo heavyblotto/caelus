@@ -72,6 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/instruments/eclipses",
     "/instruments/first-visibility",
     "/instruments/field-verifier",
+    "/worlds",
     "/features",
     "/validation",
     "/provenance",

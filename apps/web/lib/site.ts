@@ -49,6 +49,7 @@ export const NAV: NavItem[] = [
   { href: "/features", label: "Features" },
   { href: "/playground", label: "Playground" },
   { href: "/instruments", label: "Instruments" },
+  { href: "/worlds", label: "Worlds" },
   { href: "/lab", label: "Lab" },
 ];
 
