@@ -47,6 +47,7 @@ from .core import DEG, equatorial, jd_tt, true_obliquity
 from .events import rise_set
 from .houses import gast
 from .pheno import pheno, refract_true_to_apparent
+from .world import EARTH_WORLD_FRAME, is_earth_builtin_world
 
 TWO_PI = 2.0 * math.pi
 EARTH_RADIUS_KM = 6378.14
@@ -238,6 +239,8 @@ def visibility(engine, target, jd_ut, lat, lon, extinction=DEFAULT_EXTINCTION,
     body's own magnitude, and `margin`, the limiting magnitude less the
     body's: positive means visible. A body below the horizon has no limiting
     magnitude and is not visible."""
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("visibility is Earth-only in v0.27")
     star = _is_star(engine, target)
     if target == "moon":
         raise ValueError("visibility: the Moon is an extended source; use crescent()")
@@ -474,6 +477,8 @@ def crescent(engine, day, lat, lon, half="evening", alt_m=0.0):
     F below the Danjon limit), the best time, the lag in minutes, and the
     geometry at the best time. None when the Sun or Moon does not rise or
     set that day, or the Moon is on the wrong side of the Sun."""
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("crescent is Earth-only in v0.27")
     noon = _day_start(day, lon) + 0.5
     if half == "evening":
         sun_t = rise_set(engine, "sun", noon, lat, lon, kind="set", alt_m=alt_m, search_days=0.75)
@@ -634,6 +639,8 @@ def heliacal(engine, target, jd_start, lat, lon, kind="morning_first",
     altitude, the implied arcus visionis, the extinction used, and
     `earliest` and `latest`, the same event under a sky clearer and hazier
     by `spread` (either may be None when that sky gives no event)."""
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("heliacal is Earth-only in v0.27")
     kind, star = _check(engine, target, kind, method)
     if span is not None and not span > 0.0:
         raise ValueError("heliacal: span must be positive")

@@ -10,6 +10,7 @@ import math
 from .core import ARCSEC, DEG, J2000, equatorial, jd_tt, true_obliquity
 from . import houses as H
 from .pheno import (
+    DIAMETER_KM as _PHENO_DIAMETER_KM,
     az_alt as _earth_az_alt,
     refract_apparent_to_true as _earth_refract_app_to_true,
     refract_true_to_apparent as _earth_refract_true_to_app,
@@ -853,6 +854,684 @@ def topocentric_world_az_alt(
         "lonDeg": res["lon_rad"] / DEG,
         "latDeg": res["lat_rad"] / DEG,
     }
+
+
+# ----------------------------------------- body metadata & multi-sun twilight
+STANDARD_ALBEDO = {
+    "mercury": 0.142,
+    "venus": 0.689,
+    "earth": 0.367,
+    "moon": 0.136,
+    "mars": 0.170,
+    "jupiter": 0.538,
+    "saturn": 0.499,
+    "uranus": 0.488,
+    "neptune": 0.442,
+    "pluto": 0.520,
+}
+
+STANDARD_PERIOD_DAYS = {
+    "moon": 27.321661,
+    "mercury": 87.9691,
+    "venus": 224.701,
+    "earth": 365.25636,
+    "sun": 365.25636,
+    "mars": 686.980,
+    "jupiter": 4332.589,
+    "saturn": 10759.22,
+    "uranus": 30688.5,
+    "neptune": 60195.0,
+    "pluto": 90560.0,
+}
+
+_EARTH_SIDEREAL_DAY = 0.9972695663
+_LN100 = math.log(100.0)
+
+
+def _iter_engine_systems(engine):
+    """Yield synthetic systems attached to `engine` (most recent first)."""
+    seen = set()
+    ws = getattr(engine, "_world_system", None)
+    if ws is not None:
+        seen.add(id(ws))
+        yield ws
+    synth_list = getattr(engine, "_synthetic_systems", None) or ()
+    for sys in reversed(synth_list):
+        if sys is not None and id(sys) not in seen:
+            seen.add(id(sys))
+            yield sys
+
+
+def _find_synthetic_body_entry(engine, body_id):
+    """Find (system, reg, node, role) for `body_id` across bound synthetic systems."""
+    for sys in _iter_engine_systems(engine):
+        reg, _ordered, _dups = _collect_node_registry(sys)
+        entry = reg.get(body_id)
+        if entry is not None:
+            return sys, reg, entry[0], entry[1]
+    return None
+
+
+def _physical_of_entry(node, role):
+    if role == "binary_primary":
+        return node["primary"].get("physical")
+    if role == "binary_secondary":
+        return node["secondary"].get("physical")
+    return node.get("physical")
+
+
+def resolve_body_radius_km(engine, body_id):
+    """Body equatorial radius (km) from bound SyntheticSystem physical props,
+    built-in STANDARD_RADIUS_KM, or pheno DIAMETER_KM; returns None if unknown."""
+    found = _find_synthetic_body_entry(engine, body_id)
+    if found is not None:
+        _sys, _reg, node, role = found
+        phys = _physical_of_entry(node, role)
+        if phys is not None and _is_finite(phys.get("radiusKm")) and phys["radiusKm"] > 0.0:
+            return float(phys["radiusKm"])
+    if body_id in STANDARD_RADIUS_KM:
+        return float(STANDARD_RADIUS_KM[body_id])
+    diam = _PHENO_DIAMETER_KM.get(body_id)
+    if diam is not None:
+        return 0.5 * float(diam)
+    return None
+
+
+def resolve_body_luminosity_solar(engine, body_id):
+    """Stellar luminosity L / L_sun (defaults to 1.0 when unspecified)."""
+    found = _find_synthetic_body_entry(engine, body_id)
+    if found is not None:
+        _sys, _reg, node, role = found
+        phys = _physical_of_entry(node, role)
+        if phys is not None and _is_finite(phys.get("luminositySolar")) and phys["luminositySolar"] > 0.0:
+            return float(phys["luminositySolar"])
+    return 1.0
+
+
+def resolve_body_albedo(engine, body_id):
+    """Visual geometric albedo p_V in (0, 1] (defaults to 0.2 when unspecified)."""
+    found = _find_synthetic_body_entry(engine, body_id)
+    if found is not None:
+        _sys, _reg, node, role = found
+        phys = _physical_of_entry(node, role)
+        if phys is not None and _is_finite(phys.get("albedo")) and phys["albedo"] > 0.0:
+            return float(phys["albedo"])
+    if body_id in STANDARD_ALBEDO:
+        return float(STANDARD_ALBEDO[body_id])
+    return 0.2
+
+
+def resolve_body_period_days(engine, body_id):
+    """Orbital period (days, > 0) for `body_id` from bound synthetic systems
+    or STANDARD_PERIOD_DAYS; returns None when unknown or static."""
+    found = _find_synthetic_body_entry(engine, body_id)
+    if found is not None:
+        _sys, reg, node, role = found
+        mode = node.get("mode")
+        if mode == "kepler":
+            try:
+                p = _resolve_node_period(
+                    node, node.get("parentId"), node.get("physical"), reg, is_binary=False
+                )
+                if _is_finite(p) and p != 0.0:
+                    return abs(float(p))
+            except ValueError:
+                pass
+        elif mode == "periodic":
+            p = node.get("periodDays")
+            if _is_finite(p) and p != 0.0:
+                return abs(float(p))
+        elif mode == "binary_pair":
+            try:
+                p = _resolve_node_period(node, node.get("parentId"), None, reg, is_binary=True)
+                if _is_finite(p) and p != 0.0:
+                    return abs(float(p))
+            except ValueError:
+                pass
+        elif mode == "barycenter" and node.get("orbit") is not None:
+            orb = node["orbit"]
+            try:
+                p = _resolve_node_period(
+                    orb, node.get("parentId"), node.get("physical"), reg, is_binary=False
+                )
+                if _is_finite(p) and p != 0.0:
+                    return abs(float(p))
+            except ValueError:
+                pass
+        return None
+    if body_id in STANDARD_PERIOD_DAYS:
+        return float(STANDARD_PERIOD_DAYS[body_id])
+    return None
+
+
+def collect_hierarchy_periods_days(engine, body_id):
+    """Collect orbital periods (days, > 0) for `body_id` and its ancestor chain."""
+    out = []
+    seen = set()
+    cur = body_id
+    while cur is not None and cur not in seen:
+        seen.add(cur)
+        p = resolve_body_period_days(engine, cur)
+        if p is not None and p > 0.0:
+            out.append(p)
+        found = _find_synthetic_body_entry(engine, cur)
+        if found is None:
+            break
+        _sys, _reg, node, _role = found
+        cur = node.get("parentId")
+    return out
+
+
+def world_rotation_period_days(world, system=None):
+    """Sidereal rotation period magnitude (days, > 0) for `world`."""
+    ori = world["orientation"]
+    mode = ori["mode"]
+    if mode == "earth_builtin":
+        return _EARTH_SIDEREAL_DAY
+    if mode == "iau_icrf":
+        w_dot = abs(float(ori["wDotDegPerDay"]))
+        return (360.0 / w_dot) if w_dot > 0.0 else None
+    if mode == "authored_obliquity":
+        rot_p = ori["rotationPeriodDays"]
+        if rot_p == "tidally_locked":
+            try:
+                return abs(float(_resolve_tidal_orbit(world, system)[3]))
+            except ValueError:
+                return None
+        p = abs(float(rot_p))
+        return p if p > 0.0 else None
+    return None
+
+
+def world_twilight_thresholds(world, elevation_m=0.0):
+    """Return twilight depression thresholds dict
+    `{civilDeg, nauticalDeg, astronomicalDeg}` (negative degrees), or None
+    for vacuum worlds (`atmosphere: None`)."""
+    atm = world.get("atmosphere")
+    if atm is None:
+        return None
+    explicit = atm.get("twilight")
+    if explicit is not None:
+        return {
+            "civilDeg": float(explicit["civilDeg"]),
+            "nauticalDeg": float(explicit["nauticalDeg"]),
+            "astronomicalDeg": float(explicit["astronomicalDeg"]),
+        }
+    model = atm["model"]
+    if model == "earth_saemundsson":
+        return {
+            "civilDeg": -6.0,
+            "nauticalDeg": -12.0,
+            "astronomicalDeg": -18.0,
+        }
+    if model == "exponential_erfcx":
+        a_w = float(world["ellipsoid"]["equatorialRadiusKm"])
+        h_w = float(atm["scaleHeightKm"])
+        p0 = float(atm["datumPressureHpa"])
+        p_loc = p0 * math.exp(-elevation_m / (1000.0 * h_w))
+        s_geom = math.sqrt((h_w / a_w) / (8.5 / 6378.137))
+        p_ratio = max(p_loc, 1e-3) / 1013.25
+        f_p = 1.0 + 0.15 * math.log10(p_ratio)
+        if f_p < 0.35:
+            f_p = 0.35
+        elif f_p > 1.5:
+            f_p = 1.5
+        scale = s_geom * f_p
+        if scale < 0.2:
+            scale = 0.2
+        elif scale > 4.0:
+            scale = 4.0
+        return {
+            "civilDeg": -6.0 * scale,
+            "nauticalDeg": -12.0 * scale,
+            "astronomicalDeg": -18.0 * scale,
+        }
+    raise ValueError(f"unknown atmosphere model {model!r}")
+
+
+def stage_from_depression(d_eff_deg, thresholds):
+    """Classify TwilightStage from effective depression `d_eff_deg` (positive
+    below horizon, negative above horizon) and `thresholds` (None = vacuum)."""
+    if thresholds is None:
+        return "day" if d_eff_deg < 0.0 else "night"
+    if d_eff_deg < 0.0:
+        return "day"
+    if d_eff_deg < -thresholds["civilDeg"]:
+        return "civil"
+    if d_eff_deg < -thresholds["nauticalDeg"]:
+        return "nautical"
+    if d_eff_deg < -thresholds["astronomicalDeg"]:
+        return "astronomical"
+    return "night"
+
+
+def composite_twilight_depression(depressions, flux_weights, thresholds):
+    """Continuous, monotone, flux-weighted effective depression D_eff (deg,
+    positive below horizon) across one or more suns.
+
+    Guarantees:
+    - Single sun: exact identity D_eff == depressions[0].
+    - Daytime: D_eff < 0 iff at least one sun is above horizon (d_s < 0).
+    - Night: D_eff >= D_astro iff ALL suns lie below astronomical depression.
+    - Exact C0 continuity across 0 and D_astro boundaries.
+    """
+    n = len(depressions)
+    if n == 0:
+        return 90.0
+    if n == 1:
+        return float(depressions[0])
+
+    d_min = min(depressions)
+    w_tot = 0.0
+    for w in flux_weights:
+        w_tot += w
+    if w_tot <= 0.0:
+        weights = [1.0 / n] * n
+        w_tot = 1.0
+    else:
+        weights = flux_weights
+
+    if d_min < 0.0:
+        pos_sum = 0.0
+        for d, w in zip(depressions, weights):
+            if d < 0.0:
+                pos_sum += w * (-d)
+        return -(pos_sum / w_tot)
+
+    if thresholds is None:
+        return float(d_min)
+
+    d_a = -float(thresholds["astronomicalDeg"])
+    if d_min >= d_a:
+        return float(d_min)
+    if d_min == 0.0:
+        return 0.0
+
+    d_c = -float(thresholds["civilDeg"])
+    k = min(_LN100 / max(d_c, 0.5), 20.0 / max(d_a, 1.0))
+    e_a = math.exp(-k * d_a)
+    delta = 1.0 - e_a
+    log_prod = 0.0
+    for d, w in zip(depressions, weights):
+        if d < d_a:
+            u = (math.exp(-k * d) - e_a) / delta
+            if u >= 1.0:
+                return 0.0
+            if u > 0.0:
+                log_prod += (w / w_tot) * math.log1p(-u)
+    u_tot = -math.expm1(log_prod)
+    if u_tot <= 0.0:
+        return d_a
+    val = -math.log(u_tot * delta + e_a) / k
+    if val < 0.0:
+        return 0.0
+    if val > d_a:
+        return d_a
+    return val
+
+
+def world_body_magnitude(radius_km, albedo, dist_obs_au, dist_sun_au, phase_angle_deg, lum_solar=1.0):
+    """Lambertian-sphere visual magnitude V for a reflecting body on any world."""
+    if not (radius_km and radius_km > 0.0 and dist_obs_au > 0.0 and dist_sun_au > 0.0):
+        return 6.0
+    a_rad = max(0.0, min(math.pi, phase_angle_deg * DEG))
+    q_phase = (math.sin(a_rad) + (math.pi - a_rad) * math.cos(a_rad)) / math.pi
+    if q_phase < 1e-6:
+        q_phase = 1e-6
+    r_au = radius_km / AU_KM
+    flux_term = albedo * (r_au * r_au) * q_phase / (dist_sun_au * dist_sun_au * dist_obs_au * dist_obs_au)
+    if flux_term <= 0.0:
+        return 30.0
+    return -26.74 - 2.5 * math.log10(max(lum_solar, 1e-12)) - 2.5 * math.log10(flux_term)
+
+
+def world_sun_emitters(engine, t, lat_deg, lon_east_deg, elevation_m=0.0, include_dip=False):
+    """Evaluate all suns in `engine.world.emitters.suns` topocentrically.
+    Returns (suns_list, deps_list, flux_weights_list, thresholds, d_eff, stage)."""
+    w = getattr(engine, "world", EARTH_WORLD_FRAME)
+    thresholds = world_twilight_thresholds(w, elevation_m)
+    is_vacuum = (w.get("atmosphere") is None)
+    sun_ids = (w.get("emitters") or {}).get("suns") or ()
+
+    suns = []
+    deps = []
+    weights = []
+    for sid in sun_ids:
+        res = topocentric_world_az_alt(
+            engine, sid, t, lat_deg, lon_east_deg,
+            elevation_m=elevation_m, include_dip=include_dip,
+        )
+        r_km = resolve_body_radius_km(engine, sid)
+        dist = res["distanceAu"]
+        sd_deg = (
+            math.asin(min(1.0, r_km / (dist * AU_KM))) / DEG
+            if (r_km is not None and r_km > 0.0 and dist > 0.0)
+            else 0.0
+        )
+        lum = resolve_body_luminosity_solar(engine, sid)
+        flux_w = lum / (dist * dist) if dist > 0.0 else 0.0
+        if is_vacuum:
+            h_eff = res["altitudeTrueDeg"] + sd_deg - res["horizonDipDeg"]
+            dep = -h_eff
+            above = h_eff > 0.0
+            st = "day" if above else "night"
+        else:
+            h_rel = res["altitudeApparentDeg"] - res["horizonDipDeg"]
+            dep = -h_rel
+            above = h_rel > 0.0
+            st = stage_from_depression(dep, thresholds)
+        suns.append({
+            "id": sid,
+            "azimuthDeg": res["azimuthDeg"],
+            "altitudeTrueDeg": res["altitudeTrueDeg"],
+            "altitudeApparentDeg": res["altitudeApparentDeg"],
+            "distanceAu": dist,
+            "angularDiameterDeg": 2.0 * sd_deg,
+            "fluxWeight": flux_w,
+            "aboveHorizon": above,
+            "twilightStage": st,
+        })
+        deps.append(dep)
+        weights.append(flux_w)
+
+    d_eff = composite_twilight_depression(deps, weights, thresholds)
+    stage = stage_from_depression(d_eff, thresholds)
+    return suns, deps, weights, thresholds, d_eff, stage
+
+
+def world_effective_depression_deg(engine, t, lat_deg, lon_east_deg, elevation_m=0.0, include_dip=False):
+    """Composite flux-weighted effective solar depression (deg, positive below
+    horizon) for `engine.world` at `(t, lat_deg, lon_east_deg, elevation_m)`."""
+    _suns, _deps, _weights, _thresholds, d_eff, _stage = world_sun_emitters(
+        engine, t, lat_deg, lon_east_deg,
+        elevation_m=elevation_m, include_dip=include_dip,
+    )
+    return d_eff
+
+
+def world_moon_emitters(engine, t, lat_deg, lon_east_deg, elevation_m=0.0, include_dip=False):
+    """Evaluate all moons in `engine.world.emitters.moons` topocentrically with
+    3D multi-sun phase angle and illuminated fraction."""
+    w = getattr(engine, "world", EARTH_WORLD_FRAME)
+    sys_bound = getattr(engine, "_world_system", None)
+    is_vacuum = (w.get("atmosphere") is None)
+    emitters = w.get("emitters") or {}
+    moon_ids = emitters.get("moons") or ()
+    sun_ids = emitters.get("suns") or ()
+    if not moon_ids:
+        return []
+
+    jde = world_time_to_jde(w, t)
+    obs_body = w["observerBodyId"]
+    s_obs_body = engine.inertial_state6(obs_body, jde)
+    if is_earth_builtin_world(w):
+        r_obs = (s_obs_body[0], s_obs_body[1], s_obs_body[2])
+    else:
+        frame = world_surface_frame_ecl(w, jde, lat_deg, lon_east_deg, elevation_m, system=sys_bound)
+        rs = frame["r_surf_ecl"]
+        r_obs = (s_obs_body[0] + rs[0], s_obs_body[1] + rs[1], s_obs_body[2] + rs[2])
+
+    sun_states = []
+    for sid in sun_ids:
+        ss = engine.inertial_state6(sid, jde)
+        sun_states.append((ss[0], ss[1], ss[2], resolve_body_luminosity_solar(engine, sid)))
+
+    moons = []
+    for mid in moon_ids:
+        res = topocentric_world_az_alt(
+            engine, mid, t, lat_deg, lon_east_deg,
+            elevation_m=elevation_m, include_dip=include_dip,
+        )
+        r_km = resolve_body_radius_km(engine, mid)
+        dist = res["distanceAu"]
+        sd_deg = (
+            math.asin(min(1.0, r_km / (dist * AU_KM))) / DEG
+            if (r_km is not None and r_km > 0.0 and dist > 0.0)
+            else 0.0
+        )
+        above = (
+            (res["altitudeTrueDeg"] + sd_deg - res["horizonDipDeg"] > 0.0)
+            if is_vacuum
+            else (res["altitudeApparentDeg"] - res["horizonDipDeg"] > 0.0)
+        )
+
+        s_moon = engine.inertial_state6(mid, jde)
+        vx_o = r_obs[0] - s_moon[0]
+        vy_o = r_obs[1] - s_moon[1]
+        vz_o = r_obs[2] - s_moon[2]
+        d_mo = math.sqrt(vx_o * vx_o + vy_o * vy_o + vz_o * vz_o)
+
+        phase_angle_deg = 180.0
+        illum = 0.0
+        if sun_states and d_mo > 0.0:
+            best_w = -1.0
+            illum_num = 0.0
+            illum_den = 0.0
+            for sx, sy, sz, lum in sun_states:
+                vx_s = sx - s_moon[0]
+                vy_s = sy - s_moon[1]
+                vz_s = sz - s_moon[2]
+                d_ms = math.sqrt(vx_s * vx_s + vy_s * vy_s + vz_s * vz_s)
+                if d_ms <= 0.0:
+                    continue
+                cos_a = _clamp1((vx_s * vx_o + vy_s * vy_o + vz_s * vz_o) / (d_ms * d_mo))
+                a_deg = math.acos(cos_a) / DEG
+                il = 0.5 * (1.0 + cos_a)
+                w_sm = lum / (d_ms * d_ms)
+                illum_num += w_sm * il
+                illum_den += w_sm
+                if w_sm > best_w:
+                    best_w = w_sm
+                    phase_angle_deg = a_deg
+            if illum_den > 0.0:
+                illum = illum_num / illum_den
+
+        moons.append({
+            "id": mid,
+            "azimuthDeg": res["azimuthDeg"],
+            "altitudeTrueDeg": res["altitudeTrueDeg"],
+            "altitudeApparentDeg": res["altitudeApparentDeg"],
+            "distanceAu": dist,
+            "angularDiameterDeg": 2.0 * sd_deg,
+            "illum": illum,
+            "phaseAngleDeg": phase_angle_deg,
+            "aboveHorizon": above,
+        })
+    return moons
+
+
+def world_synodic_day_days(engine):
+    """Approximate local solar day (days) for `engine.world`."""
+    w = getattr(engine, "world", EARTH_WORLD_FRAME)
+    sys_bound = getattr(engine, "_world_system", None)
+    ori = w["orientation"]
+    p_rot = world_rotation_period_days(w, sys_bound)
+    if p_rot is None:
+        return 1.0
+    if ori["mode"] == "authored_obliquity" and ori.get("rotationPeriodDays") == "tidally_locked":
+        return p_rot
+    obs_body = w["observerBodyId"]
+    if obs_body == "moon":
+        p_orb = 365.25636
+    else:
+        p_orb = resolve_body_period_days(engine, obs_body)
+    if p_orb is not None and p_orb > 1.2 * p_rot:
+        # Prograde rotation: synodic day = 1 / |1/P_rot - 1/P_orb|; retrograde: 1 / (1/P_rot + 1/P_orb)
+        is_retro = (
+            (ori["mode"] == "authored_obliquity" and float(ori["rotationPeriodDays"]) < 0.0)
+            or (ori["mode"] == "iau_icrf" and float(ori["wDotDegPerDay"]) < 0.0)
+        )
+        rate = (1.0 / p_rot + 1.0 / p_orb) if is_retro else abs(1.0 / p_rot - 1.0 / p_orb)
+        if rate > 1e-9:
+            return 1.0 / rate
+    return p_rot
+
+
+def world_multi_body_diurnal(
+    engine, t, lat_deg, lon_east_deg, elevation_m=0.0, include_dip=False,
+    suns_pre=None, moons_pre=None,
+):
+    """Compute MultiBodyDiurnalSummary with typed-null horizonRegime,
+    multi-sun composite twilight stage, and next twilight stage transition."""
+    w = getattr(engine, "world", EARTH_WORLD_FRAME)
+    sys_bound = getattr(engine, "_world_system", None)
+    ori = w["orientation"]
+    is_tl = (
+        ori["mode"] == "authored_obliquity"
+        and ori.get("rotationPeriodDays") == "tidally_locked"
+    )
+    thresholds = world_twilight_thresholds(w, elevation_m)
+
+    if suns_pre is not None:
+        suns, d_eff, stage = suns_pre
+    else:
+        suns, _deps, _weights, _thr, d_eff, stage = world_sun_emitters(
+            engine, t, lat_deg, lon_east_deg,
+            elevation_m=elevation_m, include_dip=include_dip,
+        )
+    moons = (
+        moons_pre
+        if moons_pre is not None
+        else world_moon_emitters(
+            engine, t, lat_deg, lon_east_deg,
+            elevation_m=elevation_m, include_dip=include_dip,
+        )
+    )
+
+    if not suns:
+        regime = "tidally_locked_night" if is_tl else "circumpolar_night"
+        return {
+            "horizonRegime": regime,
+            "stage": "night",
+            "nextStage": None,
+            "minutesToNextTwilight": None,
+            "effectiveDepressionDeg": 90.0,
+            "suns": suns,
+            "moons": moons,
+        }
+
+    p_rot = world_rotation_period_days(w, sys_bound) or 1.0
+    p_syn = world_synodic_day_days(engine)
+    scan_span = 1.05 * p_rot if is_tl else max(1.05 * p_syn, 1.15 * p_rot)
+
+    if thresholds is None:
+        bounds = ((0.0, "day", "night"),)
+    else:
+        bounds = (
+            (0.0, "day", "civil"),
+            (-thresholds["civilDeg"], "civil", "nautical"),
+            (-thresholds["nauticalDeg"], "nautical", "astronomical"),
+            (-thresholds["astronomicalDeg"], "astronomical", "night"),
+        )
+
+    n_steps = 96
+    for sun_item in suns:
+        ps = resolve_body_period_days(engine, sun_item["id"])
+        if ps is not None and ps > 0.0:
+            need = int(math.ceil(scan_span / (ps / 16.0)))
+            if need > n_steps:
+                n_steps = min(384, need)
+
+    def eval_d(tj):
+        return world_effective_depression_deg(
+            engine, tj, lat_deg, lon_east_deg,
+            elevation_m=elevation_m, include_dip=include_dip,
+        )
+
+    t_prev = t
+    d_prev = d_eff
+    best_t = None
+    best_stage = None
+
+    for i in range(1, n_steps + 1):
+        t_cur = t + (scan_span * i) / n_steps
+        d_cur = eval_d(t_cur)
+        for thr, brighter, darker in bounds:
+            f0 = d_prev - thr
+            f1 = d_cur - thr
+            if (f0 >= 0.0 and f1 < 0.0) or (f0 < 0.0 and f1 >= 0.0):
+                lo, hi = t_prev, t_cur
+                flo = f0
+                for _ in range(36):
+                    mid = 0.5 * (lo + hi)
+                    if mid <= lo or mid >= hi or (hi - lo) <= 1e-9:
+                        break
+                    fm = eval_d(mid) - thr
+                    if (flo < 0.0) == (fm < 0.0):
+                        lo, flo = mid, fm
+                    else:
+                        hi = mid
+                tc = 0.5 * (lo + hi)
+                if tc > t and (best_t is None or tc < best_t):
+                    best_t = tc
+                    best_stage = brighter if f1 < f0 else darker
+        if best_t is not None:
+            break
+        t_prev = t_cur
+        d_prev = d_cur
+
+    if best_t is not None:
+        return {
+            "horizonRegime": "diurnal_cycle",
+            "stage": stage,
+            "nextStage": best_stage,
+            "minutesToNextTwilight": (best_t - t) * 1440.0,
+            "effectiveDepressionDeg": d_eff,
+            "suns": suns,
+            "moons": moons,
+        }
+
+    is_day_regime = (stage == "day")
+    if is_tl:
+        regime = "tidally_locked_day" if is_day_regime else "tidally_locked_night"
+    else:
+        regime = "circumpolar_day" if is_day_regime else "circumpolar_night"
+    return {
+        "horizonRegime": regime,
+        "stage": stage,
+        "nextStage": None,
+        "minutesToNextTwilight": None,
+        "effectiveDepressionDeg": d_eff,
+        "suns": suns,
+        "moons": moons,
+    }
+
+
+def world_topocentric_separation_deg(
+    engine, body_a, body_b, t, lat_deg, lon_east_deg, elevation_m=0.0,
+):
+    """Exact topocentric angular separation (deg) between `body_a` and `body_b`
+    via chord formula (full IEEE precision down to < 1e-14 rad), plus
+    `(alt_app_a, dist_a, dist_b)`."""
+    w = getattr(engine, "world", EARTH_WORLD_FRAME)
+    sys_bound = getattr(engine, "_world_system", None)
+    if is_earth_builtin_world(w):
+        ra = topocentric_world_az_alt(
+            engine, body_a, t, lat_deg, lon_east_deg, elevation_m=elevation_m,
+        )
+        rb = topocentric_world_az_alt(
+            engine, body_b, t, lat_deg, lon_east_deg, elevation_m=elevation_m,
+        )
+        ha, aa = ra["altitudeTrueDeg"] * DEG, ra["azimuthDeg"] * DEG
+        hb, ab = rb["altitudeTrueDeg"] * DEG, rb["azimuthDeg"] * DEG
+        ua = (math.cos(ha) * math.sin(aa), math.cos(ha) * math.cos(aa), math.sin(ha))
+        ub = (math.cos(hb) * math.sin(ab), math.cos(hb) * math.cos(ab), math.sin(hb))
+        dx, dy, dz = ua[0] - ub[0], ua[1] - ub[1], ua[2] - ub[2]
+        chord = math.sqrt(dx * dx + dy * dy + dz * dz)
+        sep_deg = (2.0 * math.asin(min(1.0, 0.5 * chord))) / DEG
+        return sep_deg, ra["altitudeApparentDeg"], ra["distanceAu"], rb["distanceAu"]
+
+    obs = (lat_deg, lon_east_deg, elevation_m)
+    da = world_apparent_direction(engine, body_a, t, world=w, observer=obs, system=sys_bound)
+    db = world_apparent_direction(engine, body_b, t, world=w, observer=obs, system=sys_bound)
+    ua = da["u_app"]
+    ub = db["u_app"]
+    dx, dy, dz = ua[0] - ub[0], ua[1] - ub[1], ua[2] - ub[2]
+    chord = math.sqrt(dx * dx + dy * dy + dz * dz)
+    sep_deg = (2.0 * math.asin(min(1.0, 0.5 * chord))) / DEG
+    alt_true_a = math.asin(_clamp1(_dot(ua, da["frame"]["up_ecl"]))) / DEG
+    alt_app_a = refract_world_true_to_apparent(alt_true_a, w, elevation_m=elevation_m)
+    return sep_deg, alt_app_a, da["dist"], db["dist"]
 
 
 # ------------------------------------------------------------------ validation

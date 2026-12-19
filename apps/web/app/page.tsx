@@ -36,7 +36,7 @@ const PROOF: Array<{ num: string; label: string; href: string; src: string }> = 
   { num: formatWorstNano(), label: "Nano-arcsec TS/Python delta", href: "/validation", src: "Validation" },
   { num: formatGoldenChecks(), label: "Golden checks in CI", href: "/validation", src: "Validation" },
   { num: String(FACTS.mcpTools), label: "Offline MCP tools", href: "/docs/mcp", src: "MCP setup" },
-  { num: "~153 KB", label: "Engine + data, gzipped", href: "/docs/data-tiers", src: "Data tiers" },
+  { num: "~162 KB", label: "Engine + data, gzipped", href: "/docs/data-tiers", src: "Data tiers" },
   { num: "1000–3000", label: "AD JPL-validated span", href: "/validation", src: "JPL Horizons" },
   { num: "0 / MIT", label: "Runtime deps · no AGPL", href: `${SITE.repo}/blob/main/LICENSE`, src: "LICENSE" },
 ];
@@ -254,7 +254,7 @@ const PACKAGES: Array<{
     registry: "npm",
     name: "caelus",
     href: NPM.caelus,
-    desc: "Core ephemeris, chart calculations, physical observation, and query solvers with zero runtime dependencies (~153 KB gzipped including embedded data).",
+    desc: "Core ephemeris, chart calculations, physical observation, and query solvers with zero runtime dependencies (~162 KB gzipped including embedded data).",
   },
   {
     registry: "PyPI",
@@ -429,7 +429,7 @@ export default function Home() {
             <div className="kv-list">
               <div className="kv-row">
                 <span className="lab">Browser / Edge</span>
-                <span className="mono">caelus (~153 KB gz)</span>
+                <span className="mono">caelus (~162 KB gz)</span>
               </div>
               <div className="kv-row">
                 <span className="lab">Python 3</span>

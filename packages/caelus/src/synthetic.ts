@@ -79,12 +79,12 @@ const STANDARD_SOLAR_ORBIT: Readonly<Record<string, readonly [number, number]>> 
 
 const STANDARD_SPIN_ORIENTATION: Readonly<Record<string, BodySpinOrientation>> = {
   earth: { obliquityDeg: 23.43929111, equinoxLonDeg: 0.0 },
-  mars: { obliquityDeg: 26.718, equinoxLonDeg: 82.908 },
+  mars: { obliquityDeg: 26.718, equinoxLonDeg: 262.908 },
 };
 
 /** Built-in Solar System body ids recognized as external hierarchical parents. */
-export const SOLAR_SYSTEM_BODIES: ReadonlySet<string> = new Set(
-  Object.keys(STANDARD_GM_KM3_S2),
+export const SOLAR_SYSTEM_BODIES: ReadonlySet<string> = /* @__PURE__ */ new Set(
+  /* @__PURE__ */ Object.keys(STANDARD_GM_KM3_S2),
 );
 
 const ZERO_STATE6: State6 = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
@@ -1287,6 +1287,7 @@ export function syntheticEphemeris(
 export interface SourceRegistrar {
   registerSource(id: string, source: XyzSource): unknown;
   registerRender?(id: string, render: SyntheticRender): unknown;
+  registerSyntheticSystemRecord?(sys: SyntheticSystem): unknown;
   inertialState6?(body: string, jde: number): State6;
 }
 
@@ -1308,6 +1309,7 @@ export function registerSyntheticSystem(
     const render = sys.render?.[id];
     if (render) engine.registerRender?.(id, render);
   }
+  engine.registerSyntheticSystemRecord?.(sys);
   return ids;
 }
 

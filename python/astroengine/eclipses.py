@@ -22,6 +22,7 @@ from . import houses as H
 from . import pheno as PH
 from .core import (ARCSEC, DEG, jd_tt, true_obliquity, equatorial,
                    topocentric_ecl)
+from .world import EARTH_WORLD_FRAME, is_earth_builtin_world
 
 KM_PER_AU = 149597870.7
 R_EARTH = 6378.14
@@ -122,6 +123,8 @@ def lunar_eclipses(engine, jd_start, jd_end):
     """Lunar eclipses with t_max (UT JD), type (total|partial|penumbral),
     umbral/penumbral magnitudes, and contact times (None where the phase
     does not occur)."""
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("lunar_eclipses is Earth-only in v0.27")
     out = []
     for t_full in _syzygies(engine, jd_start - 1, jd_end + 1, 180.0):
         t_max = _minimize(lambda t: _lunar_geom(engine, t)[0],
@@ -160,6 +163,8 @@ def solar_eclipses(engine, jd_start, jd_end):
     """Solar eclipses (global circumstances): t_max (UT JD, maximum =
     closest axis approach), type (total|annular|hybrid|partial), gamma,
     and global begin/end (penumbral first/last external contact)."""
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("solar_eclipses is Earth-only in v0.27; use query.in_eclipse() on non-Earth WorldFrame")
     out = []
     for t_new in _syzygies(engine, jd_start - 1, jd_end + 1, 0.0):
         t_max = _minimize(lambda t: _solar_geom(engine, t)[0],
@@ -217,6 +222,8 @@ def solar_eclipse_where(engine, jd):
     (-180, 180]) where the eclipse axis meets the IAU 1976 ellipsoid at jd
     (UT) -- the centre line at that instant. None when the axis misses the
     Earth (only a partial eclipse exists anywhere then)."""
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("solar_eclipse_where is Earth-only in v0.27")
     jde = jd_tt(jd)
     S, M = _sun_moon_eq(engine, jde)
     SM = [M[i] - S[i] for i in range(3)]
@@ -289,6 +296,8 @@ def solar_eclipse_local(engine, jd, lat_deg, lon_east_deg, alt_m=0.0):
     covered at maximum), obscuration (fraction of area), max_time, and
     contact times c1..c4 (UT JD; c2/c3 None outside totality/annularity).
     Topocentric, so lunar parallax is included."""
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("solar_eclipse_local is Earth-only in v0.27; use query.in_eclipse() on non-Earth WorldFrame")
     def sep_at(t):
         return _topo_circs(engine, t, lat_deg, lon_east_deg, alt_m)[0]
     t_max = _minimize(sep_at, jd - 0.2, jd + 0.2)
@@ -364,6 +373,8 @@ def solar_eclipse_limits(engine, jd):
     north and south limits of totality/annularity (each (lat, lon) or None),
     and the full path width_km. None when no central eclipse exists then.
     Marches perpendicular to the shadow's ground track to the umbra edge."""
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("solar_eclipse_limits is Earth-only in v0.27")
     center = solar_eclipse_where(engine, jd)
     if center is None:
         return None
@@ -410,6 +421,8 @@ def lunar_eclipse_local(engine, jd, lat_deg, lon_east_deg):
     negative = below horizon) at jd (UT) and a visible flag. A lunar eclipse is
     simultaneous for the whole Earth, so visibility is just whether the Moon is
     up; pass a contact time to test that phase."""
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("lunar_eclipse_local is Earth-only in v0.27")
     mlon, mlat, _ = engine._ecliptic("moon", jd_tt(jd))
     _, alt = PH.az_alt(mlon / DEG, mlat / DEG, jd, lat_deg, lon_east_deg)
     return {"altitude": alt, "visible": alt > 0}

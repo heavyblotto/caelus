@@ -106,6 +106,7 @@ class Engine:
         self.minted = {}
         self.world = EARTH_WORLD_FRAME
         self._world_system = None
+        self._synthetic_systems = []
 
     def with_world(self, world, system=_KEEP):
         """Return a lightweight, non-mutating Engine view bound to `world`
@@ -121,6 +122,7 @@ class Engine:
         view._runtime = set(self._runtime)
         view.minted = dict(self.minted)
         view.world = world
+        view._synthetic_systems = list(self._synthetic_systems)
         if system is _KEEP:
             view._world_system = self._world_system
         else:

@@ -24,6 +24,7 @@ import { ARCSEC, DEG, jdTT, mod, trueObliquity, equatorial, topocentricEcl } fro
 import { Engine } from "./chart.js";
 import { gast } from "./houses.js";
 import { azAlt } from "./pheno.js";
+import { isEarthBuiltinWorld } from "./world.js";
 
 const KM_PER_AU = 149597870.7;
 const R_EARTH = 6378.14;
@@ -142,6 +143,9 @@ function syzygies(
 export function lunarEclipses(
   engine: Engine, jdStart: number, jdEnd: number,
 ): LunarEclipse[] {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("lunarEclipses is Earth-only in v0.27");
+  }
   const out: LunarEclipse[] = [];
   for (const tFull of syzygies(engine, jdStart - 1, jdEnd + 1, 180.0)) {
     const tMax = minimize((t) => lunarGeom(engine, t)[0], tFull - 0.3, tFull + 0.3);
@@ -191,6 +195,9 @@ export function lunarEclipses(
 export function solarEclipses(
   engine: Engine, jdStart: number, jdEnd: number,
 ): SolarEclipse[] {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("solarEclipses is Earth-only in v0.27; use inEclipse() on non-Earth WorldFrame");
+  }
   const out: SolarEclipse[] = [];
   for (const tNew of syzygies(engine, jdStart - 1, jdEnd + 1, 0.0)) {
     const tMax = minimize((t) => solarGeom(engine, t)[0], tNew - 0.4, tNew + 0.4);
@@ -284,6 +291,9 @@ function sunMoonEq(
  *   axis misses the Earth (only a partial eclipse exists anywhere then).
  */
 export function solarEclipseWhere(engine: Engine, jd: number): GeoPoint | null {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("solarEclipseWhere is Earth-only in v0.27");
+  }
   const jde = jdTT(jd);
   const { S, M } = sunMoonEq(engine, jde);
   const SM = [M[0] - S[0], M[1] - S[1], M[2] - S[2]];
@@ -369,6 +379,9 @@ function contact(g: (t: number) => number, tMax: number, dir: 1 | -1): number | 
 export function solarEclipseLocal(
   engine: Engine, jd: number, latDeg: number, lonEastDeg: number, altM = 0,
 ): SolarLocal {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("solarEclipseLocal is Earth-only in v0.27; use inEclipse() on non-Earth WorldFrame");
+  }
   const sepAt = (t: number): number =>
     topoCircs(engine, t, latDeg, lonEastDeg, altM).sep;
   const tMax = minimize(sepAt, jd - 0.2, jd + 0.2);
@@ -464,6 +477,9 @@ export interface EclipsePath {
  *   then (only a partial eclipse, or the axis misses the Earth).
  */
 export function solarEclipseLimits(engine: Engine, jd: number): EclipsePath | null {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("solarEclipseLimits is Earth-only in v0.27");
+  }
   const center = solarEclipseWhere(engine, jd);
   if (center === null) return null;
   const ahead = solarEclipseWhere(engine, jd + 1 / 86400);
@@ -524,6 +540,9 @@ export interface LunarLocal {
 export function lunarEclipseLocal(
   engine: Engine, jd: number, latDeg: number, lonEastDeg: number,
 ): LunarLocal {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("lunarEclipseLocal is Earth-only in v0.27");
+  }
   const [mlon, mlat] = engine.ecliptic("moon", jdTT(jd));
   const [, altitude] = azAlt(engine.data, mlon / DEG, mlat / DEG, jd, latDeg, lonEastDeg);
   return { altitude, visible: altitude > 0 };

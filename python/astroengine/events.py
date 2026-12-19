@@ -13,10 +13,28 @@ import math
 from .core import (DEG, jd_tt, equatorial, true_obliquity, topocentric_ecl)
 from .houses import gast
 from .pheno import DIAMETER_KM
+from .world import (
+    EARTH_WORLD_FRAME,
+    is_earth_builtin_world,
+    resolve_body_period_days,
+    resolve_body_radius_km,
+    world_apparent_direction,
+    world_horizon_altitude_deg,
+    world_rotation_period_days,
+    world_synodic_day_days,
+)
 
 TWO_PI = 2 * math.pi
 KM_PER_AU = 149597870.7
 R0_ARCMIN = 34.076  # horizon refraction at 1010 hPa / 10 C (empirical vs SE)
+
+
+def _clamp1(x):
+    return -1.0 if x < -1.0 else (1.0 if x > 1.0 else x)
+
+
+def _dot3(a, b):
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 
 
 def _topo_alt_ha(engine, body, jd_ut, lat_deg, lon_deg, alt_m):
@@ -36,6 +54,32 @@ def _topo_alt_ha(engine, body, jd_ut, lat_deg, lon_deg, alt_m):
     return alt, ha, dist
 
 
+def _world_alt_ha(engine, body, t, lat_deg, lon_deg, alt_m):
+    """Topocentric true altitude (rad), local hour angle (rad in (-pi, pi]),
+    and distance (AU) for a non-Earth WorldFrame."""
+    w = getattr(engine, "world", EARTH_WORLD_FRAME)
+    sys_bound = getattr(engine, "_world_system", None)
+    res = world_apparent_direction(
+        engine, body, t, world=w, observer=(lat_deg, lon_deg, alt_m), system=sys_bound,
+    )
+    u = res["u_app"]
+    frame = res["frame"]
+    up = frame["up_ecl"]
+    north = frame["north_ecl"]
+    east = frame["east_ecl"]
+    alt = math.asin(_clamp1(_dot3(u, up)))
+    phi = lat_deg * DEG
+    c_phi = math.cos(phi)
+    s_phi = math.sin(phi)
+    u_mer = (
+        c_phi * up[0] - s_phi * north[0],
+        c_phi * up[1] - s_phi * north[1],
+        c_phi * up[2] - s_phi * north[2],
+    )
+    ha = math.atan2(-_dot3(u, east), _dot3(u, u_mer))
+    return alt, ha, res["dist"]
+
+
 def _bisect(f, a, b, iters=45):
     fa = f(a)
     for _ in range(iters):
@@ -49,49 +93,135 @@ def _bisect(f, a, b, iters=45):
 
 
 def rise_set(engine, body, jd_start, lat_deg, lon_deg, kind="rise",
-             alt_m=0.0, pressure=1013.25, temp_c=15.0, search_days=2.0,
-             disc_center=False):
-    """Next rise/set/meridian transit (UT JD) after jd_start, or None when
-    the event does not occur in the window (polar day/night). kind:
-    rise | set | mtransit (upper culmination) | itransit (lower)."""
-    scale = (pressure / 1010.0) * (283.0 / (273.0 + temp_c))
+             alt_m=0.0, pressure=1013.25, temp_c=15.0, search_days=None,
+             disc_center=False, include_dip=False):
+    """Next rise/set/meridian transit (UT JD or linear world days) after
+    jd_start, or None when the event does not occur in the window (polar or
+    tidally locked day/night). kind: rise | set | mtransit | itransit."""
+    w = getattr(engine, "world", EARTH_WORLD_FRAME)
+    atm = w.get("atmosphere")
+    earth_fast = (
+        is_earth_builtin_world(w)
+        and atm is not None
+        and atm.get("model") == "earth_saemundsson"
+        and not include_dip
+    )
 
-    if kind in ("mtransit", "itransit"):
-        target = 0.0 if kind == "mtransit" else math.pi
-
-        def g(t):
-            _, ha, _ = _topo_alt_ha(engine, body, t, lat_deg, lon_deg, alt_m)
-            return (ha - target + math.pi) % TWO_PI - math.pi
-
+    if earth_fast:
+        span = 2.0 if search_days is None else search_days
+        scale = (pressure / 1010.0) * (283.0 / (273.0 + temp_c))
         step = 1.0 / 48
-        prev = g(jd_start)
+        if body not in DIAMETER_KM:
+            p_body = resolve_body_period_days(engine, body)
+            if p_body is not None and p_body < 0.5:
+                step = min(step, p_body / 24.0)
+
+        if kind in ("mtransit", "itransit"):
+            target = 0.0 if kind == "mtransit" else math.pi
+
+            def g(t):
+                _, ha, _ = _topo_alt_ha(engine, body, t, lat_deg, lon_deg, alt_m)
+                return (ha - target + math.pi) % TWO_PI - math.pi
+
+            prev = g(jd_start)
+            t = jd_start + step
+            while t <= jd_start + span:
+                cur = g(t)
+                if prev * cur < 0 and abs(cur - prev) < math.pi:
+                    return _bisect(g, t - step, t)
+                prev = cur
+                t += step
+            return None
+
+        r_synth = None if body in DIAMETER_KM else resolve_body_radius_km(engine, body)
+
+        def f(t):
+            alt, _, dist = _topo_alt_ha(engine, body, t, lat_deg, lon_deg, alt_m)
+            sd = 0.0
+            diam = DIAMETER_KM.get(body)
+            if not disc_center and dist is not None:
+                if diam is not None:
+                    sd = math.asin(diam / (2 * dist * KM_PER_AU))
+                elif r_synth is not None and r_synth > 0.0:
+                    sd = math.asin(min(1.0, r_synth / (dist * KM_PER_AU)))
+            h0 = -(R0_ARCMIN / 60.0 * scale * DEG + sd)
+            return alt - h0
+
+        prev = f(jd_start)
         t = jd_start + step
-        while t <= jd_start + search_days:
-            cur = g(t)
-            if prev * cur < 0 and abs(cur - prev) < math.pi:
-                return _bisect(g, t - step, t)
+        while t <= jd_start + span:
+            cur = f(t)
+            if (kind == "rise" and prev < 0 <= cur) or (kind == "set" and prev > 0 >= cur):
+                return _bisect(f, t - step, t)
             prev = cur
             t += step
         return None
 
-    def f(t):
-        alt, _, dist = _topo_alt_ha(engine, body, t, lat_deg, lon_deg, alt_m)
-        sd = 0.0
-        diam = DIAMETER_KM.get(body)
-        if not disc_center and diam is not None and dist is not None:
-            sd = math.asin(diam / (2 * dist * KM_PER_AU))
-        h0 = -(R0_ARCMIN / 60.0 * scale * DEG + sd)
-        return alt - h0
+    # General WorldFrame path (Mars, Luna vacuum, authored obliquity, custom dip/atmosphere)
+    sys_bound = getattr(engine, "_world_system", None)
+    p_rot = world_rotation_period_days(w, sys_bound) or 1.0
+    p_syn = world_synodic_day_days(engine)
+    span = max(2.0, min(400.0, 1.5 * p_syn)) if search_days is None else float(search_days)
+    if span <= 0.0:
+        return None
+    p_body = resolve_body_period_days(engine, body)
+    rate = (1.0 / p_rot) + (1.0 / p_body if (p_body is not None and p_body > 0.0) else 0.0)
+    p_char = (1.0 / rate) if rate > 0.0 else p_rot
+    step = min(p_char / 48.0, span / 8.0)
+    if step < 1e-6:
+        step = 1e-6
+    n_steps = max(1, int(math.ceil(span / step)))
+    use_earth_topo = is_earth_builtin_world(w)
 
-    step = 1.0 / 48  # 30 min: well under the fastest crossing scale
-    prev = f(jd_start)
-    t = jd_start + step
-    while t <= jd_start + search_days:
-        cur = f(t)
-        if (kind == "rise" and prev < 0 <= cur) or (kind == "set" and prev > 0 >= cur):
-            return _bisect(f, t - step, t)
+    if kind in ("mtransit", "itransit"):
+        target = 0.0 if kind == "mtransit" else math.pi
+
+        def g_world(t):
+            if use_earth_topo:
+                _, ha, _ = _topo_alt_ha(engine, body, t, lat_deg, lon_deg, alt_m)
+            else:
+                _, ha, _ = _world_alt_ha(engine, body, t, lat_deg, lon_deg, alt_m)
+            return (ha - target + math.pi) % TWO_PI - math.pi
+
+        t_prev = jd_start
+        prev = g_world(t_prev)
+        for i in range(1, n_steps + 1):
+            t_cur = jd_start + (span * i) / n_steps
+            cur = g_world(t_cur)
+            if ((prev < 0.0 and cur >= 0.0) or (prev > 0.0 and cur <= 0.0)) and abs(cur - prev) < math.pi:
+                return _bisect(g_world, t_prev, t_cur)
+            t_prev = t_cur
+            prev = cur
+        return None
+
+    if atm is not None and atm.get("model") == "earth_saemundsson":
+        scale = (pressure / 1010.0) * (283.0 / (273.0 + temp_c))
+        dip_rad = (world_horizon_altitude_deg(w, elevation_m=alt_m, include_dip=include_dip)
+                   - world_horizon_altitude_deg(w, elevation_m=alt_m, include_dip=False)) * DEG
+        h_hor_rad = -(R0_ARCMIN / 60.0 * scale * DEG) + dip_rad
+    else:
+        h_hor_rad = world_horizon_altitude_deg(w, elevation_m=alt_m, include_dip=include_dip) * DEG
+    r_km = resolve_body_radius_km(engine, body)
+
+    def f_world(t):
+        if use_earth_topo:
+            alt, _, dist = _topo_alt_ha(engine, body, t, lat_deg, lon_deg, alt_m)
+        else:
+            alt, _, dist = _world_alt_ha(engine, body, t, lat_deg, lon_deg, alt_m)
+        sd = 0.0
+        if not disc_center and r_km is not None and r_km > 0.0 and dist is not None and dist > 0.0:
+            sd = math.asin(min(1.0, r_km / (dist * KM_PER_AU)))
+        return alt - (h_hor_rad - sd)
+
+    t_prev = jd_start
+    prev = f_world(t_prev)
+    for i in range(1, n_steps + 1):
+        t_cur = jd_start + (span * i) / n_steps
+        cur = f_world(t_cur)
+        if (kind == "rise" and prev < 0.0 <= cur) or (kind == "set" and prev > 0.0 >= cur):
+            return _bisect(f_world, t_prev, t_cur)
+        t_prev = t_cur
         prev = cur
-        t += step
     return None
 
 

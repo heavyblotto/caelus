@@ -57,7 +57,7 @@ remains the published npm reference. Docs: https://www.ephemengine.com/docs/inte
 ## Entry points
 
 - `caelus` — Engine, BODIES, julianDay, mod, fmtLon, types
-- `caelus/data-embedded` — bundled coefficient data (~153 KB gz), browser/edge
+- `caelus/data-embedded` — bundled coefficient data (~162 KB gz), browser/edge
 - `caelus/node` — loadNodeData(dir, vsopTier, moonTier) fs loader, Node only
 
 ```ts

@@ -12,7 +12,7 @@ widgets, and the MCP tools around them. Live at
 
 | Path | npm | Description |
 |------|-----|-------------|
-| `packages/caelus` | [`caelus`](https://www.npmjs.com/package/caelus) | TypeScript engine (~153 KB gzipped total, zero deps) |
+| `packages/caelus` | [`caelus`](https://www.npmjs.com/package/caelus) | TypeScript engine (~162 KB gzipped total, zero deps) |
 | `packages/caelus-mcp` | [`caelus-mcp`](https://www.npmjs.com/package/caelus-mcp) | MCP server: charts, transits, synastry, events, eclipses, observation |
 | `packages/caelus-delineations-pd` | [`caelus-delineations-pd`](https://www.npmjs.com/package/caelus-delineations-pd) | Public-domain interpretation corpus + default validation set for `interpret()` |
 | `packages/caelus-corpus` | private | Original interpretation corpus bound to chart cells and conditions |

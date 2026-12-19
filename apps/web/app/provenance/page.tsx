@@ -142,7 +142,7 @@ export default function Provenance() {
       <P>
         Caelus is MIT licensed, so you can ship it in commercial SaaS, mobile,
         browser, and edge applications without AGPL obligations or external
-        ephemeris files. The engine plus embedded ephemeris data measures ~153 KB
+        ephemeris files. The engine plus embedded ephemeris data measures ~162 KB
         gzipped and powers client-side charts, the edge API, and the{" "}
         <A href="https://www.npmjs.com/package/caelus-mcp">MCP Server</A>.
       </P>

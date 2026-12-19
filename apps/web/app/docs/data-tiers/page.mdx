@@ -56,7 +56,7 @@ The hosted [REST endpoint](/api/chart?lat=27.94&lon=-82.46) and{" "}
 
 `caelus/data-embedded` bundles a self-contained dataset covering the eight
 planets, the Moon, Pluto, Chiron, the lunar nodes, and the 319-star HYG
-fixed-star catalog (~13 KB gzipped out of the ~153 KB total dataset), enabling
+fixed-star catalog (~13 KB gzipped out of the ~162 KB total dataset), enabling
 all 12 house systems and aspects in browser and edge environments with no disk
 access:
 
@@ -134,7 +134,7 @@ size depends mainly on whether you include the embedded dataset:
 
 | Package or asset | Approx. gzipped | Notes |
 | --- | :---: | --- |
-| Embedded dataset (`caelus/data-embedded`) | ~153 KB | planets, Moon series, Pluto, Chiron, nutation, fixed-star catalog; full client-side charts |
+| Embedded dataset (`caelus/data-embedded`) | ~162 KB | planets, Moon series, Pluto, Chiron, nutation, fixed-star catalog; full client-side charts |
 | Precise Moon tier (`caelus/node`) | ~750 KB | ~1.7 MB on disk; lazy-loaded on demand, excluded from client bundles |
 | `caelus-wheel` | ~3 KB | React is a peer dependency and is not bundled |
 | `caelus-birth` | small code + IANA timezone data | weight comes primarily from offline timezone data |

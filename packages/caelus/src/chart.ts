@@ -364,6 +364,7 @@ export class Engine {
    *  by body id. */
   readonly minted = new Map<string, MintCertificate>();
   private renderAttrs = new Map<string, SyntheticRender>();
+  private registeredSystems: SyntheticSystem[] = [];
 
   /** Observer world frame bound to this Engine (defaults to {@link EARTH_WORLD_FRAME}). */
   readonly world: WorldFrame = EARTH_WORLD_FRAME;
@@ -402,6 +403,7 @@ export class Engine {
     view.runtimeSources = new Map(this.runtimeSources);
     (view as { minted: Map<string, MintCertificate> }).minted = new Map(this.minted);
     view.renderAttrs = new Map(this.renderAttrs);
+    view.registeredSystems = [...this.registeredSystems];
     (view as { world: WorldFrame }).world = world;
     if (system === undefined) {
       (view as { worldSystem: SyntheticSystem | null }).worldSystem = this.worldSystem;
@@ -412,6 +414,16 @@ export class Engine {
       }
     }
     return view;
+  }
+
+  /** Record a registered {@link SyntheticSystem} for physical & period metadata lookups. */
+  registerSyntheticSystemRecord(sys: SyntheticSystem): void {
+    this.registeredSystems.push(sys);
+  }
+
+  /** Registered synthetic systems on this engine view (most recent last). */
+  syntheticSystems(): readonly SyntheticSystem[] {
+    return this.registeredSystems;
   }
 
   /**

@@ -55,6 +55,22 @@ from .skyview import (
     moon_phase_name,
     twilight_stage,
 )
+from .world import (
+    EARTH_WORLD_FRAME,
+    is_earth_builtin_world,
+    resolve_body_albedo,
+    resolve_body_luminosity_solar,
+    resolve_body_radius_km,
+    topocentric_world_az_alt,
+    world_apparent_direction,
+    world_body_magnitude,
+    world_moon_emitters,
+    world_multi_body_diurnal,
+    world_sun_emitters,
+    world_surface_frame_ecl,
+    world_synodic_day_days,
+    world_time_to_jde,
+)
 
 __all__ = [
     "scene_geometry",
@@ -507,8 +523,425 @@ def _night_crossed(engine, prev_jd_ut, jd_ut, lon_east):
     return h1 < h0
 
 
+def _earth_next_stage_from_kind(kind):
+    if kind == "sunrise":
+        return "day"
+    if kind == "sunset":
+        return "civil"
+    if kind == "civil_dawn":
+        return "civil"
+    if kind == "civil_dusk":
+        return "nautical"
+    return None
+
+
+def _world_scene_geometry(
+    engine,
+    jd_ut,
+    lat,
+    lon_east,
+    elevation_m,
+    slope_deg,
+    slope_azimuth_deg,
+    bortle,
+    camera_aim_az_deg,
+    camera_aim_alt_deg,
+    prev_jd_ut,
+    deadline_jd_ut,
+    include_dip,
+):
+    """World-aware forward physical scene for non-Earth WorldFrame (or custom
+    atmosphere / multi-sun / multi-moon / include_dip frames)."""
+    w = getattr(engine, "world", EARTH_WORLD_FRAME)
+    sys_bound = getattr(engine, "_world_system", None)
+    atm = w.get("atmosphere")
+    is_vacuum = atm is None
+    ori = w["orientation"]
+    is_tl = (
+        ori["mode"] == "authored_obliquity"
+        and ori.get("rotationPeriodDays") == "tidally_locked"
+    )
+    jde = world_time_to_jde(w, jd_ut)
+
+    suns, deps, _weights, _thresholds, d_eff, comp_stage = world_sun_emitters(
+        engine, jd_ut, lat, lon_east,
+        elevation_m=elevation_m, include_dip=include_dip,
+    )
+    moons = world_moon_emitters(
+        engine, jd_ut, lat, lon_east,
+        elevation_m=elevation_m, include_dip=include_dip,
+    )
+    multi_body = world_multi_body_diurnal(
+        engine, jd_ut, lat, lon_east,
+        elevation_m=elevation_m, include_dip=include_dip,
+        suns_pre=(suns, d_eff, comp_stage), moons_pre=moons,
+    )
+
+    # Pick dominant sun: highest fluxWeight among above-horizon suns, else smallest depression
+    dom = None
+    if suns:
+        best_above_w = -1.0
+        for s in suns:
+            if s["aboveHorizon"] and s["fluxWeight"] > best_above_w:
+                best_above_w = s["fluxWeight"]
+                dom = s
+        if dom is None:
+            best_idx = 0
+            for idx in range(1, len(deps)):
+                if deps[idx] < deps[best_idx]:
+                    best_idx = idx
+            dom = suns[best_idx]
+
+    is_day = (comp_stage == "day")
+    if dom is None:
+        sun = {
+            "azimuth_deg": 0.0,
+            "compass16": "N",
+            "altitude_true_deg": -90.0,
+            "altitude_apparent_deg": -90.0,
+            "airmass": 0.0,
+            "extinction_mag": 0.0,
+            "twilight_stage": "night",
+            "is_day": False,
+            "trend": "nadir",
+            "rate_alt_deg_per_min": 0.0,
+            "rate_az_deg_per_min": 0.0,
+            "angular_diameter_deg": 0.0,
+        }
+    else:
+        res_m = topocentric_world_az_alt(
+            engine, dom["id"], jd_ut - _DT_MIN, lat, lon_east,
+            elevation_m=elevation_m, include_dip=include_dip,
+        )
+        res_p = topocentric_world_az_alt(
+            engine, dom["id"], jd_ut + _DT_MIN, lat, lon_east,
+            elevation_m=elevation_m, include_dip=include_dip,
+        )
+        rate_alt = (res_p["altitudeTrueDeg"] - res_m["altitudeTrueDeg"]) * 0.5
+        rate_az = _wrap180(res_p["azimuthDeg"] - res_m["azimuthDeg"]) * 0.5
+        if abs(rate_alt) < 0.005:
+            trend = "culminating" if is_day else "nadir"
+        elif rate_alt > 0.0:
+            trend = "rising"
+        else:
+            trend = "setting"
+        if is_vacuum:
+            am = 0.0
+            ext = 0.0
+        else:
+            k_ext = float(atm.get("zenithExtinctionMag", 0.2))
+            am = airmass(dom["altitudeApparentDeg"])
+            ext = k_ext * am
+        sun = {
+            "azimuth_deg": dom["azimuthDeg"],
+            "compass16": compass_of(dom["azimuthDeg"]),
+            "altitude_true_deg": dom["altitudeTrueDeg"],
+            "altitude_apparent_deg": dom["altitudeApparentDeg"],
+            "airmass": am,
+            "extinction_mag": ext,
+            "twilight_stage": comp_stage,
+            "is_day": is_day,
+            "trend": trend,
+            "rate_alt_deg_per_min": rate_alt,
+            "rate_az_deg_per_min": rate_az,
+            "angular_diameter_deg": dom["angularDiameterDeg"],
+        }
+
+    shadow = _compute_shadow(
+        sun["azimuth_deg"], sun["altitude_apparent_deg"], slope_deg, slope_azimuth_deg,
+        rate_az=sun["rate_az_deg_per_min"], rate_alt=sun["rate_alt_deg_per_min"],
+        penumbra_deg=sun["angular_diameter_deg"],
+    )
+    lighting = (
+        _compute_lighting(sun["azimuth_deg"], sun["altitude_apparent_deg"], shadow,
+                          camera_aim_az_deg, camera_aim_alt_deg)
+        if camera_aim_az_deg is not None
+        else None
+    )
+
+    # Primary sun 3D state for planet/moon photometry
+    dom_state = engine.inertial_state6(dom["id"], jde) if dom is not None else None
+    dom_lum = resolve_body_luminosity_solar(engine, dom["id"]) if dom is not None else 1.0
+    dom_lon = engine.longitude(dom["id"], jd_ut) if dom is not None else 0.0
+
+    # Primary moon summary
+    pm = None
+    if moons:
+        best_score = -1.0
+        for m in moons:
+            if m["aboveHorizon"]:
+                sc = m["illum"] * (m["angularDiameterDeg"] * m["angularDiameterDeg"] + 1e-6)
+                if sc > best_score:
+                    best_score = sc
+                    pm = m
+        if pm is None:
+            pm = moons[0]
+
+    if pm is None:
+        moon_lon_deg = 0.0
+        moon = {
+            "visible": False,
+            "azimuth_deg": 0.0,
+            "compass16": "N",
+            "altitude_true_deg": -90.0,
+            "altitude_apparent_deg": -90.0,
+            "illum": 0.0,
+            "phase_name": "new moon",
+            "waxing": False,
+            "elongation_deg": 0.0,
+            "magnitude": 99.0,
+            "bright_limb_zenith_deg": None,
+            "bright_limb_clock": None,
+            "shadow_cast": False,
+            "shadow_bearing_deg": None,
+            "shadow_length_ratio": None,
+        }
+    else:
+        moon_lon_deg = engine.longitude(pm["id"], jd_ut)
+        moon_waxing = ((moon_lon_deg - dom_lon) % 360.0) < 180.0
+        if dom is not None:
+            v_m = dir_from_az_alt(pm["azimuthDeg"], pm["altitudeTrueDeg"])
+            v_s = dir_from_az_alt(dom["azimuthDeg"], dom["altitudeTrueDeg"])
+            elong_deg = math.acos(_clamp1(_dot(v_m, v_s))) / DEG
+            bl_deg, bl_clock = _moon_bright_limb(
+                pm["azimuthDeg"], pm["altitudeTrueDeg"],
+                dom["azimuthDeg"], dom["altitudeTrueDeg"],
+            )
+            sm_state = engine.inertial_state6(pm["id"], jde)
+            dx_sm = dom_state[0] - sm_state[0]
+            dy_sm = dom_state[1] - sm_state[1]
+            dz_sm = dom_state[2] - sm_state[2]
+            dist_sm = math.sqrt(dx_sm * dx_sm + dy_sm * dy_sm + dz_sm * dz_sm)
+            m_mag = world_body_magnitude(
+                resolve_body_radius_km(engine, pm["id"]),
+                resolve_body_albedo(engine, pm["id"]),
+                pm["distanceAu"], dist_sm, pm["phaseAngleDeg"], dom_lum,
+            )
+        else:
+            elong_deg = 0.0
+            bl_deg, bl_clock = None, None
+            m_mag = 99.0
+
+        moon_shd_cast = False
+        moon_shd_bearing = None
+        moon_shd_length = None
+        if comp_stage in ("nautical", "astronomical", "night") and pm["aboveHorizon"] and pm["illum"] >= 0.5:
+            m_shd = _compute_shadow(pm["azimuthDeg"], pm["altitudeApparentDeg"], slope_deg, slope_azimuth_deg)
+            if m_shd["cast"]:
+                moon_shd_cast = True
+                moon_shd_bearing = m_shd["bearing_deg"]
+                moon_shd_length = m_shd["length_ratio"]
+
+        moon = {
+            "visible": pm["aboveHorizon"],
+            "azimuth_deg": pm["azimuthDeg"],
+            "compass16": compass_of(pm["azimuthDeg"]),
+            "altitude_true_deg": pm["altitudeTrueDeg"],
+            "altitude_apparent_deg": pm["altitudeApparentDeg"],
+            "illum": pm["illum"],
+            "phase_name": moon_phase_name(pm["illum"], moon_waxing),
+            "waxing": moon_waxing,
+            "elongation_deg": elong_deg,
+            "magnitude": m_mag,
+            "bright_limb_zenith_deg": bl_deg,
+            "bright_limb_clock": bl_clock,
+            "shadow_cast": moon_shd_cast,
+            "shadow_bearing_deg": moon_shd_bearing,
+            "shadow_length_ratio": moon_shd_length,
+        }
+
+    # Visible planets
+    lim = limiting_mag(
+        comp_stage,
+        pm["altitudeTrueDeg"] if (pm is not None and pm["altitudeTrueDeg"] > 0.0) else None,
+        pm["illum"] if pm is not None else 0.0,
+        bortle,
+    )
+    obs_body = w["observerBodyId"]
+    s_obs_body = engine.inertial_state6(obs_body, jde)
+    visible_planets = []
+    for bid in (w.get("emitters") or {}).get("planets") or ():
+        if bid == obs_body:
+            continue
+        p_res = topocentric_world_az_alt(
+            engine, bid, jd_ut, lat, lon_east,
+            elevation_m=elevation_m, include_dip=include_dip,
+        )
+        p_vis = (
+            (p_res["altitudeTrueDeg"] - p_res["horizonDipDeg"] > 0.0)
+            if is_vacuum
+            else (p_res["altitudeApparentDeg"] - p_res["horizonDipDeg"] > 0.0)
+        )
+        if not p_vis:
+            continue
+        if dom_state is not None:
+            sp = engine.inertial_state6(bid, jde)
+            vx_s = dom_state[0] - sp[0]
+            vy_s = dom_state[1] - sp[1]
+            vz_s = dom_state[2] - sp[2]
+            d_sp = math.sqrt(vx_s * vx_s + vy_s * vy_s + vz_s * vz_s)
+            vx_o = s_obs_body[0] - sp[0]
+            vy_o = s_obs_body[1] - sp[1]
+            vz_o = s_obs_body[2] - sp[2]
+            d_op = math.sqrt(vx_o * vx_o + vy_o * vy_o + vz_o * vz_o)
+            cos_pa = _clamp1((vx_s * vx_o + vy_s * vy_o + vz_s * vz_o) / (d_sp * d_op)) if (d_sp > 0.0 and d_op > 0.0) else -1.0
+            pa_deg = math.acos(cos_pa) / DEG
+            p_mag = world_body_magnitude(
+                resolve_body_radius_km(engine, bid),
+                resolve_body_albedo(engine, bid),
+                p_res["distanceAu"], d_sp, pa_deg, dom_lum,
+            )
+        else:
+            p_mag = 99.0
+        visible_planets.append({
+            "id": bid,
+            "azimuth_deg": p_res["azimuthDeg"],
+            "compass16": compass_of(p_res["azimuthDeg"]),
+            "altitude_apparent_deg": p_res["altitudeApparentDeg"],
+            "magnitude": p_mag,
+            "naked_eye": p_mag <= lim,
+        })
+
+    # Diurnal cycle (world-aware, typed-null polar/tidal regimes, planetary_hour=None)
+    sunrise_jd = None
+    solar_noon_jd = None
+    sunset_jd = None
+    if dom is not None and multi_body["horizonRegime"] == "diurnal_cycle":
+        p_syn = world_synodic_day_days(engine)
+        sn = rise_set(
+            engine, dom["id"], jd_ut - 0.5 * p_syn, lat, lon_east,
+            kind="mtransit", alt_m=elevation_m, search_days=1.05 * p_syn,
+            include_dip=include_dip,
+        )
+        if sn is not None and sn <= jd_ut + 0.55 * p_syn:
+            solar_noon_jd = sn
+        if solar_noon_jd is not None:
+            sr = rise_set(
+                engine, dom["id"], solar_noon_jd - 0.55 * p_syn, lat, lon_east,
+                kind="rise", alt_m=elevation_m, search_days=0.6 * p_syn,
+                include_dip=include_dip,
+            )
+            if sr is not None and sr <= solar_noon_jd + 1e-6:
+                sunrise_jd = sr
+            ss = rise_set(
+                engine, dom["id"], solar_noon_jd - 0.02 * p_syn, lat, lon_east,
+                kind="set", alt_m=elevation_m, search_days=0.6 * p_syn,
+                include_dip=include_dip,
+            )
+            if ss is not None and ss >= solar_noon_jd - 1e-6:
+                sunset_jd = ss
+
+    nxt_stage = multi_body["nextStage"]
+    mins_twi = multi_body["minutesToNextTwilight"]
+    if multi_body["horizonRegime"] != "diurnal_cycle" or nxt_stage is None:
+        kind_twi = None
+    elif nxt_stage == "day":
+        kind_twi = "sunrise"
+    elif comp_stage == "day":
+        kind_twi = "sunset"
+    elif nxt_stage == "civil":
+        kind_twi = "civil_dawn"
+    elif comp_stage == "civil":
+        kind_twi = "civil_dusk"
+    else:
+        kind_twi = None
+
+    diurnal = {
+        "sunrise_jd": sunrise_jd,
+        "solar_noon_jd": solar_noon_jd,
+        "sunset_jd": sunset_jd,
+        "minutes_to_next_twilight": mins_twi,
+        "next_transition_kind": kind_twi,
+        "planetary_hour": None,
+        "horizon_regime": multi_body["horizonRegime"],
+        "stage": multi_body["stage"],
+        "next_stage": nxt_stage,
+        "effective_depression_deg": multi_body["effectiveDepressionDeg"],
+    }
+
+    # Chronosense
+    if is_earth_builtin_world(w):
+        asc_rad, _, _, _ = _house_angles(jd_ut, lat, lon_east)
+        asc_deg = (asc_rad / DEG) % 360.0
+    else:
+        sf = world_surface_frame_ecl(w, jde, lat, lon_east, elevation_m, system=sys_bound)
+        east_v = sf["east_ecl"]
+        asc_deg = (math.atan2(east_v[1], east_v[0]) / DEG) % 360.0
+
+    nc = False
+    if prev_jd_ut is not None and prev_jd_ut < jd_ut and dom is not None and not is_tl:
+        p_syn = world_synodic_day_days(engine)
+        if jd_ut - prev_jd_ut >= p_syn:
+            nc = True
+        else:
+            def _dom_midnight_phase(tj):
+                res_d = world_apparent_direction(
+                    engine, dom["id"], tj, world=w,
+                    observer=(lat, lon_east, elevation_m), system=sys_bound,
+                )
+                u_d = res_d["u_app"]
+                fr_d = res_d["frame"]
+                phi_r = lat * DEG
+                c_p, s_p = math.cos(phi_r), math.sin(phi_r)
+                u_m = (
+                    c_p * fr_d["up_ecl"][0] - s_p * fr_d["north_ecl"][0],
+                    c_p * fr_d["up_ecl"][1] - s_p * fr_d["north_ecl"][1],
+                    c_p * fr_d["up_ecl"][2] - s_p * fr_d["north_ecl"][2],
+                )
+                ha_d = math.atan2(-_dot(u_d, fr_d["east_ecl"]), _dot(u_d, u_m)) % TWO_PI
+                return (ha_d - math.pi) % TWO_PI
+            if is_earth_builtin_world(w):
+                nc = _night_crossed(engine, prev_jd_ut, jd_ut, lon_east)
+            else:
+                nc = _dom_midnight_phase(jd_ut) < _dom_midnight_phase(prev_jd_ut)
+
+    deadline_obj = None
+    if deadline_jd_ut is not None:
+        rem_min = (deadline_jd_ut - jd_ut) * 1440.0
+        if abs(rem_min) <= 1.0:
+            d_phase = "exact"
+        elif rem_min > 1.0:
+            d_phase = "applying"
+        else:
+            d_phase = "separating"
+        deadline_obj = {
+            "minutes_remaining": rem_min,
+            "phase": d_phase,
+        }
+
+    line = _build_chronosense_line(
+        jd_ut, lat, lon_east, sun, shadow, moon, diurnal, nc, deadline_obj,
+        non_earth=True,
+    )
+    chronosense = {
+        "moon_lon_deg": moon_lon_deg,
+        "asc_deg": asc_deg,
+        "night_crossed": nc,
+        "deadline": deadline_obj,
+        "line": line,
+    }
+
+    return {
+        "world_id": w["id"],
+        "jd_ut": jd_ut,
+        "lat": lat,
+        "lon_east": lon_east,
+        "elevation_m": float(elevation_m),
+        "sun": sun,
+        "shadow": shadow,
+        "lighting": lighting,
+        "moon": moon,
+        "suns": suns,
+        "moons": moons,
+        "visible_planets": visible_planets,
+        "diurnal": diurnal,
+        "multi_body": multi_body,
+        "chronosense": chronosense,
+    }
+
+
 def _build_chronosense_line(jd_ut, lat, lon_east, sun, shadow, moon,
-                            diurnal, night_crossed, deadline):
+                            diurnal, night_crossed, deadline, non_earth=False):
     """Compact ~35-token single-line spacetime header for agent injection."""
     ts = _format_iso_minute(jd_ut)
     lat_s = _fmt_fixed(lat, 2)
@@ -527,11 +960,18 @@ def _build_chronosense_line(jd_ut, lat, lon_east, sun, shadow, moon,
     m_alt = moon["altitude_apparent_deg"]
     m_sign = "+" if m_alt >= 0.0 else ""
     m_alt_s = f"{m_sign}{_fmt_fixed(m_alt, 1)}"
-    if diurnal["next_transition_kind"] is not None:
+    if diurnal["next_transition_kind"] is not None and diurnal["minutes_to_next_twilight"] is not None:
         nxt_s = (
             f"next {diurnal['next_transition_kind']} "
             f"{_js_round(diurnal['minutes_to_next_twilight'])}m"
         )
+    elif non_earth and diurnal.get("next_stage") is not None and diurnal["minutes_to_next_twilight"] is not None:
+        nxt_s = (
+            f"next {diurnal['next_stage']} "
+            f"{_js_round(diurnal['minutes_to_next_twilight'])}m"
+        )
+    elif non_earth:
+        nxt_s = diurnal.get("horizon_regime", "polar")
     else:
         nxt_s = "polar"
     parts = [
@@ -566,14 +1006,37 @@ def scene_geometry(
     camera_aim_alt_deg=0.0,
     prev_jd_ut=None,
     deadline_jd_ut=None,
+    include_dip=False,
 ):
     """Forward physical spacetime scene at (jd_ut, lat, lon_east).
 
     Computes apparent solar/lunar geometry, flat or sloped 3D shadow casting
     and sweep rates, optional camera lighting/glare, zenith-frame lunar bright
     limb, naked-eye visible planets, local diurnal cycle, and chronosense.
+    Supports any bound WorldFrame (`engine.with_world(...)`), including airless
+    worlds, exponential atmospheres, multi-sun composite twilight, multi-moon
+    emitters, and typed-null horizon regimes.
     """
     _validate_place(lat, lon_east, elevation_m, slope_deg, slope_azimuth_deg)
+    w = getattr(engine, "world", EARTH_WORLD_FRAME)
+    atm = w.get("atmosphere")
+    emitters = w.get("emitters") or {}
+    earth_fast = (
+        is_earth_builtin_world(w)
+        and atm is not None
+        and atm.get("model") == "earth_saemundsson"
+        and atm.get("twilight") is None
+        and not include_dip
+        and list(emitters.get("suns") or ()) == ["sun"]
+        and list(emitters.get("moons") or ()) == ["moon"]
+    )
+    if not earth_fast:
+        return _world_scene_geometry(
+            engine, jd_ut, lat, lon_east, elevation_m, slope_deg,
+            slope_azimuth_deg, bortle, camera_aim_az_deg, camera_aim_alt_deg,
+            prev_jd_ut, deadline_jd_ut, include_dip,
+        )
+
     pressure = _pressure_at_elevation(elevation_m)
 
     # --- Sun & +/-1 min rates
@@ -713,14 +1176,58 @@ def scene_geometry(
     mins_twi, kind_twi = _next_twilight_transition(
         engine, jd_ut, lat, lon_east, pressure)
     phour = _planetary_hour(engine, jd_ut, lat, lon_east)
+    horizon_regime = (
+        "diurnal_cycle"
+        if mins_twi is not None and kind_twi is not None
+        else ("circumpolar_day" if sun["is_day"] else "circumpolar_night")
+    )
+    next_stage = _earth_next_stage_from_kind(kind_twi) if horizon_regime == "diurnal_cycle" else None
+    d_eff_earth = -sun_alt_app
 
     diurnal = {
         "sunrise_jd": sunrise_jd,
         "solar_noon_jd": solar_noon_jd,
         "sunset_jd": sunset_jd,
-        "minutes_to_next_twilight": mins_twi,
-        "next_transition_kind": kind_twi,
+        "minutes_to_next_twilight": mins_twi if horizon_regime == "diurnal_cycle" else None,
+        "next_transition_kind": kind_twi if horizon_regime == "diurnal_cycle" else None,
         "planetary_hour": phour,
+        "horizon_regime": horizon_regime,
+        "stage": sun_stage,
+        "next_stage": next_stage,
+        "effective_depression_deg": d_eff_earth,
+    }
+
+    sun_dist = sun_pos["dist"]
+    suns_list = [{
+        "id": "sun",
+        "azimuthDeg": sun_az,
+        "altitudeTrueDeg": sun_alt_true,
+        "altitudeApparentDeg": sun_alt_app,
+        "distanceAu": sun_dist,
+        "angularDiameterDeg": sun_diam,
+        "fluxWeight": 1.0 / (sun_dist * sun_dist),
+        "aboveHorizon": sun["is_day"],
+        "twilightStage": sun_stage,
+    }]
+    moons_list = [{
+        "id": "moon",
+        "azimuthDeg": moon_az,
+        "altitudeTrueDeg": moon_alt_true,
+        "altitudeApparentDeg": moon_alt_app,
+        "distanceAu": moon_pos["dist"],
+        "angularDiameterDeg": moon_ph["diameter"],
+        "illum": moon_illum,
+        "phaseAngleDeg": moon_ph["phase_angle"],
+        "aboveHorizon": moon_visible,
+    }]
+    multi_body = {
+        "horizonRegime": horizon_regime,
+        "stage": sun_stage,
+        "nextStage": next_stage,
+        "minutesToNextTwilight": diurnal["minutes_to_next_twilight"],
+        "effectiveDepressionDeg": d_eff_earth,
+        "suns": suns_list,
+        "moons": moons_list,
     }
 
     # --- Chronosense
@@ -751,6 +1258,7 @@ def scene_geometry(
     }
 
     return {
+        "world_id": w["id"],
         "jd_ut": jd_ut,
         "lat": lat,
         "lon_east": lon_east,
@@ -759,8 +1267,11 @@ def scene_geometry(
         "shadow": shadow,
         "lighting": lighting,
         "moon": moon,
+        "suns": suns_list,
+        "moons": moons_list,
         "visible_planets": visible_planets,
         "diurnal": diurnal,
+        "multi_body": multi_body,
         "chronosense": chronosense,
     }
 
@@ -1870,6 +2381,10 @@ def verify_observation(engine, claim, observed=None):
     When `observed` is omitted or empty, acts as a pure ground-truth physical
     scene/chronosense oracle (`verdict="unconstrained"`).
     """
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError(
+            "verify_observation is Earth-only in v0.27; use scene_geometry on non-Earth WorldFrame"
+        )
     if not isinstance(claim, dict):
         raise ValueError("claim must be a dict")
     for req in ("jd_ut", "lat", "lon_east"):
@@ -2095,6 +2610,10 @@ def chronolocate(
 ):
     """Find every time window in [jd_start, jd_end] at `place` where all
     observations in `observed` hold simultaneously."""
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError(
+            "chronolocate is Earth-only in v0.27; use when() with world predicates on non-Earth WorldFrame"
+        )
     if not isinstance(place, dict) or "lat" not in place or "lon_east" not in place:
         raise ValueError("place must be a dict with 'lat' and 'lon_east'")
     lat = float(place["lat"])
@@ -2850,6 +3369,8 @@ def geolocate(
     Path B (precomputed pure-trig global spherical grid + antimeridian-safe
     clustering + local refinement) otherwise.
     """
+    if not is_earth_builtin_world(getattr(engine, "world", EARTH_WORLD_FRAME)):
+        raise ValueError("geolocate is Earth-only in v0.27")
     jd_ut = float(jd_ut)
     lat_min = float(lat_min)
     lat_max = float(lat_max)

@@ -51,6 +51,7 @@ import { DEG, equatorial, jdTT, mod, trueObliquity } from "./core.js";
 import { riseSet } from "./events.js";
 import { gast } from "./houses.js";
 import { pheno, refractTrueToApparent } from "./pheno.js";
+import { isEarthBuiltinWorld } from "./world.js";
 
 const TWO_PI = 2.0 * Math.PI;
 const EARTH_RADIUS_KM = 6378.14;
@@ -280,6 +281,9 @@ export function visibility(
   engine: Engine, target: string, jdUt: number, latDeg: number, lonDeg: number,
   opts: { extinction?: number; altM?: number } = {},
 ): Visibility {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("visibility is Earth-only in v0.27");
+  }
   const star = isStar(engine, target);
   if (target === "moon") {
     throw new Error("visibility: the Moon is an extended source; use lunarCrescent()");
@@ -585,6 +589,9 @@ export function lunarCrescent(
   engine: Engine, day: number, latDeg: number, lonDeg: number,
   opts: { half?: Half; altM?: number } = {},
 ): Crescent | null {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("lunarCrescent is Earth-only in v0.27");
+  }
   const half = opts.half ?? "evening";
   const altM = opts.altM ?? 0.0;
   const noon = dayStart(day, lonDeg) + 0.5;
@@ -800,6 +807,9 @@ export function heliacal(
   engine: Engine, target: string, jdStart: number, latDeg: number, lonDeg: number,
   opts: HeliacalOptions = {},
 ): HeliacalEvent | null {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("heliacal is Earth-only in v0.27");
+  }
   const rawKind = opts.kind ?? "morning_first";
   const kind: HeliacalKind = ALIASES[rawKind] ?? (rawKind as HeliacalKind);
   const method = opts.method ?? "visibility";

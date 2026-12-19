@@ -10,6 +10,7 @@ import {
   ARCSEC, DEG, J2000, mod, equatorial, jdTT, trueObliquity, State6,
 } from "./core.js";
 import {
+  DIAMETER_KM as PHENO_DIAMETER_KM,
   azAlt as earthAzAlt,
   refractApparentToTrue as earthRefractAppToTrue,
   refractTrueToApparent as earthRefractTrueToApp,
@@ -18,9 +19,12 @@ import type { TwilightStage } from "./skyview.js";
 import type { BodyId, Engine, Observer } from "./chart.js";
 import {
   AU_KM,
+  BodyPhysicalProps,
   LIGHT_SPEED_AU_PER_DAY,
   SOLAR_SYSTEM_BODIES,
   STANDARD_GM_KM3_S2,
+  STANDARD_RADIUS_KM,
+  SyntheticBody,
   SyntheticSystem,
   WorldDiagnosis,
   WorldIssue,
@@ -1136,6 +1140,747 @@ export function topocentricWorldAzAlt(
   };
 }
 
+// ----------------------------------------- body metadata & multi-sun twilight
+
+/** Built-in visual geometric albedos p_V for Solar System bodies. */
+export const STANDARD_ALBEDO: Readonly<Record<string, number>> = {
+  mercury: 0.142,
+  venus: 0.689,
+  earth: 0.367,
+  moon: 0.136,
+  mars: 0.170,
+  jupiter: 0.538,
+  saturn: 0.499,
+  uranus: 0.488,
+  neptune: 0.442,
+  pluto: 0.520,
+};
+
+/** Built-in orbital periods (days) for Solar System bodies. */
+export const STANDARD_PERIOD_DAYS: Readonly<Record<string, number>> = {
+  moon: 27.321661,
+  mercury: 87.9691,
+  venus: 224.701,
+  earth: 365.25636,
+  sun: 365.25636,
+  mars: 686.980,
+  jupiter: 4332.589,
+  saturn: 10759.22,
+  uranus: 30688.5,
+  neptune: 60195.0,
+  pluto: 90560.0,
+};
+
+const EARTH_SIDEREAL_DAY = 0.9972695663;
+const LN100 = Math.log(100.0);
+
+function iterEngineSystems(engine: Engine): SyntheticSystem[] {
+  const out: SyntheticSystem[] = [];
+  const seen = new Set<SyntheticSystem>();
+  if (engine.worldSystem) {
+    seen.add(engine.worldSystem);
+    out.push(engine.worldSystem);
+  }
+  const regs = engine.syntheticSystems();
+  for (let i = regs.length - 1; i >= 0; i--) {
+    const sys = regs[i];
+    if (sys && !seen.has(sys)) {
+      seen.add(sys);
+      out.push(sys);
+    }
+  }
+  return out;
+}
+
+interface FoundSyntheticNode {
+  system: SyntheticSystem;
+  node: SyntheticBody;
+  role: "body" | "binary_primary" | "binary_secondary";
+}
+
+function findSyntheticBodyEntry(engine: Engine, bodyId: string): FoundSyntheticNode | null {
+  for (const sys of iterEngineSystems(engine)) {
+    for (const b of sys.bodies) {
+      if (b.id === bodyId) return { system: sys, node: b, role: "body" };
+      if (b.mode === "binary_pair") {
+        if (b.primary.id === bodyId) return { system: sys, node: b, role: "binary_primary" };
+        if (b.secondary.id === bodyId) return { system: sys, node: b, role: "binary_secondary" };
+      }
+    }
+  }
+  return null;
+}
+
+function physicalOfEntry(found: FoundSyntheticNode): BodyPhysicalProps | undefined {
+  const { node, role } = found;
+  if (node.mode === "binary_pair") {
+    if (role === "binary_primary") return node.primary.physical;
+    if (role === "binary_secondary") return node.secondary.physical;
+    return undefined;
+  }
+  if (node.mode === "placement") return undefined;
+  return node.physical;
+}
+
+/** Body equatorial radius (km) from bound SyntheticSystem physical props,
+ *  built-in `STANDARD_RADIUS_KM`, or `DIAMETER_KM`; `null` when unknown. */
+export function resolveBodyRadiusKm(engine: Engine, bodyId: string): number | null {
+  const found = findSyntheticBodyEntry(engine, bodyId);
+  if (found) {
+    const phys = physicalOfEntry(found);
+    if (phys && isFiniteNum(phys.radiusKm) && phys.radiusKm > 0.0) {
+      return phys.radiusKm;
+    }
+  }
+  const stdR = STANDARD_RADIUS_KM[bodyId];
+  if (stdR !== undefined) return stdR;
+  const diam = PHENO_DIAMETER_KM[bodyId];
+  if (diam !== undefined) return 0.5 * diam;
+  return null;
+}
+
+/** Stellar luminosity `L / L_sun` (defaults to `1.0` when unspecified). */
+export function resolveBodyLuminositySolar(engine: Engine, bodyId: string): number {
+  const found = findSyntheticBodyEntry(engine, bodyId);
+  if (found) {
+    const phys = physicalOfEntry(found);
+    if (phys && isFiniteNum(phys.luminositySolar) && phys.luminositySolar > 0.0) {
+      return phys.luminositySolar;
+    }
+  }
+  return 1.0;
+}
+
+/** Visual geometric albedo `p_V` in `(0, 1]` (defaults to `0.2` when unspecified). */
+export function resolveBodyAlbedo(engine: Engine, bodyId: string): number {
+  const found = findSyntheticBodyEntry(engine, bodyId);
+  if (found) {
+    const phys = physicalOfEntry(found);
+    if (phys && isFiniteNum(phys.albedo) && phys.albedo > 0.0) {
+      return phys.albedo;
+    }
+  }
+  const stdA = STANDARD_ALBEDO[bodyId];
+  if (stdA !== undefined) return stdA;
+  return 0.2;
+}
+
+/** Orbital period (days, `> 0`) for `bodyId` from bound synthetic systems or
+ *  `STANDARD_PERIOD_DAYS`; `null` when unknown or static. */
+export function resolveBodyPeriodDays(engine: Engine, bodyId: string): number | null {
+  const found = findSyntheticBodyEntry(engine, bodyId);
+  if (found) {
+    const { system, node } = found;
+    if (node.mode === "kepler") {
+      if (isFiniteNum(node.periodDays) && node.periodDays !== 0.0) {
+        return Math.abs(node.periodDays);
+      }
+      const aAu = node.a !== undefined ? node.a : node.aKm !== undefined ? node.aKm / AU_KM : NaN;
+      const gmP = node.parentId !== undefined ? resolveSystemGm(node.parentId, system) : undefined;
+      const gmC = node.physical?.gmKm3S2;
+      if (isFiniteNum(aAu) && aAu > 0.0 && isFiniteNum(gmP) && gmP > 0.0) {
+        return deriveKeplerPeriodDays(aAu, gmP + (isFiniteNum(gmC) ? gmC : 0.0));
+      }
+      return null;
+    }
+    if (node.mode === "periodic") {
+      return isFiniteNum(node.periodDays) && node.periodDays !== 0.0
+        ? Math.abs(node.periodDays)
+        : null;
+    }
+    if (node.mode === "binary_pair") {
+      if (isFiniteNum(node.periodDays) && node.periodDays !== 0.0) {
+        return Math.abs(node.periodDays);
+      }
+      const aAu = node.a !== undefined ? node.a : node.aKm !== undefined ? node.aKm / AU_KM : NaN;
+      const gA = node.primary.physical?.gmKm3S2;
+      const gB = node.secondary.physical?.gmKm3S2;
+      if (isFiniteNum(aAu) && aAu > 0.0 && isFiniteNum(gA) && isFiniteNum(gB) && gA + gB > 0.0) {
+        return deriveKeplerPeriodDays(aAu, gA + gB);
+      }
+      return null;
+    }
+    if (node.mode === "barycenter" && node.orbit) {
+      const orb = node.orbit;
+      if (isFiniteNum(orb.periodDays) && orb.periodDays !== 0.0) {
+        return Math.abs(orb.periodDays);
+      }
+      const aAu = orb.a !== undefined ? orb.a : orb.aKm !== undefined ? orb.aKm / AU_KM : NaN;
+      const gmP = node.parentId !== undefined ? resolveSystemGm(node.parentId, system) : undefined;
+      const gmC = node.physical?.gmKm3S2;
+      if (isFiniteNum(aAu) && aAu > 0.0 && isFiniteNum(gmP) && gmP > 0.0) {
+        return deriveKeplerPeriodDays(aAu, gmP + (isFiniteNum(gmC) ? gmC : 0.0));
+      }
+      return null;
+    }
+    return null;
+  }
+  const stdP = STANDARD_PERIOD_DAYS[bodyId];
+  return stdP !== undefined ? stdP : null;
+}
+
+/** Collect positive orbital periods (days) for `bodyId` and its parent hierarchy. */
+export function collectHierarchyPeriodsDays(engine: Engine, bodyId: string): number[] {
+  const out: number[] = [];
+  const seen = new Set<string>();
+  let cur: string | undefined = bodyId;
+  while (cur !== undefined && !seen.has(cur)) {
+    seen.add(cur);
+    const p = resolveBodyPeriodDays(engine, cur);
+    if (p !== null && p > 0.0) out.push(p);
+    const found = findSyntheticBodyEntry(engine, cur);
+    if (!found) break;
+    cur = found.node.parentId;
+  }
+  return out;
+}
+
+/** Sidereal rotation period magnitude (days, `> 0`) for `world`. */
+export function worldRotationPeriodDays(
+  world: WorldFrame, system?: SyntheticSystem | null,
+): number | null {
+  const ori = world.orientation;
+  if (ori.mode === "earth_builtin") return EARTH_SIDEREAL_DAY;
+  if (ori.mode === "iau_icrf") {
+    const wDot = Math.abs(ori.wDotDegPerDay);
+    return wDot > 0.0 ? 360.0 / wDot : null;
+  }
+  if (ori.mode === "authored_obliquity") {
+    if (ori.rotationPeriodDays === "tidally_locked") {
+      try {
+        return Math.abs(resolveTidalOrbit(world, system)[3]);
+      } catch {
+        return null;
+      }
+    }
+    const p = Math.abs(ori.rotationPeriodDays);
+    return p > 0.0 ? p : null;
+  }
+  return null;
+}
+
+/**
+ * Twilight solar depression thresholds (negative degrees) for `world` at
+ * `elevationM`, or `null` for airless vacuum worlds (`atmosphere: null`).
+ */
+export function worldTwilightThresholds(
+  world: WorldFrame, elevationM = 0.0,
+): WorldTwilightThresholds | null {
+  const atm = world.atmosphere;
+  if (atm === null) return null;
+  if (atm.twilight) {
+    return {
+      civilDeg: atm.twilight.civilDeg,
+      nauticalDeg: atm.twilight.nauticalDeg,
+      astronomicalDeg: atm.twilight.astronomicalDeg,
+    };
+  }
+  if (atm.model === "earth_saemundsson") {
+    return { civilDeg: -6.0, nauticalDeg: -12.0, astronomicalDeg: -18.0 };
+  }
+  const aW = world.ellipsoid.equatorialRadiusKm;
+  const hW = atm.scaleHeightKm;
+  const p0 = atm.datumPressureHpa;
+  const pLoc = p0 * Math.exp(-elevationM / (1000.0 * hW));
+  const sGeom = Math.sqrt((hW / aW) / (8.5 / 6378.137));
+  const pRatio = Math.max(pLoc, 1e-3) / 1013.25;
+  let fP = 1.0 + 0.15 * Math.log10(pRatio);
+  if (fP < 0.35) fP = 0.35;
+  else if (fP > 1.5) fP = 1.5;
+  let scale = sGeom * fP;
+  if (scale < 0.2) scale = 0.2;
+  else if (scale > 4.0) scale = 4.0;
+  return {
+    civilDeg: -6.0 * scale,
+    nauticalDeg: -12.0 * scale,
+    astronomicalDeg: -18.0 * scale,
+  };
+}
+
+/** Classify {@link TwilightStage} from effective depression `dEffDeg` (positive
+ *  below horizon, negative above horizon) and `thresholds` (`null` = vacuum). */
+export function stageFromDepression(
+  dEffDeg: number, thresholds: WorldTwilightThresholds | null,
+): TwilightStage {
+  if (thresholds === null) return dEffDeg < 0.0 ? "day" : "night";
+  if (dEffDeg < 0.0) return "day";
+  if (dEffDeg < -thresholds.civilDeg) return "civil";
+  if (dEffDeg < -thresholds.nauticalDeg) return "nautical";
+  if (dEffDeg < -thresholds.astronomicalDeg) return "astronomical";
+  return "night";
+}
+
+/**
+ * Continuous, monotone, flux-weighted effective solar depression `D_eff` (deg,
+ * positive below horizon) across one or more suns. Guarantees exact identity
+ * for a single sun, `"day"` whenever any sun is above horizon, and `"night"`
+ * if and only if all suns lie below astronomical depression.
+ */
+export function compositeTwilightDepression(
+  depressions: readonly number[],
+  fluxWeights: readonly number[],
+  thresholds: WorldTwilightThresholds | null,
+): number {
+  const n = depressions.length;
+  if (n === 0) return 90.0;
+  if (n === 1) return depressions[0];
+
+  let dMin = depressions[0];
+  let wTot = 0.0;
+  for (let i = 0; i < n; i++) {
+    if (depressions[i] < dMin) dMin = depressions[i];
+    wTot += fluxWeights[i];
+  }
+  const uniform = wTot <= 0.0;
+  const denom = uniform ? n : wTot;
+
+  if (dMin < 0.0) {
+    let posSum = 0.0;
+    for (let i = 0; i < n; i++) {
+      if (depressions[i] < 0.0) {
+        const w = uniform ? 1.0 : fluxWeights[i];
+        posSum += w * (-depressions[i]);
+      }
+    }
+    return -(posSum / denom);
+  }
+
+  if (thresholds === null) return dMin;
+
+  const dA = -thresholds.astronomicalDeg;
+  if (dMin >= dA) return dMin;
+  if (dMin === 0.0) return 0.0;
+
+  const dC = -thresholds.civilDeg;
+  const k = Math.min(LN100 / Math.max(dC, 0.5), 20.0 / Math.max(dA, 1.0));
+  const eA = Math.exp(-k * dA);
+  const delta = 1.0 - eA;
+  let logProd = 0.0;
+  for (let i = 0; i < n; i++) {
+    const d = depressions[i];
+    if (d < dA) {
+      const u = (Math.exp(-k * d) - eA) / delta;
+      if (u >= 1.0) return 0.0;
+      if (u > 0.0) {
+        const w = uniform ? 1.0 : fluxWeights[i];
+        logProd += (w / denom) * Math.log1p(-u);
+      }
+    }
+  }
+  const uTot = -Math.expm1(logProd);
+  if (uTot <= 0.0) return dA;
+  const val = -Math.log(uTot * delta + eA) / k;
+  if (val < 0.0) return 0.0;
+  if (val > dA) return dA;
+  return val;
+}
+
+/** Lambertian-sphere visual magnitude `V` for a reflecting body on any world. */
+export function worldBodyMagnitude(
+  radiusKm: number | null,
+  albedo: number,
+  distObsAu: number,
+  distSunAu: number,
+  phaseAngleDeg: number,
+  lumSolar = 1.0,
+): number {
+  if (!(radiusKm !== null && radiusKm > 0.0 && distObsAu > 0.0 && distSunAu > 0.0)) {
+    return 6.0;
+  }
+  const aRad = Math.max(0.0, Math.min(Math.PI, phaseAngleDeg * DEG));
+  let qPhase = (Math.sin(aRad) + (Math.PI - aRad) * Math.cos(aRad)) / Math.PI;
+  if (qPhase < 1e-6) qPhase = 1e-6;
+  const rAu = radiusKm / AU_KM;
+  const fluxTerm = (albedo * (rAu * rAu) * qPhase)
+    / (distSunAu * distSunAu * distObsAu * distObsAu);
+  if (fluxTerm <= 0.0) return 30.0;
+  return -26.74 - 2.5 * Math.log10(Math.max(lumSolar, 1e-12)) - 2.5 * Math.log10(fluxTerm);
+}
+
+/** Evaluate all suns in `engine.world.emitters.suns` topocentrically. */
+export function worldSunEmitters(
+  engine: Engine,
+  t: number,
+  latDeg: number,
+  lonEastDeg: number,
+  opts: { elevationM?: number; includeDip?: boolean } = {},
+): {
+  suns: SceneEmitterBody[];
+  depressions: number[];
+  fluxWeights: number[];
+  thresholds: WorldTwilightThresholds | null;
+  effectiveDepressionDeg: number;
+  stage: TwilightStage;
+} {
+  const w = engine.world;
+  const elevationM = opts.elevationM ?? 0.0;
+  const includeDip = opts.includeDip ?? false;
+  const thresholds = worldTwilightThresholds(w, elevationM);
+  const isVacuum = w.atmosphere === null;
+  const sunIds = w.emitters.suns;
+
+  const suns: SceneEmitterBody[] = [];
+  const depressions: number[] = [];
+  const fluxWeights: number[] = [];
+  for (const sid of sunIds) {
+    const res = topocentricWorldAzAlt(engine, sid, t, latDeg, lonEastDeg, {
+      elevationM, includeDip,
+    });
+    const rKm = resolveBodyRadiusKm(engine, sid);
+    const dist = res.distanceAu;
+    const sdDeg = rKm !== null && rKm > 0.0 && dist > 0.0
+      ? Math.asin(Math.min(1.0, rKm / (dist * AU_KM))) / DEG
+      : 0.0;
+    const lum = resolveBodyLuminositySolar(engine, sid);
+    const fluxWeight = dist > 0.0 ? lum / (dist * dist) : 0.0;
+    let dep: number;
+    let aboveHorizon: boolean;
+    let twilightStage: TwilightStage;
+    if (isVacuum) {
+      const hEff = res.altitudeTrueDeg + sdDeg - res.horizonDipDeg;
+      dep = -hEff;
+      aboveHorizon = hEff > 0.0;
+      twilightStage = aboveHorizon ? "day" : "night";
+    } else {
+      const hRel = res.altitudeApparentDeg - res.horizonDipDeg;
+      dep = -hRel;
+      aboveHorizon = hRel > 0.0;
+      twilightStage = stageFromDepression(dep, thresholds);
+    }
+    suns.push({
+      id: sid,
+      azimuthDeg: res.azimuthDeg,
+      altitudeTrueDeg: res.altitudeTrueDeg,
+      altitudeApparentDeg: res.altitudeApparentDeg,
+      distanceAu: dist,
+      angularDiameterDeg: 2.0 * sdDeg,
+      fluxWeight,
+      aboveHorizon,
+      twilightStage,
+    });
+    depressions.push(dep);
+    fluxWeights.push(fluxWeight);
+  }
+  const effectiveDepressionDeg = compositeTwilightDepression(depressions, fluxWeights, thresholds);
+  const stage = stageFromDepression(effectiveDepressionDeg, thresholds);
+  return { suns, depressions, fluxWeights, thresholds, effectiveDepressionDeg, stage };
+}
+
+/** Composite flux-weighted effective solar depression (deg, positive below horizon). */
+export function worldEffectiveDepressionDeg(
+  engine: Engine,
+  t: number,
+  latDeg: number,
+  lonEastDeg: number,
+  opts: { elevationM?: number; includeDip?: boolean } = {},
+): number {
+  return worldSunEmitters(engine, t, latDeg, lonEastDeg, opts).effectiveDepressionDeg;
+}
+
+/** Evaluate all moons in `engine.world.emitters.moons` topocentrically with
+ *  3D multi-sun phase angle and illuminated fraction. */
+export function worldMoonEmitters(
+  engine: Engine,
+  t: number,
+  latDeg: number,
+  lonEastDeg: number,
+  opts: { elevationM?: number; includeDip?: boolean } = {},
+): SceneMoonBody[] {
+  const w = engine.world;
+  const elevationM = opts.elevationM ?? 0.0;
+  const includeDip = opts.includeDip ?? false;
+  const isVacuum = w.atmosphere === null;
+  const moonIds = w.emitters.moons;
+  const sunIds = w.emitters.suns;
+  if (moonIds.length === 0) return [];
+
+  const jde = worldTimeToJde(w, t);
+  const obsBody = w.observerBodyId;
+  const sObsBody = engine.inertialState6(obsBody, jde);
+  let rObsX = sObsBody[0];
+  let rObsY = sObsBody[1];
+  let rObsZ = sObsBody[2];
+  if (!isEarthBuiltinWorld(w)) {
+    const frame = worldSurfaceFrameEcl(w, jde, latDeg, lonEastDeg, elevationM, engine.worldSystem);
+    rObsX += frame.rSurfEcl[0];
+    rObsY += frame.rSurfEcl[1];
+    rObsZ += frame.rSurfEcl[2];
+  }
+
+  const sunStates: Array<[number, number, number, number]> = [];
+  for (const sid of sunIds) {
+    const ss = engine.inertialState6(sid, jde);
+    sunStates.push([ss[0], ss[1], ss[2], resolveBodyLuminositySolar(engine, sid)]);
+  }
+
+  const moons: SceneMoonBody[] = [];
+  for (const mid of moonIds) {
+    const res = topocentricWorldAzAlt(engine, mid, t, latDeg, lonEastDeg, {
+      elevationM, includeDip,
+    });
+    const rKm = resolveBodyRadiusKm(engine, mid);
+    const dist = res.distanceAu;
+    const sdDeg = rKm !== null && rKm > 0.0 && dist > 0.0
+      ? Math.asin(Math.min(1.0, rKm / (dist * AU_KM))) / DEG
+      : 0.0;
+    const aboveHorizon = isVacuum
+      ? res.altitudeTrueDeg + sdDeg - res.horizonDipDeg > 0.0
+      : res.altitudeApparentDeg - res.horizonDipDeg > 0.0;
+
+    const sMoon = engine.inertialState6(mid, jde);
+    const vxO = rObsX - sMoon[0];
+    const vyO = rObsY - sMoon[1];
+    const vzO = rObsZ - sMoon[2];
+    const dMo = Math.sqrt(vxO * vxO + vyO * vyO + vzO * vzO);
+
+    let phaseAngleDeg = 180.0;
+    let illum = 0.0;
+    if (sunStates.length > 0 && dMo > 0.0) {
+      let bestW = -1.0;
+      let illumNum = 0.0;
+      let illumDen = 0.0;
+      for (const [sx, sy, sz, lum] of sunStates) {
+        const vxS = sx - sMoon[0];
+        const vyS = sy - sMoon[1];
+        const vzS = sz - sMoon[2];
+        const dMs = Math.sqrt(vxS * vxS + vyS * vyS + vzS * vzS);
+        if (dMs <= 0.0) continue;
+        const cosA = clamp1((vxS * vxO + vyS * vyO + vzS * vzO) / (dMs * dMo));
+        const aDeg = Math.acos(cosA) / DEG;
+        const il = 0.5 * (1.0 + cosA);
+        const wSm = lum / (dMs * dMs);
+        illumNum += wSm * il;
+        illumDen += wSm;
+        if (wSm > bestW) {
+          bestW = wSm;
+          phaseAngleDeg = aDeg;
+        }
+      }
+      if (illumDen > 0.0) illum = illumNum / illumDen;
+    }
+
+    moons.push({
+      id: mid,
+      azimuthDeg: res.azimuthDeg,
+      altitudeTrueDeg: res.altitudeTrueDeg,
+      altitudeApparentDeg: res.altitudeApparentDeg,
+      distanceAu: dist,
+      angularDiameterDeg: 2.0 * sdDeg,
+      illum,
+      phaseAngleDeg,
+      aboveHorizon,
+    });
+  }
+  return moons;
+}
+
+/** Approximate local solar (synodic) day in days for `engine.world`. */
+export function worldSynodicDayDays(engine: Engine): number {
+  const w = engine.world;
+  const ori = w.orientation;
+  const pRot = worldRotationPeriodDays(w, engine.worldSystem);
+  if (pRot === null) return 1.0;
+  if (ori.mode === "authored_obliquity" && ori.rotationPeriodDays === "tidally_locked") {
+    return pRot;
+  }
+  const obsBody = w.observerBodyId;
+  const pOrb = obsBody === "moon" ? 365.25636 : resolveBodyPeriodDays(engine, obsBody);
+  if (pOrb !== null && pOrb > 1.2 * pRot) {
+    const isRetro = (ori.mode === "authored_obliquity" && (ori.rotationPeriodDays as number) < 0.0)
+      || (ori.mode === "iau_icrf" && ori.wDotDegPerDay < 0.0);
+    const rate = isRetro ? 1.0 / pRot + 1.0 / pOrb : Math.abs(1.0 / pRot - 1.0 / pOrb);
+    if (rate > 1e-9) return 1.0 / rate;
+  }
+  return pRot;
+}
+
+/**
+ * Compute {@link MultiBodyDiurnalSummary} with typed-null `horizonRegime`,
+ * multi-sun composite twilight stage, and next twilight stage transition.
+ */
+export function worldMultiBodyDiurnal(
+  engine: Engine,
+  t: number,
+  latDeg: number,
+  lonEastDeg: number,
+  opts: {
+    elevationM?: number;
+    includeDip?: boolean;
+    sunsPre?: { suns: SceneEmitterBody[]; effectiveDepressionDeg: number; stage: TwilightStage };
+    moonsPre?: SceneMoonBody[];
+  } = {},
+): MultiBodyDiurnalSummary {
+  const w = engine.world;
+  const elevationM = opts.elevationM ?? 0.0;
+  const includeDip = opts.includeDip ?? false;
+  const ori = w.orientation;
+  const isTl = ori.mode === "authored_obliquity" && ori.rotationPeriodDays === "tidally_locked";
+  const thresholds = worldTwilightThresholds(w, elevationM);
+
+  let suns: SceneEmitterBody[];
+  let dEff: number;
+  let stage: TwilightStage;
+  if (opts.sunsPre) {
+    suns = opts.sunsPre.suns;
+    dEff = opts.sunsPre.effectiveDepressionDeg;
+    stage = opts.sunsPre.stage;
+  } else {
+    const ev = worldSunEmitters(engine, t, latDeg, lonEastDeg, { elevationM, includeDip });
+    suns = ev.suns;
+    dEff = ev.effectiveDepressionDeg;
+    stage = ev.stage;
+  }
+  const moons = opts.moonsPre ?? worldMoonEmitters(engine, t, latDeg, lonEastDeg, {
+    elevationM, includeDip,
+  });
+
+  if (suns.length === 0) {
+    return {
+      horizonRegime: isTl ? "tidally_locked_night" : "circumpolar_night",
+      stage: "night",
+      nextStage: null,
+      minutesToNextTwilight: null,
+      effectiveDepressionDeg: 90.0,
+      suns,
+      moons,
+    };
+  }
+
+  const pRot = worldRotationPeriodDays(w, engine.worldSystem) ?? 1.0;
+  const pSyn = worldSynodicDayDays(engine);
+  const scanSpan = isTl ? 1.05 * pRot : Math.max(1.05 * pSyn, 1.15 * pRot);
+
+  const bounds: Array<[number, TwilightStage, TwilightStage]> = thresholds === null
+    ? [[0.0, "day", "night"]]
+    : [
+      [0.0, "day", "civil"],
+      [-thresholds.civilDeg, "civil", "nautical"],
+      [-thresholds.nauticalDeg, "nautical", "astronomical"],
+      [-thresholds.astronomicalDeg, "astronomical", "night"],
+    ];
+
+  let nSteps = 96;
+  for (const sunItem of suns) {
+    const ps = resolveBodyPeriodDays(engine, sunItem.id);
+    if (ps !== null && ps > 0.0) {
+      const need = Math.ceil(scanSpan / (ps / 16.0));
+      if (need > nSteps) nSteps = Math.min(384, need);
+    }
+  }
+
+  const evalD = (tj: number): number =>
+    worldEffectiveDepressionDeg(engine, tj, latDeg, lonEastDeg, { elevationM, includeDip });
+
+  let tPrev = t;
+  let dPrev = dEff;
+  let bestT: number | null = null;
+  let bestStage: TwilightStage | null = null;
+
+  for (let i = 1; i <= nSteps; i++) {
+    const tCur = t + (scanSpan * i) / nSteps;
+    const dCur = evalD(tCur);
+    for (const [thr, brighter, darker] of bounds) {
+      const f0 = dPrev - thr;
+      const f1 = dCur - thr;
+      if ((f0 >= 0.0 && f1 < 0.0) || (f0 < 0.0 && f1 >= 0.0)) {
+        let lo = tPrev;
+        let hi = tCur;
+        let flo = f0;
+        for (let it = 0; it < 36; it++) {
+          const mid = 0.5 * (lo + hi);
+          if (mid <= lo || mid >= hi || hi - lo <= 1e-9) break;
+          const fm = evalD(mid) - thr;
+          if ((flo < 0.0) === (fm < 0.0)) {
+            lo = mid;
+            flo = fm;
+          } else {
+            hi = mid;
+          }
+        }
+        const tc = 0.5 * (lo + hi);
+        if (tc > t && (bestT === null || tc < bestT)) {
+          bestT = tc;
+          bestStage = f1 < f0 ? brighter : darker;
+        }
+      }
+    }
+    if (bestT !== null) break;
+    tPrev = tCur;
+    dPrev = dCur;
+  }
+
+  if (bestT !== null) {
+    return {
+      horizonRegime: "diurnal_cycle",
+      stage,
+      nextStage: bestStage,
+      minutesToNextTwilight: (bestT - t) * 1440.0,
+      effectiveDepressionDeg: dEff,
+      suns,
+      moons,
+    };
+  }
+
+  const isDayRegime = stage === "day";
+  const horizonRegime: HorizonRegime = isTl
+    ? (isDayRegime ? "tidally_locked_day" : "tidally_locked_night")
+    : (isDayRegime ? "circumpolar_day" : "circumpolar_night");
+  return {
+    horizonRegime,
+    stage,
+    nextStage: null,
+    minutesToNextTwilight: null,
+    effectiveDepressionDeg: dEff,
+    suns,
+    moons,
+  };
+}
+
+/**
+ * Exact topocentric angular separation (deg) between `bodyA` and `bodyB` via
+ * chord formula (full IEEE precision down to `< 1e-14 rad`), plus
+ * `[sepDeg, altAppA, distA, distB]`.
+ */
+export function worldTopocentricSeparationDeg(
+  engine: Engine,
+  bodyA: BodyId,
+  bodyB: BodyId,
+  t: number,
+  latDeg: number,
+  lonEastDeg: number,
+  elevationM = 0.0,
+): [number, number, number, number] {
+  const w = engine.world;
+  if (isEarthBuiltinWorld(w)) {
+    const ra = topocentricWorldAzAlt(engine, bodyA, t, latDeg, lonEastDeg, { elevationM });
+    const rb = topocentricWorldAzAlt(engine, bodyB, t, latDeg, lonEastDeg, { elevationM });
+    const ha = ra.altitudeTrueDeg * DEG;
+    const aa = ra.azimuthDeg * DEG;
+    const hb = rb.altitudeTrueDeg * DEG;
+    const ab = rb.azimuthDeg * DEG;
+    const dx = Math.cos(ha) * Math.sin(aa) - Math.cos(hb) * Math.sin(ab);
+    const dy = Math.cos(ha) * Math.cos(aa) - Math.cos(hb) * Math.cos(ab);
+    const dz = Math.sin(ha) - Math.sin(hb);
+    const chord = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    const sepDeg = (2.0 * Math.asin(Math.min(1.0, 0.5 * chord))) / DEG;
+    return [sepDeg, ra.altitudeApparentDeg, ra.distanceAu, rb.distanceAu];
+  }
+
+  const obs: Observer = { lat: latDeg, lonEast: lonEastDeg, altM: elevationM };
+  const da = worldApparentDirection(engine, bodyA, t, { world: w, observer: obs });
+  const db = worldApparentDirection(engine, bodyB, t, { world: w, observer: obs });
+  const ua = da.uApp;
+  const ub = db.uApp;
+  const dx = ua[0] - ub[0];
+  const dy = ua[1] - ub[1];
+  const dz = ua[2] - ub[2];
+  const chord = Math.sqrt(dx * dx + dy * dy + dz * dz);
+  const sepDeg = (2.0 * Math.asin(Math.min(1.0, 0.5 * chord))) / DEG;
+  const altTrueA = Math.asin(clamp1(dot3(ua, da.frame!.upEcl))) / DEG;
+  const altAppA = refractWorldTrueToApparent(altTrueA, w, { elevationM });
+  return [sepDeg, altAppA, da.dist, db.dist];
+}
+
 // ------------------------------------------------------------------ validation
 
 /**
@@ -1305,10 +2050,6 @@ export function validateWorldFrame(
 
 // ------------------------------------------------------------ built-in presets
 
-function t(ampDeg: number, phaseDeg: number, rateDeg: number): IauPeriodicTerm {
-  return { ampDeg, phaseDeg, rateDeg };
-}
-
 /** Built-in Earth WorldFrame delegating identically to Caelus's v0.26 Earth pipeline (Gate G1). */
 export const EARTH_WORLD_FRAME: WorldFrame = {
   id: "earth",
@@ -1358,26 +2099,26 @@ export const MARS_WORLD_FRAME: WorldFrame = {
     w0Deg: 176.049863,
     wDotDegPerDay: 350.891982443297,
     alphaTerms: [
-      t(0.000068, 198.991226, 19139.4819985),
-      t(0.000238, 226.292679, 38280.8511281),
-      t(0.000052, 249.663391, 57420.7251593),
-      t(0.000009, 266.183510, 76560.6367950),
-      t(0.419057, 79.398797, 0.5042615),
+      { ampDeg: 0.000068, phaseDeg: 198.991226, rateDeg: 19139.4819985 },
+      { ampDeg: 0.000238, phaseDeg: 226.292679, rateDeg: 38280.8511281 },
+      { ampDeg: 0.000052, phaseDeg: 249.663391, rateDeg: 57420.7251593 },
+      { ampDeg: 0.000009, phaseDeg: 266.183510, rateDeg: 76560.6367950 },
+      { ampDeg: 0.419057, phaseDeg: 79.398797, rateDeg: 0.5042615 },
     ],
     deltaTerms: [
-      t(0.000051, 122.433576, 19139.9407476),
-      t(0.000141, 43.058401, 38280.8753272),
-      t(0.000031, 57.663379, 57420.7517205),
-      t(0.000005, 79.476401, 76560.6495004),
-      t(1.591274, 166.325722, 0.5042615),
+      { ampDeg: 0.000051, phaseDeg: 122.433576, rateDeg: 19139.9407476 },
+      { ampDeg: 0.000141, phaseDeg: 43.058401, rateDeg: 38280.8753272 },
+      { ampDeg: 0.000031, phaseDeg: 57.663379, rateDeg: 57420.7517205 },
+      { ampDeg: 0.000005, phaseDeg: 79.476401, rateDeg: 76560.6495004 },
+      { ampDeg: 1.591274, phaseDeg: 166.325722, rateDeg: 0.5042615 },
     ],
     wTerms: [
-      t(0.000145, 129.071773, 19140.0328244 / 36525.0),
-      t(0.000157, 36.352167, 38281.0473591 / 36525.0),
-      t(0.000040, 56.668646, 57420.9295360 / 36525.0),
-      t(0.000001, 67.364003, 76560.2552215 / 36525.0),
-      t(0.000001, 104.792680, 95700.4387578 / 36525.0),
-      t(0.584542, 95.391654, 0.5042615 / 36525.0),
+      { ampDeg: 0.000145, phaseDeg: 129.071773, rateDeg: 19140.0328244 / 36525.0 },
+      { ampDeg: 0.000157, phaseDeg: 36.352167, rateDeg: 38281.0473591 / 36525.0 },
+      { ampDeg: 0.000040, phaseDeg: 56.668646, rateDeg: 57420.9295360 / 36525.0 },
+      { ampDeg: 0.000001, phaseDeg: 67.364003, rateDeg: 76560.2552215 / 36525.0 },
+      { ampDeg: 0.000001, phaseDeg: 104.792680, rateDeg: 95700.4387578 / 36525.0 },
+      { ampDeg: 0.584542, phaseDeg: 95.391654, rateDeg: 0.5042615 / 36525.0 },
     ],
   },
   timescale: "earth_ut_tt",
@@ -1421,88 +2162,88 @@ export const LUNA_VACUUM_FRAME: WorldFrame = {
     wDotDegPerDay: 13.1763581588,
     w2DegPerDay2: -1.4e-12,
     alphaTerms: [
-      t(3.8783315, 305.048375, -1935.5326649),
-      t(0.1204040, 70.090296, -3871.0653297),
-      t(0.0051909, 194.866977, -5806.5979946),
-      t(0.0700628, 260.031156, 475263.3348668),
-      t(0.0043928, 24.945667, 473327.8022019),
-      t(0.0008000, 9.999668, 479134.4001965),
-      t(0.0170912, 356.726703, 487269.6349816),
-      t(0.0010055, 123.682414, 485334.1023168),
-      t(0.0001217, 260.123302, 489205.1676465),
-      t(0.0001998, 356.882302, 34063.5176754),
-      t(0.0001345, 223.339183, 37934.5830051),
-      t(0.0077988, 312.130688, 964468.5025132),
-      t(0.0005023, 80.136957, 962532.9698484),
-      t(0.0002087, 351.212629, 63863.5120299),
-      t(0.0001893, 321.057024, 6003.1500574),
-      t(0.0005984, 15.546245, 4067.6173926),
-      t(0.0040272, 199.827808, 481748.8848389),
-      t(0.0002394, 329.943664, 479813.3521741),
-      t(0.0016757, 236.729657, 480784.0780186),
-      t(0.0015747, 222.899663, 411399.8228369),
-      t(0.0002429, 312.628634, 415270.8881666),
-      t(0.0022065, 74.239924, 73934.2794799),
-      t(0.0001085, 277.981672, 75869.8121447),
-      t(0.0001267, 205.533830, 447202.6441815),
-      t(0.0001770, 96.734723, 441199.8171914),
-      t(0.0003863, 75.033640, 1441667.3700449),
+      { ampDeg: 3.8783315, phaseDeg: 305.048375, rateDeg: -1935.5326649 },
+      { ampDeg: 0.1204040, phaseDeg: 70.090296, rateDeg: -3871.0653297 },
+      { ampDeg: 0.0051909, phaseDeg: 194.866977, rateDeg: -5806.5979946 },
+      { ampDeg: 0.0700628, phaseDeg: 260.031156, rateDeg: 475263.3348668 },
+      { ampDeg: 0.0043928, phaseDeg: 24.945667, rateDeg: 473327.8022019 },
+      { ampDeg: 0.0008000, phaseDeg: 9.999668, rateDeg: 479134.4001965 },
+      { ampDeg: 0.0170912, phaseDeg: 356.726703, rateDeg: 487269.6349816 },
+      { ampDeg: 0.0010055, phaseDeg: 123.682414, rateDeg: 485334.1023168 },
+      { ampDeg: 0.0001217, phaseDeg: 260.123302, rateDeg: 489205.1676465 },
+      { ampDeg: 0.0001998, phaseDeg: 356.882302, rateDeg: 34063.5176754 },
+      { ampDeg: 0.0001345, phaseDeg: 223.339183, rateDeg: 37934.5830051 },
+      { ampDeg: 0.0077988, phaseDeg: 312.130688, rateDeg: 964468.5025132 },
+      { ampDeg: 0.0005023, phaseDeg: 80.136957, rateDeg: 962532.9698484 },
+      { ampDeg: 0.0002087, phaseDeg: 351.212629, rateDeg: 63863.5120299 },
+      { ampDeg: 0.0001893, phaseDeg: 321.057024, rateDeg: 6003.1500574 },
+      { ampDeg: 0.0005984, phaseDeg: 15.546245, rateDeg: 4067.6173926 },
+      { ampDeg: 0.0040272, phaseDeg: 199.827808, rateDeg: 481748.8848389 },
+      { ampDeg: 0.0002394, phaseDeg: 329.943664, rateDeg: 479813.3521741 },
+      { ampDeg: 0.0016757, phaseDeg: 236.729657, rateDeg: 480784.0780186 },
+      { ampDeg: 0.0015747, phaseDeg: 222.899663, rateDeg: 411399.8228369 },
+      { ampDeg: 0.0002429, phaseDeg: 312.628634, rateDeg: 415270.8881666 },
+      { ampDeg: 0.0022065, phaseDeg: 74.239924, rateDeg: 73934.2794799 },
+      { ampDeg: 0.0001085, phaseDeg: 277.981672, rateDeg: 75869.8121447 },
+      { ampDeg: 0.0001267, phaseDeg: 205.533830, rateDeg: 447202.6441815 },
+      { ampDeg: 0.0001770, phaseDeg: 96.734723, rateDeg: 441199.8171914 },
+      { ampDeg: 0.0003863, phaseDeg: 75.033640, rateDeg: 1441667.3700449 },
     ],
     deltaTerms: [
-      t(1.5416539, 125.047439, -1935.5326649),
-      t(0.0239265, 250.175553, -3871.0653297),
-      t(0.0008177, 15.617362, -5806.5979946),
-      t(0.0278221, 79.991282, 475263.3348668),
-      t(0.0008724, 204.145492, 473327.8022019),
-      t(0.0008749, 133.832985, 477198.8675316),
-      t(0.0003419, 10.789560, 479134.4001965),
-      t(0.0067914, 176.734207, 487269.6349816),
-      t(0.0002081, 305.988241, 485334.1023168),
-      t(0.0002253, 235.128744, 489205.1676465),
-      t(0.0030786, 131.997464, 964468.5025132),
-      t(0.0001030, 263.173368, 962532.9698484),
-      t(0.0001078, 204.365786, 966404.0351781),
-      t(0.0002155, 215.989714, 4067.6173926),
-      t(0.0016026, 19.736785, 481748.8848389),
-      t(0.0006812, 56.619957, 480784.0780186),
-      t(0.0006220, 42.816376, 411399.8228369),
-      t(0.0008802, 255.465007, 73934.2794799),
-      t(0.0001570, 264.396524, 1441667.3700449),
+      { ampDeg: 1.5416539, phaseDeg: 125.047439, rateDeg: -1935.5326649 },
+      { ampDeg: 0.0239265, phaseDeg: 250.175553, rateDeg: -3871.0653297 },
+      { ampDeg: 0.0008177, phaseDeg: 15.617362, rateDeg: -5806.5979946 },
+      { ampDeg: 0.0278221, phaseDeg: 79.991282, rateDeg: 475263.3348668 },
+      { ampDeg: 0.0008724, phaseDeg: 204.145492, rateDeg: 473327.8022019 },
+      { ampDeg: 0.0008749, phaseDeg: 133.832985, rateDeg: 477198.8675316 },
+      { ampDeg: 0.0003419, phaseDeg: 10.789560, rateDeg: 479134.4001965 },
+      { ampDeg: 0.0067914, phaseDeg: 176.734207, rateDeg: 487269.6349816 },
+      { ampDeg: 0.0002081, phaseDeg: 305.988241, rateDeg: 485334.1023168 },
+      { ampDeg: 0.0002253, phaseDeg: 235.128744, rateDeg: 489205.1676465 },
+      { ampDeg: 0.0030786, phaseDeg: 131.997464, rateDeg: 964468.5025132 },
+      { ampDeg: 0.0001030, phaseDeg: 263.173368, rateDeg: 962532.9698484 },
+      { ampDeg: 0.0001078, phaseDeg: 204.365786, rateDeg: 966404.0351781 },
+      { ampDeg: 0.0002155, phaseDeg: 215.989714, rateDeg: 4067.6173926 },
+      { ampDeg: 0.0016026, phaseDeg: 19.736785, rateDeg: 481748.8848389 },
+      { ampDeg: 0.0006812, phaseDeg: 56.619957, rateDeg: 480784.0780186 },
+      { ampDeg: 0.0006220, phaseDeg: 42.816376, rateDeg: 411399.8228369 },
+      { ampDeg: 0.0008802, phaseDeg: 255.465007, rateDeg: 73934.2794799 },
+      { ampDeg: 0.0001570, phaseDeg: 264.396524, rateDeg: 1441667.3700449 },
     ],
     wTerms: [
-      t(3.5605118, 125.045841, -0.0529920),
-      t(0.1208722, 250.082885, -0.1059840),
-      t(0.0051567, 14.656538, -0.1589760),
-      t(0.0642772, 80.023880, 13.0120010),
-      t(0.0044512, 204.357684, 12.9590090),
-      t(0.0046368, 315.518890, 13.0649930),
-      t(0.0008461, 190.912096, 13.1179849),
-      t(0.0156755, 176.794675, 13.3407155),
-      t(0.0010243, 302.040278, 13.2877235),
-      t(0.0003662, 77.099362, 13.3937075),
-      t(0.0251778, 357.559463, 0.9856003),
-      t(0.0002193, 190.792866, 0.9326083),
-      t(0.0001292, 44.406891, 1.0385923),
-      t(0.0071643, 131.841133, 26.4057085),
-      t(0.0004945, 260.954962, 26.3527165),
-      t(0.0046580, 95.968792, 0.3287146),
-      t(0.0025856, 37.204970, 1.7484877),
-      t(0.0018928, 233.278058, 0.1643573),
-      t(0.0008067, 178.086688, 0.1113653),
-      t(0.0037146, 19.903008, 13.1895656),
-      t(0.0002244, 145.700638, 13.1365736),
-      t(0.0015230, 57.022922, 13.1631507),
-      t(0.0005783, 226.976544, 0.3408671),
-      t(0.0011135, 282.007373, 11.3165053),
-      t(0.0014595, 44.524599, 11.2635133),
-      t(0.0002155, 139.309359, 11.3694973),
-      t(0.0020728, 254.044107, 2.0242103),
-      t(0.0003821, 328.527187, 2.0772022),
-      t(0.0009555, 18.186531, 0.8742438),
-      t(0.0001577, 59.143739, 24.3814982),
-      t(0.0002403, 284.968866, 12.0793927),
-      t(0.0003677, 251.865362, 39.4707014),
-      t(0.0040000, 119.743000, 0.0036096),
+      { ampDeg: 3.5605118, phaseDeg: 125.045841, rateDeg: -0.0529920 },
+      { ampDeg: 0.1208722, phaseDeg: 250.082885, rateDeg: -0.1059840 },
+      { ampDeg: 0.0051567, phaseDeg: 14.656538, rateDeg: -0.1589760 },
+      { ampDeg: 0.0642772, phaseDeg: 80.023880, rateDeg: 13.0120010 },
+      { ampDeg: 0.0044512, phaseDeg: 204.357684, rateDeg: 12.9590090 },
+      { ampDeg: 0.0046368, phaseDeg: 315.518890, rateDeg: 13.0649930 },
+      { ampDeg: 0.0008461, phaseDeg: 190.912096, rateDeg: 13.1179849 },
+      { ampDeg: 0.0156755, phaseDeg: 176.794675, rateDeg: 13.3407155 },
+      { ampDeg: 0.0010243, phaseDeg: 302.040278, rateDeg: 13.2877235 },
+      { ampDeg: 0.0003662, phaseDeg: 77.099362, rateDeg: 13.3937075 },
+      { ampDeg: 0.0251778, phaseDeg: 357.559463, rateDeg: 0.9856003 },
+      { ampDeg: 0.0002193, phaseDeg: 190.792866, rateDeg: 0.9326083 },
+      { ampDeg: 0.0001292, phaseDeg: 44.406891, rateDeg: 1.0385923 },
+      { ampDeg: 0.0071643, phaseDeg: 131.841133, rateDeg: 26.4057085 },
+      { ampDeg: 0.0004945, phaseDeg: 260.954962, rateDeg: 26.3527165 },
+      { ampDeg: 0.0046580, phaseDeg: 95.968792, rateDeg: 0.3287146 },
+      { ampDeg: 0.0025856, phaseDeg: 37.204970, rateDeg: 1.7484877 },
+      { ampDeg: 0.0018928, phaseDeg: 233.278058, rateDeg: 0.1643573 },
+      { ampDeg: 0.0008067, phaseDeg: 178.086688, rateDeg: 0.1113653 },
+      { ampDeg: 0.0037146, phaseDeg: 19.903008, rateDeg: 13.1895656 },
+      { ampDeg: 0.0002244, phaseDeg: 145.700638, rateDeg: 13.1365736 },
+      { ampDeg: 0.0015230, phaseDeg: 57.022922, rateDeg: 13.1631507 },
+      { ampDeg: 0.0005783, phaseDeg: 226.976544, rateDeg: 0.3408671 },
+      { ampDeg: 0.0011135, phaseDeg: 282.007373, rateDeg: 11.3165053 },
+      { ampDeg: 0.0014595, phaseDeg: 44.524599, rateDeg: 11.2635133 },
+      { ampDeg: 0.0002155, phaseDeg: 139.309359, rateDeg: 11.3694973 },
+      { ampDeg: 0.0020728, phaseDeg: 254.044107, rateDeg: 2.0242103 },
+      { ampDeg: 0.0003821, phaseDeg: 328.527187, rateDeg: 2.0772022 },
+      { ampDeg: 0.0009555, phaseDeg: 18.186531, rateDeg: 0.8742438 },
+      { ampDeg: 0.0001577, phaseDeg: 59.143739, rateDeg: 24.3814982 },
+      { ampDeg: 0.0002403, phaseDeg: 284.968866, rateDeg: 12.0793927 },
+      { ampDeg: 0.0003677, phaseDeg: 251.865362, rateDeg: 39.4707014 },
+      { ampDeg: 0.0040000, phaseDeg: 119.743000, rateDeg: 0.0036096 },
     ],
   },
   timescale: "earth_ut_tt",

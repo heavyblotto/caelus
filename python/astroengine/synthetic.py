@@ -80,7 +80,7 @@ _STANDARD_SOLAR_ORBIT = {
 # synthetic moon specifies referencePlane="parent_equator".
 _STANDARD_SPIN_ORIENTATION = {
     "earth": {"obliquityDeg": 23.43929111, "equinoxLonDeg": 0.0},
-    "mars": {"obliquityDeg": 26.718, "equinoxLonDeg": 82.908},
+    "mars": {"obliquityDeg": 26.718, "equinoxLonDeg": 262.908},
 }
 
 SOLAR_SYSTEM_BODIES = frozenset(STANDARD_GM_KM3_S2.keys())
@@ -965,6 +965,9 @@ def register_synthetic_system(engine, sys):
     ids = list(sources.keys())
     for bid, src in sources.items():
         engine.register_source(bid, src)
+    synth_list = getattr(engine, "_synthetic_systems", None)
+    if synth_list is not None:
+        synth_list.append(sys)
     return ids
 
 

@@ -40,6 +40,25 @@ import {
   dirFromAzAlt, twilightStage, limitingMag, type TwilightStage,
 } from "./skyview.js";
 import type { Vec3 } from "./spherical.js";
+import {
+  type HorizonRegime,
+  type MultiBodyDiurnalSummary,
+  type SceneEmitterBody,
+  type SceneMoonBody,
+  isEarthBuiltinWorld,
+  resolveBodyAlbedo,
+  resolveBodyLuminositySolar,
+  resolveBodyRadiusKm,
+  topocentricWorldAzAlt,
+  worldApparentDirection,
+  worldBodyMagnitude,
+  worldMoonEmitters,
+  worldMultiBodyDiurnal,
+  worldSunEmitters,
+  worldSurfaceFrameEcl,
+  worldSynodicDayDays,
+  worldTimeToJde,
+} from "./world.js";
 
 const TWO_PI = 2.0 * Math.PI;
 const EARTH_RADIUS_KM = 6371.0;
@@ -142,6 +161,8 @@ export interface SceneGeometryOptions {
   cameraAimAltDeg?: number;
   prevJdUt?: number;
   deadlineJdUt?: number;
+  /** Include geometric horizon dip (`-acos(a_w / (a_w + elevationM/1000))`) when `elevationM > 0`. Defaults to `false`. */
+  includeDip?: boolean;
 }
 
 /** Solar horizontal geometry, atmospheric state, and local rates. */
@@ -214,7 +235,7 @@ export interface VisiblePlanet {
   nakedEye: boolean;
 }
 
-/** Local solar day boundaries, next twilight crossing, and planetary hour. */
+/** Local solar day boundaries, next twilight crossing, horizon regime, and planetary hour. */
 export interface DiurnalCycle {
   sunriseJd: number | null;
   solarNoonJd: number | null;
@@ -222,6 +243,10 @@ export interface DiurnalCycle {
   minutesToNextTwilight: number | null;
   nextTransitionKind: TwilightTransitionKind | null;
   planetaryHour: PlanetaryHour | null;
+  horizonRegime: HorizonRegime;
+  stage: TwilightStage;
+  nextStage: TwilightStage | null;
+  effectiveDepressionDeg: number;
 }
 
 /** Deadline proximity inside {@link Chronosense}. */
@@ -241,6 +266,7 @@ export interface Chronosense {
 
 /** Full physical scene returned by {@link sceneGeometry}. */
 export interface SceneGeometry {
+  worldId: string;
   jdUt: number;
   lat: number;
   lonEast: number;
@@ -249,8 +275,11 @@ export interface SceneGeometry {
   shadow: ShadowGeometry;
   lighting: CameraLighting | null;
   moon: MoonGeometry;
+  suns: SceneEmitterBody[];
+  moons: SceneMoonBody[];
   visiblePlanets: VisiblePlanet[];
   diurnal: DiurnalCycle;
+  multiBody: MultiBodyDiurnalSummary;
   chronosense: Chronosense;
 }
 
@@ -1155,6 +1184,7 @@ function buildChronosenseLine(
   diurnal: DiurnalCycle,
   nightCrossed: boolean,
   deadline: ChronosenseDeadline | null,
+  nonEarth = false,
 ): string {
   const ts = formatIsoMinute(jdUt);
   const latS = fmtFixed(lat, 2);
@@ -1175,9 +1205,16 @@ function buildChronosenseLine(
   const mAlt = moon.altitudeApparentDeg;
   const mSign = mAlt >= 0.0 ? "+" : "";
   const mAltS = `${mSign}${fmtFixed(mAlt, 1)}`;
-  const nxtS = diurnal.nextTransitionKind !== null && diurnal.minutesToNextTwilight !== null
-    ? `next ${diurnal.nextTransitionKind} ${Math.round(diurnal.minutesToNextTwilight)}m`
-    : "polar";
+  let nxtS: string;
+  if (diurnal.nextTransitionKind !== null && diurnal.minutesToNextTwilight !== null) {
+    nxtS = `next ${diurnal.nextTransitionKind} ${Math.round(diurnal.minutesToNextTwilight)}m`;
+  } else if (nonEarth && diurnal.nextStage !== null && diurnal.minutesToNextTwilight !== null) {
+    nxtS = `next ${diurnal.nextStage} ${Math.round(diurnal.minutesToNextTwilight)}m`;
+  } else if (nonEarth) {
+    nxtS = diurnal.horizonRegime;
+  } else {
+    nxtS = "polar";
+  }
   const parts = [
     `${ts} @${latS},${lonS}`,
     `${sun.twilightStage} Sun ${sunAltS}deg ${sun.compass16} ${sun.trend}`,
@@ -1194,6 +1231,416 @@ function buildChronosenseLine(
     parts.push("+night");
   }
   return parts.join(" | ");
+}
+
+function earthNextStageFromKind(kind: TwilightTransitionKind | null): TwilightStage | null {
+  if (kind === "sunrise") return "day";
+  if (kind === "sunset") return "civil";
+  if (kind === "civil_dawn") return "civil";
+  if (kind === "civil_dusk") return "nautical";
+  return null;
+}
+
+function worldSceneGeometry(
+  engine: Engine,
+  jdUt: number,
+  lat: number,
+  lonEast: number,
+  opts: SceneGeometryOptions,
+): SceneGeometry {
+  const elevationM = opts.elevationM ?? 0.0;
+  const slopeDeg = opts.slopeDeg ?? 0.0;
+  const slopeAzimuthDeg = opts.slopeAzimuthDeg ?? 0.0;
+  const bortle = opts.bortle;
+  const cameraAimAzDeg = opts.cameraAimAzDeg;
+  const cameraAimAltDeg = opts.cameraAimAltDeg ?? 0.0;
+  const prevJdUt = opts.prevJdUt;
+  const deadlineJdUt = opts.deadlineJdUt;
+  const includeDip = opts.includeDip ?? false;
+
+  const w = engine.world;
+  const atm = w.atmosphere;
+  const isVacuum = atm === null;
+  const ori = w.orientation;
+  const isTl = ori.mode === "authored_obliquity" && ori.rotationPeriodDays === "tidally_locked";
+  const jde = worldTimeToJde(w, jdUt);
+
+  const sunEval = worldSunEmitters(engine, jdUt, lat, lonEast, { elevationM, includeDip });
+  const suns = sunEval.suns;
+  const deps = sunEval.depressions;
+  const compStage = sunEval.stage;
+  const moons = worldMoonEmitters(engine, jdUt, lat, lonEast, { elevationM, includeDip });
+  const multiBody = worldMultiBodyDiurnal(engine, jdUt, lat, lonEast, {
+    elevationM,
+    includeDip,
+    sunsPre: {
+      suns,
+      effectiveDepressionDeg: sunEval.effectiveDepressionDeg,
+      stage: compStage,
+    },
+    moonsPre: moons,
+  });
+
+  // Dominant sun: highest fluxWeight among above-horizon suns, else smallest depression
+  let dom: SceneEmitterBody | null = null;
+  if (suns.length > 0) {
+    let bestAboveW = -1.0;
+    for (const s of suns) {
+      if (s.aboveHorizon && s.fluxWeight > bestAboveW) {
+        bestAboveW = s.fluxWeight;
+        dom = s;
+      }
+    }
+    if (dom === null) {
+      let bestIdx = 0;
+      for (let i = 1; i < deps.length; i++) {
+        if (deps[i] < deps[bestIdx]) bestIdx = i;
+      }
+      dom = suns[bestIdx];
+    }
+  }
+
+  const isDay = compStage === "day";
+  let sun: SunGeometry;
+  if (dom === null) {
+    sun = {
+      azimuthDeg: 0.0,
+      compass16: "N",
+      altitudeTrueDeg: -90.0,
+      altitudeApparentDeg: -90.0,
+      airmass: 0.0,
+      extinctionMag: 0.0,
+      twilightStage: "night",
+      isDay: false,
+      trend: "nadir",
+      rateAltDegPerMin: 0.0,
+      rateAzDegPerMin: 0.0,
+      angularDiameterDeg: 0.0,
+    };
+  } else {
+    const resM = topocentricWorldAzAlt(engine, dom.id, jdUt - DT_MIN, lat, lonEast, {
+      elevationM, includeDip,
+    });
+    const resP = topocentricWorldAzAlt(engine, dom.id, jdUt + DT_MIN, lat, lonEast, {
+      elevationM, includeDip,
+    });
+    const rateAlt = (resP.altitudeTrueDeg - resM.altitudeTrueDeg) * 0.5;
+    const rateAz = wrap180(resP.azimuthDeg - resM.azimuthDeg) * 0.5;
+    let trend: SunTrend;
+    if (Math.abs(rateAlt) < 0.005) {
+      trend = isDay ? "culminating" : "nadir";
+    } else if (rateAlt > 0.0) {
+      trend = "rising";
+    } else {
+      trend = "setting";
+    }
+    let am: number;
+    let ext: number;
+    if (isVacuum) {
+      am = 0.0;
+      ext = 0.0;
+    } else {
+      const kExt = atm.zenithExtinctionMag ?? 0.2;
+      am = airmass(dom.altitudeApparentDeg);
+      ext = kExt * am;
+    }
+    sun = {
+      azimuthDeg: dom.azimuthDeg,
+      compass16: compassOf(dom.azimuthDeg),
+      altitudeTrueDeg: dom.altitudeTrueDeg,
+      altitudeApparentDeg: dom.altitudeApparentDeg,
+      airmass: am,
+      extinctionMag: ext,
+      twilightStage: compStage,
+      isDay,
+      trend,
+      rateAltDegPerMin: rateAlt,
+      rateAzDegPerMin: rateAz,
+      angularDiameterDeg: dom.angularDiameterDeg,
+    };
+  }
+
+  const shadow = computeShadow(
+    sun.azimuthDeg, sun.altitudeApparentDeg, slopeDeg, slopeAzimuthDeg,
+    sun.rateAzDegPerMin, sun.rateAltDegPerMin, sun.angularDiameterDeg,
+  );
+  const lighting = cameraAimAzDeg !== undefined
+    ? computeLighting(sun.azimuthDeg, sun.altitudeApparentDeg, shadow, cameraAimAzDeg, cameraAimAltDeg)
+    : null;
+
+  const domState = dom !== null ? engine.inertialState6(dom.id, jde) : null;
+  const domLum = dom !== null ? resolveBodyLuminositySolar(engine, dom.id) : 1.0;
+  const domLon = dom !== null ? engine.longitude(dom.id, jdUt) : 0.0;
+
+  // Primary moon summary
+  let pm: SceneMoonBody | null = null;
+  if (moons.length > 0) {
+    let bestScore = -1.0;
+    for (const m of moons) {
+      if (m.aboveHorizon) {
+        const sc = m.illum * (m.angularDiameterDeg * m.angularDiameterDeg + 1e-6);
+        if (sc > bestScore) {
+          bestScore = sc;
+          pm = m;
+        }
+      }
+    }
+    if (pm === null) pm = moons[0];
+  }
+
+  let moonLonDeg: number;
+  let moon: MoonGeometry;
+  if (pm === null) {
+    moonLonDeg = 0.0;
+    moon = {
+      visible: false,
+      azimuthDeg: 0.0,
+      compass16: "N",
+      altitudeTrueDeg: -90.0,
+      altitudeApparentDeg: -90.0,
+      illum: 0.0,
+      phaseName: "new moon",
+      waxing: false,
+      elongationDeg: 0.0,
+      magnitude: 99.0,
+      brightLimbZenithDeg: null,
+      brightLimbClock: null,
+      shadowCast: false,
+      shadowBearingDeg: null,
+      shadowLengthRatio: null,
+    };
+  } else {
+    moonLonDeg = engine.longitude(pm.id, jdUt);
+    const moonWaxing = mod(moonLonDeg - domLon, 360.0) < 180.0;
+    let elongDeg = 0.0;
+    let blDeg: number | null = null;
+    let blClock: string | null = null;
+    let mMag = 99.0;
+    if (dom !== null && domState !== null) {
+      const vM = dirFromAzAlt(pm.azimuthDeg, pm.altitudeTrueDeg);
+      const vS = dirFromAzAlt(dom.azimuthDeg, dom.altitudeTrueDeg);
+      elongDeg = Math.acos(clamp1(dot(vM, vS))) / DEG;
+      [blDeg, blClock] = moonBrightLimb(
+        pm.azimuthDeg, pm.altitudeTrueDeg, dom.azimuthDeg, dom.altitudeTrueDeg,
+      );
+      const smState = engine.inertialState6(pm.id, jde);
+      const dxSm = domState[0] - smState[0];
+      const dySm = domState[1] - smState[1];
+      const dzSm = domState[2] - smState[2];
+      const distSm = Math.sqrt(dxSm * dxSm + dySm * dySm + dzSm * dzSm);
+      mMag = worldBodyMagnitude(
+        resolveBodyRadiusKm(engine, pm.id),
+        resolveBodyAlbedo(engine, pm.id),
+        pm.distanceAu, distSm, pm.phaseAngleDeg, domLum,
+      );
+    }
+
+    let moonShdCast = false;
+    let moonShdBearing: number | null = null;
+    let moonShdLength: number | null = null;
+    if ((compStage === "nautical" || compStage === "astronomical" || compStage === "night")
+      && pm.aboveHorizon && pm.illum >= 0.5) {
+      const mShd = computeShadow(pm.azimuthDeg, pm.altitudeApparentDeg, slopeDeg, slopeAzimuthDeg);
+      if (mShd.cast) {
+        moonShdCast = true;
+        moonShdBearing = mShd.bearingDeg;
+        moonShdLength = mShd.lengthRatio;
+      }
+    }
+
+    moon = {
+      visible: pm.aboveHorizon,
+      azimuthDeg: pm.azimuthDeg,
+      compass16: compassOf(pm.azimuthDeg),
+      altitudeTrueDeg: pm.altitudeTrueDeg,
+      altitudeApparentDeg: pm.altitudeApparentDeg,
+      illum: pm.illum,
+      phaseName: moonPhaseName(pm.illum, moonWaxing),
+      waxing: moonWaxing,
+      elongationDeg: elongDeg,
+      magnitude: mMag,
+      brightLimbZenithDeg: blDeg,
+      brightLimbClock: blClock,
+      shadowCast: moonShdCast,
+      shadowBearingDeg: moonShdBearing,
+      shadowLengthRatio: moonShdLength,
+    };
+  }
+
+  // Visible planets
+  const lim = limitingMag(
+    compStage,
+    pm !== null && pm.altitudeTrueDeg > 0.0 ? pm.altitudeTrueDeg : null,
+    pm !== null ? pm.illum : 0.0,
+    bortle,
+  );
+  const obsBody = w.observerBodyId;
+  const sObsBody = engine.inertialState6(obsBody, jde);
+  const visiblePlanets: VisiblePlanet[] = [];
+  for (const bid of w.emitters.planets ?? []) {
+    if (bid === obsBody) continue;
+    const pRes = topocentricWorldAzAlt(engine, bid, jdUt, lat, lonEast, {
+      elevationM, includeDip,
+    });
+    const pVis = isVacuum
+      ? pRes.altitudeTrueDeg - pRes.horizonDipDeg > 0.0
+      : pRes.altitudeApparentDeg - pRes.horizonDipDeg > 0.0;
+    if (!pVis) continue;
+    let pMag = 99.0;
+    if (domState !== null) {
+      const sp = engine.inertialState6(bid, jde);
+      const vxS = domState[0] - sp[0];
+      const vyS = domState[1] - sp[1];
+      const vzS = domState[2] - sp[2];
+      const dSp = Math.sqrt(vxS * vxS + vyS * vyS + vzS * vzS);
+      const vxO = sObsBody[0] - sp[0];
+      const vyO = sObsBody[1] - sp[1];
+      const vzO = sObsBody[2] - sp[2];
+      const dOp = Math.sqrt(vxO * vxO + vyO * vyO + vzO * vzO);
+      const cosPa = dSp > 0.0 && dOp > 0.0
+        ? clamp1((vxS * vxO + vyS * vyO + vzS * vzO) / (dSp * dOp))
+        : -1.0;
+      const paDeg = Math.acos(cosPa) / DEG;
+      pMag = worldBodyMagnitude(
+        resolveBodyRadiusKm(engine, bid),
+        resolveBodyAlbedo(engine, bid),
+        pRes.distanceAu, dSp, paDeg, domLum,
+      );
+    }
+    visiblePlanets.push({
+      id: bid,
+      azimuthDeg: pRes.azimuthDeg,
+      compass16: compassOf(pRes.azimuthDeg),
+      altitudeApparentDeg: pRes.altitudeApparentDeg,
+      magnitude: pMag,
+      nakedEye: pMag <= lim,
+    });
+  }
+
+  // Diurnal cycle (world-aware, typed-null polar/tidal regimes, planetaryHour: null)
+  let sunriseJd: number | null = null;
+  let solarNoonJd: number | null = null;
+  let sunsetJd: number | null = null;
+  if (dom !== null && multiBody.horizonRegime === "diurnal_cycle") {
+    const pSyn = worldSynodicDayDays(engine);
+    const sn = riseSet(engine, dom.id, jdUt - 0.5 * pSyn, lat, lonEast, "mtransit", {
+      altM: elevationM, searchDays: 1.05 * pSyn, includeDip,
+    });
+    if (sn !== null && sn <= jdUt + 0.55 * pSyn) solarNoonJd = sn;
+    if (solarNoonJd !== null) {
+      const sr = riseSet(engine, dom.id, solarNoonJd - 0.55 * pSyn, lat, lonEast, "rise", {
+        altM: elevationM, searchDays: 0.6 * pSyn, includeDip,
+      });
+      if (sr !== null && sr <= solarNoonJd + 1e-6) sunriseJd = sr;
+      const ss = riseSet(engine, dom.id, solarNoonJd - 0.02 * pSyn, lat, lonEast, "set", {
+        altM: elevationM, searchDays: 0.6 * pSyn, includeDip,
+      });
+      if (ss !== null && ss >= solarNoonJd - 1e-6) sunsetJd = ss;
+    }
+  }
+
+  const nxtStage = multiBody.nextStage;
+  const minsTwi = multiBody.minutesToNextTwilight;
+  let kindTwi: TwilightTransitionKind | null = null;
+  if (multiBody.horizonRegime === "diurnal_cycle" && nxtStage !== null) {
+    if (nxtStage === "day") kindTwi = "sunrise";
+    else if (compStage === "day") kindTwi = "sunset";
+    else if (nxtStage === "civil") kindTwi = "civil_dawn";
+    else if (compStage === "civil") kindTwi = "civil_dusk";
+  }
+
+  const diurnal: DiurnalCycle = {
+    sunriseJd,
+    solarNoonJd,
+    sunsetJd,
+    minutesToNextTwilight: minsTwi,
+    nextTransitionKind: kindTwi,
+    planetaryHour: null,
+    horizonRegime: multiBody.horizonRegime,
+    stage: multiBody.stage,
+    nextStage: nxtStage,
+    effectiveDepressionDeg: multiBody.effectiveDepressionDeg,
+  };
+
+  let ascDeg: number;
+  if (isEarthBuiltinWorld(w)) {
+    const [ascRad] = houseAngles(engine.data, jdUt, lat, lonEast);
+    ascDeg = mod(ascRad / DEG, 360.0);
+  } else {
+    const sf = worldSurfaceFrameEcl(w, jde, lat, lonEast, elevationM, engine.worldSystem);
+    ascDeg = mod(Math.atan2(sf.eastEcl[1], sf.eastEcl[0]) / DEG, 360.0);
+  }
+
+  let nc = false;
+  if (prevJdUt !== undefined && prevJdUt < jdUt && dom !== null && !isTl) {
+    const pSyn = worldSynodicDayDays(engine);
+    if (jdUt - prevJdUt >= pSyn) {
+      nc = true;
+    } else if (isEarthBuiltinWorld(w)) {
+      nc = nightCrossedCheck(engine, prevJdUt, jdUt, lonEast);
+    } else {
+      const domId = dom.id;
+      const domMidnightPhase = (tj: number): number => {
+        const resD = worldApparentDirection(engine, domId, tj, {
+          world: w,
+          observer: { lat, lonEast, altM: elevationM },
+          system: engine.worldSystem,
+        });
+        const uD = resD.uApp;
+        const frD = resD.frame!;
+        const phiR = lat * DEG;
+        const cP = Math.cos(phiR);
+        const sP = Math.sin(phiR);
+        const uM: Vec3 = [
+          cP * frD.upEcl[0] - sP * frD.northEcl[0],
+          cP * frD.upEcl[1] - sP * frD.northEcl[1],
+          cP * frD.upEcl[2] - sP * frD.northEcl[2],
+        ];
+        const haD = mod(Math.atan2(-dot(uD, frD.eastEcl), dot(uD, uM)), TWO_PI);
+        return mod(haD - Math.PI, TWO_PI);
+      };
+      nc = domMidnightPhase(jdUt) < domMidnightPhase(prevJdUt);
+    }
+  }
+
+  let deadlineObj: ChronosenseDeadline | null = null;
+  if (deadlineJdUt !== undefined) {
+    const remMin = (deadlineJdUt - jdUt) * 1440.0;
+    let dPhase: DeadlinePhase;
+    if (Math.abs(remMin) <= 1.0) dPhase = "exact";
+    else if (remMin > 1.0) dPhase = "applying";
+    else dPhase = "separating";
+    deadlineObj = { minutesRemaining: remMin, phase: dPhase };
+  }
+
+  const line = buildChronosenseLine(
+    jdUt, lat, lonEast, sun, shadow, moon, diurnal, nc, deadlineObj, true,
+  );
+  const chronosense: Chronosense = {
+    moonLonDeg,
+    ascDeg,
+    nightCrossed: nc,
+    deadline: deadlineObj,
+    line,
+  };
+
+  return {
+    worldId: w.id,
+    jdUt,
+    lat,
+    lonEast,
+    elevationM,
+    sun,
+    shadow,
+    lighting,
+    moon,
+    suns,
+    moons,
+    visiblePlanets,
+    diurnal,
+    multiBody,
+    chronosense,
+  };
 }
 
 // ------------------------------------------------------------- sceneGeometry
@@ -1287,7 +1734,7 @@ function sceneGeometryCore(
     : null;
 
   // Moon
-  const [moonLonR, moonLatR] = engine.ecliptic("moon", jde);
+  const [moonLonR, moonLatR, moonDist] = engine.ecliptic("moon", jde);
   const moonLonDeg = mod(moonLonR / DEG, 360.0);
   const [moonRa, moonDec] = equatorial(moonLonR, moonLatR, eps);
   const [moonAz, moonAltTrue] = azAltFromEq(moonRa, moonDec, lst, lat);
@@ -1383,14 +1830,55 @@ function sceneGeometryCore(
     elevationM === 0.0 ? sunriseJd : null,
     elevationM === 0.0 ? sunsetJd : null,
   );
+  const horizonRegime: HorizonRegime = minsTwi !== null && kindTwi !== null
+    ? "diurnal_cycle"
+    : (sun.isDay ? "circumpolar_day" : "circumpolar_night");
+  const nextStage = horizonRegime === "diurnal_cycle" ? earthNextStageFromKind(kindTwi) : null;
+  const dEffEarth = -sunAltApp;
 
   const diurnal: DiurnalCycle = {
     sunriseJd,
     solarNoonJd,
     sunsetJd,
-    minutesToNextTwilight: minsTwi,
-    nextTransitionKind: kindTwi,
+    minutesToNextTwilight: horizonRegime === "diurnal_cycle" ? minsTwi : null,
+    nextTransitionKind: horizonRegime === "diurnal_cycle" ? kindTwi : null,
     planetaryHour: phour,
+    horizonRegime,
+    stage: sunStage,
+    nextStage,
+    effectiveDepressionDeg: dEffEarth,
+  };
+
+  const sunsList: SceneEmitterBody[] = [{
+    id: "sun",
+    azimuthDeg: sunAz,
+    altitudeTrueDeg: sunAltTrue,
+    altitudeApparentDeg: sunAltApp,
+    distanceAu: sunDist!,
+    angularDiameterDeg: sunDiam,
+    fluxWeight: 1.0 / (sunDist! * sunDist!),
+    aboveHorizon: sun.isDay,
+    twilightStage: sunStage,
+  }];
+  const moonsList: SceneMoonBody[] = [{
+    id: "moon",
+    azimuthDeg: moonAz,
+    altitudeTrueDeg: moonAltTrue,
+    altitudeApparentDeg: moonAltApp,
+    distanceAu: moonDist!,
+    angularDiameterDeg: moonPh.diameter,
+    illum: moonIllum,
+    phaseAngleDeg: moonPh.phaseAngle,
+    aboveHorizon: moonVisible,
+  }];
+  const multiBody: MultiBodyDiurnalSummary = {
+    horizonRegime,
+    stage: sunStage,
+    nextStage,
+    minutesToNextTwilight: diurnal.minutesToNextTwilight,
+    effectiveDepressionDeg: dEffEarth,
+    suns: sunsList,
+    moons: moonsList,
   };
 
   // Chronosense
@@ -1419,6 +1907,7 @@ function sceneGeometryCore(
 
   return {
     scene: {
+      worldId: engine.world.id,
       jdUt,
       lat,
       lonEast,
@@ -1427,8 +1916,11 @@ function sceneGeometryCore(
       shadow,
       lighting,
       moon,
+      suns: sunsList,
+      moons: moonsList,
       visiblePlanets,
       diurnal,
+      multiBody,
       chronosense,
     },
     baseSnap: {
@@ -1471,6 +1963,27 @@ export function sceneGeometry(
   lonEast: number,
   opts: SceneGeometryOptions = {},
 ): SceneGeometry {
+  const w = engine.world;
+  const atm = w.atmosphere;
+  const earthFast = (
+    isEarthBuiltinWorld(w)
+    && atm !== null
+    && atm.model === "earth_saemundsson"
+    && atm.twilight === undefined
+    && !opts.includeDip
+    && w.emitters.suns.length === 1 && w.emitters.suns[0] === "sun"
+    && w.emitters.moons.length === 1 && w.emitters.moons[0] === "moon"
+  );
+  if (!earthFast) {
+    validatePlace(
+      lat,
+      lonEast,
+      opts.elevationM ?? 0.0,
+      opts.slopeDeg ?? 0.0,
+      opts.slopeAzimuthDeg ?? 0.0,
+    );
+    return worldSceneGeometry(engine, jdUt, lat, lonEast, opts);
+  }
   return sceneGeometryCore(engine, jdUt, lat, lonEast, opts).scene;
 }
 
@@ -2846,6 +3359,11 @@ export function verifyObservation(
   claim: ObservationClaim,
   observed?: ObservedConstraints | null,
 ): ObservationVerification {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError(
+      "verifyObservation is Earth-only in v0.27; use sceneGeometry on non-Earth WorldFrame",
+    );
+  }
   if (!claim || typeof claim !== "object") {
     throw new RangeError("claim must be an object");
   }
@@ -3103,6 +3621,11 @@ export function chronolocate(
   jdEnd: number,
   opts: ChronolocateOptions = {},
 ): ChronolocateResult {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError(
+      "chronolocate is Earth-only in v0.27; use when() with world predicates on non-Earth WorldFrame",
+    );
+  }
   if (!place || typeof place !== "object" || !Number.isFinite(place.lat) || !Number.isFinite(place.lonEast)) {
     throw new RangeError("place must be an object with finite lat and lonEast");
   }
@@ -3953,6 +4476,9 @@ export function geolocate(
   observed: ObservedConstraints,
   opts: GeolocateOptions = {},
 ): GeolocateResult {
+  if (!isEarthBuiltinWorld(engine.world)) {
+    throw new RangeError("geolocate is Earth-only in v0.27");
+  }
   const latMin = opts.latMin ?? -70.0;
   const latMax = opts.latMax ?? 70.0;
   const lonMin = opts.lonMin ?? -180.0;

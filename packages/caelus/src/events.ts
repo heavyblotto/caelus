@@ -11,11 +11,20 @@
  * loops and multiple crossings are found, not assumed away.
  */
 import {
-  DEG, mod, jdTT, equatorial, trueObliquity, topocentricEcl, EngineData,
+  DEG, mod, jdTT, equatorial, trueObliquity, topocentricEcl,
 } from "./core.js";
 import { gast } from "./houses.js";
 import { Engine, BodyId, Zodiac } from "./chart.js";
 import { DIAMETER_KM } from "./pheno.js";
+import {
+  isEarthBuiltinWorld,
+  resolveBodyPeriodDays,
+  resolveBodyRadiusKm,
+  worldApparentDirection,
+  worldHorizonAltitudeDeg,
+  worldRotationPeriodDays,
+  worldSynodicDayDays,
+} from "./world.js";
 
 const TWO_PI = 2 * Math.PI;
 const KM_PER_AU = 149597870.7;
@@ -30,6 +39,19 @@ export interface RiseSetOptions {
   searchDays?: number;
   /** Rise/set of the disc center instead of the upper limb. */
   discCenter?: boolean;
+  /** Include geometric horizon dip (`-acos(a_w / (a_w + altM/1000))`) when `altM > 0`. Defaults to `false`. */
+  includeDip?: boolean;
+}
+
+function clamp1(x: number): number {
+  return x < -1.0 ? -1.0 : x > 1.0 ? 1.0 : x;
+}
+
+function dot3(
+  a: readonly [number, number, number],
+  b: readonly [number, number, number],
+): number {
+  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
 
 function topoAltHa(
@@ -52,6 +74,33 @@ function topoAltHa(
   return [alt, ha, dist];
 }
 
+function worldAltHa(
+  engine: Engine, body: BodyId, t: number,
+  latDeg: number, lonDeg: number, altM: number,
+): [number, number, number] {
+  const res = worldApparentDirection(engine, body, t, {
+    world: engine.world,
+    observer: { lat: latDeg, lonEast: lonDeg, altM },
+    system: engine.worldSystem,
+  });
+  const u = res.uApp;
+  const frame = res.frame!;
+  const up = frame.upEcl;
+  const north = frame.northEcl;
+  const east = frame.eastEcl;
+  const alt = Math.asin(clamp1(dot3(u, up)));
+  const phi = latDeg * DEG;
+  const cPhi = Math.cos(phi);
+  const sPhi = Math.sin(phi);
+  const uMer: [number, number, number] = [
+    cPhi * up[0] - sPhi * north[0],
+    cPhi * up[1] - sPhi * north[1],
+    cPhi * up[2] - sPhi * north[2],
+  ];
+  const ha = Math.atan2(-dot3(u, east), dot3(u, uMer));
+  return [alt, ha, res.dist];
+}
+
 function bisect(f: (t: number) => number, a: number, b: number, iters = 45): number {
   let fa = f(a);
   for (let i = 0; i < iters; i++) {
@@ -68,21 +117,23 @@ function bisect(f: (t: number) => number, a: number, b: number, iters = 45): num
 
 /**
  * The next rise, set, or meridian transit of a body after `jdStart`, as a
- * Julian Day (UT). Accounts for the body's apparent radius, atmospheric
- * refraction, and observer altitude.
+ * Julian Day (UT, or linear world days on `linear_t` frames). Accounts for the
+ * body's apparent radius, atmospheric refraction (or vacuum on airless worlds),
+ * observer elevation, optional geometric horizon dip, and planetary rotation.
  *
  * @param engine The engine used to evaluate positions.
  * @param body A body id from {@link Engine.bodies}.
- * @param jdStart Search start, Julian Day (UT). The result is the first event
- *   strictly after this instant.
+ * @param jdStart Search start, Julian Day (UT or linear world days). The result
+ *   is the first event strictly after this instant.
  * @param latDeg Observer latitude in degrees, north positive.
  * @param lonDeg Observer longitude in degrees, east positive.
  * @param kind `"rise"`, `"set"`, `"mtransit"` (upper/meridian transit), or
  *   `"itransit"` (lower transit). Defaults to `"rise"`.
- * @param opts `altM` (observer altitude, m), `pressure` (hPa), `tempC`, and
- *   `searchDays` (how far ahead to look; defaults to 2).
- * @returns The event time as a Julian Day (UT), or `null` when it does not
- *   occur in the window (e.g. polar day or night).
+ * @param opts `altM` (observer altitude, m), `pressure` (hPa), `tempC`,
+ *   `searchDays` (how far ahead to look; defaults to 2 on Earth or 1.5 local
+ *   solar days on slower worlds), `discCenter`, and `includeDip`.
+ * @returns The event time, or `null` when it does not occur in the window
+ *   (e.g. circumpolar or tidally locked day/night).
  * @example
  * ```ts
  * // Next sunrise over London after 2025-06-01
@@ -97,45 +148,140 @@ export function riseSet(
   const altM = opts.altM ?? 0.0;
   const pressure = opts.pressure ?? 1013.25;
   const tempC = opts.tempC ?? 15.0;
-  const searchDays = opts.searchDays ?? 2.0;
-  const scale = (pressure / 1010.0) * (283.0 / (273.0 + tempC));
+  const includeDip = opts.includeDip ?? false;
+  const w = engine.world;
+  const atm = w.atmosphere;
+  const earthFast = (
+    isEarthBuiltinWorld(w)
+    && atm !== null
+    && atm.model === "earth_saemundsson"
+    && !includeDip
+  );
 
-  if (kind === "mtransit" || kind === "itransit") {
-    const target = kind === "mtransit" ? 0.0 : Math.PI;
-    const g = (t: number): number => {
-      const [, ha] = topoAltHa(engine, body, t, latDeg, lonDeg, altM);
-      return mod(ha - target + Math.PI, TWO_PI) - Math.PI;
+  if (earthFast) {
+    const searchDays = opts.searchDays ?? 2.0;
+    const scale = (pressure / 1010.0) * (283.0 / (273.0 + tempC));
+    let step = 1.0 / 48; // 30 min: well under the fastest crossing scale
+    if (DIAMETER_KM[body] === undefined) {
+      const pBody = resolveBodyPeriodDays(engine, body);
+      if (pBody !== null && pBody < 0.5) step = Math.min(step, pBody / 24.0);
+    }
+
+    if (kind === "mtransit" || kind === "itransit") {
+      const target = kind === "mtransit" ? 0.0 : Math.PI;
+      const g = (t: number): number => {
+        const [, ha] = topoAltHa(engine, body, t, latDeg, lonDeg, altM);
+        return mod(ha - target + Math.PI, TWO_PI) - Math.PI;
+      };
+      let prev = g(jdStart);
+      for (let t = jdStart + step; t <= jdStart + searchDays; t += step) {
+        const cur = g(t);
+        if (prev * cur < 0 && Math.abs(cur - prev) < Math.PI) {
+          return bisect(g, t - step, t);
+        }
+        prev = cur;
+      }
+      return null;
+    }
+
+    const rSynth = DIAMETER_KM[body] === undefined ? resolveBodyRadiusKm(engine, body) : null;
+    const f = (t: number): number => {
+      const [alt, , dist] = topoAltHa(engine, body, t, latDeg, lonDeg, altM);
+      let sd = 0.0;
+      const diam = DIAMETER_KM[body];
+      if (!opts.discCenter && dist !== null) {
+        if (diam !== undefined) {
+          sd = Math.asin(diam / (2 * dist * KM_PER_AU));
+        } else if (rSynth !== null && rSynth > 0.0) {
+          sd = Math.asin(Math.min(1.0, rSynth / (dist * KM_PER_AU)));
+        }
+      }
+      const h0 = -((R0_ARCMIN / 60.0) * scale * DEG + sd);
+      return alt - h0;
     };
-    const step = 1.0 / 48;
-    let prev = g(jdStart);
+    let prev = f(jdStart);
     for (let t = jdStart + step; t <= jdStart + searchDays; t += step) {
-      const cur = g(t);
-      if (prev * cur < 0 && Math.abs(cur - prev) < Math.PI) {
-        return bisect(g, t - step, t);
+      const cur = f(t);
+      if ((kind === "rise" && prev < 0 && cur >= 0)
+        || (kind === "set" && prev > 0 && cur <= 0)) {
+        return bisect(f, t - step, t);
       }
       prev = cur;
     }
     return null;
   }
 
-  const f = (t: number): number => {
-    const [alt, , dist] = topoAltHa(engine, body, t, latDeg, lonDeg, altM);
+  // General WorldFrame path (Mars, Luna vacuum, authored obliquity, custom dip/atmosphere)
+  const pRot = worldRotationPeriodDays(w, engine.worldSystem) ?? 1.0;
+  const pSyn = worldSynodicDayDays(engine);
+  const span = opts.searchDays !== undefined
+    ? opts.searchDays
+    : Math.max(2.0, Math.min(400.0, 1.5 * pSyn));
+  if (!(span > 0.0)) return null;
+  const pBody = resolveBodyPeriodDays(engine, body);
+  const rate = 1.0 / pRot + (pBody !== null && pBody > 0.0 ? 1.0 / pBody : 0.0);
+  const pChar = rate > 0.0 ? 1.0 / rate : pRot;
+  let step = Math.min(pChar / 48.0, span / 8.0);
+  if (step < 1e-6) step = 1e-6;
+  const nSteps = Math.max(1, Math.ceil(span / step));
+  const useEarthTopo = isEarthBuiltinWorld(w);
+
+  if (kind === "mtransit" || kind === "itransit") {
+    const target = kind === "mtransit" ? 0.0 : Math.PI;
+    const gWorld = (t: number): number => {
+      const [, ha] = useEarthTopo
+        ? topoAltHa(engine, body, t, latDeg, lonDeg, altM)
+        : worldAltHa(engine, body, t, latDeg, lonDeg, altM);
+      return mod(ha - target + Math.PI, TWO_PI) - Math.PI;
+    };
+    let tPrev = jdStart;
+    let prev = gWorld(tPrev);
+    for (let i = 1; i <= nSteps; i++) {
+      const tCur = jdStart + (span * i) / nSteps;
+      const cur = gWorld(tCur);
+      if (((prev < 0.0 && cur >= 0.0) || (prev > 0.0 && cur <= 0.0))
+        && Math.abs(cur - prev) < Math.PI) {
+        return bisect(gWorld, tPrev, tCur);
+      }
+      tPrev = tCur;
+      prev = cur;
+    }
+    return null;
+  }
+
+  let hHorRad: number;
+  if (atm !== null && atm.model === "earth_saemundsson") {
+    const scale = (pressure / 1010.0) * (283.0 / (273.0 + tempC));
+    const dipRad = (
+      worldHorizonAltitudeDeg(w, { elevationM: altM, includeDip })
+      - worldHorizonAltitudeDeg(w, { elevationM: altM, includeDip: false })
+    ) * DEG;
+    hHorRad = -((R0_ARCMIN / 60.0) * scale * DEG) + dipRad;
+  } else {
+    hHorRad = worldHorizonAltitudeDeg(w, { elevationM: altM, includeDip }) * DEG;
+  }
+  const rKm = resolveBodyRadiusKm(engine, body);
+
+  const fWorld = (t: number): number => {
+    const [alt, , dist] = useEarthTopo
+      ? topoAltHa(engine, body, t, latDeg, lonDeg, altM)
+      : worldAltHa(engine, body, t, latDeg, lonDeg, altM);
     let sd = 0.0;
-    const diam = DIAMETER_KM[body];
-    if (!opts.discCenter && diam !== undefined && dist !== null) {
-      sd = Math.asin(diam / (2 * dist * KM_PER_AU));
+    if (!opts.discCenter && rKm !== null && rKm > 0.0 && dist !== null && dist > 0.0) {
+      sd = Math.asin(Math.min(1.0, rKm / (dist * KM_PER_AU)));
     }
-    const h0 = -((R0_ARCMIN / 60.0) * scale * DEG + sd);
-    return alt - h0;
+    return alt - (hHorRad - sd);
   };
-  const step = 1.0 / 48; // 30 min: well under the fastest crossing scale
-  let prev = f(jdStart);
-  for (let t = jdStart + step; t <= jdStart + searchDays; t += step) {
-    const cur = f(t);
-    if ((kind === "rise" && prev < 0 && cur >= 0)
-      || (kind === "set" && prev > 0 && cur <= 0)) {
-      return bisect(f, t - step, t);
+  let tPrev = jdStart;
+  let prev = fWorld(tPrev);
+  for (let i = 1; i <= nSteps; i++) {
+    const tCur = jdStart + (span * i) / nSteps;
+    const cur = fWorld(tCur);
+    if ((kind === "rise" && prev < 0.0 && cur >= 0.0)
+      || (kind === "set" && prev > 0.0 && cur <= 0.0)) {
+      return bisect(fWorld, tPrev, tCur);
     }
+    tPrev = tCur;
     prev = cur;
   }
   return null;
