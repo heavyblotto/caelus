@@ -59,6 +59,13 @@ function fmtYearDay(jd: number, yearDays: number): string {
   return `Day ${day.toFixed(1)} / ${yearDays.toFixed(0)}`;
 }
 
+/**
+ * Most sky rotations per second the renderer is shown. A full rotation is one
+ * bright and one dark phase, so 0.5 keeps the sky to one brightness change a
+ * second, under the three-flash limit of WCAG 2.3.1, at any playback speed.
+ */
+const MAX_SKY_ROTATIONS_PER_SEC = 0.5;
+
 const UNIFORM_MAPPING = [
   {
     astro: "DirectionalLight[0..n] + world.sun",
@@ -133,6 +140,7 @@ export default function WorldsDemoIsland() {
   const staticNightRef = useRef<boolean>(staticNight);
   const playingRef = useRef<boolean>(playing);
   const speedMulRef = useRef<number>(speedMul);
+  const dayPhaseRef = useRef<number>(0);
 
   engineRef.current = engine;
   presetRef.current = preset;
@@ -148,6 +156,15 @@ export default function WorldsDemoIsland() {
     const w = new URLSearchParams(window.location.search).get("world");
     if (w && WORLD_DEMO_PRESETS.some((p) => p.id === w)) {
       setPresetId(w);
+    }
+  }, []);
+
+  // Start paused for visitors who ask for reduced motion
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPlaying(false);
+      stageRef.current?.setPaused(true);
     }
   }, []);
 
@@ -311,10 +328,22 @@ export default function WorldsDemoIsland() {
         const rate = presetRef.current.defaultRateDaysPerSec * speedMulRef.current;
         jdRef.current += dtSec * rate;
 
+        // When the clock runs faster than the sky may safely turn, the year
+        // still advances at full speed but the time of day shown advances at
+        // the capped rate, so seasons sweep without strobing day and night.
+        const dayDays = presetRef.current.dayDays;
+        let skyJd = jdRef.current;
+        if (rate / dayDays > MAX_SKY_ROTATIONS_PER_SEC) {
+          dayPhaseRef.current = (dayPhaseRef.current + dtSec * MAX_SKY_ROTATIONS_PER_SEC) % 1;
+          skyJd = (Math.floor(jdRef.current / dayDays) + dayPhaseRef.current) * dayDays;
+        } else {
+          dayPhaseRef.current = ((jdRef.current / dayDays) % 1 + 1) % 1;
+        }
+
         const ev = evaluateWorldSky(
           engineRef.current,
           presetRef.current,
-          jdRef.current,
+          skyJd,
           diagnosisRef.current,
         );
         stageRef.current.applySky({

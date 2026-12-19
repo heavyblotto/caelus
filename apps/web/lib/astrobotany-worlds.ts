@@ -888,7 +888,13 @@ export function updateAstrobotanySky({
   scene.background.copy(nightSkyColor).lerp(daySkyColor, day);
   if (scene.fog) scene.fog.color.copy(scene.background);
   astroWorld.glow.value = 0.72 + 2.35 * (1 - day);
-  if (setSeason) setSeason((((jd - J2000) / yearDays) % 1 + 1) % 1 * 4);
+  if (setSeason && sun) {
+    // Season follows the sun's declination: longitude past the vernal equinox
+    // (0 Flush, 1 Bloom at the summer solstice), flipped for southern sites.
+    const eqLon = engine.world.orientation.equinoxLonDeg ?? 0;
+    const sunLon = engine.longitude(sun.id, jd);
+    setSeason((((sunLon - eqLon + (lat < 0 ? 180 : 0)) % 360 + 360) % 360) / 90);
+  }
   return g;
 }
 

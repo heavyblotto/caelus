@@ -2,7 +2,7 @@
 /**
  * Bundle the standalone Caelus x AstrobotanyJS Three.js WebGPU runtime.
  *
- * Compiles apps/web/widget/astrobotany-runtime.ts (Three.js WebGPU/TSL +
+ * Compiles apps/web/widget/astrobotany-runtime.mjs (Three.js WebGPU/TSL +
  * vendored AstrobotanyJS src/) into a self-contained ESM browser module at
  * apps/web/public/demos/astrobotany-runtime.mjs.
  *
@@ -11,7 +11,7 @@
  * Workers, or any other route on ephemengine.com.
  */
 import { build } from "esbuild";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,6 +20,19 @@ const entry = join(ROOT, "apps", "web", "widget", "astrobotany-runtime.mjs");
 const outfile = join(ROOT, "apps", "web", "public", "demos", "astrobotany-runtime.mjs");
 
 mkdirSync(dirname(outfile), { recursive: true });
+
+// The MIT terms require the copyright and permission notices in every copy.
+// The vendored sources carry no @license comments, so esbuild's legal-comment
+// pass would drop them; put both notices at the top of the bundle instead.
+const vendor = join(ROOT, "third_party", "astrobotanyjs");
+const notice = [
+  "AstrobotanyJS (https://github.com/AdamJSturrock/AstrobotanyJS)",
+  "",
+  readFileSync(join(vendor, "LICENSE"), "utf8").trim(),
+  "",
+  readFileSync(join(vendor, "THIRD_PARTY.md"), "utf8").trim(),
+].join("\n").replaceAll("*/", "* /");
+
 
 const res = await build({
   entryPoints: [entry],
@@ -30,6 +43,7 @@ const res = await build({
   target: ["es2022"],
   minify: true,
   legalComments: "eof",
+  banner: { js: `/*!\n${notice}\n*/` },
   metafile: true,
   logLevel: "warning",
 });
