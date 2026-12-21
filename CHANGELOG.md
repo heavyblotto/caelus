@@ -9,6 +9,8 @@ current figures live in `packages/caelus/accuracy.json` and on
 
 ## v0.27.0 - World frames, hierarchical systems, and sky climate
 
+*2026-12-21*
+
 ### Engine (`caelus`)
 
 - **`WorldFrame` and `Engine.withWorld`.** A world frame puts the observer on
