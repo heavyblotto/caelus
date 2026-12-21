@@ -351,7 +351,7 @@ current figures live in `packages/caelus/accuracy.json` and on
   covers. `verify_tools` pins it to the engine, and two frozen payloads hold
   the format.
 
-## v0.25.0 — Era packs to 3000 BCE, 27 fact kinds, MultiWheel
+## v0.25.0 - Era packs to 3000 BCE, 27 fact kinds, MultiWheel
 
 *2026-09-26*
 
@@ -441,7 +441,7 @@ passed) so counters stay open in dark mode.
   next) sits at the left of the scrub, on the rule. Then the ecliptic
   strip and a Compute-a-chart sample synced to the same instant.
 
-## v0.24.1 — Ship the complete tarball (wide planet packs restored)
+## v0.24.1 - Ship the complete tarball (wide planet packs restored)
 
 *2026-08-15*
 
@@ -451,12 +451,12 @@ VSOP87D and the 1000–3000 accuracy did not apply from the package. This
 release ships all 25 advertised packs. No API changes. Use 0.24.1; 0.24.0 is
 deprecated on npm.
 
-## v0.24.0 — Canonical output and the 1000–3000 tier
+## v0.24.0 - Canonical output and the 1000–3000 tier
 
 *2026-08-15*
 
 Two headline changes. **Canonical mode** gives the engine integer, hashable,
-precision-honest output — content-addressable charts that are bit-identical
+precision-honest output: content-addressable charts that are bit-identical
 across machines, browsers, and languages. And the **validated range widens
 from 1850–2150 to 1000–3000**, with every solar-system body now carrying a
 Chebyshev pack fit to JPL Horizons (DE441) across the span.
@@ -468,20 +468,20 @@ pins arithmetic, not the transcendentals), not in serialized form, and not at
 rounding boundaries. Canonical mode closes all three:
 
 - **`canonicalChart(chart, { grid })`** quantizes every continuous quantity to
-  integers on a declared grid — `arcsec` (default), `milliarcsec`, `centideg`,
+  integers on a declared grid: `arcsec` (default), `milliarcsec`, `centideg`,
   `dms` triples, or `accuracy` (each body snapped to its measured validated
   accuracy). One rounding rule (round half toward +infinity), identical in
   TypeScript and Python. Sign, house, dignities, retrograde and the aspect
   list are then *re-derived from the quantized integers*, so displayed numbers
   and derived facts cannot disagree.
-- **`chartDigest(chart)`** — a dependency-free SHA-256 over the canonical
+- **`chartDigest(chart)`**: a dependency-free SHA-256 over the canonical
   encoding gives content-addressable charts for caching, dedupe, and
   provenance receipts. The encoding throws on any non-integer, so a digest
   proves full quantization. TS and Python digests match byte for byte
   (pinned by the tolerance-free canonical-golden suite).
 - **Remainder sets** (`canonicalChartWithRemainders`, `composeRemainders`,
   `nearBoundary`): the canonical payload is the base layer, an optional
-  sidecar keeps the discarded sub-quantum residue as integers — composable
+  sidecar keeps the discarded sub-quantum residue as integers: composable
   back to the finer grid exactly, and `nearBoundary` reports the leaves that
   sit within a stated margin of a rounding boundary (the places cross-platform
   drift could flip a sign, house, or aspect).
@@ -492,8 +492,8 @@ rounding boundaries. Canonical mode closes all three:
 ### The 1000–3000 tier (`caelus`)
 
 The validated range widens from **1850–2150** to **1000–3000**. Every
-solar-system body — the eight planets, Earth, Pluto, the Moon, Chiron, and the
-five asteroids — now carries a Chebyshev pack fit to JPL Horizons (DE441)
+solar-system body: the eight planets, Earth, Pluto, the Moon, Chiron, and the
+five asteroids: now carries a Chebyshev pack fit to JPL Horizons (DE441)
 across the span, and measures sub-arcsecond against JPL on the frame-free
 basis (sun 0.03″, the majors 0.02–0.12″, Pluto 0.015″, the small bodies
 0.04–0.16″). See `docs/range-expansion.md` for the measured tables.
@@ -503,7 +503,7 @@ basis (sun 0.03″, the majors 0.02–0.12″, Pluto 0.015″, the small bodies
 - **Wide packs for everything.** `fit_planet.py` mints Mercury, Venus, Earth,
   Mars, Jupiter, Saturn, Uranus and Neptune; `fit_smallbody.py` the asteroids
   and Chiron; `fit_pluto.py` Pluto; `fit_moon.py` the Moon. Packs supersede
-  the VSOP87D / analytic series wherever they load. Earth is packed too — it
+  the VSOP87D / analytic series wherever they load. Earth is packed too: it
   is the observer, and its own VSOP error was the floor under every geocentric
   body (Mars read 6.75″ until Earth was packed; 0.088″ after).
 - **Fitted vs validated.** `engineCapabilities` reports each pack's real
@@ -523,7 +523,7 @@ basis (sun 0.03″, the majors 0.02–0.12″, Pluto 0.015″, the small bodies
 
 ### Also in this release
 
-- **`engineCapabilities`** (`caelus`): runtime introspection — each body's
+- **`engineCapabilities`** (`caelus`): runtime introspection: each body's
   source, fitted span and validated span, the headline band, and the delta-T
   uncertainty per epoch. `Chart.warnings` reports per-chart validity and
   delta-T uncertainty.
@@ -554,7 +554,7 @@ basis (sun 0.03″, the majors 0.02–0.12″, Pluto 0.015″, the small bodies
 All four npm packages (`caelus`, `caelus-mcp`, `caelus-birth`, `caelus-wheel`) and the `caelus-engine` PyPI package ship at **0.24.0**. **`caelus-delineations-pd`** ships at **0.1.3** (peer range `>=0.20.1 <0.24`).
 
 
-## v0.23.0 — Synthetic ephemeris
+## v0.23.0 - Synthetic ephemeris
 
 *2026-06-21*
 
@@ -584,7 +584,7 @@ attributes (size, magnitude, colour).
 
 All four npm packages (`caelus`, `caelus-mcp`, `caelus-birth`, `caelus-wheel`) and the `caelus-engine` PyPI package ship at **0.23.0**. **`caelus-delineations-pd`** remains at **0.1.2** (dependency range `^0.23.0`).
 
-## v0.22.0 — Sky View
+## v0.22.0 - Sky View
 
 *2026-06-21*
 
@@ -631,7 +631,7 @@ brightness, phase); it does not render images.
 
 All four npm packages (`caelus`, `caelus-mcp`, `caelus-birth`, `caelus-wheel`) and the `caelus-engine` PyPI package ship at **0.22.0**. **`caelus-delineations-pd`** remains at **0.1.2** (dependency range `^0.22.0`).
 
-## v0.21.0 — per-body planet colors on ChartWheel
+## v0.21.0 - per-body planet colors on ChartWheel
 
 *2026-06-20*
 
@@ -654,7 +654,7 @@ Playground wires them through CSS tokens aligned with AstroMap/EphemerisGraph.
 
 All four npm packages (`caelus`, `caelus-mcp`, `caelus-birth`, `caelus-wheel`) and the `caelus-engine` PyPI package ship at **0.21.0**. **`caelus-delineations-pd`** remains at **0.1.2** (dependency range `^0.21.0`).
 
-## corpus v0.1.2 — fix packaging so external installs resolve
+## corpus v0.1.2 - fix packaging so external installs resolve
 
 *2026-06-17*
 
@@ -670,7 +670,7 @@ in place. Surfaced wiring the corpus into a downstream app.
   `files`. No corpus, API, or dependency changes. Verified by installing the
   packed tarball into a clean consumer and resolving a 24-entry reading.
 
-## corpus v0.1.1 — track caelus 0.20.1
+## corpus v0.1.1 - track caelus 0.20.1
 
 *2026-06-17*
 
@@ -681,11 +681,11 @@ shipped, because the version stayed at `0.1.0` and `publish-if-missing` skips a
 version already on the registry. Bumping to `0.1.1` ships the corrected range.
 
 - **`caelus-delineations-pd` → 0.1.1**: `caelus` dependency `^0.19.0` → `^0.20.1`.
-  No corpus or API changes — the `star`/`lot`/`dignity` selectors and the
+  No corpus or API changes: the `star`/`lot`/`dignity` selectors and the
   334-passage set are unchanged. Validation green against caelus 0.20.1.
 - Core packages unchanged (still **0.20.1**); this is a single-package patch.
 
-## v0.20.1 — fixed stars in embedded data
+## v0.20.1 - fixed stars in embedded data
 
 *2026-06-17*
 
@@ -708,7 +708,7 @@ Robson `star:*` interpretation atoms work in the browser and on edge without
 
 All four npm packages (`caelus`, `caelus-mcp`, `caelus-birth`, `caelus-wheel`) and the `caelus-engine` PyPI package ship at **0.20.1**. **`caelus-delineations-pd`** remains at **0.1.0** (dependency range `^0.20.1`).
 
-## v0.20.0 — diachronic/relational interpretation atoms
+## v0.20.0 - diachronic/relational interpretation atoms
 
 *2026-06-17*
 
@@ -750,7 +750,7 @@ with enriched briefs.
 
 All four npm packages (`caelus`, `caelus-mcp`, `caelus-birth`, `caelus-wheel`) and the `caelus-engine` PyPI package ship at **0.20.0**. **`caelus-delineations-pd`** remains at **0.1.0** (dependency range updated to `^0.20.0`).
 
-## v0.19.0 — interpretation corpus, star/lot atoms, and cited Playground readings
+## v0.19.0 - interpretation corpus, star/lot atoms, and cited Playground readings
 
 *2026-06-16*
 
@@ -798,7 +798,7 @@ citations.
 
 All four npm packages (`caelus`, `caelus-mcp`, `caelus-birth`, `caelus-wheel`) and the `caelus-engine` PyPI package ship at **0.19.0**. **`caelus-delineations-pd`** publishes at **0.1.0**.
 
-## v0.18.0 — interpretation, provenance, and the wider sky (27→29 MCP tools)
+## v0.18.0 - interpretation, provenance, and the wider sky (27→29 MCP tools)
 
 *2026-06-15*
 
@@ -850,12 +850,12 @@ to twenty-nine tools.
 
 All four npm packages (`caelus`, `caelus-mcp`, `caelus-birth`, `caelus-wheel`) and the `caelus-engine` PyPI package ship at 0.18.0.
 
-## v0.17.0 — fixed-star parans (Brady)
+## v0.17.0 - fixed-star parans (Brady)
 
 *2026-06-15*
 
 A feature release across all four packages. The engine gains the fixed-star
-parans — the star-to-body half of the paranatellonta — extending the
+parans (the star-to-body half of the paranatellonta) extending the
 moving-body `parans()` that shipped in 0.16.0. Reads off the validated
 positions; no new ephemeris fits.
 
@@ -888,7 +888,7 @@ positions; no new ephemeris fits.
 
 All four npm packages (`caelus`, `caelus-mcp`, `caelus-birth`, `caelus-wheel`) and the `caelus-engine` PyPI package ship at 0.17.0.
 
-## v0.16.0 — chart synthesis: patterns, dignities, parans + search (22→27 MCP tools)
+## v0.16.0 - chart synthesis: patterns, dignities, parans + search (22→27 MCP tools)
 
 *2026-06-15*
 
@@ -931,7 +931,7 @@ ephemeris fits. The MCP server grows from twenty-two to twenty-seven tools.
 - A homepage FAQ with `FAQPage` structured data, and an "MCP tools" call to
   action linking the tool catalog.
 
-## v0.15.0 — enriched chart bodies + API polish
+## v0.15.0 - enriched chart bodies + API polish
 
 *2026-06-14*
 
@@ -965,15 +965,15 @@ how its bodies are typed.
 - `fmtLon()` (and the MCP formatter) normalize their argument, so an exact 360
   or a small negative no longer renders an out-of-range sign.
 
-## v0.14.0 — Vedic completion + chat MCP App (18→22 MCP tools)
+## v0.14.0 - Vedic completion + chat MCP App (18→22 MCP tools)
 
 *2026-06-14*
 
 A feature release across all four packages. The engine resolves the deferred
-Phase 2 techniques — the full Parashari varga set (adding hora D2 and the
+Phase 2 techniques (the full Parashari varga set (adding hora D2 and the
 unequal trimsamsa D30), the Ashtottari dasha, the Kemadruma yoga, a lordship and
 graha-drishti layer with raja/dhana yogas and yogakarakas, and inter-planetary
-(mundane) primary directions — each pinned by the new `validate_jyotish`
+(mundane) primary directions) each pinned by the new `validate_jyotish`
 reference tier. The MCP server grows from eighteen to twenty-two tools,
 surfacing the whole Vedic layer over MCP: `nakshatras`, `dasha`
 (Vimshottari/Yogini/Ashtottari), `vargas`, and `yogas`; the `directions` tool
@@ -1014,7 +1014,7 @@ gains an optional inter-planetary (mundane) block.
   invariants) + cited `validate_jyotish` checks.
 - Lordship + graha-drishti layer and the raja/dhana yogas (deferred-plan Bucket
   B, the large build): house lordship (`houseLord`/`signLord`/`houseSign`),
-  Vedic aspects (`aspectsSign` — every planet the 7th, Mars 4/8, Jupiter 5/9,
+  Vedic aspects (`aspectsSign`: every planet the 7th, Mars 4/8, Jupiter 5/9,
   Saturn 3/10), and association primitives (`associationType`/`parivartana`:
   conjunction / mutual aspect / exchange). On top: `rajaYogas` (kendra lord
   associated with a trikona lord), `dhanaYogas` (two wealth-house 2/5/9/11
@@ -1042,17 +1042,17 @@ gains an optional inter-planetary (mundane) block.
 
 ### MCP server (`caelus-mcp`)
 
-- Phase 2 Vedic harvest — four new tools take the surface from eighteen to
+- Phase 2 Vedic harvest: four new tools take the surface from eighteen to
   twenty-two, all defaulting to the sidereal Lahiri zodiac:
-  - `nakshatras` — the nakshatra (lunar mansion), pada, and ruling planet of
+  - `nakshatras`: the nakshatra (lunar mansion), pada, and ruling planet of
     each classical planet and the Ascendant (lagna).
-  - `dasha` — Vedic dasha periods from the Moon's nakshatra, with a `system`
+  - `dasha`: Vedic dasha periods from the Moon's nakshatra, with a `system`
     selector for Vimshottari (120-year), Yogini (36-year), or Ashtottari
     (108-year): the maha → antar timeline and the lords active at a target date
     (Vimshottari also gives the pratyantardasha).
-  - `vargas` — the Parashari divisional charts (D1/D2/D3/D9/D10/D12/D30): the
+  - `vargas`: the Parashari divisional charts (D1/D2/D3/D9/D10/D12/D30): the
     divisional sign of each planet and the Ascendant.
-  - `yogas` — Vedic yogas on the rasi chart: the five Pancha Mahapurusha yogas,
+  - `yogas`: Vedic yogas on the rasi chart: the five Pancha Mahapurusha yogas,
     Gajakesari, Budha-Aditya, Chandra-Mangala, Kemadruma, plus the raja/dhana
     yogas and the chart's yogakarakas.
 - `directions` gains an `include_mundane` option that adds the inter-planetary
@@ -1064,19 +1064,19 @@ gains an optional inter-planetary (mundane) block.
   to a `ui://widget/chart.html` resource so hosts that support the standard
   (ChatGPT and others) render the chart wheel in-host. The resource loads a
   self-contained bundle (`apps/web/widget` to `/embed/chart-widget.js`) directly
-  in the host sandbox — no nested frame — and renders `caelus-wheel` from the
+  in the host sandbox (no nested frame) and renders `caelus-wheel` from the
   tool's `structuredContent`; the `text` content is unchanged, so non-UI clients
   are unaffected. Uses the current MCP Apps metadata keys (loading the script
   needs only `resourceDomains`) with the legacy `openai/*` aliases for
   compatibility. See `docs/mcp-app-wiring.md`.
 
-## v0.13.0 — hellenistic time-lords + Vedic layer (9→18 MCP tools)
+## v0.13.0 - hellenistic time-lords + Vedic layer (9→18 MCP tools)
 
 *2026-06-14*
 
-A feature release across all four packages. The engine completes Phase 1 — the
+A feature release across all four packages. The engine completes Phase 1 (the
 hellenistic time-lords (lots, profections, firdaria, zodiacal releasing) and
-primary directions to the angles — and lays the Phase 2 Vedic layer (nakshatras,
+primary directions to the angles) and lays the Phase 2 Vedic layer (nakshatras,
 the Vimshottari and Yogini dashas, the Parashari vargas, and the placement-based
 yogas), each pinned by a cross-language golden. The MCP server grows from nine to
 eighteen tools, surfacing returns, progressions, composite, dignities, and the
@@ -1085,12 +1085,12 @@ five Phase 1 time-lord and direction tools.
 ### Engine (`caelus`)
 
 - hellenistic lots (Arabic parts), sect-aware (Roadmap Phase 1): the seven
-  Hermetic lots — Fortune, Spirit, Eros, Necessity, Courage, Victory, Nemesis —
+  Hermetic lots (Fortune, Spirit, Eros, Necessity, Courage, Victory, Nemesis)
   via `lots(engine, jdUt, lat, lonEast, zodiac)` plus the pure formula helpers
   `hermeticLots`, `lotFortune`, `lotSpirit`. Arithmetic on the validated
   longitudes; landed in the Python reference first and pinned by a new
   cross-language golden (`lots-golden`), which also checks that Fortune and
-  Spirit are symmetric about the Ascendant — an invariant any correct port must
+  Spirit are symmetric about the Ascendant: an invariant any correct port must
   satisfy, so a shared formula bug cannot pass through both.
 - Annual and monthly profections (Roadmap Phase 1): `profection(ascSign,
   natalJd, targetJd)` and `profectionAt(engine, natalJd, targetJd, lat,
@@ -1099,7 +1099,7 @@ five Phase 1 time-lord and direction tools.
   of the year. Python reference + `profections-golden` cross-language pin, with
   a textbook-fact oracle in the test.
 - Firdaria (Roadmap Phase 1): the Persian/medieval planetary time-lord periods
-  — nine periods totalling 75 years (seven planets in the firdaria order, then
+  nine periods totalling 75 years (seven planets in the firdaria order, then
   the two nodes), each planetary period split into seven sub-periods; day vs
   night start. `firdaria`, `firdariaSequence`, `firdariaActive`, `firdariaAt`.
   Python reference + `firdaria-golden` cross-language pin, with 75-year-total
@@ -1122,7 +1122,7 @@ five Phase 1 time-lord and direction tools.
   120-year-total and antardasha-tiling invariants. Floor division uses
   `math.floor` in the reference so sign/nakshatra boundaries match JavaScript
   bit for bit (Python `//` buckets exact boundaries differently).
-- Vargas / divisional charts (Roadmap Phase 2): the textbook Parashari set —
+- Vargas / divisional charts (Roadmap Phase 2): the textbook Parashari set:
   D1 (rasi), D3 (drekkana), D9 (navamsa), D10 (dasamsa), D12 (dwadasamsa). The
   contested hora (D2) and unequal trimsamsa (D30) are deferred until their
   conventions are pinned. `varga` (placement of a longitude), `vargaAt` (of a
@@ -1136,7 +1136,7 @@ five Phase 1 time-lord and direction tools.
   `yoginiAt`. Python reference + `yogini-golden` pin, with 36-year-total,
   sub-period-tiling, and starting-yogini (Ashwini -> Bhramari) invariants.
 - Vedic yogas / placement combinations (Roadmap Phase 2): the well-defined,
-  placement-based combinations on the sidereal rasi chart — the five Pancha
+  placement-based combinations on the sidereal rasi chart: the five Pancha
   Mahapurusha yogas (Ruchaka, Bhadra, Hamsa, Malavya, Shasha: a non-luminary in
   its own sign or exaltation and in a kendra), Gajakesari (Jupiter in a kendra
   from the Moon), Budha-Aditya (Sun + Mercury in one sign), and Chandra-Mangala
@@ -1157,27 +1157,27 @@ five Phase 1 time-lord and direction tools.
 
 - Four new tools surfacing engine capabilities that were already suite-pinned
   in `caelus` but not yet exposed over MCP (Roadmap Phase 0):
-  - `returns` — solar/lunar return instants in a window plus the full return
+  - `returns`: solar/lunar return instants in a window plus the full return
     chart for the first, cast at a return location (defaults to the birthplace).
-  - `progressions` — secondary progressions (day-for-a-year) and solar-arc
+  - `progressions`: secondary progressions (day-for-a-year) and solar-arc
     directions to a target date; longitudes only, no birthplace needed.
-  - `composite` — midpoint composite (bodies and angles) and the Davison chart.
-  - `dignities` — essential dignity (domicile/exaltation/detriment/fall) and
+  - `composite`: midpoint composite (bodies and angles) and the Davison chart.
+  - `dignities`: essential dignity (domicile/exaltation/detriment/fall) and
     sect for the seven traditional planets at a moment and place.
-- `lots` (Roadmap Phase 1): the seven Hermetic lots (Arabic parts) — Fortune,
-  Spirit, Eros, Necessity, Courage, Victory, Nemesis — cast from the Ascendant
+- `lots` (Roadmap Phase 1): the seven Hermetic lots (Arabic parts): Fortune,
+  Spirit, Eros, Necessity, Courage, Victory, Nemesis (cast from the Ascendant
   and sect-aware, surfacing the engine's `lots()`.
 - `profections` (Roadmap Phase 1): annual and monthly profections to a target
-  date — age, the profected signs and their whole-sign houses, and the lord of
-  the year — surfacing `profectionAt()`.
-- `firdaria` (Roadmap Phase 1): the firdaria planetary time-lord periods — the
+  date) age, the profected signs and their whole-sign houses, and the lord of
+  the year (surfacing `profectionAt()`.
+- `firdaria` (Roadmap Phase 1): the firdaria planetary time-lord periods) the
   full 75-year timeline (nine periods, seven sub-periods each) and the lords
-  active at a target date — surfacing `firdaria()`/`firdariaActive()`.
+  active at a target date (surfacing `firdaria()`/`firdariaActive()`.
 - `releasing` (Roadmap Phase 1): zodiacal releasing (aphesis) from the Lot of
-  Spirit or Fortune — the L1–L4 period timeline (with loosing of the bond) and
-  the lords active at a target date — surfacing `zrRelease()`/`zrActive()`.
+  Spirit or Fortune) the L1–L4 period timeline (with loosing of the bond) and
+  the lords active at a target date (surfacing `zrRelease()`/`zrActive()`.
 - `directions` (Roadmap Phase 1): primary directions of the seven traditional
-  planets to the four angles by the Naibod or Ptolemy time key, sorted by age —
+  planets to the four angles by the Naibod or Ptolemy time key, sorted by age)
   surfacing `primaryDirections()`. Completes the Phase 1 surface over MCP.
 - No engine change in this layer. Each tool gains engine-oracle checks in
   `verify_tools.mjs` (the `lots` checks include the Fortune/Spirit symmetry
@@ -1186,7 +1186,7 @@ five Phase 1 time-lord and direction tools.
   the IC = MC + 180 and time-key invariants) and frozen payloads in
   `golden-mcp.json`; the tool surface is now eighteen.
 
-## v0.12.1 — caelus-mcp on the official MCP Registry
+## v0.12.1 - caelus-mcp on the official MCP Registry
 
 *2026-06-14*
 
@@ -1201,7 +1201,7 @@ The other three packages stay at 0.12.0.
   discoverable from the Registry and the directories that sync from it. The
   README gains a one-line `claude mcp add` install.
 
-## v0.12.0 — chartAt + filled-out API reference
+## v0.12.0 - chartAt + filled-out API reference
 
 *2026-06-14*
 
@@ -1214,8 +1214,8 @@ suite is unchanged at 3,218 checks.
   a Julian Day (UT), with no calendar round-trip. `engine.chart()` now converts
   its calendar fields to a JD and delegates to `chartAt`, so the two share one
   code path and return identical results. The natural entry point for callers
-  that already hold a JD — transit/event scans, `rankMoments` winners, and
-  `position`/`longitude` workflows — and it sidesteps the common
+  that already hold a JD (transit/event scans, `rankMoments` winners, and
+  `position`/`longitude` workflows) and it sidesteps the common
   `chart(jd, …)` misuse that throws `RangeError: jd … outside fitted range`.
   Mirrored in the Python reference (`chart_at`) and guarded by a
   `chartAt == chart` equivalence assertion in the golden suite.
@@ -1227,8 +1227,8 @@ suite is unchanged at 3,218 checks.
   electional mini-app builds the winner's chart with `chartAt(best.jd, …)`
   instead of a manual JD-to-calendar conversion.
 - API reference filled out: every recommended- and advanced-tier symbol now
-  carries full doc comments — parameter descriptions, return shapes, thrown
-  errors, runnable examples, and cross-references — and the `Chart`,
+  carries full doc comments (parameter descriptions, return shapes, thrown
+  errors, runnable examples, and cross-references) and the `Chart`,
   `ChartOptions`, `Position`, and related interfaces document every field
   (units, ranges, null cases). The same text surfaces on editor hover.
 - Easier to find: Engine methods (`chart`, `chartAt`, `position`,
@@ -1236,7 +1236,7 @@ suite is unchanged at 3,218 checks.
   (`/docs/api/Class.Engine#chartat`), the `/docs/api` index surfaces the Engine
   method set directly, and every generated heading is anchored.
 
-## v0.11.0 — chart feature space + geometric compiler
+## v0.11.0 - chart feature space + geometric compiler
 
 *2026-06-14*
 
@@ -1260,7 +1260,7 @@ to the Python reference.
   when even the best fit is poor. `constraintLoss` and `formLoss` are the pure
   loss functions. Reference-first, pinned by `test/compiler-golden.json`.
 
-## v0.10.0 — 3D sphere, astrocartography, graphic ephemeris
+## v0.10.0 - 3D sphere, astrocartography, graphic ephemeris
 
 *2026-06-14*
 
@@ -1293,7 +1293,7 @@ checks, and three new cross-language goldens pin the additions.
 - `EphemerisGraph`: the ephemeris series as line graphs, with longitude wraps
   split. All SSR-safe SVG with no runtime dependencies.
 
-## v0.9.0 — electional primitives + hosted MCP
+## v0.9.0 - electional primitives + hosted MCP
 
 *2026-06-14*
 
@@ -1339,7 +1339,7 @@ new cross-language goldens pin the additions to the Python reference.
 - New site pages: methods, features, and how this was built.
 - Corrected the sidereal ayanamsa count in stray docs (seven, not eight).
 
-## v0.8.0 — turbo tier + MCP resources/prompts
+## v0.8.0 - turbo tier + MCP resources/prompts
 
 *2026-06-13*
 
@@ -1364,7 +1364,7 @@ A turbo evaluation tier and the phase-2 MCP surface. No breaking changes to the
 - Prompt: `rectification_session`, a multi-turn script around
   `rectification_grid` and `find_aspect_dates`.
 
-## v0.7.0 — derived-charts layer
+## v0.7.0 - derived-charts layer
 
 *2026-06-13*
 
@@ -1395,7 +1395,7 @@ conformance suite is unchanged at 3,218 checks, and a new cross-language golden
 - Community-health files: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`.
 - The `caelus-starter` template moved to its own repository.
 
-## v0.6.0 — the when() query language
+## v0.6.0 - the when() query language
 
 *2026-06-13*
 
@@ -1428,7 +1428,7 @@ checks) pins the TypeScript port to the Python reference, boundary diff 0 s.
 - `templates/starter` README rewritten in the project's voice.
 - Removed unused DE441 Moon refit tooling (`fit_moon.py`, `horizons.py`).
 
-## v0.5.0 — fixed stars, eclipses, Gauquelin sectors
+## v0.5.0 - fixed stars, eclipses, Gauquelin sectors
 
 *2026-06-13*
 
@@ -1454,17 +1454,17 @@ the 0.4.x surface; the conformance suite grew from 3,177 to 3,218 checks.
   global circumstances: type, gamma, magnitudes, contacts. Types match
   Swiss Ephemeris exactly over 1990–2030 (92 lunar + 89 solar, none
   missed, none phantom); maxima ≤9 s; lunar magnitudes ≤0.0013 via
-  Danjon's parallax enlargement (86/85 on the flattened Earth —
+  Danjon's parallax enlargement (86/85 on the flattened Earth:
   recovered empirically). Ground paths / local circumstances are the one
   documented remainder.
 
 ### MCP server (`caelus-mcp`)
 
-- `sky_events` gains `solar_eclipse` and `lunar_eclipse` kinds — the
+- `sky_events` gains `solar_eclipse` and `lunar_eclipse` kinds: the
   reserved Tier 3 extension.
 - The zodiac parameter grows to eight modes (star-anchored ayanamsas).
 
-## v0.4.0 — event search + new bodies
+## v0.4.0 - event search + new bodies
 
 *2026-06-13*
 
@@ -1477,10 +1477,10 @@ grew from 3,087 to 3,177 checks; the engine computes 28 bodies.
 
 - Event search (`events` module): rise/set/meridian transits (≤0.5 s vs
   `swe_rise_trans`, polar no-event cases agree), zodiac degree crossings
-  (≤4 s), lunar phases (≤4 s), retrograde stations (~1 minute —
+  (≤4 s), lunar phases (≤4 s), retrograde stations (~1 minute:
   ill-conditioned by nature).
 - New bodies, on request via `ChartOptions.bodies` or `position()`:
-  `true_lilith` (osculating apogee; hypersensitive to the lunar theory —
+  `true_lilith` (osculating apogee; hypersensitive to the lunar theory:
   see `accuracy.json` for the SE-oracle caveat), the big-four asteroids +
   Pholus (`ceres`, `pallas`, `juno`, `vesta`, `pholus`; JPL Horizons
   Chebyshev fits 1850–2150, ≤1″ geocentric, Node/lazy data tier), and the
@@ -1491,7 +1491,7 @@ grew from 3,087 to 3,177 checks; the engine computes 28 bodies.
 
 ### MCP server (`caelus-mcp`)
 
-- `sky_events` — the seventh outcome-level tool: event search in a date
+- `sky_events`: the seventh outcome-level tool: event search in a date
   range (≤370 days) for rise/set/meridian transits, lunar phases,
   stations, and zodiac crossings. Eclipses will extend it, not add a tool.
 
@@ -1503,7 +1503,7 @@ grew from 3,087 to 3,177 checks; the engine computes 28 bodies.
 - Live-deploy smoke test (`live-smoke` workflow) guards the production
   API on every push to main, daily, and on dispatch.
 
-## v0.3.0 — sidereal zodiac, eight house systems, topocentric
+## v0.3.0 - sidereal zodiac, eight house systems, topocentric
 
 *2026-06-12*
 
@@ -1547,13 +1547,13 @@ Ephemeris 2.10 by the new `python/validate_swiss.py` harness.
   twelve systems. Defaults leave existing payloads byte-identical.
 - Payloads carry a `zodiac` key only when sidereal.
 
-## v0.2.1 — README-only npm patch
+## v0.2.1 - README-only npm patch
 
 *2026-06-12*
 
 - README-only patch so the npm package pages render the docs.
 
-## v0.2.0 — structured aspect objects across MCP
+## v0.2.0 - structured aspect objects across MCP
 
 *2026-06-12*
 
@@ -1562,27 +1562,27 @@ Ephemeris 2.10 by the new `python/validate_swiss.py` harness.
   chart payloads feed `caelus-wheel`'s `<ChartWheel>` with no adapter.
 - The MCP handshake reports the real package version.
 
-## v0.1.1 — fix caelus-mcp npx exit
+## v0.1.1 - fix caelus-mcp npx exit
 
 *2026-06-12*
 
 - Fix `caelus-mcp` silently exiting when launched via `npx`.
 
-## v0.1.0 — first release of all four packages
+## v0.1.0 - first release of all four packages
 
 *2026-06-12*
 
 First release of all four packages, published with npm provenance.
 
 - `caelus`: MIT, written from published sources (VSOP87D, Meeus, IAU 1980,
-  JPL DE423/Horizons fits) — no Swiss Ephemeris code, no AGPL, no
+  JPL DE423/Horizons fits): no Swiss Ephemeris code, no AGPL, no
   ephemeris files. Sun–Pluto, Chiron, both lunar nodes; speeds and
   retrogrades; ASC/MC; Placidus/Porphyry/Equal/Whole Sign houses with an
   explicit polar fallback; major aspects. Apparent geocentric positions,
   1800–2149. Per-body accuracy vs Swiss Ephemeris 2.10 (1900–2099):
   Sun–Saturn ≤1″, Uranus ≤1.9″, Neptune ≤4.6″, Moon ≤2.5″ (precise tier),
   Pluto ≤2.5″, Chiron ≤1″, mean node ≤1″; true node ≤ 1′ vs SE's
-  built-in ephemeris (corrected 2026-06-12 — originally misstated as
+  built-in ephemeris (corrected 2026-06-12: originally misstated as
   ≤1″; the ≤1″ figure holds only vs full JPL DE431). TypeScript port pinned to the
   Python reference by 1,438 golden checks (worst deviation 0.82
   nano-arcseconds at release).

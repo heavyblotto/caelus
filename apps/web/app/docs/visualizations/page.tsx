@@ -4,7 +4,7 @@ import { ChartSphere, AstroMap, EphemerisGraph } from "caelus-wheel";
 import { Eyebrow, Lead, P, H2 } from "../../../components/Prose";
 import CodeBlock from "../../../components/CodeBlock";
 import { UncertaintyWheel } from "../../../components/docs/UncertaintyWheel";
-import { WHEEL_THEME, WHEEL_LINE_COLORS } from "../../../lib/wheelTheme";
+import { WHEEL_THEME, WHEEL_LINE_COLORS, WHEEL_LINE_MARKS, WHEEL_LINE_WEIGHTS, WHEEL_LINE_DASHES } from "../../../lib/wheelTheme";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
@@ -140,7 +140,7 @@ export default function Visualizations() {
         continent or border SVG paths as <code>children</code>.
       </P>
       <div style={figure}>
-        <AstroMap lines={mapLines} width={680} height={340} theme={WHEEL_THEME} colors={WHEEL_LINE_COLORS} />
+        <AstroMap lines={mapLines} width={680} height={340} theme={WHEEL_THEME} colors={WHEEL_LINE_COLORS} weights={WHEEL_LINE_WEIGHTS} endLabels={WHEEL_LINE_MARKS} />
       </div>
       <CodeBlock lang="tsx" label="AstroMap.tsx" code={MAP_CODE} />
 
@@ -153,7 +153,7 @@ export default function Visualizations() {
         of Mars, Jupiter, and Saturn sampled at weekly intervals.
       </P>
       <div style={figure}>
-        <EphemerisGraph series={graphSeries} width={680} height={340} wrap={360} theme={WHEEL_THEME} colors={WHEEL_LINE_COLORS} />
+        <EphemerisGraph series={graphSeries} width={680} height={340} wrap={360} theme={WHEEL_THEME} colors={WHEEL_LINE_COLORS} dashes={WHEEL_LINE_DASHES} />
       </div>
       <CodeBlock lang="tsx" label="EphemerisGraph.tsx" code={GRAPH_CODE} />
 

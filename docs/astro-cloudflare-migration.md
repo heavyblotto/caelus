@@ -348,8 +348,8 @@ MCP tools moved files: `sync-facts.mjs`, `check-mcp-surface.mjs`, and
 
 ## Changes to the repo at cutover
 
-These are edits a session can make on request. They belong in the same change
-as the DNS switch, not before it, because they stop the Next build.
+These are edits a session can make on request. Apply them in the same change as
+the DNS switch because they stop the Next build.
 
 - Point the root `build`, `test:web`, and `preflight` scripts at the site, and
   drop `vercel-build` from `apps/web/package.json`.

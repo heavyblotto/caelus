@@ -26,6 +26,8 @@ type RuntimeModule = {
  */
 const MAX_SKY_ROTATIONS_PER_SEC = 0.5;
 
+const regimeWords = (r: string) => r.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+
 function fmtLocalClock(jd: number, dayDays: number): string {
   const frac = (((jd - J2000) / Math.max(1e-6, dayDays)) % 1 + 1) % 1;
   const minsTotal = Math.floor(frac * 24 * 60);
@@ -246,16 +248,23 @@ export default function WorldsMini() {
   const eclipsePct = Math.round(sky.eclipseFraction * 100);
   const regime =
     sky.eclipseFraction >= 0.96
-      ? `TOTALITY · ${eclipsePct}%`
+      ? `Totality · ${eclipsePct}%`
       : sky.eclipseFraction > 0.01
-        ? `ECLIPSE · ${eclipsePct}%`
-        : sky.horizonRegime.toUpperCase();
+        ? `Eclipse · ${eclipsePct}%`
+        : regimeWords(sky.horizonRegime);
 
   return (
-    <section className="tile tile--live worlds-mini" aria-label="A live alien world driven by Caelus">
+    <section
+      className="tile tile--live worlds-mini"
+      data-caption="manual"
+      aria-label="A live alien world driven by Caelus"
+    >
       <div className="tile__h">
         <b>WORLD</b>
-        <span>{preset.label}</span>
+        <span>
+          Fig. 2. {preset.label}. Caelus computes the sky and solar insolation, and AstrobotanyJS
+          selects and grows flora for that climate.
+        </span>
         <i>
           <span
             className={`led ${status === "ready" ? "led--live" : status === "error" ? "led--bad" : "led--next"}`}
@@ -298,7 +307,7 @@ export default function WorldsMini() {
         <div className="worlds-hud worlds-hud--tr">
           <span className="badge badge--ok mono">{regime}</span>
           <div className="worlds-hud__meta mono">
-            <span>{sky.stage.toUpperCase()}</span>
+            <span>{regimeWords(sky.stage)}</span>
             <span>·</span>
             <span>{fmtLocalClock(jd, preset.dayDays)}</span>
           </div>
@@ -310,7 +319,7 @@ export default function WorldsMini() {
                 {status === "error"
                   ? `The 3D renderer could not start (${error ?? "unknown error"}). The figures below are still computed locally.`
                   : status === "growing"
-                    ? `Growing ${preset.planetName} flora, selected for this sky...`
+                    ? `Growing ${preset.planetName} flora for this climate...`
                     : "Loading the Three.js WebGPU and AstrobotanyJS runtime..."}
               </span>
             </div>
@@ -344,7 +353,7 @@ export default function WorldsMini() {
       <div className="tile__f row row--between row--wrap">
         <span className="dim small">{preset.highlight}</span>
         <Link href={`/games?world=${encodeURIComponent(preset.id)}`} className="btn btn-secondary btn-sm">
-          Open the full stage &rarr;
+          Open full world demo &rarr;
         </Link>
       </div>
     </section>

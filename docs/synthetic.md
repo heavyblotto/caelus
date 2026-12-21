@@ -2,12 +2,12 @@
 
 ## What this is
 
-`compileForm` places authored bodies at one static longitude — a snapshot.
-A sky that never moves is dead: no transits, no returns, no seasons.
+`compileForm` places authored bodies at one static longitude as a snapshot.
+A sky that never moves has no transits, no returns, and no seasons.
 
 The synthetic module gives imaginary bodies **motion over time** from authored
-parameters. Every derived computation built on `Engine.position` — transits,
-returns, retrograde, phases, SkyView — works on them unchanged.
+parameters. Every derived computation built on `Engine.position` (transits,
+returns, retrograde, phases, SkyView) works on them unchanged.
 
 Determinism is non-negotiable: every export is a pure function of `(system, t)`.
 
@@ -48,7 +48,7 @@ When `observer` is set, positions are geocentric/apparent from that body.
 When unset, positions are heliocentric.
 
 Time `t` is in the same day units as each body's `periodDays` and `epoch`
-(abstract world frame — not necessarily a Julian Day).
+(abstract world frame, not necessarily a Julian Day).
 
 ### 2. Engine integration (real sky)
 
@@ -75,7 +75,7 @@ Bodies register through `Engine.registerSource` (heliocentric xyz at TT Julian
 Day, same contract as Chiron). Render attrs register through
 `Engine.registerRender` and flow into SkyView.
 
-The synthetic `observer` does not apply on the real engine path — that is
+The synthetic `observer` does not apply on the real engine path because that is
 Earth's sky. Use `syntheticPositions` for a self-contained fictional world.
 
 ## SkyView wiring
@@ -138,7 +138,7 @@ What the record leaves out:
 ## Validation
 
 `validateSyntheticSystem(sys)` reports duplicate ids, bad periods, invalid
-eccentricity, and dangling observers — the same `impossible` / `problems`
+eccentricity, and dangling observers, following the same `impossible` / `problems`
 honesty pattern as `compileForm`. `syntheticEphemeris` carries the diagnosis
 on every result.
 
@@ -146,8 +146,8 @@ on every result.
 
 Three tools on `caelus-mcp`:
 
-- `synthetic_validate` — check a system JSON
-- `synthetic_positions` — world-frame positions at `t_days` or a UT `date`
-- `synthetic_sky_view` — register on an ephemeral engine and run Sky View
+- `synthetic_validate`: check a system JSON
+- `synthetic_positions`: world-frame positions at `t_days` or a UT `date`
+- `synthetic_sky_view`: register on an ephemeral engine and run Sky View
 
 See [MCP setup](/docs/mcp) for client wiring.

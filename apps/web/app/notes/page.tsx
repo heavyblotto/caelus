@@ -16,21 +16,22 @@ export const metadata = pageMetadata({
 export default function Notes() {
   return (
     <main className="container page">
-      <PageHero eyebrow="Build Notes · Defect Postmortems" title="Build Notes">
+      <PageHero eyebrow="Build Notes" title="Build Notes">
         <P>
-          Implementing VSOP87 takes only a few hundred lines of code and matched
-          reference ephemerides immediately. The subtle bugs surfaced later in
+          Implementing VSOP87 took a few hundred lines of code and matched
+          reference ephemerides right away. The harder bugs showed up later in
           timescale conversions, coordinate frames, and search geometry. Spot
-          checks on individual charts missed them, while sweeping thousands of
-          test cases against Swiss Ephemeris and JPL Horizons exposed every one.
+          checks on individual charts missed them, so sweeping thousands of test
+          cases against Swiss Ephemeris and JPL Horizons was what caught each
+          one.
         </P>
       </PageHero>
 
-      <H2>ΔT: textbook polynomials vs. post-2016 Earth rotation</H2>
+      <H2>Why ΔT polynomials drifted after 2016</H2>
       <P>
         Ephemerides compute positions in Terrestrial Time (TT), while civil
-        timestamps follow Earth&apos;s rotation (UT); ΔT bridges the two. The
-        widely copied{" "}
+        timestamps follow Earth&apos;s rotation (UT). ΔT is the difference
+        between the two. The widely copied{" "}
         <A href="https://eclipse.gsfc.nasa.gov/SEcat5/deltatpoly.html">
           Espenak–Meeus (2006) polynomials
         </A>{" "}
@@ -52,7 +53,7 @@ export default function Notes() {
         (Huber 2006) on an 80-year ΔT forecast.
       </P>
 
-      <H2>Node longitude: 11× frame sensitivity</H2>
+      <H2>How a frame mismatch shifted lunar nodes by 500″</H2>
       <P>
         The lunar nodes mark where the Moon&apos;s orbital plane crosses the
         ecliptic, and the ecliptic of date precesses at roughly 47″ per century.
@@ -62,7 +63,7 @@ export default function Notes() {
         drift even though planetary longitudes barely showed a difference.
       </P>
 
-      <H2>Chiron fit: double light-time correction</H2>
+      <H2>Double-counted light-time in the Chiron fit</H2>
       <P>
         An early Chebyshev fit sampled JPL Horizons &ldquo;heliocentric&rdquo;
         states that already included Sun-to-body light-time (~6,900 seconds, or
@@ -72,7 +73,7 @@ export default function Notes() {
         Chiron vectors independently resolved the bias.
       </P>
 
-      <H2>Aspect dates: missing ±90° quadrants</H2>
+      <H2>Missing negative quadrants in aspect date search</H2>
       <P>
         A code review caught that <Code>find_aspect_dates</Code> was only
         solving for +90° separations, missing half of all sextile, square, and
@@ -83,7 +84,7 @@ export default function Notes() {
         pass.
       </P>
 
-      <H2>Golden suite</H2>
+      <H2>How the golden test suite prevents regressions</H2>
       <P>
         Swiss Ephemeris validates the Python reference, and {formatGoldenChecks()}{" "}
         exported fixtures pin the TypeScript implementation with a maximum delta

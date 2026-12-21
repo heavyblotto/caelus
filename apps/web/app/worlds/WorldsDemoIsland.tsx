@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { J2000, skyClimate, type Engine } from "caelus";
 import { embeddedData } from "caelus/data-embedded";
 import CodeBlock from "../../components/CodeBlock";
+import GraduatedRange from "../../components/motifs/GraduatedRange";
 import {
   AFTER_CAELUS_SNIPPET,
   BEFORE_STATIC_SNIPPET,
@@ -32,6 +33,8 @@ type SkyMode = "caelus" | "static";
 const ASTROBOTANY_REPO = "https://github.com/AdamJSturrock/AstrobotanyJS";
 const ASTROBOTANY_STUDIO = "https://adamjsturrock.github.io/AstrobotanyJS/";
 const PROCTHREETREE_REPO = "https://github.com/SamG-Coder/ProcThreeTree";
+
+const regimeWords = (r: string) => r.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
 
 function fmtDeg(v: number, digits = 1): string {
   const sign = v >= 0 ? "+" : "";
@@ -96,12 +99,12 @@ const UNIFORM_MAPPING = [
   {
     astro: "Author-time world validation",
     caelus: "diagnoseSyntheticSystem() + validateWorldFrame()",
-    effect: "Checks Roche limits, Hill spheres, Kepler 3rd law, and super-refraction before shipping",
+    effect: "Checks Roche limits, Hill spheres, Kepler's third law, and super-refraction at build time",
   },
   {
     astro: "planet.starTemperature",
     caelus: "skyClimate().spectrum.meanTempK",
-    effect: "Tints the planet's pigments by the blend of starlight that reaches the site, not an authored number",
+    effect: "Tints planet pigments using the combined spectrum of starlight reaching the site",
   },
   {
     astro: "Which genomes are planted (evolvePlanet + fitnessOf)",
@@ -484,17 +487,17 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
 
   // Eclipse HUD status
   const eclipseBanner = useMemo(() => {
-    if (skyMode === "static") return { label: "STATIC SKY STUB", tone: "muted" as const };
+    if (skyMode === "static") return { label: "Static sky stub", tone: "muted" as const };
     if (skyEval.eclipseFraction >= 0.96) {
-      return { label: `TOTALITY · ${(skyEval.eclipseFraction * 100).toFixed(0)}%`, tone: "warm" as const };
+      return { label: `Totality · ${(skyEval.eclipseFraction * 100).toFixed(0)}%`, tone: "warm" as const };
     }
     if (skyEval.eclipseFraction > 0.01) {
-      return { label: `ECLIPSE · ${(skyEval.eclipseFraction * 100).toFixed(0)}%`, tone: "warm" as const };
+      return { label: `Eclipse · ${(skyEval.eclipseFraction * 100).toFixed(0)}%`, tone: "warm" as const };
     }
     if (eclipseWin && eclipseWin.startJd > jd) {
-      return { label: `NEXT ECLIPSE IN ${fmtCountdown(eclipseWin.startJd - jd)}`, tone: "accent" as const };
+      return { label: `Next eclipse in ${fmtCountdown(eclipseWin.startJd - jd)}`, tone: "accent" as const };
     }
-    return { label: skyEval.horizonRegime.toUpperCase(), tone: "ok" as const };
+    return { label: regimeWords(skyEval.horizonRegime), tone: "ok" as const };
   }, [skyMode, skyEval.eclipseFraction, skyEval.horizonRegime, eclipseWin, jd]);
 
   return (
@@ -503,23 +506,23 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
         <div>
           <span className="lab">
             <span className="led led--live" aria-hidden="true" />
-            Live real-world integration · Caelus v0.27 × AstrobotanyJS
+            Live integration · Caelus v0.27 and AstrobotanyJS
           </span>
-          <Heading>Alien Worlds, Driven by Caelus</Heading>
+          <Heading>Live alien worlds with Caelus and AstrobotanyJS</Heading>
         </div>
         <div className="stack--sm">
           <p>
-            A live proof of injecting Caelus <code>v0.27</code> (<code>WorldFrame</code>,
-            hierarchical <code>SyntheticSystem</code>, <code>sceneGeometry</code>, and Nyquist{" "}
-            <code>when(inEclipse)</code>) directly into{" "}
+            This demo integrates Caelus <code>v0.27</code> (<code>WorldFrame</code>,{" "}
+            <code>SyntheticSystem</code>, <code>sceneGeometry</code>, and{" "}
+            <code>when(inEclipse)</code>) into{" "}
             <a href={ASTROBOTANY_REPO} target="_blank" rel="noreferrer">
               AstrobotanyJS
             </a>
             , Adam Sturrock&apos;s MIT-licensed procedural alien flora engine for Three.js WebGPU.
-            Caelus also decides what grows: <code>skyClimate</code> sums up a year of light,
-            seasons, nights, eclipses and tide at the site, and the seven species are selected to
-            fit it. Move the site latitude to see the list change. Toggle between
-            AstrobotanyJS&apos;s original static sky and Caelus below, or grab the drop-in{" "}
+            The <code>skyClimate</code> function summarizes a full year of sunlight, seasons,
+            eclipses, and tides at the chosen latitude, and the page selects seven species that
+            match those conditions. Change the site latitude to see the species list update, toggle
+            between the original static sky and the live Caelus sky below, or download the drop-in{" "}
             <code>caelus-sky.mjs</code> adapter for your own scenes.
           </p>
           <div className="row row--wrap">
@@ -529,13 +532,13 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
               rel="noreferrer"
               className="btn btn-secondary btn-sm"
             >
-              Open AstrobotanyJS Studio &rarr;
+              Open AstrobotanyJS Studio
             </a>
             <a href="#drop-in-kit" className="btn btn-primary btn-sm">
-              Drop-in Adapter Kit
+              Drop-in adapter kit
             </a>
             <a href="#attribution" className="btn btn-secondary btn-sm">
-              MIT Attribution
+              MIT attribution
             </a>
           </div>
         </div>
@@ -589,14 +592,14 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
               className={`btn btn-sm ${skyMode === "caelus" ? "btn-primary" : "btn-secondary"}`}
               onClick={() => setSkyMode("caelus")}
             >
-              Caelus v0.27 Sky
+              Caelus v0.27 sky
             </button>
             <button
               type="button"
               className={`btn btn-sm ${skyMode === "static" ? "btn-primary" : "btn-secondary"}`}
               onClick={() => setSkyMode("static")}
             >
-              Original Static Sky
+              Original static sky
             </button>
             {skyMode === "static" ? (
               <button
@@ -604,7 +607,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
                 className="btn btn-sm btn-secondary"
                 onClick={() => setStaticNight((n) => !n)}
               >
-                {staticNight ? "Static: Night (N)" : "Static: Day (N)"}
+                {staticNight ? "Static: night (N)" : "Static: day (N)"}
               </button>
             ) : null}
           </div>
@@ -618,7 +621,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
           <div className="worlds-hud worlds-hud--tl">
             <div className="worlds-hud__row">
               <span className="badge badge--ok mono">
-                DIAGNOSIS: {diagnosis.valid ? "VALID · 0 ISSUES" : `${diagnosis.issues.length} ISSUES`}
+                Diagnosis: {diagnosis.valid ? "valid, 0 issues" : `${diagnosis.issues.length} issues`}
               </span>
               {grownInfo ? (
                 <span className="badge badge--muted mono">
@@ -637,7 +640,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
               {eclipseBanner.label}
             </span>
             <div className="worlds-hud__meta mono">
-              <span>{skyMode === "static" ? "static stub" : skyEval.stage.toUpperCase()}</span>
+              <span>{skyMode === "static" ? "static stub" : regimeWords(skyEval.stage)}</span>
               <span>·</span>
               <span>{fmtLocalClock(jd, preset.dayDays)}</span>
               <span>·</span>
@@ -703,12 +706,12 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
 
             {preset.eclipsePair ? (
               <button type="button" className="btn btn-sm btn-primary" onClick={jumpToEclipse}>
-                Jump to Eclipse
+                Jump to eclipse
               </button>
             ) : null}
 
             <button type="button" className="btn btn-sm btn-secondary" onClick={lookAtPrimaryStar}>
-              Aim at Star
+              Aim at star
             </button>
 
             <button
@@ -716,7 +719,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
               className="btn btn-sm btn-secondary"
               onClick={() => setSeedOffset((s) => s + 1)}
             >
-              Re-seed Flora
+              Re-seed flora
             </button>
 
             <div className="seg" role="group" aria-label="Site latitude">
@@ -739,8 +742,10 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
               <span className="mono small">
                 <b>Local day</b> · {fmtLocalClock(jd, preset.dayDays)}
               </span>
-              <input
-                type="range"
+              <GraduatedRange
+                divisions={24}
+                major={6}
+                labels={["0h", "6h", "12h", "18h", "24h"]}
                 min={0}
                 max={1}
                 step={0.0005}
@@ -757,8 +762,10 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
               <span className="mono small">
                 <b>Orbital year (setSeason)</b> · {fmtYearDay(jd, preset.yearDays)} · {skyEval.seasonName}
               </span>
-              <input
-                type="range"
+              <GraduatedRange
+                divisions={20}
+                major={5}
+                labels={["Start of year", "", "Mid-year", "", "End"]}
                 min={0}
                 max={1}
                 step={0.001}
@@ -785,7 +792,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
       <article className="tile s6">
         <div className="tile__h">
           <b>W-02</b>
-          <span>Caelus v0.27 Sky Geometry</span>
+          <span>Caelus v0.27 sky geometry</span>
           <i className="mono">{preset.world.id}</i>
         </div>
         <div className="tile__b stack">
@@ -864,7 +871,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
       <article className="tile s6">
         <div className="tile__h">
           <b>W-03</b>
-          <span>AstrobotanyJS Live Uniforms &amp; Flora</span>
+          <span>AstrobotanyJS live uniforms and flora</span>
           <i className="mono">src/three/material.js</i>
         </div>
         <div className="tile__b stack">
@@ -932,11 +939,11 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
               Species selected for this planet under this sky (AstrobotanyJS genomes)
             </span>
             <p className="dim small">
-              The genomes, their growth and the planet fit are AstrobotanyJS&apos;s own. The sky fit
-              is added on this page: it scores each genome against the site&apos;s sky climate
-              (for example, dark nights favour glow, and a strong seasonal swing favours storage
-              and leaf-fall), using hand-set weights that are not calibrated against anything. Each
-              score runs from 0 to 1, and the two count equally in a short seeded selection.
+              Plant genomes, growth rules, and planet fitness come directly from AstrobotanyJS.
+              This demo adds a sky fitness score that rates each genome against the site&apos;s
+              annual sky climate (for example, dark nights favor bioluminescence and strong
+              seasonal swings favor storage and leaf-fall) using uncalibrated heuristic weights.
+              Both scores run from 0 to 1 and carry equal weight during seeded selection.
             </p>
             {grownInfo?.selection ? (
               <p className="dim small">
@@ -983,11 +990,11 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
       {/* Integration Band & Drop-In Kit for Adam Sturrock / AstrobotanyJS */}
       <div className="band" id="drop-in-kit">
         <span className="band__kicker">INTEGRATION KIT FOR ASTROBOTANYJS</span>
-        <h2>Drop Caelus into AstrobotanyJS or Asteria</h2>
+        <h2>Add Caelus to AstrobotanyJS or Asteria</h2>
         <p>
-          Everything needed to wire Caelus <code>v0.27</code> into AstrobotanyJS&apos;s{" "}
+          Use the adapter below to connect Caelus <code>v0.27</code> to AstrobotanyJS&apos;s{" "}
           <code>examples/planet-field.html</code>, Studio scenes, or Asteria planets without
-          changing a line of flora geometry.
+          modifying any flora geometry.
         </p>
         <div className="band__meta row row--wrap">
           <button type="button" className="btn btn-primary btn-sm" onClick={handleDownloadBridge}>
@@ -1003,7 +1010,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
       <article className="tile s12">
         <div className="tile__h">
           <b>W-04</b>
-          <span>Before &amp; After · examples/planet-field.html</span>
+          <span>Before and after · examples/planet-field.html</span>
           <i className="mono">~20 lines replaced</i>
         </div>
         <div className="tile__b">
@@ -1030,7 +1037,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
       <article className="tile s12">
         <div className="tile__h">
           <b>W-05</b>
-          <span>AstrobotanyJS ↔ Caelus v0.27 Contract Map</span>
+          <span>Uniform and API mapping</span>
           <i className="mono">Zero changes to flora shaders</i>
         </div>
         <div className="tile__b">
@@ -1061,7 +1068,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
       <article className="tile s12">
         <div className="tile__h">
           <b>W-06</b>
-          <span>Standalone Drop-in Module · caelus-sky.mjs</span>
+          <span>Standalone adapter module · caelus-sky.mjs</span>
           <i className="mono">MIT · zero extra deps</i>
         </div>
         <div className="tile__b stack--sm">
@@ -1081,7 +1088,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
       <article className="tile s12" id="attribution">
         <div className="tile__h">
           <b>W-07</b>
-          <span>Attribution &amp; Open-Source Provenance</span>
+          <span>Attribution and open-source provenance</span>
           <i className="mono">MIT · upstream pinned</i>
         </div>
         <div className="tile__b stack">
@@ -1098,9 +1105,9 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
               <thead>
                 <tr>
                   <th>Component</th>
-                  <th>Author &amp; Project</th>
+                  <th>Author and project</th>
                   <th>License</th>
-                  <th>Pinned Reference</th>
+                  <th>Pinned reference</th>
                 </tr>
               </thead>
               <tbody>
@@ -1132,7 +1139,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
                 </tr>
                 <tr>
                   <td>WorldFrame, SyntheticSystem DAG, sceneGeometry, Nyquist when()</td>
-                  <td>Caelus v0.27 (clean-room TypeScript ephemeris engine)</td>
+                  <td>Caelus v0.27 (TypeScript ephemeris engine)</td>
                   <td className="mono">MIT</td>
                   <td className="mono">packages/caelus/src/world.ts</td>
                 </tr>

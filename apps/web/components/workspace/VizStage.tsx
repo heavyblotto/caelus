@@ -8,7 +8,7 @@ import {
 } from "caelus";
 import { GLYPHS, type WheelChart } from "caelus-wheel";
 import BiWheel, { type SynContact } from "../BiWheel";
-import { WHEEL_LINE_COLORS, WHEEL_THEME } from "../../lib/wheelTheme";
+import { WHEEL_LINE_COLORS, WHEEL_LINE_DASHES, WHEEL_THEME } from "../../lib/wheelTheme";
 import type { KundliStyle, Tradition } from "../../lib/share";
 import {
   CLASSICAL, speedRegime,
@@ -363,7 +363,7 @@ export default function VizStage({
                 xLabels
                 yUnit="°"
                 theme={WHEEL_THEME}
-                colors={WHEEL_LINE_COLORS}
+                colors={WHEEL_LINE_COLORS} dashes={WHEEL_LINE_DASHES}
                 selectedBody={selectedBody}
                 hoveredBody={hoveredBody}
                 onSelectBody={handleSelectBody}
@@ -448,7 +448,7 @@ export default function VizStage({
                   xLabels
                   yUnit="°"
                   theme={WHEEL_THEME}
-                  colors={WHEEL_LINE_COLORS}
+                  colors={WHEEL_LINE_COLORS} dashes={WHEEL_LINE_DASHES}
                   selectedBody={selectedBody}
                   hoveredBody={hoveredBody}
                   onSelectBody={handleSelectBody}

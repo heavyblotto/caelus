@@ -9,7 +9,7 @@
 >    keys, with the legacy `openai/*` aliases set alongside for ChatGPT
 >    compatibility.
 > 2. **No iframe.** The first cut loaded `/embed/chart` in an iframe, which
->    requires the `frameDomains` CSP grant — discouraged and heavily scrutinised
+>    requires the `frameDomains` CSP grant, which is discouraged and heavily scrutinised
 >    for ChatGPT directory distribution. As shipped, the widget loads a
 >    self-contained **bundle** (`apps/web/widget` → `/embed/chart-widget.js`)
 >    directly in the host sandbox, so the CSP needs only `resourceDomains`.
@@ -19,7 +19,7 @@ in-host** (ChatGPT and other Apps-SDK / MCP-UI hosts). This is the server-side
 half plus a small UI bundle; the standalone `/embed/chart` route stays as a
 browser fallback (see `docs/mcp-app.md`).
 
-It does not change the engine, the tool inputs/outputs, or any existing payload —
+It does not change the engine, the tool inputs/outputs, or any existing payload;
 it only **adds** a UI resource, a UI-resource reference on two tools, and the
 `structuredContent` the widget renders from.
 
@@ -39,7 +39,7 @@ it only **adds** a UI resource, a UI-resource reference on two tools, and the
 
 1. Register a tiny **widget resource** (`ui://widget/chart.html`) whose HTML is a
    root element plus a `<script src>` pointing at `/embed/chart-widget.js`. The
-   bundle renders directly in the host sandbox — no nested iframe.
+   bundle renders directly in the host sandbox with no nested iframe.
 2. On `natal_chart` and `current_sky`, set `_meta.ui.resourceUri` (plus the
    `openai/outputTemplate` compatibility alias) to that resource and return the
    chart payload as `structuredContent` (handed to the widget via the MCP Apps
@@ -126,7 +126,7 @@ object already serialized into `content`, and `_meta` is additive).
 ## Notes
 
 - **CSP / no iframe.** The bundle runs as a script in the host's own sandbox, so
-  the resource declares only `resourceDomains: [EMBED_ORIGIN]` — never
+  the resource declares only `resourceDomains: [EMBED_ORIGIN]`, never
   `frameDomains`. The script is a classic (non-module) IIFE, so the cross-origin
   load needs no CORS.
 - **Cross-host (MCP-UI).** `window.openai` is the Apps-SDK compatibility layer

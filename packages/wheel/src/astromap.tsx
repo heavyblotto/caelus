@@ -34,6 +34,12 @@ export interface AstroMapProps {
   show?: AngleKind[];
   /** Per-body line colour; falls back to a color-blind-safe default palette. */
   colors?: Record<string, string>;
+  /** Optional per-body stroke width, a second key beside colour (the dashes
+   *  are taken: they tell a setting or IC line from a rising or MC line). */
+  weights?: Record<string, number>;
+  /** Optional per-body short mark (e.g. "Su"). When given, every line is
+   *  labelled with it at its end, so colour is never the only key. */
+  endLabels?: Record<string, string>;
   graticule?: boolean;
   /** Optional observer pin drawn as a precision crosshair with direct label. */
   observer?: AstroMapObserver;
@@ -77,6 +83,8 @@ export function AstroMap({
   height = 360,
   show = ALL,
   colors,
+  weights,
+  endLabels,
   graticule = true,
   observer,
   theme,
@@ -177,7 +185,24 @@ export function AstroMap({
         const isSelected = selectedBody === body;
         const isHighlighted = activeBody === body;
         const isDimmed = activeBody !== null && !isHighlighted;
-        const sw = isHighlighted ? 2.2 : 1.45;
+        const base = weights?.[body] ?? 1.45;
+        const sw = isHighlighted ? base + 0.75 : base;
+        const mark = endLabels?.[body];
+        // Where a track ends: the last coordinate pair of its last segment.
+        const endOf = (segs: string[]): [number, number] | null => {
+          const m = segs[segs.length - 1]?.match(/(-?[\d.]+)[ ,](-?[\d.]+)\s*$/);
+          return m ? [Number(m[1]), Number(m[2])] : null;
+        };
+        const tag = (x: number, y: number, key: string) => (
+          <text key={key} x={r1(Math.min(width - 9, Math.max(9, x)))} y={r1(Math.min(height - 5, Math.max(11, y)))}
+            textAnchor="middle" fontFamily={th.fontFamily} fontSize={10} fontWeight={600}
+            stroke={th.halo ?? "none"} strokeWidth={th.halo ? 3 : 0} strokeLinejoin="round"
+            paintOrder="stroke" strokeDasharray="none">{mark}</text>
+        );
+        const ascSegs = show.includes("asc") ? track(L.asc) : [];
+        const dscSegs = show.includes("dsc") ? track(L.dsc) : [];
+        const ascEnd = endOf(ascSegs);
+        const dscEnd = endOf(dscSegs);
         const handlers = interactive
           ? {
               style: { cursor: onSelectBody ? "pointer" : undefined },
@@ -203,12 +228,16 @@ export function AstroMap({
               <line x1={r1(px(L.ic))} y1={0} x2={r1(px(L.ic))} y2={height}
                 strokeDasharray="4 3" opacity={0.78} />
             )}
-            {show.includes("asc") && track(L.asc).map((d, k) => (
+            {ascSegs.map((d, k) => (
               <path key={`a${k}`} d={d} fill="none" />
             ))}
-            {show.includes("dsc") && track(L.dsc).map((d, k) => (
+            {dscSegs.map((d, k) => (
               <path key={`d${k}`} d={d} fill="none" strokeDasharray="4 3" opacity={0.78} />
             ))}
+            {/* the MC line already carries its full "<Body> MC" label, drawn last */}
+            {mark && show.includes("ic") ? tag(px(L.ic), height - 5, "li") : null}
+            {mark && ascEnd ? tag(ascEnd[0], ascEnd[1], "la") : null}
+            {mark && dscEnd ? tag(dscEnd[0], dscEnd[1], "ld") : null}
           </g>
         );
       })}

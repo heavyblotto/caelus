@@ -46,6 +46,9 @@ export interface EphemerisGraphProps {
   /** Render one aligned miniature panel per body (Tufte C5 small multiples). */
   smallMultiples?: boolean;
   colors?: Record<string, string>;
+  /** Optional per-body stroke-dasharray, so lines can be told apart without
+   *  relying on colour alone. Bodies not listed are solid. */
+  dashes?: Record<string, string>;
   theme?: Partial<WheelTheme>;
   /** Shaded interval over the plot, drawn under the lines. */
   band?: EphemerisBand;
@@ -134,6 +137,7 @@ export function EphemerisGraph({
   showZeroLine = true,
   smallMultiples = false,
   colors,
+  dashes,
   theme,
   band,
   marks,
@@ -237,7 +241,8 @@ export function EphemerisGraph({
                 </g>
               )}
               {segs.map((d, k) => (
-                <path key={k} d={d} fill="none" stroke={col} strokeWidth={isHighlighted ? 2 : 1.4} />
+                <path key={k} d={d} fill="none" stroke={col} strokeWidth={isHighlighted ? 2 : 1.4}
+                  strokeDasharray={dashes?.[b]} />
               ))}
               {cursor !== undefined && cursor >= j0 && cursor <= j1 && (
                 <line x1={r1(px(cursor))} y1={r1(oy + mt)} x2={r1(px(cursor))} y2={r1(oy + mt + ph)}
@@ -437,7 +442,8 @@ export function EphemerisGraph({
             {...handlers}>
             <title>{`${bodyLabel(b)} (end ${formatTick(last.value, step, unit)})`}</title>
             {line(pts).map((d, k) => (
-              <path key={k} d={d} fill="none" strokeWidth={isHighlighted ? 2.2 : 1.5} />
+              <path key={k} d={d} fill="none" strokeWidth={isHighlighted ? 2.2 : 1.5}
+                strokeDasharray={dashes?.[b]} />
             ))}
             {Math.abs(labelY - endY) > 2 && (
               <line x1={endX + 2} y1={endY} x2={m.l + pw + 6} y2={labelY}

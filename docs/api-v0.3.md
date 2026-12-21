@@ -1,4 +1,4 @@
-# Engine API for v0.3 — design
+# Engine API for v0.3: design
 
 The two decisions gap-analysis.md says must land before Tier 1 code:
 the options object and the open body registry. This doc proposes exact

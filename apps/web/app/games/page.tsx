@@ -1,15 +1,14 @@
 import Link from "next/link";
 import WorldsDemoIsland from "../worlds/WorldsDemoIsland";
 import CodeBlock from "../../components/CodeBlock";
-import PageClose from "../../components/PageClose";
 import { GAME_SAMPLE } from "../../lib/game-sample";
 import { SITE } from "../../lib/site";
 import { pageMetadata } from "../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Caelus for games: a sky that drives the world",
+  title: "Caelus for game worlds",
   description:
-    "What Caelus does for a game: multi-sun skies, eclipses found ahead of time, sky climate for ecology, world validation, deterministic state, and characters with charts. With a live alien world pairing Caelus with Adam Sturrock's MIT AstrobotanyJS flora.",
+    "Compute multi-sun skies, eclipse schedules, yearly sky climate, and deterministic world state for games. Includes a live 3D alien world pairing Caelus with Adam Sturrock's MIT-licensed AstrobotanyJS flora.",
   path: "/games",
 });
 
@@ -28,15 +27,15 @@ const SHIPPED: Capability[] = [
     id: "LIGHT",
     status: "v0.27",
     title: "Suns, moons, and twilight",
-    body: "One call returns the direction, apparent size, and light share of every sun and moon over a site. Twilight lasts until every sun is down, and a world with no sunrise reports that as a named state, never as a broken number.",
+    body: "A single call returns the direction, apparent angular diameter, and flux weight of every sun and moon over a location. Twilight continues until every sun has set, and polar day or polar night returns an explicit named horizon state instead of NaN.",
     calls: ["sceneGeometry()", "riseSet()"],
     href: "/docs/synthetic",
   },
   {
     id: "EVENT",
     status: "v0.27",
-    title: "Eclipses and windows, ahead of time",
-    body: "Ask when an eclipse, a twilight, or a body above the horizon begins and ends, and get exact times back. The search does not skip an event that starts and ends between two samples, so a 90-second eclipse is found.",
+    title: "Eclipse and twilight schedules",
+    body: "Query exact start and end timestamps for eclipses, twilight stages, or visibility windows. Because the root finder checks sub-interval bounds, it catches brief events like a 90-second eclipse that would fall between fixed time steps.",
     calls: ["when()", "inEclipse()", "aboveHorizon()"],
     href: "/docs/time-queries",
   },
@@ -44,47 +43,47 @@ const SHIPPED: Capability[] = [
     id: "CLIMATE",
     status: "v0.27",
     title: "Sky climate for ecology and survival",
-    body: "A year of one site's sky in one record: light on the ground, seasonal swing, day length, light lost to eclipses, moonlit nights, and tide. It is the input for what grows where, how long the dark season is, and when the sea is high.",
+    body: "Summarize a full year of sky conditions at a location in one record, including ground insolation, seasonal swing, photoperiod, eclipse darkening, moonlight, and tidal pull. Use these numbers to drive biome placement, dark-season survival, and coastal tides.",
     calls: ["skyClimate()"],
     href: "/docs/synthetic",
   },
   {
     id: "LINT",
     status: "v0.27",
-    title: "World validation while authoring",
-    body: "A star system is checked before it ships: broken hierarchies, moons inside the Roche limit or outside the Hill sphere, orbits that break Kepler's third law, and atmospheres that trap light.",
+    title: "Author-time world validation",
+    body: "Validate custom star systems before shipping to catch broken parent-child hierarchies, moons inside the Roche limit or outside the Hill sphere, orbits that violate Kepler's third law, and atmospheres that cause super-refraction.",
     calls: ["diagnoseSyntheticSystem()", "validateWorldFrame()"],
     href: "/docs/synthetic",
   },
   {
     id: "SYNC",
     status: "Live",
-    title: "The same sky on every client",
-    body: "Every result is a function of the world definition and a timestamp, with no network and no hidden state. Clients agree on light, eclipses, and tides without syncing any of it. The TypeScript and Python engines are pinned to each other in CI.",
+    title: "Deterministic sky state across clients",
+    body: "Every calculation depends only on the world definition and timestamp, with no network calls or hidden state. Multiplayer clients compute matching lighting, eclipses, and tides independently without syncing sky state over the wire, and CI verifies TypeScript against the Python reference.",
     calls: ["Engine.withWorld()", "chartDigest()"],
     href: "/docs/canonical",
   },
   {
     id: "FATE",
     status: "Earth sky today",
-    title: "Characters with charts",
-    body: "Give a character or an object a birth instant and a place, and its chart is a few numbers of state. Temperament can come from the chart, chemistry between two characters from their synastry, and good and bad days from transits. None of it has to be shown as astrology.",
+    title: "Character charts and transits",
+    body: "Assign a character or item a birth timestamp and coordinates to generate a compact chart state. You can derive character traits from natal placements, relationship compatibility from synastry aspects, and daily modifiers from transits without exposing astrological terms to the player.",
     calls: ["engine.chart()", "synastryAspects()", "transitAspects()"],
     href: "/docs/charts",
   },
   {
     id: "NAV",
     status: "Earth only",
-    title: "Navigation by sun and shadow",
-    body: "Recover a place from sun sightings or a time from a shadow, for games that take away the minimap. These functions work on Earth's sky and refuse an invented world.",
+    title: "Sun and shadow navigation",
+    body: "Recover observer coordinates from solar altitude sightings or local time from shadow angles in games without a minimap. These functions support Earth skies only and throw an error if called on a synthetic world.",
     calls: ["geolocate()", "chronolocate()"],
     href: "/docs/observation",
   },
   {
     id: "AGENT",
     status: "Live",
-    title: "A kernel for AI-built engines",
-    body: "No dependencies, an MIT licence, an llms.txt, and an MCP server, so a coding agent calls verified sky maths instead of writing its own. On Earth, a rendered shadow can be checked against the real one.",
+    title: "Ready for AI coding agents",
+    body: "With zero runtime dependencies, an MIT license, an llms.txt guide, and an MCP server, coding agents can call verified orbital functions instead of writing ad-hoc sky math. For Earth scenes, verifyObservation() checks rendered shadows against astronomical ground truth.",
     calls: ["caelus-mcp", "verifyObservation()"],
     href: "/docs/mcp",
   },
@@ -95,197 +94,146 @@ const PLANNED: Array<{ id: string; title: string; body: string }> = [
   {
     id: "BRIDGE",
     title: "Render bridge",
-    body: "A per-frame buffer of sky state for the GPU, interpolated between exact evaluations, with advance warning of eclipses and twilight changes.",
+    body: "A per-frame GPU buffer of sky state interpolated between exact evaluations, with advance warnings for upcoming eclipses and twilight transitions.",
   },
   {
     id: "LUX",
     title: "Radiometry and eclipse volumes",
-    body: "Illuminance, exposure, and eclipse colour for lighting, and the shadow cone of an eclipse as geometry for fog and clouds.",
+    body: "Illuminance, exposure, and eclipse color values for lighting pipelines, plus eclipse shadow-cone geometry for volumetric fog and clouds.",
   },
   {
     id: "ZODIAC",
     title: "Charts on invented worlds",
-    body: "Houses, a custom zodiac, and synastry computed for a world frame, so characters with charts work off Earth too.",
+    body: "House cusps, custom zodiacs, and synastry calculated inside synthetic world frames so character charts work on non-Earth worlds.",
   },
   {
     id: "ENGINES",
     title: "Engine adapters and guides",
-    body: "Coordinate conventions and starter projects for Godot, Unity, Unreal, and Three.js, and a set of guides written for game developers.",
+    body: "Coordinate-system conventions, starter projects, and integration guides for Godot, Unity, Unreal Engine, and Three.js.",
   },
 ];
 
 const GAME_READS: Array<{ when: string; call: string; gives: string }> = [
-  { when: "Every frame", call: "sceneGeometry()", gives: "Sun and moon directions, twilight stage, eclipse state" },
-  { when: "Ahead of time", call: "when(inEclipse())", gives: "Exact start and end of every eclipse or twilight" },
-  { when: "Per site", call: "skyClimate()", gives: "A year of light, seasons, nights, and tides" },
-  { when: "While authoring", call: "diagnoseSyntheticSystem()", gives: "Broken orbits and impossible worlds, before they ship" },
+  { when: "Every frame", call: "sceneGeometry()", gives: "Sun and moon directions, twilight stage, and eclipse state" },
+  { when: "Ahead of time", call: "when(inEclipse())", gives: "Exact start and end times for eclipses and twilight" },
+  { when: "Per site", call: "skyClimate()", gives: "Annual insolation, seasonal swing, photoperiod, and tides" },
+  { when: "At build time", call: "diagnoseSyntheticSystem()", gives: "Validation checks for unstable orbits and invalid worlds" },
 ];
 
 /**
  * Games: what Caelus does for a game. Opens on the full Worlds stage (the live
- * proof), then lists what works today with the calls behind it, then what is
- * planned, labelled as planned.
+ * proof), then the table of what a game reads, an index of what works today
+ * with the calls behind each entry, a runnable listing, and what is planned,
+ * set apart as planned.
  */
 export default function GamesPage() {
   return (
     <main>
-      <div className="bench">
-        <header className="head">
-          <div>
-            <span className="lab">
-              <span className="led led--next" aria-hidden="true" />
-              For game developers · world frames are v0.27, not yet on npm
-            </span>
-            <h1>A sky that drives the world</h1>
-          </div>
-          <div className="stack--sm">
-            <p>
-              Define a star system once. Caelus returns where every sun and moon stands, when the
-              next eclipse starts, and what a year of that sky does to one place, the same on every
-              machine. Your engine draws it. The stage below is the proof: four invented worlds
-              whose light, eclipses, seasons, and plant life all follow from their orbits.
-            </p>
-            <div className="row row--wrap">
-              <a href="#for-games" className="btn btn-primary btn-sm">
-                What Caelus does for a game &darr;
-              </a>
-              <Link href="/docs/synthetic" className="btn btn-secondary btn-sm">
-                Synthetic guide
-              </Link>
-              <a
-                href={`${SITE.repo}/blob/main/docs/v0.27-world-frame-spec.md`}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-secondary btn-sm"
-              >
-                World frame spec
-              </a>
-            </div>
-          </div>
+      <div className="engine-page">
+        <header className="opener">
+          <h1>Sky mechanics for game worlds</h1>
+          <p className="opener__lead">
+            Define a star system once and query where every sun and moon sits, when the next
+            eclipse starts, and how a full year of light and tides affects any location. Caelus
+            computes deterministic sky state across every machine while your engine handles
+            rendering.
+          </p>
+          <p className="status-line">
+            <span className="led led--next" aria-hidden="true" />
+            World frames ship in v0.27 (in development). The current release on npm and PyPI is{" "}
+            {SITE.version}.
+          </p>
         </header>
       </div>
 
       <WorldsDemoIsland embedded />
 
-      <div className="bench" id="for-games">
-        <div className="band">
-          <span className="band__kicker">GAME</span>
-          <h2>What Caelus does for a game</h2>
-          <p>Each tile names the calls behind it and says where it works today.</p>
-        </div>
-        {SHIPPED.map((c) => (
-          <Link key={c.id} href={c.href} className="tile s3">
-            <div className="tile__h">
-              <b>{c.id}</b>
-              <span>{c.status}</span>
-            </div>
-            <div className="tile__b stack--sm">
-              <h3>{c.title}</h3>
-              <p>{c.body}</p>
-              <div className="row row--wrap">
-                {c.calls.map((fn) => (
-                  <span key={fn} className="badge badge--accent mono">
-                    {fn}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Link>
-        ))}
-
-        <div className="band">
-          <span className="band__kicker">CODE</span>
-          <h2>One definition, every question</h2>
-          <p>A world, a frame of its sky, a year of its climate, and its eclipses, in one runnable example.</p>
-        </div>
-        <section className="tile s7">
-          <div className="tile__h">
-            <b>CODE</b>
-            <span>world.ts</span>
-            <i><span className="led led--live" aria-hidden />Runnable in browser</i>
-          </div>
-          <div className="tile__b">
-            <CodeBlock lang="typescript" label="world.ts" code={GAME_SAMPLE} run />
-          </div>
-        </section>
-        <section className="tile s5">
-          <div className="tile__h">
-            <b>LOOP</b>
-            <span>What a game reads, and how often</span>
-          </div>
-          <div className="tile__b stack">
-            <h3>Caelus computes, your engine draws</h3>
-            <p>
-              Caelus is the source of truth for the sky and the forcing it puts on a world. It is
-              not a renderer, a weather model, or an ecology simulator. The stage on this page
-              is drawn by Three.js and AstrobotanyJS; the plant selection is example code on
-              this site, not part of the package.
-            </p>
+      <div className="engine-page" id="for-games">
+        <section className="section">
+          <h2>What your game queries and when</h2>
+          <div className="sheet">
             <div className="table-scroll">
               <table>
                 <thead>
                   <tr>
-                    <th>When</th>
-                    <th>Call</th>
-                    <th>Returns</th>
+                    <th scope="col">When</th>
+                    <th scope="col">Call</th>
+                    <th scope="col">Returns</th>
                   </tr>
                 </thead>
                 <tbody>
                   {GAME_READS.map((r) => (
                     <tr key={r.call}>
-                      <td>{r.when}</td>
-                      <td className="mono">{r.call}</td>
+                      <th scope="row">{r.when}</th>
+                      <td>
+                        <code>{r.call}</code>
+                      </td>
                       <td>{r.gives}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="dim small">
-              World frames are on the <code>v0.27</code> branch. The release on npm and PyPI
-              is {SITE.version}, which has the Earth sky and flat synthetic systems.
+            <p className="caption">
+              Table 1. The main sky queries a game runs against Caelus. Caelus provides orbital
+              geometry and lighting inputs for your own renderer, weather system, or ecology
+              simulation.
             </p>
           </div>
         </section>
 
-        <div className="band">
-          <span className="band__kicker">NEXT</span>
-          <h2>Planned</h2>
-          <p>Designed and not yet built. Nothing in this row can be installed today.</p>
-          <div className="band__meta">
+        <section className="section">
+          <h2>What Caelus computes for games</h2>
+          <div className="index">
+            {SHIPPED.map((c) => (
+              <Link key={c.id} href={c.href} className="index__row">
+                <span className="index__head">
+                  <span className="index__title">{c.title}</span>
+                  <em>{c.status}</em>
+                </span>
+                <span className="index__body">{c.body}</span>
+                <span className="index__calls">{c.calls.join("  ")}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="section">
+          <h2>Defining and querying a custom world</h2>
+          <div className="sheet">
+            <CodeBlock lang="typescript" label="world.ts" code={GAME_SAMPLE} run />
+            <p className="caption">
+              Listing 1. Define a custom world, evaluate a single sky frame, compute its annual
+              climate, and find upcoming eclipses. Click Run to execute the TypeScript code in
+              your browser.
+            </p>
+          </div>
+        </section>
+
+        <section className="planned">
+          <h2>Planned features</h2>
+          <p>
+            These features are designed for upcoming releases and are not yet available to
+            install.{" "}
             <a
               href={`${SITE.repo}/blob/main/docs/v0.27-games-showcase-plan.md`}
               target="_blank"
               rel="noreferrer"
-              className="btn btn-secondary btn-sm"
             >
-              Read the plan
+              Read the roadmap
             </a>
-          </div>
-        </div>
-        {PLANNED.map((c) => (
-          <section key={c.id} className="tile s3">
-            <div className="tile__h">
-              <b>{c.id}</b>
-              <span>Planned</span>
-              <i><span className="led led--next" aria-hidden />Not built</i>
-            </div>
-            <div className="tile__b stack--sm">
-              <h3>{c.title}</h3>
-              <p>{c.body}</p>
-            </div>
-          </section>
-        ))}
-
-        <div className="tile s12">
-          <div className="tile__b">
-            <PageClose
-              title="Build a world with Caelus"
-              secondaryHref="/docs/synthetic"
-              secondaryLabel="Synthetic ephemeris guide"
-            />
-          </div>
-        </div>
+          </p>
+          <ul>
+            {PLANNED.map((c) => (
+              <li key={c.id}>
+                <span className="led led--next" aria-hidden="true" />
+                <span>
+                  <strong>{c.title}.</strong> {c.body}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </main>
   );

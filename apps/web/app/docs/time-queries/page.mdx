@@ -54,6 +54,9 @@ The final interval lasts only a single day because Jupiter exits Cancer on
 | `aspect(body, kind, target, orb)` | The body is within `orb` degrees of `aspect` to `target` |
 | `retrograde(body)` | The body's longitudinal motion is retrograde |
 | `notRetrograde(body)` | The body's longitudinal motion is direct |
+| `aboveHorizon(body, lat, lon, altDeg?, elevationM?)` | The body stands at or above apparent altitude `altDeg` on `engine.world` |
+| `inTwilight(stage, lat, lon, elevationM?)` | Local sky twilight matches `stage` (`day`, `civil`, `nautical`, `astronomical`, or `night`) |
+| `inEclipse(sun, occulter, lat, lon, threshold?, elevationM?)` | Topocentric disc overlap between `sun` and `occulter` meets `threshold` |
 
 In `aspect()`, `target` accepts either another body ID or a fixed ecliptic
 longitude in degrees, supporting both sky-to-sky aspects and transits to natal
@@ -89,15 +92,14 @@ when(
 Internally, every predicate evaluates as a continuous signed margin that stays
 positive while satisfied. `allOf` takes the minimum of its parts, `anyOf`
 takes the maximum, and `notOf` negates the margin, reducing any nested query
-to a single function of time. `when()` samples this function across the date
-range and applies bisection wherever the sign crosses zero.
+to a single function of time. `when()` scans across the date range using a
+Nyquist-bounded step derived from the fastest orbital or rotational motion in
+the predicate, rescues short grazing peaks and dips that start and end between
+adjacent samples with bracketed Brent/golden-section extremum search, and
+polishes every crossing root with Illinois regula-falsi and bisection.
 
-By default, `when()` steps by one day, tightening to three hours whenever the
-Moon or a lunar node appears in the query; pass `{ step }` in options to set a
-custom interval in days. Very short intervals that begin and end inside a
-single step can be skipped unless you specify a smaller step (important when
-testing tight orbs with fast planets). Returned intervals default to a cap of
-500 via `maxIntervals`.
+Pass `{ step }` in options to override the automatic step size (in days).
+Returned intervals default to a cap of 500 via `maxIntervals`.
 
 Because `when()` evaluates the entire range at uniform time steps, it works
 best over spans of months, years, or decades. To search across millennia based

@@ -1,47 +1,17 @@
 /*
- * Self-hosted faces (via Fontsource), replacing next/font: Barlow for prose,
- * Barlow Condensed for titles, JetBrains Mono for data, labels, and code.
- * The files are bundled and served from this origin; nothing is fetched from
- * Google. globals.css reads --font-sans, --font-cond, and --font-mono.
- *
- * The fallback faces carry the same metric overrides next/font generated,
- * so text does not shift when the web fonts swap in.
+ * Self-hosted faces (via Fontsource), replacing next/font: Newsreader for
+ * titles, long prose, and captions; Source Sans 3 for the interface and every
+ * number; JetBrains Mono for code only. The files are bundled and served from
+ * this origin; nothing is fetched from Google. globals.css reads --font-serif,
+ * --font-sans, and --font-mono.
  */
-@import "@fontsource/barlow/latin-400.css";
-@import "@fontsource/barlow/latin-500.css";
-@import "@fontsource/barlow/latin-600.css";
-@import "@fontsource/barlow-condensed/latin-600.css";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/source-sans-3/wght.css";
 @import "@fontsource-variable/jetbrains-mono/wght.css";
 
-@font-face {
-  font-family: "Barlow Fallback";
-  src: local("Arial");
-  ascent-override: 103.43%;
-  descent-override: 20.69%;
-  line-gap-override: 0%;
-  size-adjust: 96.68%;
-}
-
-@font-face {
-  font-family: "Barlow Condensed Fallback";
-  src: local("Arial");
-  ascent-override: 130.73%;
-  descent-override: 26.15%;
-  line-gap-override: 0%;
-  size-adjust: 76.49%;
-}
-
-@font-face {
-  font-family: "JetBrains Mono Fallback";
-  src: local("Arial");
-  ascent-override: 75.79%;
-  descent-override: 22.29%;
-  line-gap-override: 0%;
-  size-adjust: 134.59%;
-}
-
 :root {
-  --font-sans: "Barlow", "Barlow Fallback";
-  --font-cond: "Barlow Condensed", "Barlow Condensed Fallback";
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono Fallback";
+  --font-serif: "Newsreader Variable";
+  --font-sans: "Source Sans 3 Variable";
+  --font-mono: "JetBrains Mono Variable";
 }

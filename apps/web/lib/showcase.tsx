@@ -24,7 +24,7 @@ export const PROOF: Array<{ num: string; label: string; href: string; src: strin
   { num: String(FACTS.mcpTools), label: "Offline MCP tools", href: "/docs/mcp", src: "MCP setup" },
   { num: "~162 KB", label: "Engine + data, gzipped", href: "/docs/data-tiers", src: "Data tiers" },
   { num: "1000–3000", label: "AD JPL-validated span", href: "/validation", src: "JPL Horizons" },
-  { num: "0 / MIT", label: "Runtime deps · no AGPL", href: `${SITE.repo}/blob/main/LICENSE`, src: "LICENSE" },
+  { num: "0 / MIT", label: "Runtime deps · MIT license", href: `${SITE.repo}/blob/main/LICENSE`, src: "LICENSE" },
 ];
 
 // Multi-runtime comparison showing identical astronomical computation across
@@ -47,7 +47,7 @@ const scene = sceneGeometry(engine, jd, 40.71, -74.01);
 
 ({
   sun: fmtLon(chart.bodies.sun.lon),
-  ascendant: fmtLon(chart.angles.ascendant),
+  ascendant: fmtLon(chart.angles.asc),
   sunAltDeg: Number(scene.sun.altitudeApparentDeg.toFixed(2)),
   shadowBearingDeg: Number(scene.shadow.bearingDeg.toFixed(2)),
   chronosense: scene.chronosense.line,
@@ -154,7 +154,7 @@ export const CAPABILITIES: Array<{ title: string; href: string; tag: string; des
     desc: <>Project charts into ranked, citable fact atoms, match them against a rule corpus, and verify LLM output against cited placements with <code>auditCitations</code>.</>,
   },
   {
-    title: "Synthetic and canonical",
+    title: "Synthetic orbits and digests",
     href: "/docs/synthetic",
     tag: "Portable",
     desc: <>Author custom periodic or 3D Keplerian orbits inside the real sky engine, and emit quantized JSON with SHA-256 <code>chartDigest</code> hashes.</>,
@@ -184,13 +184,13 @@ export const PACKAGES: Array<{
     registry: "PyPI",
     name: "caelus-engine",
     href: PYPI.caelusEngine,
-    desc: "The Python reference implementation running on the standard library alone. Exports the golden fixtures that pin the TypeScript build in CI.",
+    desc: "Python reference implementation using only the standard library. Generates the golden fixtures that test the TypeScript build in CI.",
   },
   {
     registry: "npm",
     name: "caelus-mcp",
     href: NPM.mcp,
-    desc: `${formatMcpToolsTitle()} chart and physical-sky tools for AI clients over stdio and Streamable HTTP: charts, transits, synastry, eclipses, observation, and Vedic timing.`,
+    desc: `${formatMcpToolsTitle()} astronomical and astrology tools for AI clients over stdio and Streamable HTTP, covering charts, transits, synastry, eclipses, observation, and Vedic timing.`,
   },
   {
     registry: "npm",

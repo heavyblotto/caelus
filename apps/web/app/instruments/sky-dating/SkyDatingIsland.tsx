@@ -104,7 +104,7 @@ export default function SkyDatingIsland() {
   return (
     <InstrumentWorkbench
       id="I-01"
-      title="Sky dating"
+      title="Sky Dating"
       presets={PRESET_OPTIONS}
       activePreset={preset}
       onSelectPreset={setPreset}

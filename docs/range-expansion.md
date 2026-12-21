@@ -1,7 +1,7 @@
 # Date-range expansion (Tier A)
 
 Tracking the work to widen Caelus's supported date range beyond the former
-1900-2099 headline (now **1850-2150**, landed — see below), from the Swiss
+1900-2099 headline (now **1850-2150**, landed; see below), from the Swiss
 Ephemeris feasibility analysis. The lever:
 the published ceiling is not a theory limit (VSOP87 holds to about 1 arcsec
 across +-4000 years for the inner planets, +-2000 years for Jupiter/Saturn),
@@ -40,8 +40,8 @@ Moon's full precise tier:
 - **`node-loader.ts` pre-wired.** `pluto_cheb.json` is loaded into
   `chebPacks.pluto` when the file exists (`existsSync`-guarded), so dropping
   the pack into the data dir is all the Node tier needs. The pack (with the
-  asteroid and Uranian packs) now ships in the npm tarball — see
-  `scripts/check-tarball.mjs` — so installed Node consumers get the wide
+  asteroid and Uranian packs) now ships in the npm tarball (see
+  `scripts/check-tarball.mjs`), so installed Node consumers get the wide
   range, not just repo checkouts. The browser tier imports JSON statically
   and cannot pre-wire a missing file, so the playground keeps Meeus
   until/unless an embedded tier is added.

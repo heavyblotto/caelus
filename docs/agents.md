@@ -7,7 +7,7 @@ ephemengine.com/llms.txt) has the API map.
 ## 1. Local birth time via `new Date()`
 
 The engine takes UT. `new Date("1990-06-10T14:30:00")` parses in the
-*runtime's* timezone — a Tampa birth computed on a UTC server comes out
+*runtime's* timezone, so a Tampa birth computed on a UTC server comes out
 ~4 hours wrong (Asc 10° Leo instead of 3° Libra).
 
 ```ts
@@ -15,7 +15,7 @@ The engine takes UT. `new Date("1990-06-10T14:30:00")` parses in the
 const d = new Date("1990-06-10T14:30:00");
 engine.chart(d.getUTCFullYear(), d.getUTCMonth() + 1, /* ... */);
 
-// RIGHT — caelus-birth resolves the zone from the birthplace
+// RIGHT: caelus-birth resolves the zone from the birthplace
 import { toUT } from "caelus-birth";
 const t = toUT({ year: 1990, month: 6, day: 10, hour: 14, minute: 30,
                  lat: 27.95, lon: -82.46 });
@@ -43,15 +43,16 @@ const signedSep = mod(lonA - lonB + 180, 360) - 180;  // [-180, 180)
 
 ## 3. Swiss Ephemeris idioms that don't apply
 
-caelus has no ephemeris files, no `set_ephe_path`, no data downloads, no
-process-global state. Data is a JSON object injected at construction.
+caelus has no external ephemeris files to download, no `set_ephe_path`, and no
+process-global state. Data is injected at construction (either the bundled
+`embeddedData` object or binary CPK1 packs loaded with `loadNodeData`).
 
 ```ts
-// WRONG — inventing swisseph patterns
+// WRONG: inventing swisseph patterns
 swe.set_ephe_path("./ephe");           // no such thing
 await downloadEphemerisFiles();        // no such thing
 
-// RIGHT — inject data, construct, done
+// RIGHT: inject data, construct, done
 import { embeddedData } from "caelus/data-embedded";  // browser/edge
 const engine = new Engine(embeddedData);
 // Node alternative: new Engine(loadNodeData(dir, "embedded", "full"))
@@ -88,14 +89,15 @@ const p = engine.position("mars", jdUt);
 ## Also worth knowing
 
 - `houseSystem` vs `houseSystemRequested` on the Chart: Placidus is
-  undefined above |lat| ≥ 66° and falls back to whole_sign — the fallback
-  is reported, never silent. Don't hide it from users.
+  undefined above |lat| ≥ 66° and falls back to whole_sign. The fallback
+  is reported explicitly rather than silently, so surface it to users.
 - Non-axial aspects (sextile/square/trine) are exact at BOTH +angle and
   −angle separation. Any aspect-date search must root-find both offsets
   (caelus-mcp's `find_aspect_dates` already does).
-- The measured headline range is 1850–2150 (per-body detail in
-  `docs/range-expansion.md`). Out of range, packed bodies (Chiron, the
-  asteroids, pack Pluto) land in `Chart.unavailable` rather than throwing,
-  and the analytic series keep returning numbers that are simply not
-  validated out there. Check `unavailable`, and don't present out-of-range
-  positions as validated.
+- The validated headline range is 1000–3000 CE for planets, Pluto, and the
+  Moon (1600–2484 CE for Chiron and asteroids), with classical era packs
+  extending the ten major bodies back to 3000 BCE in Node (`loadNodeData`) or
+  on-demand browser loads (`loadPacks`). Out of range, packed bodies land in
+  `Chart.unavailable` rather than throwing, and the analytic series attach an
+  `outside_validated_range` warning. Check `unavailable`, and do not present
+  out-of-range positions as validated.

@@ -6,8 +6,8 @@
  */
 import "../styles/fonts.css";
 import "@web/app/globals.css";
-import barlow400 from "@fontsource/barlow/files/barlow-latin-400-normal.woff2?url";
-import condensed600 from "@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2?url";
+import sansLatin from "@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url";
+import serifLatin from "@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url";
 import monoLatin from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
 import SiteFooter from "@web/components/SiteFooter";
 import { SITE } from "@web/lib/site";
@@ -47,7 +47,7 @@ const siteJsonLd = {
 
 // Apply stored theme override or OS preference before first paint so neither
 // custom properties nor native color-scheme surfaces flash on load.
-const NO_FLASH = `(function(){try{var s=localStorage.getItem('theme');var m=document.querySelector('meta[name="color-scheme"]');if(s==='light'||s==='dark'){document.documentElement.dataset.theme=s;if(m)m.content=s;}else{var os=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=os;if(m)m.content='dark light';}}catch(e){document.documentElement.dataset.theme='dark';}})();`;
+const NO_FLASH = `document.documentElement.dataset.theme='light';`;
 ---
 
 <!doctype html>
@@ -55,11 +55,11 @@ const NO_FLASH = `(function(){try{var s=localStorage.getItem('theme');var m=docu
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="color-scheme" content="light" />
     <script is:inline set:html={NO_FLASH} />
     <link rel="preload" href={monoLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={barlow400} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={condensed600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
     <title>{resolveTitle(meta)}</title>
     {

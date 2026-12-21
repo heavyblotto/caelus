@@ -137,7 +137,7 @@ flux space (mag → flux, add, back to mag), so they combine physically:
   1973), scaled by the Kasten & Young airmass excess. Omitting `bortle` means
   class 6, consistent with the suburban `limitingMag` default.
 - Twilight from the Sun's altitude: a piecewise-linear ramp over the measured
-  twilight decay (Patat, Ugolnikov & Postylyakov 2006, A&A 455, 385) — dark
+  twilight decay (Patat, Ugolnikov & Postylyakov 2006, A&A 455, 385): dark
   at -18°, ~+4 mag at -12°, ~+9 at -6°, ~+14 at sunrise, saturating at the
   clear daytime zenith of about 4 mag/arcsec². The ramp is treated as
   direction-independent; the azimuthal afterglow gradient stays a prose cue
@@ -243,8 +243,8 @@ not move, resize, or recolor placed bodies for composition.
 
 The `promptStyle` option picks a prompt template from the exported
 `PROMPT_STYLES` registry: `default` (the original wording), `photoreal`
-(camera and exposure vocabulary — natural exposure, highlight roll-off, soft
-bloom, sensor grain), or `illustration` (a flat-colour scene — clean
+(camera and exposure vocabulary: natural exposure, highlight roll-off, soft
+bloom, sensor grain), or `illustration` (a flat-colour scene: clean
 gradients, crisp edges, no photographic artefacts). A style changes only the
 prompt and render-plan prose; every computed number (pixels, sizes,
 magnitudes, brightness) is identical across styles, and the pixel placements
@@ -338,9 +338,9 @@ default photometry for SkyView and land on each `SkyBody` and in the serialized
 prompt, so `skyViewSequence` keeps fictional bodies visually consistent across
 frames. See [Synthetic ephemeris](/docs/synthetic).
 
-Later: nothing queued. The earlier backlog — the sky-brightness gradient,
+Later: nothing queued. The earlier backlog (the sky-brightness gradient,
 extinction near the horizon, the observer obstruction profile, and
-per-image-model prompt templates — is built and documented above. (Constellation
+per-image-model prompt templates) is built and documented above. (Constellation
 line data shipped as `data/constellations.json`.)
 
 Division of labor: Caelus owns geometry and photometry. The image model owns

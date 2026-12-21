@@ -4,6 +4,7 @@ import Cta from "../../components/Cta";
 import CodeBlock from "../../components/CodeBlock";
 import FAQ from "../../components/FAQ";
 import { A } from "../../components/Prose";
+import EngineOpenerIsland from "../../components/engine/EngineOpenerIsland";
 import HomeLiveIsland from "../../components/home/HomeLiveIsland";
 import { SkyNow, PlaygroundExamples } from "../../components/PlaygroundPanels";
 import PlaygroundStickyBar from "../../components/PlaygroundStickyBar";
@@ -17,9 +18,9 @@ import { nycCivilNow } from "../../lib/nycNow";
 export const dynamic = "force-dynamic";
 
 export const metadata = pageMetadata({
-  title: "Ephemeris Engine: charts, playground, and instruments",
+  title: "Ephemeris Engine and Chart Playground",
   description:
-    "The Caelus ephemeris and astrology engine on one page: the live sky, a chart playground that runs in your browser, five instruments, and the full list of what it computes, verified against JPL Horizons and Swiss Ephemeris.",
+    "Explore the Caelus ephemeris and astrology engine with a live chart playground, five interactive instruments, multi-runtime code examples, and full capability listings verified against JPL Horizons and Swiss Ephemeris.",
   path: "/ephemeris-engine",
 });
 
@@ -111,58 +112,82 @@ const jsonLd = {
  */
 export default function EphemerisEngine() {
   return (
-    <main className="container page--sticky-cta">
+    <main className="page--sticky-cta">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="bench home hero-bench">
-        <section className="tile claim" aria-labelledby="home-title">
-          <div className="tile__h">
-            <b>WHAT</b>
-            <span>Caelus {SITE.version}</span>
-            <i><span className="led led--ok" aria-hidden />MIT · 0 deps</i>
-          </div>
-          <div className="tile__b">
-            <div className="lab">TypeScript · Python · MCP · offline</div>
-            <h1 id="home-title">Deterministic ephemeris and astrology engine</h1>
-            <p>
-              Sub-millisecond astronomical and astrological computation verified
-              against JPL Horizons and Swiss Ephemeris. Compute charts,
-              eclipses, physical shadows, and timing methods in browsers, edge
-              workers, Node.js, Python, or MCP with zero network I/O and no
-              external ephemeris files.
-            </p>
-            <Cta variant="hero" />
+      <div className="engine-page">
+        <header className="opener">
+          <h1 id="home-title">Ephemeris Engine</h1>
+          <p className="opener__lead">
+            Compute planetary positions, natal charts, and astronomical events directly in the
+            browser with no external data files. All positions are verified against JPL Horizons
+            and Swiss Ephemeris.
+          </p>
+        </header>
+
+        <EngineOpenerIsland />
+
+        <section className="section" id="instruments">
+          <h2>Instruments</h2>
+          <p className="opener__lead">
+            Five focused browser tools for sky dating, birth-time stability, eclipses, heliacal
+            visibility, and outdoor observation verification.
+          </p>
+          <div className="sheet">
+            <div className="link-rows">
+              {INSTRUMENTS.map((inst) => (
+                <Link key={inst.id} href={inst.href}>
+                  <span>
+                    <strong>{inst.title}.</strong> {inst.line}
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
+      </div>
 
-        <section className="tile proof-tile" aria-label="Measured proof figures">
-          <div className="tile__h">
-            <b>PROOF</b>
-            <span>Measured in CI, with source</span>
-          </div>
-          <div className="proof">
-            {PROOF.map((s) => {
-              const body = (
-                <>
-                  <span className="lab">{s.label}</span>
-                  <b className="num">{s.num}</b>
-                  <em>src: {s.src}</em>
-                </>
-              );
-              return s.href.startsWith("/") ? (
-                <Link key={s.label} href={s.href}>{body}</Link>
-              ) : (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{body}</a>
-              );
-            })}
-          </div>
-        </section>
+      <div className="bench" id="playground">
+        <div className="band">
+          <h2>Chart playground</h2>
+          <p>
+            Build natal charts, 3D celestial spheres, transits, cited readings, Vedic dashas, and
+            sky views, with the matching TypeScript, Python, and MCP code shown beside each view.
+          </p>
+        </div>
+      </div>
 
+      <SkyNow />
+
+      <div className="bench">
+        <div className="band">
+          <h2>Example charts</h2>
+          <p>
+            Select an example to load it into the playground above via its URL fragment. All
+            calculations run locally, so nothing is sent to a server.
+          </p>
+        </div>
+      </div>
+
+      <PlaygroundExamples />
+
+      <div className="bench">
+        <div className="band">
+          <h2>Current sky and live chart</h2>
+          <p>
+            Live planetary positions and the corresponding natal wheel for the selected observer
+            coordinates and current UTC time.
+          </p>
+        </div>
         <HomeLiveIsland civil={nycCivilNow()} />
 
         <div className="band">
-          <h2>Built for three workflows</h2>
-          <p>One deterministic ephemeris kernel serving chart software, AI agents, and historical research.</p>
+          <h2>Common use cases</h2>
+          <p>
+            The same deterministic ephemeris engine powers client-side chart apps, MCP tools for
+            AI agents, and historical research scripts.
+          </p>
         </div>
         {TRACKS.map((track) => (
           <section key={track.id} className="tile s4 track-tile">
@@ -191,7 +216,7 @@ export default function EphemerisEngine() {
         ))}
 
         <div className="band">
-          <h2>Same engine across runtimes</h2>
+          <h2>TypeScript, Python, and MCP</h2>
           <p>Run the TypeScript example directly in your browser, or switch tabs to compare Python and MCP.</p>
         </div>
         <section className="tile s8">
@@ -210,7 +235,7 @@ export default function EphemerisEngine() {
             <span>Runtime parity</span>
           </div>
           <div className="tile__b stack">
-            <h3>Numerically pinned across languages</h3>
+            <h3>Verified parity across languages</h3>
             <p>
               Every algorithm is implemented first in the Python reference
               package and verified against Swiss Ephemeris and JPL Horizons. The
@@ -249,114 +274,13 @@ export default function EphemerisEngine() {
 
       </div>
 
-      <div className="bench" id="playground">
-        <div className="band">
-          <span className="band__kicker">PLAY</span>
-          <h2>Chart playground</h2>
-          <p>
-            Compute natal charts, paired 3D spheres, transits, cited readings, Vedic dashas, and sky
-            frames in your browser, with the TypeScript, Python, and MCP call beside every view.
-          </p>
-        </div>
-      </div>
-
-      <SkyNow />
-
-      <div className="bench">
-        <div className="band">
-          <span className="band__kicker">EX</span>
-          <h2>Example charts</h2>
-          <p>
-            Open any chart in the playground above through its URL fragment. Nothing is sent to a server.
-          </p>
-        </div>
-      </div>
-
-      <PlaygroundExamples />
-
-      <div className="bench" id="instruments">
-        <div className="band">
-          <span className="band__kicker">INST</span>
-          <h2>Instruments</h2>
-          <p>
-            Each instrument answers one astronomical or astrological question in your browser, with
-            the TypeScript, Python, MCP, and JSON output beside every result.
-          </p>
-          <div className="band__meta">
-            <Link href="/docs/recipes" className="btn btn-secondary btn-sm">
-              API Recipes
-            </Link>
-          </div>
-        </div>
-        {INSTRUMENTS.map((inst) => {
-          const featured = inst.id === "I-05";
-          return (
-            <article
-              key={inst.id}
-              className={`tile ${featured ? "s12 tile--live inst-card--featured" : "s6"} inst-card`}
-            >
-              <div className="tile__h">
-                <b>{inst.id}</b>
-                <span>{inst.category}</span>
-                <i>
-                  <span className="led led--live" aria-hidden="true" />
-                  {inst.status}
-                </i>
-              </div>
-              <div className="tile__b stack">
-                <div className="stack">
-                  <div className="stack--sm">
-                    <div className="row row--between row--wrap">
-                      <h3>
-                        <Link href={inst.href}>{inst.title}</Link>
-                      </h3>
-                      <span className="badge badge--muted mono">{inst.spanNote}</span>
-                    </div>
-                    <p>{inst.line}</p>
-                  </div>
-
-                  <div className="inst-meta">
-                    <div className="row row--wrap">
-                      {inst.apiCalls.map((fn) => (
-                        <span key={fn} className="badge badge--accent mono">{fn}</span>
-                      ))}
-                      <span className="badge badge--muted mono">mcp:{inst.mcpTool}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="stack--sm">
-                  <span className="field__label">Quick launch presets</span>
-                  <div className="preset-bar inst-presets">
-                    {inst.presets.map((p) => (
-                      <Link
-                        key={p.id}
-                        href={`${inst.href}?preset=${encodeURIComponent(p.id)}`}
-                        className="chip preset-chip"
-                      >
-                        {p.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <div className="tile__f row row--between">
-                <span className="dim small mono">
-                  {featured ? "Zero-upload client-side verification" : "Runs locally in browser"}
-                </span>
-                <Link href={inst.href} className="btn btn-secondary btn-sm">
-                  Open {inst.title} &rarr;
-                </Link>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-
       <div className="bench">
         <div className="band">
           <h2>What it computes</h2>
-          <p>Twelve computation domains backed by published astronomical models and automated conformance tests.</p>
+          <p>
+            Caelus covers twelve computation domains backed by published astronomical models and
+            automated conformance tests.
+          </p>
         </div>
         {CAPABILITIES.map((c) => (
           <Link key={c.title} href={c.href} className="tile s3">
@@ -384,8 +308,11 @@ export default function EphemerisEngine() {
         </section>
 
         <div className="band">
-          <h2>The packages</h2>
-          <p>Modular MIT-licensed packages across npm and PyPI with zero third-party runtime dependencies.</p>
+          <h2>Packages</h2>
+          <p>
+            Install only what you need from npm or PyPI. Every package is MIT-licensed with zero
+            third-party runtime dependencies.
+          </p>
         </div>
         {PACKAGES.map((pkg) => (
           <a key={pkg.name} href={pkg.href} target="_blank" rel="noreferrer" className="tile s4">

@@ -330,7 +330,7 @@ export default function FieldVerifierIsland() {
   return (
     <InstrumentWorkbench
       id="I-05"
-      title="Field verifier"
+      title="Field Verifier"
       presets={PRESET_OPTIONS}
       activePreset={preset}
       onSelectPreset={handleSelectPreset}

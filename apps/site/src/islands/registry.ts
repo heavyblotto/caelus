@@ -25,4 +25,5 @@ export const registry: Record<string, Loader> = {
   FieldVerifier: () => import("@web/app/instruments/field-verifier/FieldVerifierIsland").then((m) => m.default),
   WorldsDemo: () => import("@web/app/worlds/WorldsDemoIsland").then((m) => m.default),
   WorldsMini: () => import("@web/components/home/WorldsMiniIsland").then((m) => m.default),
+  EngineOpener: () => import("@web/components/engine/EngineOpenerIsland").then((m) => m.default),
 };

@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 export default function HowItWasBuilt() {
   return (
     <main className="container page">
-      <PageHero eyebrow="Process · Engineering Workflow" title="How this was built">
+      <PageHero eyebrow="Process" title="How this was built">
         <P>
           Most of Caelus (the Python reference engine, TypeScript library, tests,
           documentation, and website) was implemented with AI coding agents
@@ -66,9 +66,9 @@ export default function HowItWasBuilt() {
       </P>
 
       <Note>
-        Human ownership shifts from writing boilerplate by hand to designing the
-        interfaces, auditing edge cases, and relying on strict automated
-        benchmarks to catch subtle regressions.
+        With agents writing most of the boilerplate, human review focuses on
+        interface design, edge-case audits, and automated benchmarks that catch
+        numerical regressions.
       </Note>
 
       <H2>Why the name Caelus?</H2>
@@ -103,7 +103,7 @@ export default function HowItWasBuilt() {
       </div>
 
       <PageClose
-        title="Inspect the source and tests"
+        title="Read the validation results"
         secondaryHref="/validation"
         secondaryLabel="Validation →"
       />

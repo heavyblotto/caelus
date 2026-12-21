@@ -99,7 +99,7 @@ export default function FirstVisibilityIsland() {
   return (
     <InstrumentWorkbench
       id="I-04"
-      title="First visibility"
+      title="First Visibility"
       presets={PRESET_OPTIONS}
       activePreset={preset}
       onSelectPreset={setPreset}

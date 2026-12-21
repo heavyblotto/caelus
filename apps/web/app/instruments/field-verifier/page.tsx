@@ -3,9 +3,9 @@ import PageClose from "../../../components/PageClose";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Field verifier",
+  title: "Field Verifier",
   description:
-    "Verify outdoor shadows, twilight, and lunar bright-limb tilt against claimed timestamps, or invert physical sky observations to matching UTC windows or Earth coordinates completely client-side.",
+    "Verify outdoor shadows, twilight, and lunar bright-limb tilt against claimed timestamps, or invert physical sky observations to matching UTC windows or coordinates in the browser.",
   path: "/instruments/field-verifier",
 });
 

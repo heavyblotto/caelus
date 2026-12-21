@@ -255,7 +255,7 @@ instructions are in the [MCP guide](/docs/mcp).
 - `dateSky` supports longitude, elongation, and first or last visibility
   constraints; it does not filter by Ascendant, house placement, or retrograde
   state. To search arbitrary predicates over years or decades, use
-  [`when()`](/docs/api), which scans at a uniform time step (too slow for
+  [`when()`](/docs/time-queries), which scans at a uniform time step (too slow for
   multi-millennium ranges).
 - A `visibility` constraint requires ephemeris coverage extending roughly 250
   days beyond both ends of the search range so events near the boundaries can

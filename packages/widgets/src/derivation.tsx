@@ -174,11 +174,11 @@ export function deriveScene(
 // --------------------------------------------------------------- stations
 
 export const DERIVATION_STATIONS: ConsoleStation[] = [
-  { id: "sky", label: "SKY", t: 0 },
-  { id: "sphere", label: "SPHERE", t: 0.25 },
-  { id: "ecliptic", label: "ECLIPTIC", t: 0.5 },
-  { id: "horizon", label: "HORIZON", t: 0.75 },
-  { id: "wheel", label: "WHEEL", t: 1 },
+  { id: "sky", label: "Sky", t: 0 },
+  { id: "sphere", label: "Sphere", t: 0.25 },
+  { id: "ecliptic", label: "Ecliptic", t: 0.5 },
+  { id: "horizon", label: "Horizon", t: 0.75 },
+  { id: "wheel", label: "Wheel", t: 1 },
 ];
 
 /** Scrub position where a scenic `openingAim` hands off to SKY. */
@@ -200,14 +200,14 @@ export function morphParameter(t: number, openingAim?: { az: number; alt: number
 /** Home-page console: the great cross (ecliptic × horizon) first, then
  *  figures, signs, and houses, then the sphere-to-wheel fold. */
 export const HOME_DERIVATION_STATIONS: ConsoleStation[] = [
-  { id: "view", label: "VIEW", t: 0 },
-  { id: "ecliptic", label: "ECLIPTIC", t: 0.04 },
-  { id: "horizon", label: "HORIZON", t: NIGHT_HOLD },
-  { id: "figures", label: "FIGURES", t: 0.12 },
-  { id: "zodiac", label: "ZODIAC", t: 0.16 },
-  { id: "sky", label: "SKY", t: VIEW_HANDOFF },
-  { id: "sphere", label: "SPHERE", t: VIEW_HANDOFF + 0.25 * (1 - VIEW_HANDOFF) },
-  { id: "wheel", label: "WHEEL", t: 1 },
+  { id: "view", label: "View", t: 0 },
+  { id: "ecliptic", label: "Ecliptic", t: 0.04 },
+  { id: "horizon", label: "Horizon", t: NIGHT_HOLD },
+  { id: "figures", label: "Figures", t: 0.12 },
+  { id: "zodiac", label: "Zodiac", t: 0.16 },
+  { id: "sky", label: "Sky", t: VIEW_HANDOFF },
+  { id: "sphere", label: "Sphere", t: VIEW_HANDOFF + 0.25 * (1 - VIEW_HANDOFF) },
+  { id: "wheel", label: "Wheel", t: 1 },
 ];
 
 /** Optional per-station captions (params.captions draws them), in

@@ -25,7 +25,7 @@ import BiWheel, { type SynContact } from "../BiWheel";
 import DeclinationTab from "../DeclinationTab";
 import StarsTab from "../StarsTab";
 import InsightsTab from "../InsightsTab";
-import { WHEEL_THEME, WHEEL_LINE_COLORS } from "../../lib/wheelTheme";
+import { WHEEL_THEME, WHEEL_LINE_COLORS, WHEEL_LINE_DASHES } from "../../lib/wheelTheme";
 import {
   isoFromJd, jdFromIso, jdToUtc, CLASSICAL, HELIO_BODIES, PHENO_BODIES,
   extraBodyIds, hoursOfDay, type ProgressMethod,
@@ -788,7 +788,7 @@ export function TimingPanel({
                 xLabels
                 yUnit="°"
                 theme={WHEEL_THEME}
-                colors={WHEEL_LINE_COLORS}
+                colors={WHEEL_LINE_COLORS} dashes={WHEEL_LINE_DASHES}
               />
             </div>
           )}

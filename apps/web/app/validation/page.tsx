@@ -34,14 +34,14 @@ const SUMMARY_STATS: Array<{ num: string; label: string; src: string }> = [
 export default function Validation() {
   return (
     <main className="container page">
-      <PageHero eyebrow="Validation · Empirical Receipts" title="Validation">
+      <PageHero eyebrow="Validation" title="Validation">
         <P>
-          Accuracy is verified in two stages. First, the Python reference
-          implementation is calibrated against Swiss Ephemeris 2.10 and JPL
-          Horizons (DE441). Second, the TypeScript engine replays{" "}
-          {formatGoldenChecks()} golden fixtures exported from that reference on
-          every commit. The summary and per-body tables below report the
-          measured residuals directly from <code>accuracy.json</code>.
+          Caelus checks accuracy in two stages. First, we calibrate the Python
+          reference implementation against Swiss Ephemeris 2.10 and JPL Horizons
+          (DE441). Second, CI replays {formatGoldenChecks()} golden fixtures
+          exported from that reference against the TypeScript engine on every
+          commit. The summary and per-body tables below report the measured
+          residuals directly from <code>accuracy.json</code>.
         </P>
       </PageHero>
 
@@ -55,7 +55,7 @@ export default function Validation() {
         ))}
       </div>
 
-      <H2>Reference vs Swiss Ephemeris 2.10</H2>
+      <H2>Python reference vs. Swiss Ephemeris 2.10</H2>
       <P>
         The Python reference was compared against Swiss Ephemeris 2.10 across
         hundreds of random timestamps between 1850 and 2150. Measurements cover
@@ -89,7 +89,7 @@ export default function Validation() {
         <A href="/notes">Build Notes</A> for details on how Caelus models ΔT.
       </P>
 
-      <H2>TypeScript port vs reference</H2>
+      <H2>TypeScript engine vs. Python reference</H2>
       <P>
         The TypeScript engine is verified against{" "}
         <strong>{formatGoldenChecks()} golden checks</strong> covering body
@@ -135,7 +135,7 @@ export default function Validation() {
       </div>
 
       <PageClose
-        title="Ship validated charts"
+        title="Try the quickstart"
         secondaryHref="/docs/quickstart"
         secondaryLabel="Quickstart →"
       />

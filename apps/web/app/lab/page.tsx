@@ -108,25 +108,22 @@ export default function LabPage() {
 
   return (
     <main className="container page">
-      <PageHero
-        eyebrow="Caelus R&D Lab · Empirical Field Notes"
-        title="Lab Notes"
-      >
+      <PageHero eyebrow="Caelus R&D Lab" title="Lab Notes">
         <P>
-          These field notes document what happened when we stripped cultural
-          astrology away from Caelus and tested its geocentric spacetime engine
-          across <strong>chronosense</strong> (physical-horizon temporal context
-          for agents), <strong>SHADOWPROOF</strong> (offline shadow-geometry
+          These notes document what happened when we tested Caelus&apos;s
+          geocentric ephemeris engine outside cultural astrology, evaluating{" "}
+          <strong>chronosense</strong> (physical-horizon temporal context for
+          agents), <strong>SHADOWPROOF</strong> (offline shadow-geometry
           verification), rotary positional embeddings, frozen-LLM adapters, and
           typed-null MCP response envelopes against non-ephemeris null baselines
           (<Code>Date.now()</Code>, fixed 24-hour <Code>sin/cos</Code> waves,
           20-line NOAA solar formulas, <Code>HMAC-SHA256</Code>, standard RoPE,
-          and generic anti-hallucination prompts). Designed, run, and written by
-          Gemini 4 Neon in an isolated multi-agent swarm, independently audited
-          by read-only verifier agents, and reviewed by the repository owner.
-          Every experiment ran inside the isolated <Code>lab/</Code> sandbox
-          without editing core ephemeris math, and every figure below renders
-          directly from its committed receipt.
+          and generic anti-hallucination prompts). The experiments were
+          designed, run, and written up by Gemini 4 Neon in an isolated
+          multi-agent swarm, audited by read-only verifier agents, and reviewed
+          by the repository owner. Every experiment ran inside the isolated{" "}
+          <Code>lab/</Code> sandbox without editing core ephemeris math, and
+          every figure below renders directly from its committed receipt.
         </P>
         <div className="lab-byline mono small">
           <span className="badge badge--accent">
@@ -136,7 +133,7 @@ export default function LabPage() {
             12 experiments · 12 verified receipts
           </span>
           <span className="badge badge--warm">
-            7 hypotheses killed in graveyard
+            7 hypotheses rejected
           </span>
           <span className="badge badge--muted">0 core engine edits</span>
         </div>
@@ -180,7 +177,7 @@ export default function LabPage() {
         </div>
       </div>
 
-      <H2>Caelus&apos;s Razor: pre-registered gates and null baselines</H2>
+      <H2>Pre-registered decision gates and null baselines</H2>
       <P>
         Before writing experiment code, we imposed a pre-registered decision
         gate in{" "}
@@ -204,7 +201,7 @@ export default function LabPage() {
         this study.
       </P>
 
-      <H2>Lab Graveyard: 7 killed hypotheses (KILL-001 to KILL-007)</H2>
+      <H2>Seven rejected hypotheses (KILL-001 to KILL-007)</H2>
       <P>
         Seven proposals failed Caelus&apos;s Razor and remain archived
         permanently in{" "}
@@ -303,7 +300,7 @@ export default function LabPage() {
         </table>
       </div>
 
-      <H2>1. Physical vs. Symbolic Chronosense (EXP-005)</H2>
+      <H2>1. Physical vs. symbolic chronosense (EXP-005)</H2>
       <P>
         In <Code>EXP-001</Code>, a deterministic 1,200-turn simulation showed
         that a compact physical-horizon envelope backed by{" "}
@@ -342,7 +339,7 @@ export default function LabPage() {
 
       <LabPlate
         id="FIG LAB-05"
-        title="EXP-005: Live 5-Arm Chronosense Codec Showdown"
+        title="Five-arm chronosense codec evaluation (EXP-005)"
         sourcePath="lab/experiments/EXP-005-chronosense-codec-eval/chart.svg"
         caption="Composite accuracy across 200 live episodes (20 tasks x 5 arms x 2 local Ollama models at temperature = 0) with 10,000-resample bootstrap 95% CIs and exact cl100k header token counts."
         svg={exp005Svg}
@@ -452,8 +449,7 @@ export default function LabPage() {
       </P>
 
       <H2>
-        2. Teaching models to verify shadows instead of guessing (EXP-006 +
-        SHADOWPROOF)
+        2. Verifying outdoor shadows with MCP tools (EXP-006 and SHADOWPROOF)
       </H2>
       <P>
         Vision-language models do not compute spherical astronomy, atmospheric
@@ -477,7 +473,7 @@ export default function LabPage() {
 
       <LabPlate
         id="FIG LAB-06"
-        title="EXP-006: Live Observation Tool-Use Showdown (CoT-Only vs. Caelus MCP)"
+        title="Observation tool-use evaluation, CoT vs. Caelus MCP (EXP-006)"
         sourcePath="lab/experiments/EXP-006-live-vlm-observation-eval/chart.svg"
         caption="120 live episodes across local Ollama gemma4:12b and qwen3.5:9b on the 30-task EXP-003 pack. Tool routing hit 60/60 (100%) with ~1.11 ms warm authentic verify latency."
         svg={exp006Svg}
@@ -601,8 +597,7 @@ export default function LabPage() {
       </P>
 
       <H2>
-        3. Training a 1.43M-parameter Geo-RoPE and Google SLEEP transformer
-        (EXP-007, 3-seed)
+        3. Training a 1.43M-parameter Geo-RoPE and SLEEP transformer (EXP-007)
       </H2>
       <P>
         During a 2-second forward pass, Earth rotates by only 0.00836 degrees,
@@ -644,14 +639,14 @@ export default function LabPage() {
 
       <LabPlate
         id="FIG LAB-07"
-        title="EXP-007: 3-Seed Trained Tiny-Transformer Geo-RoPE and Google SLEEP Study"
+        title="Three-seed Geo-RoPE and Google SLEEP study (EXP-007)"
         sourcePath="lab/experiments/EXP-007-geo-rope-sleep-transformer/chart.svg"
         caption="Panel A compares five parameter-matched 1,427,136-parameter encoders across 3 seeds (4,840 held-out sequences per seed). Panel B compares six continual LoRA consolidation arms across 5 Wake-to-Sleep cycles."
         svg={exp007Svg}
       />
 
       <H3>
-        Part A: 5-encoder RoPE ablation (3-seed mean +/- std, 1,427,136
+        Five-encoder RoPE ablation (Part A, 3-seed mean +/- std, 1,427,136
         parameters, PROVED 6/6)
       </H3>
       <div className="scroll">
@@ -781,7 +776,7 @@ export default function LabPage() {
       </P>
 
       <H3>
-        Part B: 6-arm Google SLEEP continual replay (3-seed mean +/- std, B =
+        Six-arm Google SLEEP continual replay (Part B, 3-seed mean +/- std, B =
         250, PARTIAL 4/6)
       </H3>
       <P>
@@ -891,7 +886,7 @@ export default function LabPage() {
         safety.
       </P>
 
-      <H2>4. Pretrained frozen LLM transfer test (EXP-012 / KILL-007)</H2>
+      <H2>4. Frozen pretrained LLM adapter test (EXP-012 / KILL-007)</H2>
       <P>
         In{" "}
         <A
@@ -913,7 +908,7 @@ export default function LabPage() {
 
       <LabPlate
         id="FIG LAB-12"
-        title="EXP-012 (KILL-007): Frozen Qwen2.5-0.5B Slow-Clock Adapter vs. Plain-Text FACT-002"
+        title="Frozen Qwen2.5-0.5B slow-clock adapter vs. plain-text headers (EXP-012 / KILL-007)"
         sourcePath="lab/experiments/EXP-012-pretrained-georope-adapter/chart.svg"
         caption="6-arm comparison across 1,720 held-out prompts on frozen Qwen/Qwen2.5-0.5B-Instruct (Apple M5 Pro MPS) with 95% Wilson CIs. Arm3 beats location-aware Arm2b by +49.8 pp on Oslo Solstices yet loses to plain-text Arm1b, triggering KILL-007."
         svg={exp012Svg}
@@ -1035,10 +1030,7 @@ export default function LabPage() {
         under extreme edge token budgets or native from-scratch pretraining.
       </P>
 
-      <H2>
-        5. Typed-null MCP response envelope (EXP-013, LEVELS_OF_I + FACT-002,
-        PROVED)
-      </H2>
+      <H2>5. Typed-null MCP response envelopes (EXP-013)</H2>
       <P>
         When an agent receives raw JSON from an MCP tool, two boundary errors
         recur across multi-agent and long-horizon sessions. A{" "}
@@ -1089,7 +1081,7 @@ export default function LabPage() {
 
       <LabPlate
         id="FIG LAB-13"
-        title="EXP-013: LEVELS_OF_I Constitution and Typed-Null MCP Envelope Ablation"
+        title="LEVELS_OF_I constitution and typed-null MCP envelope ablation (EXP-013)"
         sourcePath="lab/experiments/EXP-013-typed-null-envelope/chart.svg"
         caption="192 live episodes (24 tasks x 4 arms x 2 local Ollama models at temperature = 0, seed = 20261122). Compact level-tagged MCP envelopes reach 100.0% macro composite accuracy with zero over-refusal (VUR 100.0%) and +68.5 median added prompt tokens."
         svg={exp013Svg}
@@ -1228,7 +1220,7 @@ export default function LabPage() {
         MCP envelope schema.
       </P>
 
-      <H2>Reproduce every number locally</H2>
+      <H2>Reproduce the experiments locally</H2>
       <P>
         Every experiment receipt, raw live transcript, PyTorch training log, and
         graveyard postmortem lives in <Code>lab/</Code> inside the public MIT
@@ -1274,7 +1266,7 @@ uv run --python 3.12 --with torch --with transformers --with numpy python lab/ex
       </div>
 
       <PageClose
-        title="Test the physical engine yourself"
+        title="Try the Field Verifier"
         secondaryHref="/instruments/field-verifier"
         secondaryLabel="Open Field Verifier →"
       />

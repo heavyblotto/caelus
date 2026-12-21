@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 export default function Methods() {
   return (
     <main className="container page">
-      <PageHero eyebrow="Methods · Verification Workflow" title="Methods">
+      <PageHero eyebrow="Methods" title="Methods">
         <P>
           Caelus implements published astronomical algorithms and validates
           every calculation against independent ephemerides. Per-body accuracy
@@ -156,12 +156,12 @@ export default function Methods() {
       <P>
         Some astronomical events are numerically sensitive by nature, and the
         validation tables document their actual tolerance. Near planetary
-        stations, orbital acceleration is roughly 0.01&deg; per day squared, so a
-        sub-arcsecond longitude difference can shift a station timestamp by
-        several seconds to a minute, while the osculating lunar apogee
-        (&quot;true Lilith&quot;) amplifies underlying lunar theory errors by
-        roughly 1/e, meaning slight differences between ephemerides at that scale
-        are expected across all software packages.
+        stations, orbital acceleration is roughly 0.01&deg; per day squared, so
+        a sub-arcsecond longitude difference can shift a station timestamp by
+        several seconds to a minute. The osculating lunar apogee
+        (&quot;true Lilith&quot;) also amplifies underlying lunar theory errors by
+        roughly 1/e, so slight differences between ephemerides at that scale are
+        expected across all software packages.
       </P>
 
       <div className="row row--wrap">
@@ -171,7 +171,7 @@ export default function Methods() {
       </div>
 
       <PageClose
-        title="Inspect the accuracy tables"
+        title="View the accuracy tables"
         secondaryHref="/validation"
         secondaryLabel="Validation →"
       />

@@ -28,9 +28,9 @@ The hosted [REST endpoint](/api/chart?lat=27.94&lon=-82.46) and{" "}
 | Extended bodies (asteroids, Uranian points) | — | ✓ | — |
 | Fixed stars (319-star catalog) | ✓ | ✓ | ✓ |
 | Deep star field (8,920 stars to mag 6.5, opt-in) | — | ✓ | — |
-| Event search (rise/set, crossings, phases, stations) | — | ✓ | — |
-| Eclipses (solar, lunar) | — | ✓ | — |
-| Data on disk | none (bundled) | JSON packs (precise Moon ~3.1 MB + catalogs) | none (edge) |
+| Event search (rise/set, crossings, phases, stations) | ✓ | ✓ | — |
+| Eclipses (solar, lunar) | ✓ | ✓ | — |
+| Data on disk | none (bundled) | Binary CPK1 packs (~27 MB total, full Moon 3.9 MB) + catalogs | none (edge) |
 | Date range | 1000–3000¹ | −2998–3000³ | 1920–2080² |
 | Accuracy | per body, see [Validation](/validation) | per body, see [Validation](/validation) | per body |
 
@@ -76,9 +76,9 @@ Chebyshev packs for every planet, Earth, Pluto, the Moon, Chiron, and major
 asteroids, replacing the compact embedded VSOP87D and analytic series wherever
 present. Those modern packs establish the validated 1000–3000 CE range
 (1600–2484 CE for small bodies). `loadNodeData` also discovers **era packs**
-(`{body}_cheb.classical.json`) stored beside each modern pack, extending the
-seven classical bodies (Sun via Earth's pack, Moon, Mercury, Venus, Mars,
-Jupiter, Saturn) back to 3000 BCE and switching cleanly across the 1000 CE
+(`{body}_cheb.classical.cpk`, falling back to `.json`) stored beside each
+modern pack, extending ten bodies (Sun via Earth's pack, Moon, and Mercury
+through Pluto) back to 3000 BCE and switching cleanly across the 1000 CE
 boundary. Uranian points and fixed-star catalogs ship on disk as well; use
 the Node tier whenever you need extended bodies, classical-era dates, or
 maximum lunar accuracy.
@@ -135,9 +135,9 @@ size depends mainly on whether you include the embedded dataset:
 | Package or asset | Approx. gzipped | Notes |
 | --- | :---: | --- |
 | Embedded dataset (`caelus/data-embedded`) | ~162 KB | planets, Moon series, Pluto, Chiron, nutation, fixed-star catalog; full client-side charts |
-| Precise Moon tier (`caelus/node`) | ~750 KB | ~1.7 MB on disk; lazy-loaded on demand, excluded from client bundles |
-| `caelus-wheel` | ~3 KB | React is a peer dependency and is not bundled |
-| `caelus-birth` | small code + IANA timezone data | weight comes primarily from offline timezone data |
+| Full Moon pack (`caelus/node` / `loadPacks`) | 3.9 MB on disk | Binary CPK1 pack covering 1000–3000 CE (classical −3000–1000 pack is 8.1 MiB); loaded on disk in Node or fetched on demand via `loadPacks` |
+| `caelus-wheel` | ~4.5 KB | React is a peer dependency and is not bundled |
+| `caelus-birth` | ~51 KB | Includes offline IANA timezone data |
 | `caelus-mcp` | server-side | not intended for browser bundles |
 
 Bundle `caelus` plus `caelus/data-embedded` when you need zero-latency charts in

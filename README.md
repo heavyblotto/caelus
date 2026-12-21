@@ -1,12 +1,12 @@
 # Caelus
 
-Clean-room astrology and astronomical computation monorepo. MIT, no Swiss
-Ephemeris code, no AGPL, no external ephemeris files. Caelus computes ephemeris
-positions, charts, events, hellenistic timing techniques, Vedic methods, citable
-chart facts, physical observation (`sceneGeometry`, `verifyObservation`,
-`chronolocate`, and `geolocate`), sky-view image-prompt frames, interactive
-widgets, and the MCP tools around them. Live at
-[ephemengine.com](https://www.ephemengine.com).
+Astrology and astronomical computation monorepo implemented from published
+astronomical references. MIT, no Swiss Ephemeris code, no AGPL, no external
+ephemeris files. Caelus computes ephemeris positions, charts, events,
+hellenistic timing techniques, Vedic methods, citable chart facts, physical
+observation (`sceneGeometry`, `verifyObservation`, `chronolocate`, and
+`geolocate`), sky-view image-prompt frames, interactive widgets, and the MCP
+tools around them. Live at [ephemengine.com](https://www.ephemengine.com).
 
 ## Packages
 
@@ -19,7 +19,7 @@ widgets, and the MCP tools around them. Live at
 | `packages/birth` | [`caelus-birth`](https://www.npmjs.com/package/caelus-birth) | Birth time + place to UT (timezone and DST resolution) |
 | `packages/wheel` | [`caelus-wheel`](https://www.npmjs.com/package/caelus-wheel) | React SVG chart wheel, sky sphere, astro-map, and ephemeris graph |
 | `packages/widgets` | private | Interactive Workbench instruments and chart widgets |
-| `apps/web` | private | Next.js site: home, Ephemeris Engine (playground and instruments), worlds, validation, docs, edge `/api/chart` |
+| `apps/web` | private | Next.js site: home, Games, Developers, Ephemeris Engine (playground and instruments), validation, docs, edge `/api/chart` |
 | `apps/site` | private | Static + Cloudflare Workers site (`Astro` port with edge Worker) |
 | [`caelus-starter`](https://github.com/heavyblotto/caelus-starter) | template | Next.js starter app (separate repo) |
 

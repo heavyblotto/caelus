@@ -15,7 +15,7 @@ import {
   formatSiderealProse,
   formatWorstNano,
 } from "../../lib/facts";
-import { WHEEL_THEME, WHEEL_LINE_COLORS } from "../../lib/wheelTheme";
+import { WHEEL_THEME, WHEEL_LINE_COLORS, WHEEL_LINE_DASHES } from "../../lib/wheelTheme";
 import { pageMetadata } from "../../lib/seo";
 import { INSTRUMENTS } from "../../lib/instruments";
 
@@ -239,30 +239,29 @@ export default function Features() {
 
       <Group
         id="positions"
-        label="Chart and positions"
+        label="Charts and planetary positions"
         lead={
           <figure className="feature-figure">
             <div className="chart-fluid">
               <ChartWheel chart={wheelChart} size={340} theme={WHEEL_THEME} />
             </div>
             <figcaption>
-              A natal wheel drawn by <code>caelus-wheel</code> from the engine&apos;s
-              bodies, houses, angles, and aspects: 1990-06-10 14:30 UT, Tampa.
+              Natal wheel rendered by <code>caelus-wheel</code> for 1990-06-10 14:30 UT in
+              Tampa, showing bodies, houses, angles, and aspects.
             </figcaption>
           </figure>
         }
       >
         <Feature title="Bodies and fixed stars" tag="≤ 1″ Sun–Saturn" href="/docs/charts" hrefLabel="Computing Charts">
           {formatCountProse(FACTS.defaultBodies).charAt(0).toUpperCase()}
-          {formatCountProse(FACTS.defaultBodies).slice(1)} in the default chart: Sun, Moon, Mercury, Venus, Mars,
+          {formatCountProse(FACTS.defaultBodies).slice(1)} bodies are included in the default chart: Sun, Moon, Mercury, Venus, Mars,
           Jupiter, Saturn, Uranus, Neptune, Pluto, Chiron, and the mean and true
-          lunar node. On request: mean and true Lilith (lunar apogee), five
+          lunar node. Optional bodies include mean and true Lilith (lunar apogee), five
           asteroids (Ceres, Pallas, Juno, Vesta, Pholus), the Uranian/Hamburg
           points, minted asteroid packs, and a 319-star fixed catalog.
         </Feature>
         <Feature title="Houses, angles, and zodiacs" tag="12 systems · 7 ayanamsas" href="/docs/houses-and-zodiacs" hrefLabel="Houses & Zodiacs">
-          {formatHouseSystemsProse().charAt(0).toUpperCase()}
-          {formatHouseSystemsProse().slice(1)} house systems: Placidus, Koch, Porphyry, Equal, Whole-sign,
+          Caelus supports {formatHouseSystemsProse()} house systems: Placidus, Koch, Porphyry, Equal, Whole-sign,
           Regiomontanus, Campanus, Alcabitius, Morinus, Meridian, Polich-Page,
           and Vehlow, with an explicit whole-sign fallback above the polar
           circles. Angles include Ascendant, Midheaven, vertex, and east point.
@@ -271,49 +270,52 @@ export default function Features() {
           Galactic Center, and Spica).
         </Feature>
         <Feature title="Aspects and coordinate frames" tag="Apparent · Topocentric" href="/docs/charts" hrefLabel="Chart structure">
-          Major and minor aspects with configurable orbs plus 3D great-circle
-          angular separations. Apparent geocentric or topocentric positions in
-          ecliptic longitude and latitude or right ascension and declination,
-          including light-time, annual aberration, IAU 1980 nutation, and
-          Vondrák 2011 precession.
+          Compute major and minor aspects with configurable orbs alongside 3D
+          great-circle angular separations. Positions are available in apparent
+          geocentric or topocentric ecliptic coordinates and equatorial right
+          ascension and declination, including light-time, annual aberration,
+          IAU 1980 nutation, and Vondrák 2011 precession.
         </Feature>
         <Feature title="Events and eclipses" tag="≤ 0.5 s rise/set" href="/docs/eclipses" hrefLabel="Eclipses & Events">
-          Rise, set, and meridian transit; longitude crossings; lunar phases;
-          planetary stations; Gauquelin sectors; parans (co-angular bodies); and
-          solar and lunar eclipses with greatest-eclipse coordinates, central
-          totality paths, and local magnitude, obscuration, and contact times.
+          Calculate rise, set, and meridian transit times, longitude crossings,
+          lunar phases, planetary stations, Gauquelin sectors, and parans
+          (co-angular bodies). Solar and lunar eclipse calculations return
+          greatest-eclipse coordinates, central totality paths, local magnitude,
+          obscuration, and contact times.
         </Feature>
       </Group>
 
       <Group id="techniques" label="Timing and traditions">
         <Feature title="Derived charts and dignities" tag="Returns · Progressions" href="/docs/derived" hrefLabel="Derived Charts">
-          Solar and lunar returns, secondary progressions, solar arc directions,
-          composite and Davison charts, harmonics, draconic transforms, antiscia
-          and contra-antiscia, declination parallels, out-of-bounds status,
-          essential dignities (qualitative and Lilly&apos;s five-fold weighted
-          score with degree almuten), and sect.
+          Generate solar and lunar returns, secondary progressions, solar arc
+          directions, composite and Davison charts, harmonics, draconic
+          transforms, antiscia and contra-antiscia, declination parallels, and
+          out-of-bounds status. Also includes sect and essential dignities
+          (qualitative and Lilly&apos;s five-fold weighted score with degree
+          almuten).
         </Feature>
         <Feature title="Hellenistic time-lords" tag="Traditional" href="/docs/hellenistic" hrefLabel="Hellenistic Time-Lords">
-          Traditional timing methods calculated deterministically from validated
-          positions: the seven sect-aware Hermetic lots (Fortune, Spirit, and
-          five others), annual and monthly profections with lord of the year,
-          75-year firdaria periods, four-level zodiacal releasing with loosing
-          of the bond, and primary directions using Ptolemy or Naibod keys.
+          Compute traditional timing methods deterministically from validated
+          positions, including the seven sect-aware Hermetic lots (Fortune,
+          Spirit, and five others), annual and monthly profections with lord of
+          the year, 75-year firdaria periods, four-level zodiacal releasing with
+          loosing of the bond, and primary directions using Ptolemy or Naibod
+          keys.
         </Feature>
         <Feature title="Vedic and Jyotish" tag="Sidereal" href="/docs/vedic" hrefLabel="Vedic & Jyotish">
-          Sidereal calculations built on top of the engine: nakshatras with padas
-          and ruling lords; Vimshottari (120-year), Yogini (36-year), and
-          Ashtottari (108-year) dashas with sub-periods; Parashari divisional
-          charts (vargas) D1, D2, D3, D9, D10, D12, and D30; Ashtakavarga; and
-          classical yogas tested against documented authority conventions.
+          Run sidereal calculations for nakshatras with padas and ruling lords,
+          Vimshottari (120-year), Yogini (36-year), and Ashtottari (108-year)
+          dashas with sub-periods, Parashari divisional charts (vargas) D1, D2,
+          D3, D9, D10, D12, and D30, Ashtakavarga, and classical yogas tested
+          against documented authority conventions.
         </Feature>
         <Feature title="Electional and patterns" tag="Configuration search" href="/docs/electional" hrefLabel="Electional Search">
-          Applying and separating aspects, solar phase (cazimi, combust, under
-          the beams), planetary hours, void-of-course Moon windows, and angular
-          house placements. <code>detectPatterns</code> finds T-squares, grand
-          trines, grand crosses, yods, kites, mystic rectangles, and stelliums,
-          while <code>chartSignature</code> summarizes element and modality
-          distributions.
+          Evaluate applying and separating aspects, solar phase (cazimi,
+          combust, under the beams), planetary hours, void-of-course Moon
+          windows, and angular house placements. <code>detectPatterns</code>{" "}
+          finds T-squares, grand trines, grand crosses, yods, kites, mystic
+          rectangles, and stelliums, while <code>chartSignature</code>{" "}
+          summarizes element and modality distributions.
         </Feature>
       </Group>
 
@@ -328,7 +330,7 @@ export default function Features() {
               height={260}
               wrap={360}
               theme={WHEEL_THEME}
-              colors={WHEEL_LINE_COLORS}
+              colors={WHEEL_LINE_COLORS} dashes={WHEEL_LINE_DASHES}
             />
             <figcaption>
               A graphic ephemeris plotting the longitudes of Mars, Jupiter, and
@@ -372,8 +374,8 @@ export default function Features() {
         <Feature title="First and last visibility" tag="Instrument I-04" href="/instruments/first-visibility" hrefLabel="Open First Visibility">
           Compute heliacal risings and settings, inner-planet apparitions, and
           first lunar crescents for any observer coordinates across atmospheric
-          clarity bounds, returning visibility windows rather than single
-          overconfident dates.
+          clarity bounds, returning visibility windows instead of a single point
+          date.
         </Feature>
         <Feature title="Historical deep time" tag="3000 BC – AD 3000" href="/docs/deep-time" hrefLabel="Deep Time">
           <code>julianDay</code> and <code>calendarDate</code> support Julian
@@ -443,18 +445,19 @@ export default function Features() {
           identically in browsers, edge workers, and Node.js.
         </Feature>
         <Feature title="Packages, range, and license" tag="MIT · AD 1000–3000" href="/provenance" hrefLabel="Provenance">
-          Five npm packages (<code>caelus</code>, <code>caelus-birth</code>,{" "}
-          <code>caelus-wheel</code>, <code>caelus-mcp</code>,{" "}
-          <code>caelus-delineations-pd</code>) plus{" "}
+          Caelus ships as five npm packages (<code>caelus</code>,{" "}
+          <code>caelus-birth</code>, <code>caelus-wheel</code>,{" "}
+          <code>caelus-mcp</code>, <code>caelus-delineations-pd</code>) plus{" "}
           <A href="https://pypi.org/project/caelus-engine/">caelus-engine</A> on
-          PyPI. Validated AD 1000&ndash;3000 for the Sun, Moon, major planets,
-          and Pluto against JPL Horizons, and 1600&ndash;2484 for asteroids and
-          Chiron, under the MIT license with no AGPL restrictions.
+          PyPI. Positions are validated across AD 1000&ndash;3000 for the Sun,
+          Moon, major planets, and Pluto against JPL Horizons, and
+          1600&ndash;2484 for asteroids and Chiron, under the MIT license with
+          no AGPL restrictions.
         </Feature>
       </Group>
 
       <section id="compare" className="feature-group">
-        <h2 className="feature-group__label">How it compares</h2>
+        <h2 className="feature-group__label">Library comparison</h2>
         <P>
           The comparison below covers developer-facing ephemeris and astrology
           libraries using facts from each project&apos;s documentation and

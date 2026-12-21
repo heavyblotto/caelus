@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { azAlt, fmtLon, voidOfCourse, type BodyId, type Chart, type Engine, type Zodiac } from "caelus";
 import { formatDeltaJd, isoFromJd, speedRegime, twilightRegime } from "./util";
+import GraduatedRange from "../motifs/GraduatedRange";
 
 const SPEEDS: Array<{ id: string; label: string; daysPerTick: number }> = [
   { id: "1h", label: "1h/s", daysPerTick: 1 / 24 / 4 },
@@ -306,10 +307,10 @@ export default function TimeScrubber({
         </div>
 
         <div className="scrubber__track">
-          <input
-            ref={sliderRef}
-            className="control"
-            type="range"
+          <GraduatedRange
+            inputRef={sliderRef}
+            divisions={24}
+            major={6}
             min={SLIDER_MIN}
             max={SLIDER_MAX}
             step={1}

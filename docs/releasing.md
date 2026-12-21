@@ -13,7 +13,7 @@ steps (they need npm account auth no CI runner should hold interactively).
 3. Add it to the repo: GitHub → Settings → Secrets and variables →
    Actions → new secret `NPM_TOKEN`.
 
-### PyPI (no token — Trusted Publishing)
+### PyPI (no token, Trusted Publishing)
 
 `caelus-engine` publishes from CI via PyPI **Trusted Publishing** (OIDC), so
 there is no PyPI token to create, paste, or rotate. Configure it once:
@@ -22,25 +22,25 @@ there is no PyPI token to create, paste, or rotate. Configure it once:
 2. PyPI → Your projects → `caelus-engine` → Manage → Settings → Publishing →
    under **GitHub Actions**, **Add a new publisher** (the project already
    exists, so this is a publisher on the live project, not a "pending"
-   publisher — pending publishers are only for projects that don't exist yet):
+   publisher; pending publishers are only for projects that don't exist yet):
    - Owner: `heavyblotto` · Repository: `caelus`
    - Workflow filename: `release.yml`
    - Environment: `pypi`
 
 After that, every tagged release publishes the Python package automatically
-alongside the npm packages. (The legacy manual path — `python -m build` then
-`twine upload` with a `pypi-…` token — is no longer needed; it's what let the
+alongside the npm packages. (The legacy manual path of `python -m build` then
+`twine upload` with a `pypi-…` token is no longer needed; it is what let the
 PyPI version silently lag the npm versions.)
 
 All five names are unscoped (`caelus`, `caelus-mcp`, `caelus-birth`,
-`caelus-wheel`, `caelus-delineations-pd` — the `@caelus` scope is
+`caelus-wheel`, `caelus-delineations-pd`; the `@caelus` scope is
 claimed/reserved on npm) and are registered by the first publish itself.
 Re-check before tagging: `npm view caelus` should still 404.
 
 ## Each release
 
 1. Bump the version everywhere it lives, in lockstep on feature releases
-   (a metadata-only patch may bump a single package — see MCP Registry below):
+   (a metadata-only patch may bump a single package; see MCP Registry below):
    the four `package.json` files, `python/pyproject.toml`,
    `packages/caelus-mcp/server.json` (both the top-level `version` and the
    `packages[].version`), `llms.txt` + `apps/web/public/llms.txt`, and
@@ -51,19 +51,19 @@ Re-check before tagging: `npm view caelus` should still 404.
 3. `caelus-delineations-pd` versions independently (0.1.x) but is part of
    every release check: its `peerDependencies.caelus` range must admit the
    new engine version, and **any change to that range must come with a
-   version bump** — npm versions are immutable, so widening the range
+   version bump** because npm versions are immutable, so widening the range
    without bumping leaves the fix unreleasable (this happened three times
    across 0.21–0.23 before the check existed). `check:versions` asserts
    both the peer-range fit and that the range is a peer, not a regular,
    dependency.
-4. Run `npm run check:versions` — it asserts npm × PyPI × `server.json` all
+4. Run `npm run check:versions`: it asserts npm × PyPI × `server.json` all
    agree and the `caelus` dep ranges match, so a half-bumped release fails
    locally instead of shipping. `node scripts/check-llms.mjs` verifies the
    `llms.txt` sync. Both run in `ci.yml` (conformance job) and `release.yml`.
 5. Score the tool-selection eval against a current model and commit the
    dated baseline (CI only ever runs the keyless self-check, which calls no
-   model, so without this step the eval's actual question — do hosts pick
-   the right tool? — goes unmeasured for the release):
+   model, so without this step the eval's actual question (do hosts pick
+   the right tool?) goes unmeasured for the release):
    ```
    EVAL_MODEL=anthropic:claude-sonnet-5 ANTHROPIC_API_KEY=... \
      node packages/caelus-mcp/eval/baseline.mjs
@@ -92,7 +92,7 @@ Re-check before tagging: `npm view caelus` should still 404.
 
 **Never `npm publish` by hand.** All four packages set
 `publishConfig.provenance: true`, so every publish must carry an npm provenance
-attestation — which can only be minted from a supported CI runner with OIDC
+attestation, which can only be minted from a supported CI runner with OIDC
 (this workflow has `id-token: write`). A local `npm publish` fails by design:
 provenance can't be generated off a laptop. The tag workflow is the
 only path that publishes, and it always publishes with provenance. Do not work
@@ -121,7 +121,7 @@ must hold:
 2. `packages/caelus-mcp/server.json` `version` and `packages[].version` match a
    version of `caelus-mcp` that is **already published to npm** and contains
    `mcpName`. npm versions are immutable, so a new Registry listing always needs
-   a newly published version that carries the field — that is why 0.12.1 was
+   a newly published version that carries the field; that is why 0.12.1 was
    cut (a metadata-only `caelus-mcp` patch, the other three stayed at 0.12.0).
 
 To push a new version to the Registry, **after** `caelus-mcp@X.Y.Z` is live on
@@ -136,8 +136,8 @@ It guards the precondition (the npm artifact must exist), fetches the pinned
 CLI once per machine, validates `server.json`, publishes, and verifies the
 listing is active. The GitHub device-code login inside it is the single
 interactive moment (auth as the heavyblotto account, the
-`io.github.heavyblotto` namespace owner; the token persists per machine) —
-that is why this step stays outside the tag workflow.
+`io.github.heavyblotto` namespace owner; the token persists per machine),
+so this step stays outside the tag workflow.
 
 The hand-curated lists are separate one-time submissions, not synced from the
 Registry: the marketplace issues live at `chatmcp/mcpso` (mcp.so) and
@@ -147,8 +147,8 @@ Registry: the marketplace issues live at `chatmcp/mcpso` (mcp.so) and
 
 `caelus` ships at ~37 MB unpacked (~28 MB packed): embedded VSOP tiers, the 1920–2080
 precise-Moon Chebyshev tier, nutation, fixed stars, constellation lines,
-and every fitted pack the docs advertise — Chiron, Ceres, Pallas, Juno,
-Vesta, Pholus, the wide-range Pluto pack (1700–2212, superseding the
+and every fitted pack the docs advertise: Chiron, Ceres, Pallas, Juno,
+Vesta, Pholus, the modern Pluto pack (1000–3000, superseding the
 embedded Meeus ch.37 series), the wide planet packs, the classical era
 slabs (3000 BCE–1000 CE, ~16 MB of the total), the Uranian Kepler elements,
 and a sample turbo pack. `scripts/check-tarball.mjs` gates CI on that list staying in

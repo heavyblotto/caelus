@@ -1,18 +1,20 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import ThemeToggle from "./ThemeToggle";
 import { NAV, SITE, formatGoldenChecks } from "../lib/site";
 
 /**
- * The status bar, the single top chrome of the Workbench shell
- * (apps/web/DESIGN.md): wordmark, primary navigation, golden check count,
- * GitHub link, version, MIT licence, and theme toggle. Below 900px navigation
- * moves cleanly to a second row; below 640px optional telemetry cells drop out.
+ * The site navigation (apps/web/DESIGN.md): wordmark, primary navigation,
+ * golden check count, version and licence, and a GitHub button. It wraps onto
+ * a second row when the links do not fit.
  */
 export default function SiteHeader() {
   const pathname = usePathname();
+  // Phone only: the links live in a sheet opened by a Menu button.
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [pathname]);
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
@@ -22,7 +24,16 @@ export default function SiteHeader() {
         <Link href="/" className="bar__cell bar__mark" aria-label="Caelus home">
           Caelus
         </Link>
-        <nav className="bar__nav" aria-label="Primary">
+        <button
+          type="button"
+          className="btn btn-secondary bar__menu"
+          aria-expanded={open}
+          aria-controls="site-nav"
+          onClick={() => setOpen((v) => !v)}
+        >
+          Menu
+        </button>
+        <nav id="site-nav" className="bar__nav" aria-label="Primary" data-open={open}>
           {NAV.map((item) => (
             <Link
               key={item.href}
@@ -32,32 +43,21 @@ export default function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <a href={SITE.repo} className="bar__nav-github" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
         </nav>
         <span className="bar__sp" aria-hidden="true" />
         <Link href="/validation" className="bar__cell bar__opt">
           <span className="led led--ok" aria-hidden="true" />
           {formatGoldenChecks()} checks
         </Link>
-        <a
-          href={SITE.repo}
-          className="bar__cell bar__opt"
-          target="_blank"
-          rel="noreferrer"
-        >
+        <span className="bar__cell bar__ver" aria-label="Current version and licence">
+          v{SITE.version} · MIT
+        </span>
+        <a href={SITE.repo} className="btn btn-secondary bar__github" target="_blank" rel="noreferrer">
           GitHub
         </a>
-        <span className="bar__cell bar__ver" aria-label="Current version">
-          v{SITE.version}
-        </span>
-        <a
-          href={`${SITE.repo}/blob/main/LICENSE`}
-          className="bar__cell bar__opt"
-          target="_blank"
-          rel="noreferrer"
-        >
-          MIT
-        </a>
-        <ThemeToggle />
       </div>
     </header>
   );

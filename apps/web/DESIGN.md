@@ -1,169 +1,215 @@
 # ephemengine.com design notes
 
-Rules for the site's visual design and layout. The direction is **Workbench**:
-the site is a precision astronomical instrument studio, and every page is a grid
-of hairline-ruled tiles that show a computed result, its source, and the call
-that produced it. The voice is factual and evidence-forward
-(`docs/editorial-voice.md`); the design provides optical hierarchy, tabular
-legibility, and instrument craft without decorative clutter.
+Rules for the site's visual design and layout. The direction is **Tables and
+curves**. Caelus adds up periodic terms and prints the answer, so the site
+takes its look from the people who did that work before computers: the printers
+of mathematical tables, and the builders of machines that drew a sum of waves
+as one line. It replaces the earlier Workbench direction. The voice is factual
+and evidence-forward (`docs/editorial-voice.md`).
 
-**Status.** `apps/web/app/globals.css` carries the single unscoped design
-system shared by both builds: Next.js in `apps/web` and Astro in `apps/site`.
-Both themes (obsidian dark and archival vellum light) derive from calibrated
-OKLCH tokens with complete surface, text, border, and chart-ink parity.
+The design boards are in `design/tables-and-curves/`: foundations (`Main`),
+`Motifs`, `Components`, and the applied `Home` and `Engine` pages at desktop,
+tablet, and phone widths.
+
+**Status.** `apps/web/app/globals.css` carries the one stylesheet shared by
+both builds: Next.js in `apps/web` and Astro in `apps/site`. The tokens, the
+type, the chrome, Home, and the Ephemeris Engine opener follow these rules.
+The other pages take the new tokens and shared classes but keep their
+Workbench markup; the migration list at the end says what is left.
 
 ## Principles
 
 1. **One page, one job.** Nothing appears on a page before that job is served.
    - Home orients and routes three kinds of reader (game developers,
-     application developers, and astrologers): what Caelus computes, proof it
-     is verified, how to install it, one working example for each reader, and
-     where to explore.
+     application developers, and astrologers).
+   - Games shows what Caelus does for a game, opening on the live Worlds stage.
+   - Developers shows how to install and call the engine and why its numbers
+     can be trusted.
    - Ephemeris Engine is the one long page for astrology and ephemeris work:
-     the live sky, the Playground, the Instruments index, and the capability
-     list. The Playground and the Instruments index are sections of it, not
-     pages of their own.
+     a chart from a moment and a place, the instruments, the Playground, and
+     the capability list.
    - An instrument answers one astronomical or astrological question from a
      small input.
-   - The Playground section demonstrates the working engine in the browser
-     with paired visualizations, live telemetry, and reproducible code export.
    - Features inventories; Docs teach; Validation, Methods, Provenance, and
      Build Notes prove.
-2. **Open on a computed thing.** The first tile on every page is output from
-   the engine (a sky, a chart, a timeline, a table), stamped with the timestamp,
-   observer coordinates, and engine version. On Home the claim and
-   install commands sit beside a live alien world on the first screen, and on
-   Ephemeris Engine the claim and proof figures sit beside the live sky stage on the first
-   screen.
-3. **Every number carries its unit and its source.** A figure is shown with a
-   unit and a label, and it links to the page or file that produced it. Counts
-   are read from the engine at build time (`lib/facts.ts`). All numeric
-   readouts, tables, and counters use tabular figures (`tabular-nums`).
-4. **The call sits beside the result.** An instrument page has three parts: the
-   input, the output, and the code that produced the output. A reader can copy
-   the call and get the same answer.
-5. **State the status.** Each tile header states what the panel shows: live,
-   next, planned, or placeholder. Placeholder data is labelled inside the tile
-   that shows it, every time.
-6. **Scan first, read second.** Tile headers, telemetry strips, badges, and
-   table cells carry the scan and may be concise labels. Tile bodies use
-   complete natural sentences.
-7. **Figures are sized to their information.** A preview is a thumbnail in a
-   narrow tile; the working figure on an instrument or playground page is large
-   because it is the object of study. Every figure names what computed it.
+2. **Open on a computed thing.** The first figure on every page is output from
+   the engine, and its caption says what moment and place it is for.
+3. **The call sits beside the result.** A figure or table has a listing near it
+   that produces it. A reader can copy the call and get the same answer.
+4. **Labels are captions.** There are no eyebrows, kickers, or header strips
+   with an ID. Each widget is a numbered **Fig.**, **Table**, or **Listing**
+   with an italic caption under it that says what it shows and what computed
+   it. A caveat is a **Note.** in a marker-yellow box beside the thing it
+   qualifies.
+5. **Every number carries its unit and its source.** Units go in the table
+   head. Counts are read from the engine at build time (`lib/facts.ts`).
+6. **State the status in a plain word.** Live, Verified, or Planned, with a dot
+   beside it. Placeholder data is tagged in the place it is shown.
+7. **Sentence case everywhere.** Never capitals, in headings, labels, or
+   buttons.
 
-## Layout
+## Colour
 
-- **Bench (`.bench`).** A 12-column grid whose gaps are 1px rules (`--line`).
-  Tiles span 2, 3, 4, 5, 6, 7, 8, 9, or 12 columns (`.s2` through `.s12`). At
-  1100px tiles step to half or full width, and at 640px every tile is full
-  width.
-- **Tile (`.tile`).** A header strip (`.tile__h` with bold ID, span title,
-  right-aligned status/source, and optional `.tile__actions`) over a body
-  (`.tile__b` or `.tile__b--flush`) and optional footer (`.tile__f`). Accent
-  modifiers `.tile--accent` and `.tile--live` mark primary or live-computed
-  panels with a 2px top structural rule. `.tile--inset` uses the recessed
-  `--panel-inset` ground for optical stages and wells.
-- **Band (`.band`).** A full-width heading row with optional kicker, uppercase
-  condensed heading, at most one lead sentence, and right-aligned metadata.
-  Bands separate groups of tiles on a bench page.
-- **Status bar (`.bar`).** Sticky top chrome at `--bar-h` (`44px`): wordmark,
-  primary navigation, golden check status cell, GitHub link, version, MIT
-  licence, and theme toggle. Below 900px navigation moves cleanly to a second
-  row without overflow; below 640px optional telemetry cells drop out.
-- **No sideways scroll.** `html` and `#content` clip horizontal overflow, all
-  grid and flex items set `min-width: 0`, and wide tables or code blocks scroll
-  inside their own `.table-scroll` or `.scroll` container.
-- **Long-form pages.** Docs, Build Notes, and reading pages keep a 42rem prose
-  measure (`--measure`) inside one full-width tile (`.page`). Pages open with
-  `PageHero` and close with `PageClose`.
+One theme. Light is the default and no dark theme has been designed; do not
+restyle the old dark palette to fill the gap.
 
-## Shared vocabulary
+| Name | Token | Hex | Use |
+|------|-------|-----|-----|
+| Ledger | `--bg` | `#EEF2EC` | page ground |
+| Sheet | `--panel` | `#FCFCF9` | surfaces that hold content |
+| Well | `--panel2`, `--panel-inset` | `#F4F6F1` | code, inputs, figure stages |
+| Rule | `--line` | `#D5DCD3` | borders and row lines |
+| Rule strong | `--line2` | `#A9B4AB` | table heads, control edges |
+| Ink | `--text` | `#1C2530` | headings and data |
+| Ink 2 | `--dim` | `#46505C` | prose |
+| Ink 3 | `--faint` | `#5E6873` | captions and units |
+| Indigo | `--accent` | `#2F4A8A` | structure |
+| Vermilion | `--warm` | `#B23A22` | now |
+| Marker | `--marker` | `#F6E9B0` | hovered or selected row, notes, placeholder tag |
+| Moss | `--ok` | `#4F7355` | passing checks, code comments, third chart ink |
 
-New UI reuses these semantic classes rather than inline style objects:
+Two accents, one job each. **Indigo is structure**: links, selection, the
+primary button, the computed line, planet marks. **Vermilion is now**: the
+live value, the current-moment index on a scale, retrograde speeds, and the
+Asc and MC labels. Neither is used for decoration.
 
-- **Visualizations (`.viz-stage`).** Recessed precision instrument frame with
-  `.viz-stage--square`, `.viz-stage--wide`, and `.viz-stage--paired` (2-up
-  synchronized 2D + 3D layout stacking below 960px), `.viz-stage__pane`,
-  `.viz-stage__toolbar`, `.viz-stage__readout`, `.viz-toolbar`, `.viz-legend`,
-  and `.viz-tooltip`. Interactive cross-highlighting between SVG figures and
-  tables uses `[data-selected="true"]`, `[data-hovered="true"]`,
-  `[data-highlighted="true"]`, and `[data-dimmed="true"]`.
-- **Playground and instruments.** `.playground-bench`, `.preset-bar`,
-  `.preset-chip`, `.chip`, `.scrubber-bar`, `.scrubber-steps`,
-  `.scrubber-telemetry`, `.kbd`, `.data-table--interactive`, `.rail-list`,
-  `.rail-stack`, `.reading-group`, `.reading-meta`, `.code-drawer`, `.drawer`,
-  `.inst-grid`, `.inst-presets`, `.inst-meta`, and `.status-live`.
-- **Telemetry and marketing.** `.telemetry`, `.stat-grid`, `.stat-cell`,
-  `.badge` (`.badge--accent`, `.badge--warm`, `.badge--ok`, `.badge--bad`,
-  `.badge--muted`), `.led` (`.led--live`, `.led--ok`, `.led--next`,
-  `.led--bad`), `.install-tabs`, `.install-cmd`, `.track-grid`, `.track-tile`,
-  `.code-compare`, `.docs-hub-grid`, `.callout`, `.kv-list`, `.stack`, and
-  `.row`.
-- **Controls.** Unified control height tokens (`--ctrl-h: 36px`,
-  `--ctrl-h-sm: 28px`, `--ctrl-h-lg: 42px`) align `.btn`, `.control`, `.seg`,
-  `.tabs__tab`, and `.chip` on shared optical baselines.
+The token names are the ones the stylesheet already used, so older rules pick
+up the new palette. Per-body chart inks (`--wheel-planet-*`) stay distinct
+where lines must be told apart on a map or a graph.
 
-## Type and spacing scales
+## Type
 
-Three faces with fixed roles, and no others:
+Three faces with fixed roles, and no others.
 
-- **JetBrains Mono (`--mono`)**: data, telemetry, labels, tile headers, table
-  cells, badges, controls, and code.
-- **Barlow Condensed (`--cond`)**, uppercase, weight 600: page titles, band
-  headings, and tile titles. Keep these concise.
-- **Barlow (`--sans`)**: running prose and sentence-case body headings.
+- **Newsreader** (`--serif`; optical size, 400 to 600, with italics). Page
+  titles at weight 400 with `-0.02em` tracking; sheet headings at 500;
+  long-form prose at 19px on a 1.55 line; captions in italic at 15 to 16px.
+- **Source Sans 3** (`--sans`; 400 to 600). The interface, labels, and every
+  number in a table, with `font-variant-numeric: tabular-nums`.
+- **JetBrains Mono** (`--mono`). Code only. It no longer sets labels, headers,
+  data, or badges.
 
-Eight-step type scale (`--fs-2xs` through `--fs-2xl`, with legacy aliases
-`--fs-eyebrow` through `--fs-h1`) and a 4px spacing scale (`--sp-1` through
-`--sp-12`). Sticky offsets (`--sticky-top`, `--scroll-offset`) derive from
-`--bar-h`.
+`--data` and `--cond` remain as aliases (to the sans and the serif) for rules
+written under Workbench.
 
-## Colour and OKLCH tokens
+## Shape and space
 
-Everything derives from the OKLCH custom properties at the top of
-`apps/web/app/globals.css`. Dark and light share the exact same token names,
-follow the OS color scheme automatically via `<meta name="color-scheme">` even
-before JavaScript runs, and meet WCAG AA contrast across text (including
-`--faint` at >= 4.8:1), UI boundaries (`--line2` >= 3.0:1), and SVG chart inks.
+Sheets of paper on a desk, not tiles in a grid.
 
-| Token | Dark (OKLCH) | Light (OKLCH) | Use |
-|-------|--------------|---------------|-----|
-| `--bg` | `oklch(14% 0.009 264)` | `oklch(91.5% 0.007 85)` | page ground, bands |
-| `--panel` | `oklch(18.2% 0.011 264)` | `oklch(98.6% 0.004 85)` | tile surface |
-| `--panel2` | `oklch(22.5% 0.013 264)` | `oklch(94.5% 0.006 85)` | hover, shaded plot surface |
-| `--panel-inset` | `oklch(11.8% 0.008 264)` | `oklch(93% 0.007 85)` | recessed code wells, stages, tracks |
-| `--line` | `oklch(29% 0.015 264)` | `oklch(81% 0.008 85)` | 1px grid rule |
-| `--line2` | `oklch(50% 0.018 264)` | `oklch(58% 0.014 264)` | strong rules, control borders (>= 3:1) |
-| `--text` | `oklch(94.8% 0.006 264)` | `oklch(19.5% 0.012 264)` | primary text |
-| `--dim` | `oklch(77.5% 0.012 264)` | `oklch(38% 0.016 264)` | prose and secondary text |
-| `--faint` | `oklch(64.5% 0.014 264)` | `oklch(47.5% 0.015 264)` | labels, captions, telemetry keys (>= 4.8:1) |
-| `--accent` | `oklch(73.5% 0.165 282)` | `oklch(44.5% 0.215 278)` | structural violet |
-| `--warm` | `oklch(75% 0.165 352)` | `oklch(48% 0.195 352)` | peach blossom, the living layer |
-| `--ok` | `oklch(81.5% 0.125 148)` | `oklch(44% 0.135 148)` | check status and gains |
-| `--bad` | `oklch(73.5% 0.145 22)` | `oklch(47% 0.18 24)` | failures and losses |
+- Radii: 14 for a sheet (`--r-sheet`), 10 for a figure or well (`--r-fig`), 8
+  for a control (`--r-ctl`), and a pill (`--r-pill`) for segmented choices
+  only.
+- One rule weight, 1px. A strong rule sits only under a table head.
+- No shadows, gradients, or glass. The one exception is the phone menu, which
+  floats: `0 8px 24px rgba(28, 37, 48, 0.16)`.
+- Spacing steps of 4, 8, 12, 16, 24, 32, 48, and 64.
+- A page holds 1200px (`--maxw`); the reading measure is 42rem (`--measure`).
+- Touch targets are 44px.
+- Motion: a figure may draw itself once on arrival. Nothing loops, and
+  `prefers-reduced-motion: reduce` turns the drawing off.
 
-Two accents, two meanings. Violet (`--accent`) is structural: navigation,
-links, selected states, primary actions, and chart geometry. Peach blossom
-(`--warm`) is reserved for the living layer: computed sky markers, result
-matches, interpretation surfaces, and placeholder notices. Green (`--ok`) and
-red (`--bad`) are reserved for check status and diffs. All 12 planetary inks
-(`--wheel-planet-*`), aspect inks (`--wheel-aspect-*`), and celestial reference
-curves (`--wheel-horizon`, `--wheel-ecliptic`, `--wheel-meridian`) define
-calibrated dark and light OKLCH twins so figures remain sharp on both themes.
+## The four motifs
 
-## What is not used
+Each has one job.
 
-- No gradients, no blur or glass, no shadows, no background wash, and no
-  rounded corners on chrome. Depth comes from crisp 1px rules and calibrated
-  surface tiers. Data marks such as planet dots are exempt because they are
-  figures, not chrome.
-- No decorative motion. Interactive controls may use brief (`120ms`) color and
-  border state transitions; figures play only when the visitor starts them.
-  `prefers-reduced-motion: reduce` disables all transitions immediately.
-- No emoji as UI and no icon font. Instrument icons are single-weight line SVG
-  using `currentColor`.
-- Native platform primitives where available: `<dialog>` with `showModal()` and
-  light-dismiss for documentation search, `@media (forced-colors: active)`
-  fallbacks for High Contrast Mode, and native `color-scheme` theming.
-- No unverified statistic outside `lib/facts.ts`, and no em-dashes in prose.
+1. **Summed line** (`components/motifs/SummedLine.tsx`). A few periodic terms
+   in rule-strong grey and their sum in 2px indigo. It is the site's only
+   ornament: a page opener, a section divider, a loading state. It is drawn
+   from real terms (`lib/summed-line.ts`: the four largest periodic terms of
+   the Moon's longitude) and its caption says so.
+2. **Rosette** (`components/motifs/Rosette.tsx`). A guilloché in moss, only
+   beside a verified result and on Validation and Provenance. Its lobe count
+   is the release's minor number.
+3. **Graduated scale** (`components/motifs/LongitudeScale.tsx`). Ticks at 5,
+   10, and 30 with a vermilion index. Every range control and axis uses it,
+   with a native `<input type="range">` under it for input.
+4. **Printed table.** A real `<table>`: no zebra stripes, no vertical rules, a
+   strong rule under the head only, units in the head, rows grouped in fives by
+   extra top padding on the sixth row, and a marker-yellow row on hover.
+
+Left out on purpose: star fields, nebula gradients, orbit rings as wallpaper,
+glows, a dark default, and zodiac glyphs as decoration.
+
+## Components
+
+- **Navigation.** The wordmark in Newsreader, the links in Source Sans with
+  the current page in weight 600 over a 2px indigo underline, the version and
+  licence as plain text, and a GitHub button.
+- **Buttons.** 44px high, 8px radius, weight 600. Primary is indigo and turns
+  ink on hover; secondary is a sheet with a rule-strong edge.
+- **Fields.** 44px high on a well ground with a rule-strong edge and a
+  weight-600 label above.
+- **Segmented choice.** A pill track on a well ground; the chosen option is a
+  raised sheet with a rule-strong ring.
+- **Tabs.** Text with a 2px indigo underline on the selected one.
+- **Readings.** A large Newsreader figure over a plain label.
+- **Link rows.** A list of links, each a row with a rule above and an arrow at
+  the right, marker-yellow on hover.
+
+## Breakpoints
+
+Phone below 640px, tablet from 640 to 1023px, desktop from 1024px.
+
+- **Phone** (gutter 16, sheet padding 20, section gap 48). Navigation is the
+  wordmark and a Menu button that opens the links as a floating sheet. Page
+  title 44px on Home and 40px elsewhere; lead 19px; section heading 30px. The
+  install command and buttons stack full width. Tables keep their rows: a wide
+  one scrolls sideways inside its sheet with the row-name column pinned.
+  Listings scroll sideways and never wrap. The graduated scale drops its 5°
+  ticks.
+- **Tablet** (gutter 32, section gap 56). The full navigation still fits. Page
+  title 64px on Home; lead 22px; section heading 40px. Audience cards become
+  full-width sheets with text on the left and the figure on the right, so
+  three cards never wrap to two and one.
+
+## Chart inks
+
+- Where a body is a labelled mark (wheel, longitude scale) it is indigo. The
+  label identifies it.
+- Where lines must be told apart (ephemeris graph, astro-map) there are five
+  inks in a fixed order: indigo, moss, ochre `#A8791F`, plum `#7A4B78`, slate
+  `#5E6873`. Sun to Mars use them solid and Jupiter to Pluto use them again,
+  dashed `6 4`. Extra bodies take slate, dotted. Each line is labelled at its
+  end; a colour legend is never the only key.
+- On the astro-map the dashes are taken (they tell a setting or IC line from a
+  rising or MC line), so the second five are told from the first five by
+  weight: Sun to Mars at 2px, Jupiter to Pluto at 1px, every line labelled at
+  its end with the body's two-letter mark. No dots.
+- No body line is vermilion.
+- Aspect lines: trine and sextile indigo, square and opposition plum,
+  conjunction slate. The minor member of each pair (sextile, opposition) is
+  dashed.
+- Planet labels on the wheel carry a sheet-coloured halo so cusp lines do not
+  cut through them, and on a phone the small labels are scaled up
+  (`WHEEL_THEME_PHONE`).
+
+## How older pages are carried
+
+The class names are the ones the pages were written with under Workbench.
+`globals.css` replaced the tokens and the mechanical rules in place (no
+capitals, no label tracking, labels out of the mono face) and redefines the
+shared classes in the "Tables and curves" section at its end.
+
+Home, Games, Developers, and the Ephemeris Engine opener are written in the new
+grammar (`.opener`, `.section`, `.sheet`, `.index`, `.columns`, `.planned`,
+`.caption`). Every other page still uses `.bench` and `.tile` markup, and the
+stylesheet carries it:
+
+- A tile's header strip is shown as the caption under its sheet, and its ID is
+  hidden.
+- The caption is numbered by what the sheet holds: Table for a table, Listing
+  for code, Fig. for a drawn figure. Numbers run per page.
+- A sheet that holds only prose has no caption; its header shows the status
+  word alone.
+- A header that carries controls stays on top as a plain toolbar row and is
+  not numbered.
+
+## Still to do
+
+- Give the Playground, the instruments, Features, Docs, and the evidence pages
+  hand-written captions that say what computed each figure. Their numbered
+  captions currently reuse the old header text.
+- The instruments' own sliders (in `caelus-widgets`) do not use the graduated
+  scale yet. The Worlds, Playground, and Sky view scrubbers do.
+- The redefinitions at the end of `globals.css` are not yet folded into the
+  rules they override. Rules for classes nothing uses were deleted.

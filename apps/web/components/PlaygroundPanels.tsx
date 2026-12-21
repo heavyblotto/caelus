@@ -9,7 +9,7 @@ export const SkyNow = dynamic(() => import("./SkyNow"), {
       <div className="tile s12">
         <div className="tile__h"><b>DOC</b><span>Loading playground</span></div>
         <div className="tile__b">
-          <p className="dim small">Loading client-side ephemeris bench...</p>
+          <p className="dim small">Loading chart playground...</p>
         </div>
       </div>
     </div>

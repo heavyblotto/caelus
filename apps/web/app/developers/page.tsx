@@ -1,207 +1,174 @@
 import Link from "next/link";
-import Cta from "../../components/Cta";
 import CodeBlock from "../../components/CodeBlock";
-import PageClose from "../../components/PageClose";
-import { A } from "../../components/Prose";
-import { FACTS, formatGoldenChecks, formatMcpToolsProse, formatWorstNanoProse } from "../../lib/facts";
-import { PACKAGES, PROOF, RUNTIME_TABS } from "../../lib/showcase";
+import Rosette from "../../components/motifs/Rosette";
+import { FACTS, formatGoldenChecks, formatMcpToolsProse, formatWorstNano, formatWorstNanoProse } from "../../lib/facts";
+import { PACKAGES, RUNTIME_TABS } from "../../lib/showcase";
 import { SITE } from "../../lib/site";
 import { pageMetadata } from "../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Caelus for developers: one deterministic kernel",
+  title: "Caelus for developers",
   description:
-    "Install Caelus in TypeScript, Python, or as an MCP server. It has no dependencies and makes no network calls, and golden fixtures in CI hold every runtime to the same number.",
+    "Install Caelus in TypeScript, Python, or as an MCP server. The library has zero runtime dependencies, runs offline, and verifies matching outputs across runtimes using golden fixtures in CI.",
   path: "/developers",
 });
 
 const START: Array<{ href: string; label: string; note: string }> = [
-  { href: "/docs/quickstart", label: "Quickstart", note: "Install and compute a first chart" },
-  { href: "/docs/cookbook", label: "Common tasks", note: "Short answers to frequent questions" },
-  { href: "/docs/recipes", label: "Recipes", note: "Longer worked examples" },
-  { href: "/docs/architecture", label: "Architecture", note: "How the engine and its data fit together" },
-  { href: "/docs/data-tiers", label: "Data tiers", note: "What ships embedded and what loads on demand" },
-  { href: "/docs/edge-cases", label: "Edge cases", note: "Polar houses, float output, and range limits" },
-  { href: "/docs/api", label: "API reference", note: "Every exported function and type" },
+  { href: "/docs/quickstart", label: "Quickstart", note: "Install Caelus and compute your first chart" },
+  { href: "/docs/cookbook", label: "Common tasks", note: "Short examples for common tasks" },
+  { href: "/docs/recipes", label: "Recipes", note: "End-to-end worked examples" },
+  { href: "/docs/architecture", label: "Architecture", note: "How the engine and data tiers fit together" },
+  { href: "/docs/data-tiers", label: "Data tiers", note: "Embedded vs. on-demand ephemeris data" },
+  { href: "/docs/edge-cases", label: "Edge cases", note: "Polar house fallbacks, float precision, and date limits" },
+  { href: "/docs/api", label: "API reference", note: "All exported functions and TypeScript types" },
 ];
 
 /**
  * Developers: how to install and call the engine, proof that the runtimes
- * agree, the packages, and where the documentation starts.
+ * agree, where the documentation starts, and the packages.
  */
 export default function DevelopersPage() {
   return (
-    <main className="container">
-      <div className="bench front">
-        <section className="tile claim" aria-labelledby="dev-title">
-          <div className="tile__h">
-            <b>DEV</b>
-            <span>Caelus {SITE.version}</span>
-            <i><span className="led led--ok" aria-hidden />MIT · 0 deps</i>
-          </div>
-          <div className="tile__b">
-            <div className="lab">TypeScript · Python · MCP · offline</div>
-            <h1 id="dev-title">One deterministic kernel, every runtime</h1>
-            <p>
-              Caelus is a library with no dependencies. It runs in browsers,
-              edge workers, Node.js, and Python, makes no network calls, and
-              needs no data files fetched at run time. An MCP server gives AI
-              agents the same functions.
+    <main>
+      <div className="engine-page">
+        <header className="opener opener--split">
+          <div>
+            <h1>Deterministic ephemeris for TypeScript, Python, and MCP</h1>
+            <p className="opener__lead">
+              Caelus ships with zero third-party runtime dependencies and embedded ephemeris data,
+              so it runs offline in browsers, edge workers, Node.js, and Python without fetching
+              external files. The companion MCP server exposes the same calculations to AI agents.
             </p>
-            <Cta variant="hero" />
+            <div className="opener__actions">
+              <code className="install-line">npm install caelus</code>
+              <Link href="/docs/quickstart" className="btn btn-primary">
+                Quickstart
+              </Link>
+            </div>
           </div>
-        </section>
-
-        <section className="tile dev-code">
-          <div className="tile__h">
-            <b>CODE</b>
-            <span>TypeScript · Python · MCP</span>
-            <i><span className="led led--live" aria-hidden />Runnable in browser</i>
-          </div>
-          <div className="tile__b">
+          <figure className="fig">
             <CodeBlock tabs={RUNTIME_TABS} />
-          </div>
-        </section>
+            <figcaption className="caption">
+              Listing 1. Computing the same chart in TypeScript, Python, and MCP. Click Run on
+              the TypeScript tab to execute it in your browser.
+            </figcaption>
+          </figure>
+        </header>
 
-        <section className="tile s12 proof-strip" aria-label="Measured proof figures">
-          <div className="tile__h">
-            <b>PROOF</b>
-            <span>Measured in CI, with source</span>
-          </div>
-          <div className="proof">
-            {PROOF.map((s) => {
-              const body = (
-                <>
-                  <span className="lab">{s.label}</span>
-                  <b className="num">{s.num}</b>
-                  <em>src: {s.src}</em>
-                </>
-              );
-              return s.href.startsWith("/") ? (
-                <Link key={s.label} href={s.href}>{body}</Link>
-              ) : (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{body}</a>
-              );
-            })}
-          </div>
-        </section>
-
-        <div className="band">
-          <h2>Why it is safe to build on</h2>
-        </div>
-        <section className="tile s4">
-          <div className="tile__h">
-            <b>SPEC</b>
-            <span>Runtime parity</span>
-          </div>
-          <div className="tile__b stack">
-            <h3>The same number in every runtime</h3>
-            <p>
-              Every algorithm is written first in the Python reference
-              package. The TypeScript engine replays {formatGoldenChecks()}{" "}
-              golden fixtures exported from it in CI, holding the largest
-              difference to {formatWorstNanoProse()}.
-            </p>
-            <Link href="/validation" className="btn btn-sm btn-secondary">
-              Validation tables →
-            </Link>
-          </div>
-        </section>
-        <section className="tile s4">
-          <div className="tile__h">
-            <b>MCP</b>
-            <span>{FACTS.mcpTools} tools</span>
-          </div>
-          <div className="tile__b stack">
-            <h3>The engine as tools for an AI agent</h3>
-            <p>
-              <code>caelus-mcp</code> serves {formatMcpToolsProse()} tools over
-              stdio or Streamable HTTP, with no API key and no network call
-              behind them.
-            </p>
-            <Link href="/docs/mcp" className="btn btn-sm btn-secondary">
-              MCP setup →
-            </Link>
-          </div>
-        </section>
-        <section className="tile s4">
-          <div className="tile__h">
-            <b>HASH</b>
-            <span>Canonical output</span>
-          </div>
-          <div className="tile__b stack">
-            <h3>Results you can cache and audit</h3>
-            <p>
-              Canonical mode rounds a result to a fixed grid and hashes it with
-              SHA-256, so two machines can show they computed the same chart.
-              Raw floats can differ in the last digit between JavaScript
-              runtimes; the Edge Cases guide gives the measured size.
-            </p>
-            <Link href="/docs/canonical" className="btn btn-sm btn-secondary">
-              Canonical mode →
-            </Link>
-          </div>
-        </section>
-
-        <div className="band">
-          <h2>Where to start</h2>
-          <div className="band__meta">
-            <Link href="/docs" className="btn btn-sm btn-secondary">
-              All docs →
-            </Link>
-          </div>
-        </div>
-        <section className="tile s8">
-          <div className="tile__h">
-            <b>DOCS</b>
-            <span>Guides and reference</span>
-          </div>
-          <div className="tile__b">
-            <div className="kv-list">
-              {START.map((d) => (
-                <div key={d.href} className="kv-row">
-                  <Link href={d.href}>{d.label} →</Link>
-                  <span className="dim small">{d.note}</span>
-                </div>
-              ))}
+        <section className="sheet verified">
+          <Rosette version={SITE.version} />
+          <div className="verified__body">
+            <h2>Tested in CI against reference outputs</h2>
+            <div className="readings">
+              <Link href="/validation" className="reading">
+                <b>{formatGoldenChecks()}</b>
+                <span>golden checks against the Python reference with 0 failures</span>
+              </Link>
+              <Link href="/validation" className="reading">
+                <b>{formatWorstNano()}</b>
+                <span>nano-arcseconds max difference between TypeScript and Python</span>
+              </Link>
+              <Link href="/docs/data-tiers" className="reading">
+                <b>~162 KB</b>
+                <span>gzipped core and embedded data with zero runtime dependencies</span>
+              </Link>
             </div>
           </div>
         </section>
-        <section className="tile s4">
-          <div className="tile__h">
-            <b>MORE</b>
-            <span>Inventory and evidence</span>
-          </div>
-          <div className="tile__b stack stack--sm">
-            <p>
-              <A href="/features">Features</A> lists everything the engine
-              computes and compares it with other libraries.
-            </p>
-            <Link href="/methods">Verification methodology →</Link>
-            <Link href="/provenance">Ephemeris sources and licensing →</Link>
-            <Link href="/lab">Lab field notes →</Link>
-            <Link href="/changelog">Changelog →</Link>
-            <a href={SITE.starter} target="_blank" rel="noreferrer">Starter template (Next.js) →</a>
+
+        <section className="section">
+          <h2>Cross-runtime parity and tooling</h2>
+          <div className="columns">
+            <div>
+              <h3>Matching outputs across runtimes</h3>
+              <p>
+                Every algorithm is implemented first in the Python reference package. In CI, the
+                TypeScript engine replays {formatGoldenChecks()} golden fixtures exported from
+                Python, keeping the largest discrepancy within {formatWorstNanoProse()}.
+              </p>
+              <Link href="/validation">Validation tables</Link>
+            </div>
+            <div>
+              <h3>MCP tools for AI agents</h3>
+              <p>
+                <code>caelus-mcp</code> exposes {formatMcpToolsProse()} tools ({FACTS.mcpTools})
+                over stdio or Streamable HTTP, running locally with no API keys or outbound
+                network requests.
+              </p>
+              <Link href="/docs/mcp">MCP setup</Link>
+            </div>
+            <div>
+              <h3>Cacheable, auditable outputs</h3>
+              <p>
+                Canonical mode rounds outputs to a fixed grid and computes a SHA-256 digest so
+                separate machines can verify they produced the same chart. Raw floating-point
+                outputs can differ in the final bit across JavaScript runtimes; see the Edge Cases
+                guide for measured bounds.
+              </p>
+              <Link href="/docs/canonical">Canonical mode</Link>
+            </div>
           </div>
         </section>
 
-        <div className="band">
-          <h2>The packages</h2>
-          <p>MIT-licensed packages on npm and PyPI with no third-party runtime dependencies.</p>
-        </div>
-        {PACKAGES.map((pkg) => (
-          <a key={pkg.name} href={pkg.href} target="_blank" rel="noreferrer" className="tile s4">
-            <div className="tile__h">
-              <b>{pkg.registry}</b>
-              <span>{pkg.name}</span>
-            </div>
-            <div className="tile__b">
-              <p>{pkg.desc}</p>
-            </div>
-          </a>
-        ))}
+        <section className="section">
+          <h2>Documentation guides</h2>
+          <div className="index">
+            {START.map((d) => (
+              <Link key={d.href} href={d.href} className="index__row">
+                <strong>{d.label}</strong>
+                <span className="index__note">{d.note}</span>
+              </Link>
+            ))}
+            <Link href="/docs" className="index__row">
+              <strong>All docs</strong>
+              <span className="index__note">Browse all guides by topic</span>
+            </Link>
+          </div>
+        </section>
 
-        <PageClose />
+        <section className="section">
+          <h2>Packages</h2>
+          <div className="sheet">
+            <div className="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Package</th>
+                    <th scope="col">Registry</th>
+                    <th scope="col">What it is</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {PACKAGES.map((pkg) => (
+                    <tr key={pkg.name}>
+                      <th scope="row">
+                        <a href={pkg.href} target="_blank" rel="noreferrer">
+                          <code>{pkg.name}</code>
+                        </a>
+                      </th>
+                      <td>{pkg.registry}</td>
+                      <td>{pkg.desc}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="caption">
+              Table 1. Published Caelus packages. All packages are MIT licensed with zero
+              third-party runtime dependencies.
+            </p>
+            <div className="link-line">
+              <Link href="/features">Full feature list</Link>
+              <Link href="/methods">Verification methodology</Link>
+              <Link href="/provenance">Ephemeris sources and licensing</Link>
+              <Link href="/lab">Lab field notes</Link>
+              <Link href="/changelog">Changelog</Link>
+              <a href={SITE.starter} target="_blank" rel="noreferrer">
+                Starter template
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   );

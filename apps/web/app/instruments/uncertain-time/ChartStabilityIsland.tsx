@@ -130,7 +130,7 @@ export default function ChartStabilityIsland() {
   return (
     <InstrumentWorkbench
       id="I-02"
-      title="Uncertain time"
+      title="Uncertain Time"
       presets={PRESET_OPTIONS}
       activePreset={preset}
       onSelectPreset={setPreset}

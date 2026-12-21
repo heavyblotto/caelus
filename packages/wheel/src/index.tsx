@@ -45,11 +45,21 @@ export interface WheelTheme {
   labelText: string;
   houseText: string;
   aspectColors: Record<string, string>;
+  /** Optional per-aspect stroke-dasharray ("" for solid). When absent, the
+   *  soft aspects (sextile, trine) are dashed. */
+  aspectDashes?: Record<string, string>;
   /** Optional reference-circle inks for 3D / dome / horizon views. */
   horizon?: string;
   ecliptic?: string;
   meridian?: string;
   fontFamily: string;
+  /** Optional halo behind planet glyphs and their degree readouts: a stroke in
+   *  this colour, painted under the fill, so cusp and aspect lines do not cut
+   *  through the labels. Use the colour of the surface the wheel sits on. */
+  halo?: string;
+  /** Optional multiplier for the small labels (house numbers, angle labels,
+   *  degree readouts), for a wheel drawn small. Default 1. */
+  labelScale?: number;
 }
 
 export const DARK_THEME: WheelTheme = {
@@ -402,6 +412,10 @@ export function ChartWheel({
     return [c + r * R * Math.cos(a), c - r * R * Math.sin(a)];
   };
   const fix = (v: number) => Math.round(v * 100) / 100;
+  const small = T.labelScale ?? 1;
+  const halo = T.halo
+    ? { stroke: T.halo, strokeWidth: fix(size * 0.011), strokeLinejoin: "round" as const, paintOrder: "stroke" }
+    : {};
   const line = (lon: number, r0: number, r1: number, props: object, key: string) => {
     const [x1, y1] = pt(lon, r0);
     const [x2, y2] = pt(lon, r1);
@@ -492,13 +506,13 @@ export function ChartWheel({
       el.push(line(cusps[i], 0.50, 0.84,
         { stroke: ringMinor, strokeWidth: 0.75, opacity: 0.72 }, `cusp-${i}`));
       const arc = mod(cusps[(i + 1) % 12] - cusps[i], 360);
-      el.push(text(cusps[i] + arc / 2, 0.528, String(i + 1), size * 0.021, T.houseText, `hn-${i}`));
+      el.push(text(cusps[i] + arc / 2, 0.528, String(i + 1), size * 0.021 * small, T.houseText, `hn-${i}`));
     }
   }
   if (L.axes) {
     for (const [lon, label] of axes) {
       el.push(line(lon, 0.50, 1.0, { stroke: T.axis, strokeWidth: 1.75 }, `axis-${label}`));
-      el.push(text(lon, 1.048, label, size * 0.026, T.axis, `axl-${label}`, { fontWeight: 600 }));
+      el.push(text(lon, 1.048, label, size * 0.026 * small, T.axis, `axl-${label}`, { fontWeight: 600 }));
     }
   }
 
@@ -576,7 +590,9 @@ export function ChartWheel({
           x1={fix(x1)} y1={fix(y1)} x2={fix(x2)} y2={fix(y2)}
           stroke={T.aspectColors[a.aspect] ?? T.ring}
           strokeWidth={fix(sw)}
-          strokeDasharray={HARD_ASPECTS.has(a.aspect) ? undefined : "4 3"}
+          strokeDasharray={T.aspectDashes
+            ? T.aspectDashes[a.aspect] || undefined
+            : HARD_ASPECTS.has(a.aspect) ? undefined : "4 3"}
           opacity={fix(op)}
           {...handlers}>
           <title>{`${bodyTitle(a.a)} ${a.aspect} ${bodyTitle(a.b)} (orb ${a.orb.toFixed(2)}°)`}</title>
@@ -588,7 +604,7 @@ export function ChartWheel({
   // planets: pointer tick at true longitude, glyph at fanned angle, collision-free degree readout
   if (L.bodies) {
     const rGlyph = 0.772;
-    const labelFs = size * 0.0185;
+    const labelFs = size * 0.0185 * small;
     const placedBoxes: Array<{ x0: number; x1: number; y0: number; y1: number }> = [];
     const tiers = [0.686, 0.630, 0.576];
     const angOffsets = [0, 4, -4, 8, -8];
@@ -685,9 +701,9 @@ export function ChartWheel({
 
       children.push(
         text(disp, rGlyph, G[b] ?? b.slice(0, 2).toUpperCase(),
-          size * 0.044, pColor, `pg-${b}`),
+          size * 0.044, pColor, `pg-${b}`, halo),
         text(labelPos[i].lon, labelPos[i].r, `${deg}°${min}'${retro ? " ℞" : ""}`,
-          labelFs, T.labelText, `pl-${b}`),
+          labelFs, T.labelText, `pl-${b}`, halo),
       );
 
       const groupProps = bodyInteractive

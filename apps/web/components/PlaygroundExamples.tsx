@@ -60,7 +60,7 @@ const EXAMPLES: Array<{
     id: "EX-06",
     title: "Untimed Birth",
     tag: "rectification",
-    caption: "11 June 1990 in Tampa with the clock unmarked to inspect 24h rising windows.",
+    caption: "June 11, 1990 in Tampa with an unknown birth time to inspect 24-hour rising windows.",
     args: [1990, 6, 11, 12, 0, 0, 27.95, -82.46, "placidus"],
     share: {
       v: 1, t: "1990-06-11T12:00", la: "27.95", lo: "-82.46", h: "placidus", z: "tropical",

@@ -21,8 +21,8 @@ reference:
 
 2. **Server wiring (`caelus-mcp` / the hosted `/api/mcp` mount).** To make a
    tool render the wheel, the tool result attaches a UI-resource reference
-   pointing at the embed route — the OpenAI Apps SDK `_meta` output template, or
-   an MCP-UI `ui://` resource. This lives in the MCP server's tool definitions
+   pointing at the embed route (the OpenAI Apps SDK `_meta` output template, or
+   an MCP-UI `ui://` resource). This lives in the MCP server's tool definitions
    and is owned alongside the rest of that layer; the UI surface above is
    deliberately independent of it so the two can move in parallel.
 
@@ -40,19 +40,19 @@ host (ChatGPT/Claude) --tools/call--> caelus-mcp (hosted /api/mcp)
 
 Inside a chat host, birth data passes through the host (OpenAI/Anthropic) by
 definition, so the chat app is the **reach** channel and sits in the
-server-readable, disclosed tier — do not claim the zero-transmission story here.
+server-readable, disclosed tier; do not claim the zero-transmission story here.
 The **client-side, zero-knowledge** privacy product is the separate web
 experience. Same engine and corpus, different posture; keep them distinct.
 
 ## Status
 
 - UI surface: two renderers share `caelus-wheel`'s `ChartWheel`:
-  - `/embed/chart` (Next route) — standalone/browser fallback (`?c=` or
+  - `/embed/chart` (Next route): standalone/browser fallback (`?c=` or
     `window.openai.toolOutput`).
-  - `/embed/chart-widget.js` (`apps/web/widget`, bundled by esbuild) — the
+  - `/embed/chart-widget.js` (`apps/web/widget`, bundled by esbuild): the
     self-contained in-host widget the MCP server points at.
 - Server-side UI-resource wiring: **shipped** (`caelus-mcp` 0.14.0).
-  `natal_chart` and `current_sky` bind to a `ui://widget/chart.html` resource —
+  `natal_chart` and `current_sky` bind to a `ui://widget/chart.html` resource,
   a shell that loads `/embed/chart-widget.js` **directly (no iframe)** and feeds
   it `structuredContent`. Uses the current MCP Apps keys
   (`text/html;profile=mcp-app`, `_meta.ui.resourceUri`, `_meta.ui.csp` with only

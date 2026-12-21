@@ -48,12 +48,12 @@ const SOURCES: Array<[string, string, React.ReactNode]> = [
 export default function Provenance() {
   return (
     <main className="container page">
-      <PageHero eyebrow="Provenance · Ephemeris Sources & MIT License" title="Sources and licensing">
+      <PageHero eyebrow="Provenance" title="Sources and licensing">
         <P>
-          Caelus is implemented from published astronomical literature and
-          public-domain NASA/JPL ephemerides under the MIT license, with no
-          Swiss Ephemeris code, no AGPL copyleft obligations, and no external
-          ephemeris files required at runtime.
+          Caelus is built from published astronomical literature and
+          public-domain NASA/JPL ephemerides under the MIT license. It contains
+          no Swiss Ephemeris code, carries no AGPL copyleft obligations, and
+          requires no external ephemeris files at runtime.
         </P>
       </PageHero>
 
@@ -95,7 +95,7 @@ export default function Provenance() {
         </table>
       </div>
 
-      <H2>Other engines</H2>
+      <H2>How Caelus compares to other libraries</H2>
       <P>
         The table below compares Caelus with the most common TypeScript,
         JavaScript, and Python ephemeris libraries. Specifications were reviewed
@@ -162,7 +162,7 @@ export default function Provenance() {
       </div>
 
       <PageClose
-        title="Build without AGPL restrictions"
+        title="Get started with Caelus"
         secondaryHref="/docs/quickstart"
         secondaryLabel="Quickstart →"
       />

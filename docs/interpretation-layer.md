@@ -295,5 +295,5 @@ texts, Vedic verse-level extraction beyond Brihat Jataka ch. XVI (the
 Moon-in-nakshatra chapter is extracted in full), and broader fixed-star
 coverage beyond the curated Robson set. Aspect `phase` and `strength` are
 stored in `golden.json` and pinned field-by-field against the Python
-reference — the last unpinned fields in the chart fixtures closed with the
+reference; the last unpinned fields in the chart fixtures closed with the
 0.24 cycle.

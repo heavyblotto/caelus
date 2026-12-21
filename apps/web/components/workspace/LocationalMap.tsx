@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { astrocartography, angularity, fmtLon, type Engine } from "caelus";
 import type { AngleKind } from "caelus-wheel";
 import CityPicker, { type City } from "../CityPicker";
-import { WHEEL_THEME, WHEEL_LINE_COLORS } from "../../lib/wheelTheme";
+import { WHEEL_THEME, WHEEL_LINE_COLORS, WHEEL_LINE_MARKS, WHEEL_LINE_WEIGHTS } from "../../lib/wheelTheme";
 import { MAP_ANGLES, MAP_BODIES, type MapAngle } from "./util";
 import { InteractiveAstroMap } from "./VizBridge";
 
@@ -93,7 +93,7 @@ export default function LocationalMap({
           height={360}
           show={show as AngleKind[]}
           theme={WHEEL_THEME}
-          colors={WHEEL_LINE_COLORS}
+          colors={WHEEL_LINE_COLORS} weights={WHEEL_LINE_WEIGHTS} endLabels={WHEEL_LINE_MARKS}
           observer={{ lat, lonEast: lon, label: place || undefined }}
           selectedBody={selectedBody}
           hoveredBody={hoveredBody}

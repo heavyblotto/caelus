@@ -100,6 +100,7 @@ export default defineConfig({
           "app/instruments/field-verifier/FieldVerifierIsland.tsx": "src/islands/web/FieldVerifierIsland.tsx",
           "app/worlds/WorldsDemoIsland.tsx": "src/islands/web/WorldsDemoIsland.tsx",
           "components/home/WorldsMiniIsland.tsx": "src/islands/web/WorldsMiniIsland.tsx",
+          "components/engine/EngineOpenerIsland.tsx": "src/islands/web/EngineOpenerIsland.tsx",
           // Reads apps/web/content/api relative to process.cwd() in apps/web.
           "lib/api-docs.ts": { to: "src/lib/api-docs.ts", always: true },
         },

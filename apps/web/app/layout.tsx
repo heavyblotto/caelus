@@ -1,33 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Newsreader, Source_Sans_3 } from "next/font/google";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import { SITE } from "../lib/site";
 import "./globals.css";
 
-// Workbench type (apps/web/DESIGN.md): Barlow for prose, Barlow Condensed for
-// titles, JetBrains Mono for data, labels, and code.
-const sans = Barlow({
+// Tables and curves type (apps/web/DESIGN.md): Newsreader for titles, long
+// prose, and captions; Source Sans 3 for the interface and every number;
+// JetBrains Mono for code only.
+const serif = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+const sans = Source_Sans_3({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
 });
-const cond = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["600"],
-  variable: "--font-cond",
-  display: "swap",
-});
 const mono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   variable: "--font-mono",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  colorScheme: "dark light",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
@@ -74,13 +75,14 @@ const siteJsonLd = {
 
 // Apply stored theme override or OS preference before first paint so neither
 // custom properties nor native color-scheme surfaces flash on load.
-const NO_FLASH = `(function(){try{var s=localStorage.getItem('theme');var m=document.querySelector('meta[name="color-scheme"]');if(s==='light'||s==='dark'){document.documentElement.dataset.theme=s;if(m)m.content=s;}else{var os=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=os;if(m)m.content='dark light';}}catch(e){document.documentElement.dataset.theme='dark';}})();`;
+// One theme: no dark theme has been designed (apps/web/DESIGN.md).
+const NO_FLASH = `document.documentElement.dataset.theme='light';`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${cond.variable} ${mono.variable}`}
+      className={`${serif.variable} ${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <body>

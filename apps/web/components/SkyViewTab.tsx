@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Engine, skyView, type SkyViewResult } from "caelus";
 import { WHEEL_PLANET_COLORS } from "../lib/wheelTheme";
+import GraduatedRange from "./motifs/GraduatedRange";
 
 const LENSES = ["ultrawide", "wide", "standard", "normal", "portrait", "telephoto", "supertele"];
 const AIM_PRESETS = [
@@ -161,7 +162,7 @@ export default function SkyViewTab({
             {playing ? "Pause" : "Play"}
           </button>
         )}
-        <input type="range" className="control scrubber__track" min={-120} max={OFFSET_MAX} step={1} value={offsetMin}
+        <GraduatedRange className="scrubber__track" divisions={24} major={4} min={-120} max={OFFSET_MAX} step={1} value={offsetMin}
           onChange={(e) => { setPlaying(false); setOffsetMin(Number(e.target.value)); }}
           aria-label="time offset in minutes" />
         <span className="mono small mute num">
