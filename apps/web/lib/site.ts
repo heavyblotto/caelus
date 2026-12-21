@@ -25,6 +25,8 @@ export const SITE = {
     "MIT-licensed TypeScript ephemeris and astrology library with charts, events, timing techniques, Vedic calculations, and an MCP server, verified against JPL Horizons and Swiss Ephemeris.",
   repo: "https://github.com/heavyblotto/caelus",
   starter: "https://github.com/heavyblotto/caelus-starter",
+  x: "https://x.com/vibecodemogul",
+  xHandle: "@vibecodemogul",
   description:
     "Caelus is an MIT-licensed TypeScript ephemeris and astrology library verified against JPL Horizons and Swiss Ephemeris. Compute planetary positions, house cusps, events, Hellenistic timing techniques, Vedic calculations, and structured chart facts in the browser, on the edge, in Node.js, or through MCP without external ephemeris files.",
 } as const;
@@ -153,6 +155,7 @@ export const FOOTER: FooterColumn[] = [
     title: "Project",
     links: [
       { href: SITE.repo, label: "GitHub", external: true },
+      { href: SITE.x, label: "X (@vibecodemogul)", external: true },
       { href: SITE.starter, label: "Starter template", external: true },
       { href: `${SITE.repo}/blob/main/ROADMAP.md`, label: "Roadmap", external: true },
       { href: "/changelog", label: "Changelog" },

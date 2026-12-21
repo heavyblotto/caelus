@@ -48,6 +48,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    creator: SITE.xHandle,
   },
 };
 
@@ -60,7 +61,7 @@ const siteJsonLd = {
       name: SITE.name,
       url: SITE.url,
       logo: `${SITE.url}/icon.svg`,
-      sameAs: [SITE.repo],
+      sameAs: [SITE.repo, SITE.x],
     },
     {
       "@type": "WebSite",

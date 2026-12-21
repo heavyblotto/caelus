@@ -70,6 +70,7 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      creator: SITE.xHandle,
       title: resolvedTitle,
       description,
       images: [ogImageUrl],
