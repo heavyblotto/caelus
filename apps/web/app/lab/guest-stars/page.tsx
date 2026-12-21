@@ -28,6 +28,8 @@ export const metadata = pageMetadata({
 });
 
 const GUEST_STARS = "https://guillochon.github.io/guest-stars/";
+const AUTHOR_X = "https://x.com/spallingerrer";
+const AUTHOR_POST = "https://x.com/spallingerrer/status/2134869977606066377";
 const EXP_DIR = "lab/experiments/EXP-014-guest-stars-annals";
 
 interface TestSummary {
@@ -92,8 +94,9 @@ export default function GuestStarsPage() {
           have happened, and draws that sky so you can look.
         </P>
         <P dim>
-          The records, titles, dates, sky regions, grades and citations are
-          Guest Stars&apos; own, used with credit. Open{" "}
+          Guest Stars is by <A href={AUTHOR_X}>@spallingerrer</A> on X{" "}
+          (<A href={AUTHOR_POST}>announcement</A>). The records, titles, dates,
+          sky regions, grades and citations are theirs, used with credit. Open{" "}
           <A href={GUEST_STARS}>the Guest Stars timeline</A> for the full text of
           each record and its sources.
           {receipt ? ` Snapshot retrieved ${receipt.source.retrieved}.` : ""}

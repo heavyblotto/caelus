@@ -15,6 +15,7 @@ import { embeddedData } from "caelus/data-embedded";
 import { WHEEL_PLANET_COLORS } from "../../../lib/wheelTheme";
 
 const GUEST_STARS = "https://guillochon.github.io/guest-stars/";
+const AUTHOR_X = "https://x.com/spallingerrer";
 const DATA_URL = "/demos/guest-stars.json";
 
 interface Region { name: string; ra: number; dec: number; r: number }
@@ -234,7 +235,8 @@ export default function GuestStarsIsland() {
         </button>
       ) : null}
       <p className="dim small">
-        Records from <a href={GUEST_STARS} target="_blank" rel="noreferrer">Guest Stars</a>,
+        Records from <a href={GUEST_STARS} target="_blank" rel="noreferrer">Guest Stars</a> by{" "}
+        <a href={AUTHOR_X} target="_blank" rel="noreferrer">@spallingerrer</a>,
         snapshot of {data.source.retrieved}. Read each record&apos;s full text and sources there.
       </p>
     </div>
@@ -398,7 +400,8 @@ function SkyFrame({ engine, row }: { engine: Engine; row: Row }) {
           ))
           : row.source}
         . Via{" "}
-        <a href={GUEST_STARS} target="_blank" rel="noreferrer">Guest Stars</a>.
+        <a href={GUEST_STARS} target="_blank" rel="noreferrer">Guest Stars</a> by{" "}
+        <a href={AUTHOR_X} target="_blank" rel="noreferrer">@spallingerrer</a>.
       </figcaption>
     </figure>
   );

@@ -71,6 +71,7 @@ const out = {
   source: {
     title: "Guest stars: annals of the sky from 687 BCE to 1900",
     url: SOURCE_URL,
+    author: { x: "@spallingerrer", profile: "https://x.com/spallingerrer", announcement: "https://x.com/spallingerrer/status/2134869977606066377" },
     retrieved: new Date().toISOString().slice(0, 10),
     note: "Record list snapshot used as experiment input. Titles, dates, sky regions, grades and citations are Guest Stars' own; see the source page for each record's full text.",
   },

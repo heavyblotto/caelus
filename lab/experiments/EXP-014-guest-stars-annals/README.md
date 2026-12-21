@@ -9,8 +9,9 @@ places each observer at the recording court, and asks whether the record
 could have happened. The per-record skies are drawn on the site at
 [/lab/guest-stars](https://www.ephemengine.com/lab/guest-stars).
 
-Credit: the records, titles, dates, sky regions, grades and citations in
-`records.json` are Guest Stars' own. The snapshot keeps only those fields; each
+Credit: Guest Stars is by [@spallingerrer](https://x.com/spallingerrer) on X
+([announcement](https://x.com/spallingerrer/status/2134869977606066377)). The records, titles, dates, sky regions, grades
+and citations in `records.json` are theirs. The snapshot keeps only those fields; each
 record's full text and reasoning stay on the Guest Stars page.
 
 ## Tests and null baselines
