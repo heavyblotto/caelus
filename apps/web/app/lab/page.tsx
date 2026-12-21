@@ -177,6 +177,16 @@ export default function LabPage() {
         </div>
       </div>
 
+      <H2>Demo: Guest Stars, checked against the sky (EXP-014)</H2>
+      <P>
+        Caelus takes the dated records of{" "}
+        <A href="https://guillochon.github.io/guest-stars/">Guest Stars</A>, an
+        annal of comets, novae, meteor storms and daylight Venus from 687 BCE to
+        1900, places each observer at the recording court, tests whether the
+        record could have happened against a moved-date null, and redraws its
+        sky. <Link href="/lab/guest-stars">Open the Guest Stars demo</Link>.
+      </P>
+
       <H2>Pre-registered decision gates and null baselines</H2>
       <P>
         Before writing experiment code, we imposed a pre-registered decision

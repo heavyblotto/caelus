@@ -1,0 +1,12 @@
+---
+/**
+ * /lab/guest-stars: renders apps/web/app/lab/guest-stars/page.tsx. The receipt
+ * summary prerenders on the server; in the browser the island hydrates and
+ * fetches /demos/guest-stars.json (built by scripts/build-guest-stars-demo.mjs)
+ * for the record table and the sky view.
+ */
+import Base from "../../layouts/Base.astro";
+import Page, { metadata } from "@web/app/lab/guest-stars/page";
+---
+
+<Base meta={metadata}><Page /></Base>
