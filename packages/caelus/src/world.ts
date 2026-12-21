@@ -1261,6 +1261,35 @@ export function resolveBodyLuminositySolar(engine: Engine, bodyId: string): numb
   return 1.0;
 }
 
+/** Stellar effective temperature (K) from bound SyntheticSystem physical
+ *  props; the built-in Sun reports `5772`; `null` when unknown. */
+export function resolveBodyEffectiveTempK(engine: Engine, bodyId: string): number | null {
+  const found = findSyntheticBodyEntry(engine, bodyId);
+  if (found) {
+    const phys = physicalOfEntry(found);
+    if (phys && isFiniteNum(phys.effectiveTempK) && phys.effectiveTempK > 0.0) {
+      return phys.effectiveTempK;
+    }
+    return null;
+  }
+  if (bodyId === "sun") return 5772.0;
+  return null;
+}
+
+/** Gravitational parameter `GM` (km^3/s^2) from bound SyntheticSystem physical
+ *  props or `STANDARD_GM_KM3_S2`; `null` when unknown. */
+export function resolveBodyGmKm3S2(engine: Engine, bodyId: string): number | null {
+  const found = findSyntheticBodyEntry(engine, bodyId);
+  if (found) {
+    const phys = physicalOfEntry(found);
+    if (phys && isFiniteNum(phys.gmKm3S2) && phys.gmKm3S2 > 0.0) {
+      return phys.gmKm3S2;
+    }
+  }
+  const std = STANDARD_GM_KM3_S2[bodyId];
+  return std !== undefined ? std : null;
+}
+
 /** Visual geometric albedo `p_V` in `(0, 1]` (defaults to `0.2` when unspecified). */
 export function resolveBodyAlbedo(engine: Engine, bodyId: string): number {
   const found = findSyntheticBodyEntry(engine, bodyId);

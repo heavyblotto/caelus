@@ -1,0 +1,381 @@
+[
+  {
+    "id": "red-dwarf-eclipse",
+    "lat": 1.5,
+    "lon": 0,
+    "elevationM": 0,
+    "world": {
+      "id": "red_dwarf_jungle",
+      "observerBodyId": "jungle_world",
+      "ellipsoid": {
+        "equatorialRadiusKm": 6900,
+        "flattening": 0.0032
+      },
+      "orientation": {
+        "mode": "authored_obliquity",
+        "obliquityDeg": 10,
+        "equinoxLonDeg": 180,
+        "epochJd": 2451545,
+        "primeMeridianDeg": 0,
+        "rotationPeriodDays": 1
+      },
+      "timescale": "linear_t",
+      "atmosphere": {
+        "model": "exponential_erfcx",
+        "datumPressureHpa": 1180,
+        "datumTempK": 299,
+        "refractivityStp": 0.00031,
+        "scaleHeightKm": 7.4,
+        "zenithExtinctionMag": 0.24
+      },
+      "emitters": {
+        "suns": [
+          "red_dwarf"
+        ],
+        "moons": [
+          "crimson_moon"
+        ]
+      }
+    },
+    "system": {
+      "id": "caelus-red-dwarf-jungle",
+      "observer": "jungle_world",
+      "bodies": [
+        {
+          "id": "red_dwarf",
+          "mode": "barycenter",
+          "physical": {
+            "radiusKm": 240000,
+            "gmKm3S2": 33000000000,
+            "luminositySolar": 0.04,
+            "effectiveTempK": 3100
+          }
+        },
+        {
+          "id": "jungle_world",
+          "mode": "kepler",
+          "parentId": "red_dwarf",
+          "a": 0.18,
+          "e": 0.012,
+          "i": 0,
+          "node": 0,
+          "peri": 0,
+          "M0": 0,
+          "periodDays": 55.9378836995443,
+          "epoch": 2451545,
+          "physical": {
+            "radiusKm": 6900,
+            "gmKm3S2": 520000
+          },
+          "spinOrientation": {
+            "obliquityDeg": 10,
+            "equinoxLonDeg": 0
+          }
+        },
+        {
+          "id": "crimson_moon",
+          "mode": "kepler",
+          "parentId": "jungle_world",
+          "aKm": 92000,
+          "e": 0.004,
+          "i": 0.08,
+          "node": 0,
+          "peri": 0,
+          "M0": 162,
+          "periodDays": 2.8141432128681374,
+          "epoch": 2451545,
+          "referencePlane": "system",
+          "physical": {
+            "radiusKm": 1550,
+            "gmKm3S2": 3200,
+            "albedo": 0.14
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "ice-moon-binary",
+    "lat": 24,
+    "lon": 0,
+    "elevationM": 0,
+    "world": {
+      "id": "ice_moon_binary",
+      "observerBodyId": "ice_moon",
+      "ellipsoid": {
+        "equatorialRadiusKm": 2600,
+        "flattening": 0.001
+      },
+      "orientation": {
+        "mode": "authored_obliquity",
+        "obliquityDeg": 18,
+        "equinoxLonDeg": 180,
+        "epochJd": 2451545,
+        "primeMeridianDeg": 0,
+        "rotationPeriodDays": 1.25
+      },
+      "timescale": "linear_t",
+      "atmosphere": {
+        "model": "exponential_erfcx",
+        "datumPressureHpa": 640,
+        "datumTempK": 214,
+        "refractivityStp": 0.00028,
+        "scaleHeightKm": 13.5,
+        "zenithExtinctionMag": 0.14
+      },
+      "emitters": {
+        "suns": [
+          "sol_gold",
+          "sol_amber"
+        ],
+        "moons": [
+          "frost_giant"
+        ]
+      }
+    },
+    "system": {
+      "id": "caelus-ice-moon-binary",
+      "observer": "ice_moon",
+      "bodies": [
+        {
+          "id": "twin_stars",
+          "mode": "binary_pair",
+          "a": 0.14,
+          "e": 0.04,
+          "i": 1.5,
+          "node": 0,
+          "peri": 20,
+          "M0": 15,
+          "periodDays": 16.38351224356467,
+          "epoch": 2451545,
+          "secondaryMassFraction": 0.4198895027624309,
+          "primary": {
+            "id": "sol_gold",
+            "physical": {
+              "radiusKm": 620000,
+              "gmKm3S2": 105000000000,
+              "luminositySolar": 0.72,
+              "effectiveTempK": 5600
+            }
+          },
+          "secondary": {
+            "id": "sol_amber",
+            "physical": {
+              "radiusKm": 490000,
+              "gmKm3S2": 76000000000,
+              "luminositySolar": 0.28,
+              "effectiveTempK": 3900
+            }
+          }
+        },
+        {
+          "id": "frost_giant",
+          "mode": "kepler",
+          "parentId": "twin_stars",
+          "a": 1.45,
+          "e": 0.02,
+          "i": 0.8,
+          "node": 30,
+          "peri": 0,
+          "M0": 40,
+          "periodDays": 546.0934403809867,
+          "epoch": 2451545,
+          "physical": {
+            "radiusKm": 42000,
+            "gmKm3S2": 45000000,
+            "albedo": 0.52
+          }
+        },
+        {
+          "id": "ice_moon",
+          "mode": "kepler",
+          "parentId": "frost_giant",
+          "aKm": 420000,
+          "e": 0.008,
+          "i": 1.2,
+          "node": 10,
+          "peri": 0,
+          "M0": 80,
+          "periodDays": 2.950759435959397,
+          "epoch": 2451545,
+          "physical": {
+            "radiusKm": 2600,
+            "gmKm3S2": 11000
+          },
+          "spinOrientation": {
+            "obliquityDeg": 18,
+            "equinoxLonDeg": 0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "blue-star-seasons",
+    "lat": 54,
+    "lon": 0,
+    "elevationM": 0,
+    "world": {
+      "id": "blue_star_meadow",
+      "observerBodyId": "meadow_world",
+      "ellipsoid": {
+        "equatorialRadiusKm": 5800,
+        "flattening": 0.0028
+      },
+      "orientation": {
+        "mode": "authored_obliquity",
+        "obliquityDeg": 65,
+        "equinoxLonDeg": 0,
+        "epochJd": 2451545,
+        "primeMeridianDeg": 0,
+        "rotationPeriodDays": 0.85
+      },
+      "timescale": "linear_t",
+      "atmosphere": {
+        "model": "exponential_erfcx",
+        "datumPressureHpa": 920,
+        "datumTempK": 279,
+        "refractivityStp": 0.00029,
+        "scaleHeightKm": 10.2,
+        "zenithExtinctionMag": 0.16
+      },
+      "emitters": {
+        "suns": [
+          "vega_prime"
+        ],
+        "moons": [
+          "cobalt_moon"
+        ]
+      }
+    },
+    "system": {
+      "id": "caelus-blue-star-meadow",
+      "observer": "meadow_world",
+      "bodies": [
+        {
+          "id": "vega_prime",
+          "mode": "barycenter",
+          "physical": {
+            "radiusKm": 1250000,
+            "gmKm3S2": 265000000000,
+            "luminositySolar": 12,
+            "effectiveTempK": 9800
+          }
+        },
+        {
+          "id": "meadow_world",
+          "mode": "kepler",
+          "parentId": "vega_prime",
+          "a": 3.2,
+          "e": 0.02,
+          "i": 0,
+          "node": 0,
+          "peri": 0,
+          "M0": 10,
+          "periodDays": 1479.6407192602833,
+          "epoch": 2451545,
+          "physical": {
+            "radiusKm": 5800,
+            "gmKm3S2": 280000
+          },
+          "spinOrientation": {
+            "obliquityDeg": 65,
+            "equinoxLonDeg": 0
+          }
+        },
+        {
+          "id": "cobalt_moon",
+          "mode": "kepler",
+          "parentId": "meadow_world",
+          "aKm": 195000,
+          "e": 0.02,
+          "i": 4.5,
+          "node": 45,
+          "peri": 0,
+          "M0": 120,
+          "periodDays": 11.834203340704333,
+          "epoch": 2451545,
+          "physical": {
+            "radiusKm": 1400,
+            "gmKm3S2": 2200,
+            "albedo": 0.25
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "copper-terminator",
+    "lat": 4,
+    "lon": 74,
+    "elevationM": 0,
+    "world": {
+      "id": "copper_terminator",
+      "observerBodyId": "copper_world",
+      "ellipsoid": {
+        "equatorialRadiusKm": 6050,
+        "flattening": 0.002
+      },
+      "orientation": {
+        "mode": "authored_obliquity",
+        "obliquityDeg": 4,
+        "equinoxLonDeg": 180,
+        "epochJd": 2451545,
+        "primeMeridianDeg": 0,
+        "rotationPeriodDays": "tidally_locked"
+      },
+      "timescale": "linear_t",
+      "atmosphere": {
+        "model": "exponential_erfcx",
+        "datumPressureHpa": 780,
+        "datumTempK": 318,
+        "refractivityStp": 0.000295,
+        "scaleHeightKm": 9,
+        "zenithExtinctionMag": 0.22
+      },
+      "emitters": {
+        "suns": [
+          "k_orange"
+        ],
+        "moons": []
+      }
+    },
+    "system": {
+      "id": "caelus-copper-terminator",
+      "observer": "copper_world",
+      "bodies": [
+        {
+          "id": "k_orange",
+          "mode": "barycenter",
+          "physical": {
+            "radiusKm": 540000,
+            "gmKm3S2": 92000000000,
+            "luminositySolar": 0.34,
+            "effectiveTempK": 4800
+          }
+        },
+        {
+          "id": "copper_world",
+          "mode": "kepler",
+          "parentId": "k_orange",
+          "a": 0.56,
+          "e": 0.085,
+          "i": 0,
+          "node": 0,
+          "peri": 0,
+          "M0": 25,
+          "periodDays": 183.84099877077816,
+          "epoch": 2451545,
+          "physical": {
+            "radiusKm": 6050,
+            "gmKm3S2": 335000
+          },
+          "spinOrientation": {
+            "obliquityDeg": 4,
+            "equinoxLonDeg": 0
+          }
+        }
+      ]
+    }
+  }
+]

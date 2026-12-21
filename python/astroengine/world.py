@@ -972,6 +972,35 @@ def resolve_body_albedo(engine, body_id):
     return 0.2
 
 
+def resolve_body_effective_temp_k(engine, body_id):
+    """Stellar effective temperature (K) from bound SyntheticSystem physical
+    props; the built-in Sun reports 5772 K; returns None when unknown."""
+    found = _find_synthetic_body_entry(engine, body_id)
+    if found is not None:
+        _sys, _reg, node, role = found
+        phys = _physical_of_entry(node, role)
+        if phys is not None and _is_finite(phys.get("effectiveTempK")) and phys["effectiveTempK"] > 0.0:
+            return float(phys["effectiveTempK"])
+        return None
+    if body_id == "sun":
+        return 5772.0
+    return None
+
+
+def resolve_body_gm_km3_s2(engine, body_id):
+    """Gravitational parameter GM (km^3/s^2) from bound SyntheticSystem
+    physical props or STANDARD_GM_KM3_S2; returns None when unknown."""
+    found = _find_synthetic_body_entry(engine, body_id)
+    if found is not None:
+        _sys, _reg, node, role = found
+        phys = _physical_of_entry(node, role)
+        if phys is not None and _is_finite(phys.get("gmKm3S2")) and phys["gmKm3S2"] > 0.0:
+            return float(phys["gmKm3S2"])
+    if body_id in STANDARD_GM_KM3_S2:
+        return float(STANDARD_GM_KM3_S2[body_id])
+    return None
+
+
 def resolve_body_period_days(engine, body_id):
     """Orbital period (days, > 0) for `body_id` from bound synthetic systems
     or STANDARD_PERIOD_DAYS; returns None when unknown or static."""
