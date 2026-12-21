@@ -116,7 +116,7 @@ export interface SkyClimate {
     readonly suns: readonly SkyClimateSun[];
   };
   readonly eclipse: {
-    /** Share of insolation removed by moons crossing a sun. */
+    /** Share of insolation removed by moons or nearer sibling suns crossing a sun. */
     readonly lossFraction: number;
     /** Share of lit samples with more than 1% of a disc covered. */
     readonly litTimeFraction: number;
@@ -164,8 +164,9 @@ export function discOverlapFraction(rSunDeg: number, rOccDeg: number, sepDeg: nu
 
 /**
  * Largest fraction (`0..1`) of `sunId`'s disc covered by any moon of
- * `engine.world.emitters.moons` that lies nearer than the sun, as seen from the
- * site. Sun-by-sun occultations in a binary are not counted.
+ * `engine.world.emitters.moons` or any nearer sibling sun (`otherSunId !== sunId`)
+ * in `engine.world.emitters.suns`, as seen from the site (exact geometric lens
+ * overlap, uniform surface brightness).
  */
 export function sunEclipseFraction(
   engine: Engine,
@@ -177,8 +178,16 @@ export function sunEclipseFraction(
 ): number {
   const rSunKm = resolveBodyRadiusKm(engine, sunId);
   if (rSunKm === null || rSunKm <= 0.0) return 0.0;
+  const emitters = engine.world.emitters;
+  const occulters: string[] = [];
+  for (const m of emitters?.moons ?? []) {
+    if (m !== sunId) occulters.push(m);
+  }
+  for (const s of emitters?.suns ?? []) {
+    if (s !== sunId) occulters.push(s);
+  }
   let best = 0.0;
-  for (const occId of engine.world.emitters?.moons ?? []) {
+  for (const occId of occulters) {
     const rOccKm = resolveBodyRadiusKm(engine, occId);
     if (rOccKm === null || rOccKm <= 0.0) continue;
     const [sepDeg, , distSun, distOcc] = worldTopocentricSeparationDeg(
@@ -325,7 +334,7 @@ export function skyClimate(
         lit = true;
         fluxUp += fluxWeights[j];
         const c = fluxWeights[j] * Math.max(0.0, Math.sin(s.altitudeApparentDeg * DEG));
-        const ecl = moonIds.length > 0
+        const ecl = moonIds.length > 0 || sunIds.length > 1
           ? sunEclipseFraction(engine, s.id, t, latDeg, lonEastDeg, elevationM)
           : 0.0;
         if (ecl > worst) worst = ecl;
