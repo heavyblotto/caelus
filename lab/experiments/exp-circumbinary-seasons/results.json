@@ -1,0 +1,2423 @@
+{
+  "id": "exp-circumbinary-seasons",
+  "run_at": "2026-12-21T13:44:04.172Z",
+  "git_sha": "4a61031",
+  "status": "pass",
+  "summary": "Caelus v0.27 reproduces Haqq-Misra et al. (2019) bounded instellation swings (Kepler-16b 14.825%, Kepler-47c 13.035%, Kepler-47b 18.285%) and Forgan et al. (2015) high-latitude polar sunrise shifts (up to +2.0156 d on Kepler-16b and +1.0052 d on Kepler-47c at 80N); omitted coplanar sun-by-sun occultation in climate.ts removes 0.07672% (Kepler-16b) and 0.25259% (Kepler-47c) of orbit-averaged TOA insolation.",
+  "metrics": {
+    "all_worlds_validated": true,
+    "runtime_ms": 5865.7,
+    "kepler_16b_semi_amplitude_pct": 14.825,
+    "kepler_47c_semi_amplitude_pct": 13.035,
+    "kepler_47b_semi_amplitude_pct": 18.285,
+    "kepler_16b_80n_starA_max_delay_days": 2.0156,
+    "kepler_47c_80n_starA_max_delay_days": 1.0052,
+    "kepler_16b_coplanar_omitted_eclipse_loss_pct": 0.07672,
+    "kepler_47c_coplanar_omitted_eclipse_loss_pct": 0.25259,
+    "kepler_16b_peak_primary_eclipse_drop_pct": 25.255,
+    "kepler_47c_peak_primary_eclipse_drop_pct": 15.242
+  },
+  "verdict": "PROVED (PASS): Both published circumbinary results reproduce quantitatively in Caelus v0.27 with all 6 synthetic systems and WorldFrames passing diagnoseSyntheticSystem() and validateWorldFrame() cleanly. Orbit-averaged mutual stellar eclipse omission in climate.ts is small (< 0.35% on coplanar Kepler-47c, < 0.08% on Kepler-16b) though instantaneous primary-eclipse flux drops reach 25.255% (Kepler-16b) and 15.242% (Kepler-47c).",
+  "parameters": {
+    "kepler_16": {
+      "citation": "Doyle et al. 2011 (Science 333, 1602, Table 1)",
+      "starA": {
+        "id": "kepler_16a",
+        "massSolar": 0.6897,
+        "radiusSolar": 0.6489,
+        "tEffK": 4450,
+        "lumSolar": 0.14876141564874756
+      },
+      "starB": {
+        "id": "kepler_16b_star",
+        "massSolar": 0.20255,
+        "radiusSolar": 0.22623,
+        "tEffK": 3311,
+        "lumSolar": 0.005541557250438611
+      },
+      "binary": {
+        "id": "kepler_16_ab",
+        "aAu": 0.22431,
+        "e": 0.15944,
+        "periodDays": 41.07922,
+        "periDeg": 0
+      },
+      "planet": {
+        "id": "kepler_16b",
+        "aAu": 0.7048,
+        "e": 0.0069,
+        "periodDays": 228.776,
+        "mutualInclinationObsDeg": 0.308
+      }
+    },
+    "kepler_47c": {
+      "citation": "Orosz et al. 2012 (Science 337, 1511) & Orosz et al. 2019 (AJ 157, 174)",
+      "starA": {
+        "id": "kepler_47a",
+        "massSolar": 0.957,
+        "radiusSolar": 0.936,
+        "tEffK": 5636,
+        "lumSolar": 0.796398338936111
+      },
+      "starB": {
+        "id": "kepler_47b_star",
+        "massSolar": 0.342,
+        "radiusSolar": 0.338,
+        "tEffK": 3357,
+        "lumSolar": 0.013071742251607859
+      },
+      "binary": {
+        "id": "kepler_47_ab",
+        "aAu": 0.08145,
+        "e": 0.0288,
+        "periodDays": 7.448365,
+        "periDeg": 0
+      },
+      "planet": {
+        "id": "kepler_47c",
+        "aAu": 0.9638,
+        "e": 0.044,
+        "periodDays": 303.227,
+        "mutualInclinationObsDeg": 1.16
+      }
+    },
+    "kepler_47b": {
+      "citation": "Orosz et al. 2012 (Science 337, 1511) & Orosz et al. 2019 (AJ 157, 174)",
+      "starA": {
+        "id": "kepler_47a",
+        "massSolar": 0.957,
+        "radiusSolar": 0.936,
+        "tEffK": 5636,
+        "lumSolar": 0.796398338936111
+      },
+      "starB": {
+        "id": "kepler_47b_star",
+        "massSolar": 0.342,
+        "radiusSolar": 0.338,
+        "tEffK": 3357,
+        "lumSolar": 0.013071742251607859
+      },
+      "binary": {
+        "id": "kepler_47_ab",
+        "aAu": 0.08145,
+        "e": 0.0288,
+        "periodDays": 7.448365,
+        "periDeg": 0
+      },
+      "planet": {
+        "id": "kepler_47b",
+        "aAu": 0.2877,
+        "e": 0.021,
+        "periodDays": 49.514,
+        "mutualInclinationObsDeg": 0.27
+      }
+    },
+    "obliquityDeg": 23.44,
+    "rotationPeriodDays": 1,
+    "tsiWm2": 1361,
+    "atmosphere": {
+      "model": "exponential_erfcx",
+      "datumPressureHpa": 1013.25,
+      "datumTempK": 288.15,
+      "refractivityStp": 0.000288,
+      "scaleHeightKm": 8.5,
+      "zenithExtinctionMag": 0.2
+    }
+  },
+  "validations": {
+    "kepler_16b_binary": {
+      "diagnoseValid": true,
+      "diagnoseIssueCount": 0,
+      "worldValid": true,
+      "worldIssueCount": 0
+    },
+    "kepler_16b_control": {
+      "diagnoseValid": true,
+      "diagnoseIssueCount": 0,
+      "worldValid": true,
+      "worldIssueCount": 0
+    },
+    "kepler_47c_binary": {
+      "diagnoseValid": true,
+      "diagnoseIssueCount": 0,
+      "worldValid": true,
+      "worldIssueCount": 0
+    },
+    "kepler_47c_control": {
+      "diagnoseValid": true,
+      "diagnoseIssueCount": 0,
+      "worldValid": true,
+      "worldIssueCount": 0
+    },
+    "kepler_47b_binary": {
+      "diagnoseValid": true,
+      "diagnoseIssueCount": 0,
+      "worldValid": true,
+      "worldIssueCount": 0
+    },
+    "kepler_47b_control": {
+      "diagnoseValid": true,
+      "diagnoseIssueCount": 0,
+      "worldValid": true,
+      "worldIssueCount": 0
+    }
+  },
+  "instellation": {
+    "kepler_16b_1orbit": {
+      "nOrbits": 1,
+      "orbitalPeriodDays": 228.776,
+      "binaryPeriodDays": 41.07922,
+      "binarySynodicPeriodDays": 50.0698,
+      "binary": {
+        "meanSolarUnits": 0.313661,
+        "minSolarUnits": 0.273657,
+        "maxSolarUnits": 0.368919,
+        "stdSolarUnits": 0.02879,
+        "meanWm2": 426.89,
+        "minWm2": 372.45,
+        "maxWm2": 502.1,
+        "semiAmplitude": 0.14825,
+        "semiAmplitudePct": 14.825,
+        "peakToTroughRatio": 1.34811,
+        "minAtDay": 100.536,
+        "maxAtDay": 225.201
+      },
+      "control": {
+        "meanSolarUnits": 0.310637,
+        "minSolarUnits": 0.306387,
+        "maxSolarUnits": 0.314961,
+        "meanWm2": 422.78,
+        "minWm2": 416.99,
+        "maxWm2": 428.66,
+        "semiAmplitude": 0.013799,
+        "semiAmplitudePct": 1.38
+      },
+      "spectral": {
+        "dominantPeriodDays": 49.6774,
+        "dominantMode": "binary_synodic",
+        "dominantRelAmplitudePct": 12.208,
+        "relAmpAtBinarySynodicPct": 12.178,
+        "relAmpAtPlanetaryOrbitalPct": 4.681,
+        "relAmpAtBinaryPeriodPct": 0.66,
+        "relAmpAtSynodic2ndHarmonicPct": 2.067
+      },
+      "worldSunEmittersMaxRelDiff": 0.00018673,
+      "firstOrbitCurve36": [
+        {
+          "day": 0,
+          "fluxSolarUnits": 0.287704,
+          "fluxWm2": 391.57,
+          "controlWm2": 428.66
+        },
+        {
+          "day": 6.256,
+          "fluxSolarUnits": 0.297558,
+          "fluxWm2": 404.98,
+          "controlWm2": 428.57
+        },
+        {
+          "day": 12.623,
+          "fluxSolarUnits": 0.324548,
+          "fluxWm2": 441.71,
+          "controlWm2": 428.3
+        },
+        {
+          "day": 18.99,
+          "fluxSolarUnits": 0.352304,
+          "fluxWm2": 479.49,
+          "controlWm2": 427.86
+        },
+        {
+          "day": 25.357,
+          "fluxSolarUnits": 0.365168,
+          "fluxWm2": 496.99,
+          "controlWm2": 427.26
+        },
+        {
+          "day": 31.725,
+          "fluxSolarUnits": 0.351567,
+          "fluxWm2": 478.48,
+          "controlWm2": 426.52
+        },
+        {
+          "day": 38.092,
+          "fluxSolarUnits": 0.31496,
+          "fluxWm2": 428.66,
+          "controlWm2": 425.67
+        },
+        {
+          "day": 44.459,
+          "fluxSolarUnits": 0.286982,
+          "fluxWm2": 390.58,
+          "controlWm2": 424.74
+        },
+        {
+          "day": 50.827,
+          "fluxSolarUnits": 0.28178,
+          "fluxWm2": 383.5,
+          "controlWm2": 423.74
+        },
+        {
+          "day": 57.194,
+          "fluxSolarUnits": 0.289189,
+          "fluxWm2": 393.59,
+          "controlWm2": 422.73
+        },
+        {
+          "day": 63.45,
+          "fluxSolarUnits": 0.307894,
+          "fluxWm2": 419.04,
+          "controlWm2": 421.73
+        },
+        {
+          "day": 69.817,
+          "fluxSolarUnits": 0.333058,
+          "fluxWm2": 453.29,
+          "controlWm2": 420.76
+        },
+        {
+          "day": 76.184,
+          "fluxSolarUnits": 0.347888,
+          "fluxWm2": 473.48,
+          "controlWm2": 419.84
+        },
+        {
+          "day": 82.551,
+          "fluxSolarUnits": 0.326734,
+          "fluxWm2": 444.68,
+          "controlWm2": 419.03
+        },
+        {
+          "day": 88.919,
+          "fluxSolarUnits": 0.29152,
+          "fluxWm2": 396.76,
+          "controlWm2": 418.32
+        },
+        {
+          "day": 95.286,
+          "fluxSolarUnits": 0.276036,
+          "fluxWm2": 375.68,
+          "controlWm2": 417.75
+        },
+        {
+          "day": 101.653,
+          "fluxSolarUnits": 0.273749,
+          "fluxWm2": 372.57,
+          "controlWm2": 417.33
+        },
+        {
+          "day": 108.021,
+          "fluxSolarUnits": 0.279718,
+          "fluxWm2": 380.7,
+          "controlWm2": 417.08
+        },
+        {
+          "day": 114.388,
+          "fluxSolarUnits": 0.300607,
+          "fluxWm2": 409.13,
+          "controlWm2": 416.99
+        },
+        {
+          "day": 120.644,
+          "fluxSolarUnits": 0.332419,
+          "fluxWm2": 452.42,
+          "controlWm2": 417.08
+        },
+        {
+          "day": 127.011,
+          "fluxSolarUnits": 0.339726,
+          "fluxWm2": 462.37,
+          "controlWm2": 417.33
+        },
+        {
+          "day": 133.378,
+          "fluxSolarUnits": 0.313414,
+          "fluxWm2": 426.56,
+          "controlWm2": 417.74
+        },
+        {
+          "day": 139.745,
+          "fluxSolarUnits": 0.288919,
+          "fluxWm2": 393.22,
+          "controlWm2": 418.31
+        },
+        {
+          "day": 146.113,
+          "fluxSolarUnits": 0.277516,
+          "fluxWm2": 377.7,
+          "controlWm2": 419.01
+        },
+        {
+          "day": 152.48,
+          "fluxSolarUnits": 0.276934,
+          "fluxWm2": 376.91,
+          "controlWm2": 419.83
+        },
+        {
+          "day": 158.847,
+          "fluxSolarUnits": 0.287517,
+          "fluxWm2": 391.31,
+          "controlWm2": 420.74
+        },
+        {
+          "day": 165.215,
+          "fluxSolarUnits": 0.320934,
+          "fluxWm2": 436.79,
+          "controlWm2": 421.71
+        },
+        {
+          "day": 171.582,
+          "fluxSolarUnits": 0.352126,
+          "fluxWm2": 479.24,
+          "controlWm2": 422.73
+        },
+        {
+          "day": 177.838,
+          "fluxSolarUnits": 0.350387,
+          "fluxWm2": 476.88,
+          "controlWm2": 423.73
+        },
+        {
+          "day": 184.205,
+          "fluxSolarUnits": 0.328419,
+          "fluxWm2": 446.98,
+          "controlWm2": 424.72
+        },
+        {
+          "day": 190.572,
+          "fluxSolarUnits": 0.303864,
+          "fluxWm2": 413.56,
+          "controlWm2": 425.66
+        },
+        {
+          "day": 196.939,
+          "fluxSolarUnits": 0.287991,
+          "fluxWm2": 391.96,
+          "controlWm2": 426.51
+        },
+        {
+          "day": 203.307,
+          "fluxSolarUnits": 0.287123,
+          "fluxWm2": 390.77,
+          "controlWm2": 427.25
+        },
+        {
+          "day": 209.674,
+          "fluxSolarUnits": 0.307436,
+          "fluxWm2": 418.42,
+          "controlWm2": 427.85
+        },
+        {
+          "day": 216.041,
+          "fluxSolarUnits": 0.3428,
+          "fluxWm2": 466.55,
+          "controlWm2": 428.3
+        },
+        {
+          "day": 222.409,
+          "fluxSolarUnits": 0.366276,
+          "fluxWm2": 498.5,
+          "controlWm2": 428.57
+        }
+      ]
+    },
+    "kepler_16b_10orbit": {
+      "nOrbits": 10,
+      "orbitalPeriodDays": 228.776,
+      "binaryPeriodDays": 41.07922,
+      "binarySynodicPeriodDays": 50.0698,
+      "binary": {
+        "meanSolarUnits": 0.313185,
+        "minSolarUnits": 0.273174,
+        "maxSolarUnits": 0.368951,
+        "stdSolarUnits": 0.028347,
+        "meanWm2": 426.24,
+        "minWm2": 371.79,
+        "maxWm2": 502.14,
+        "semiAmplitude": 0.149157,
+        "semiAmplitudePct": 14.916,
+        "peakToTroughRatio": 1.35061,
+        "minAtDay": 801.163,
+        "maxAtDay": 1827.527
+      },
+      "control": {
+        "meanSolarUnits": 0.310637,
+        "minSolarUnits": 0.306387,
+        "maxSolarUnits": 0.314961,
+        "meanWm2": 422.78,
+        "minWm2": 416.99,
+        "maxWm2": 428.66,
+        "semiAmplitude": 0.013799,
+        "semiAmplitudePct": 1.38
+      },
+      "spectral": {
+        "dominantPeriodDays": 50.0693,
+        "dominantMode": "binary_synodic",
+        "dominantRelAmplitudePct": 11.919,
+        "relAmpAtBinarySynodicPct": 11.919,
+        "relAmpAtPlanetaryOrbitalPct": 4.349,
+        "relAmpAtBinaryPeriodPct": 0.32,
+        "relAmpAtSynodic2ndHarmonicPct": 1.403
+      },
+      "worldSunEmittersMaxRelDiff": 0.00019192
+    },
+    "kepler_47c_1orbit": {
+      "nOrbits": 1,
+      "orbitalPeriodDays": 303.227,
+      "binaryPeriodDays": 7.448365,
+      "binarySynodicPeriodDays": 7.6359,
+      "binary": {
+        "meanSolarUnits": 0.872932,
+        "minSolarUnits": 0.767921,
+        "maxSolarUnits": 0.998132,
+        "stdSolarUnits": 0.061502,
+        "meanWm2": 1188.06,
+        "minWm2": 1045.14,
+        "maxWm2": 1358.46,
+        "semiAmplitude": 0.130354,
+        "semiAmplitudePct": 13.035,
+        "peakToTroughRatio": 1.29979,
+        "minAtDay": 152.65,
+        "maxAtDay": 301.598
+      },
+      "control": {
+        "meanSolarUnits": 0.872264,
+        "minSolarUnits": 0.799514,
+        "maxSolarUnits": 0.953479,
+        "meanWm2": 1187.15,
+        "minWm2": 1088.14,
+        "maxWm2": 1297.69,
+        "semiAmplitude": 0.08783,
+        "semiAmplitudePct": 8.783
+      },
+      "spectral": {
+        "dominantPeriodDays": 272.842,
+        "dominantMode": "mixed_or_harmonic",
+        "dominantRelAmplitudePct": 9.248,
+        "relAmpAtBinarySynodicPct": 4.249,
+        "relAmpAtPlanetaryOrbitalPct": 9.016,
+        "relAmpAtBinaryPeriodPct": 0.186,
+        "relAmpAtSynodic2ndHarmonicPct": 0.148
+      },
+      "worldSunEmittersMaxRelDiff": 0.00027537,
+      "firstOrbitCurve36": [
+        {
+          "day": 0,
+          "fluxSolarUnits": 0.914617,
+          "fluxWm2": 1244.79,
+          "controlWm2": 1297.69
+        },
+        {
+          "day": 8.291,
+          "fluxSolarUnits": 0.91866,
+          "fluxWm2": 1250.3,
+          "controlWm2": 1295.76
+        },
+        {
+          "day": 16.731,
+          "fluxSolarUnits": 0.93357,
+          "fluxWm2": 1270.59,
+          "controlWm2": 1289.97
+        },
+        {
+          "day": 25.17,
+          "fluxSolarUnits": 0.952174,
+          "fluxWm2": 1295.91,
+          "controlWm2": 1280.59
+        },
+        {
+          "day": 33.61,
+          "fluxSolarUnits": 0.964708,
+          "fluxWm2": 1312.97,
+          "controlWm2": 1268.11
+        },
+        {
+          "day": 42.049,
+          "fluxSolarUnits": 0.962554,
+          "fluxWm2": 1310.04,
+          "controlWm2": 1253.11
+        },
+        {
+          "day": 50.488,
+          "fluxSolarUnits": 0.941821,
+          "fluxWm2": 1281.82,
+          "controlWm2": 1236.27
+        },
+        {
+          "day": 58.928,
+          "fluxSolarUnits": 0.906521,
+          "fluxWm2": 1233.78,
+          "controlWm2": 1218.27
+        },
+        {
+          "day": 67.367,
+          "fluxSolarUnits": 0.867851,
+          "fluxWm2": 1181.15,
+          "controlWm2": 1199.78
+        },
+        {
+          "day": 75.807,
+          "fluxSolarUnits": 0.837481,
+          "fluxWm2": 1139.81,
+          "controlWm2": 1181.43
+        },
+        {
+          "day": 84.098,
+          "fluxSolarUnits": 0.821053,
+          "fluxWm2": 1117.45,
+          "controlWm2": 1164.06
+        },
+        {
+          "day": 92.538,
+          "fluxSolarUnits": 0.816402,
+          "fluxWm2": 1111.12,
+          "controlWm2": 1147.53
+        },
+        {
+          "day": 100.977,
+          "fluxSolarUnits": 0.822917,
+          "fluxWm2": 1119.99,
+          "controlWm2": 1132.54
+        },
+        {
+          "day": 109.416,
+          "fluxSolarUnits": 0.834781,
+          "fluxWm2": 1136.14,
+          "controlWm2": 1119.4
+        },
+        {
+          "day": 117.856,
+          "fluxSolarUnits": 0.843413,
+          "fluxWm2": 1147.88,
+          "controlWm2": 1108.36
+        },
+        {
+          "day": 126.295,
+          "fluxSolarUnits": 0.840095,
+          "fluxWm2": 1143.37,
+          "controlWm2": 1099.61
+        },
+        {
+          "day": 134.735,
+          "fluxSolarUnits": 0.822691,
+          "fluxWm2": 1119.68,
+          "controlWm2": 1093.26
+        },
+        {
+          "day": 143.174,
+          "fluxSolarUnits": 0.798695,
+          "fluxWm2": 1087.02,
+          "controlWm2": 1089.42
+        },
+        {
+          "day": 151.613,
+          "fluxSolarUnits": 0.778672,
+          "fluxWm2": 1059.77,
+          "controlWm2": 1088.14
+        },
+        {
+          "day": 159.905,
+          "fluxSolarUnits": 0.770488,
+          "fluxWm2": 1048.63,
+          "controlWm2": 1089.38
+        },
+        {
+          "day": 168.344,
+          "fluxSolarUnits": 0.772717,
+          "fluxWm2": 1051.67,
+          "controlWm2": 1093.17
+        },
+        {
+          "day": 176.784,
+          "fluxSolarUnits": 0.788703,
+          "fluxWm2": 1073.42,
+          "controlWm2": 1099.47
+        },
+        {
+          "day": 185.223,
+          "fluxSolarUnits": 0.815561,
+          "fluxWm2": 1109.98,
+          "controlWm2": 1108.19
+        },
+        {
+          "day": 193.663,
+          "fluxSolarUnits": 0.845241,
+          "fluxWm2": 1150.37,
+          "controlWm2": 1119.19
+        },
+        {
+          "day": 202.102,
+          "fluxSolarUnits": 0.866417,
+          "fluxWm2": 1179.19,
+          "controlWm2": 1132.29
+        },
+        {
+          "day": 210.541,
+          "fluxSolarUnits": 0.872569,
+          "fluxWm2": 1187.57,
+          "controlWm2": 1147.26
+        },
+        {
+          "day": 218.981,
+          "fluxSolarUnits": 0.86673,
+          "fluxWm2": 1179.62,
+          "controlWm2": 1163.76
+        },
+        {
+          "day": 227.42,
+          "fluxSolarUnits": 0.857321,
+          "fluxWm2": 1166.81,
+          "controlWm2": 1181.43
+        },
+        {
+          "day": 235.712,
+          "fluxSolarUnits": 0.85508,
+          "fluxWm2": 1163.76,
+          "controlWm2": 1199.45
+        },
+        {
+          "day": 244.151,
+          "fluxSolarUnits": 0.85897,
+          "fluxWm2": 1169.06,
+          "controlWm2": 1217.94
+        },
+        {
+          "day": 252.59,
+          "fluxSolarUnits": 0.876758,
+          "fluxWm2": 1193.27,
+          "controlWm2": 1235.96
+        },
+        {
+          "day": 261.03,
+          "fluxSolarUnits": 0.907944,
+          "fluxWm2": 1235.71,
+          "controlWm2": 1252.83
+        },
+        {
+          "day": 269.469,
+          "fluxSolarUnits": 0.94533,
+          "fluxWm2": 1286.59,
+          "controlWm2": 1267.87
+        },
+        {
+          "day": 277.909,
+          "fluxSolarUnits": 0.97681,
+          "fluxWm2": 1329.44,
+          "controlWm2": 1280.4
+        },
+        {
+          "day": 286.348,
+          "fluxSolarUnits": 0.991877,
+          "fluxWm2": 1349.95,
+          "controlWm2": 1289.83
+        },
+        {
+          "day": 294.788,
+          "fluxSolarUnits": 0.986832,
+          "fluxWm2": 1343.08,
+          "controlWm2": 1295.7
+        }
+      ]
+    },
+    "kepler_47c_10orbit": {
+      "nOrbits": 10,
+      "orbitalPeriodDays": 303.227,
+      "binaryPeriodDays": 7.448365,
+      "binarySynodicPeriodDays": 7.6359,
+      "binary": {
+        "meanSolarUnits": 0.872771,
+        "minSolarUnits": 0.767878,
+        "maxSolarUnits": 0.998185,
+        "stdSolarUnits": 0.061275,
+        "meanWm2": 1187.84,
+        "minWm2": 1045.08,
+        "maxWm2": 1358.53,
+        "semiAmplitude": 0.130407,
+        "semiAmplitudePct": 13.041,
+        "peakToTroughRatio": 1.29993,
+        "minAtDay": 1970.087,
+        "maxAtDay": 607.046
+      },
+      "control": {
+        "meanSolarUnits": 0.872264,
+        "minSolarUnits": 0.799514,
+        "maxSolarUnits": 0.953479,
+        "meanWm2": 1187.15,
+        "minWm2": 1088.14,
+        "maxWm2": 1297.69,
+        "semiAmplitude": 0.08783,
+        "semiAmplitudePct": 8.783
+      },
+      "spectral": {
+        "dominantPeriodDays": 302.802,
+        "dominantMode": "planetary_orbital",
+        "dominantRelAmplitudePct": 8.984,
+        "relAmpAtBinarySynodicPct": 4.171,
+        "relAmpAtPlanetaryOrbitalPct": 8.981,
+        "relAmpAtBinaryPeriodPct": 0.092,
+        "relAmpAtSynodic2ndHarmonicPct": 0.105
+      },
+      "worldSunEmittersMaxRelDiff": 0.00027888
+    },
+    "kepler_47b_1orbit": {
+      "nOrbits": 1,
+      "orbitalPeriodDays": 49.514,
+      "binaryPeriodDays": 7.448365,
+      "binarySynodicPeriodDays": 8.7672,
+      "binary": {
+        "meanSolarUnits": 9.878242,
+        "minSolarUnits": 8.234479,
+        "maxSolarUnits": 11.919766,
+        "stdSolarUnits": 1.058857,
+        "meanWm2": 13444.29,
+        "minWm2": 11207.13,
+        "maxWm2": 16222.8,
+        "semiAmplitude": 0.182854,
+        "semiAmplitudePct": 18.285,
+        "peakToTroughRatio": 1.44754,
+        "minAtDay": 26.28,
+        "maxAtDay": 48.208
+      },
+      "control": {
+        "meanSolarUnits": 9.781757,
+        "minSolarUnits": 9.381442,
+        "maxSolarUnits": 10.203653,
+        "meanWm2": 13312.97,
+        "minWm2": 12768.14,
+        "maxWm2": 13887.17,
+        "semiAmplitude": 0.041981,
+        "semiAmplitudePct": 4.198
+      },
+      "spectral": {
+        "dominantPeriodDays": 8.7453,
+        "dominantMode": "binary_synodic",
+        "dominantRelAmplitudePct": 14.36,
+        "relAmpAtBinarySynodicPct": 14.355,
+        "relAmpAtPlanetaryOrbitalPct": 5.546,
+        "relAmpAtBinaryPeriodPct": 0.592,
+        "relAmpAtSynodic2ndHarmonicPct": 1.796
+      },
+      "worldSunEmittersMaxRelDiff": 0.00034194,
+      "firstOrbitCurve36": [
+        {
+          "day": 0,
+          "fluxSolarUnits": 8.966051,
+          "fluxWm2": 12202.79,
+          "controlWm2": 13887.17
+        },
+        {
+          "day": 1.354,
+          "fluxSolarUnits": 9.447095,
+          "fluxWm2": 12857.5,
+          "controlWm2": 13878.03
+        },
+        {
+          "day": 2.732,
+          "fluxSolarUnits": 10.745231,
+          "fluxWm2": 14624.26,
+          "controlWm2": 13850.31
+        },
+        {
+          "day": 4.11,
+          "fluxSolarUnits": 11.791436,
+          "fluxWm2": 16048.14,
+          "controlWm2": 13805.13
+        },
+        {
+          "day": 5.488,
+          "fluxSolarUnits": 11.280015,
+          "fluxWm2": 15352.1,
+          "controlWm2": 13744.28
+        },
+        {
+          "day": 6.866,
+          "fluxSolarUnits": 9.786509,
+          "fluxWm2": 13319.44,
+          "controlWm2": 13670.08
+        },
+        {
+          "day": 8.244,
+          "fluxSolarUnits": 8.84066,
+          "fluxWm2": 12032.14,
+          "controlWm2": 13585.31
+        },
+        {
+          "day": 9.622,
+          "fluxSolarUnits": 8.87376,
+          "fluxWm2": 12077.19,
+          "controlWm2": 13492.98
+        },
+        {
+          "day": 11,
+          "fluxSolarUnits": 9.773608,
+          "fluxWm2": 13301.88,
+          "controlWm2": 13396.27
+        },
+        {
+          "day": 12.379,
+          "fluxSolarUnits": 10.980686,
+          "fluxWm2": 14944.71,
+          "controlWm2": 13298.31
+        },
+        {
+          "day": 13.732,
+          "fluxSolarUnits": 11.120095,
+          "fluxWm2": 15134.45,
+          "controlWm2": 13203.77
+        },
+        {
+          "day": 15.11,
+          "fluxSolarUnits": 9.837469,
+          "fluxWm2": 13388.8,
+          "controlWm2": 13112.06
+        },
+        {
+          "day": 16.489,
+          "fluxSolarUnits": 8.657968,
+          "fluxWm2": 11783.5,
+          "controlWm2": 13027.41
+        },
+        {
+          "day": 17.867,
+          "fluxSolarUnits": 8.370395,
+          "fluxWm2": 11392.11,
+          "controlWm2": 12952.05
+        },
+        {
+          "day": 19.245,
+          "fluxSolarUnits": 8.92842,
+          "fluxWm2": 12151.58,
+          "controlWm2": 12887.86
+        },
+        {
+          "day": 20.623,
+          "fluxSolarUnits": 10.128621,
+          "fluxWm2": 13785.05,
+          "controlWm2": 12836.36
+        },
+        {
+          "day": 22.001,
+          "fluxSolarUnits": 10.827088,
+          "fluxWm2": 14735.67,
+          "controlWm2": 12798.74
+        },
+        {
+          "day": 23.379,
+          "fluxSolarUnits": 9.967576,
+          "fluxWm2": 13565.87,
+          "controlWm2": 12775.83
+        },
+        {
+          "day": 24.757,
+          "fluxSolarUnits": 8.74031,
+          "fluxWm2": 11895.56,
+          "controlWm2": 12768.14
+        },
+        {
+          "day": 26.111,
+          "fluxSolarUnits": 8.240347,
+          "fluxWm2": 11215.11,
+          "controlWm2": 12775.57
+        },
+        {
+          "day": 27.489,
+          "fluxSolarUnits": 8.556411,
+          "fluxWm2": 11645.28,
+          "controlWm2": 12798.21
+        },
+        {
+          "day": 28.867,
+          "fluxSolarUnits": 9.69821,
+          "fluxWm2": 13199.26,
+          "controlWm2": 12835.58
+        },
+        {
+          "day": 30.245,
+          "fluxSolarUnits": 10.847498,
+          "fluxWm2": 14763.44,
+          "controlWm2": 12886.84
+        },
+        {
+          "day": 31.623,
+          "fluxSolarUnits": 10.528932,
+          "fluxWm2": 14329.88,
+          "controlWm2": 12950.82
+        },
+        {
+          "day": 33.001,
+          "fluxSolarUnits": 9.316258,
+          "fluxWm2": 12679.43,
+          "controlWm2": 13026
+        },
+        {
+          "day": 34.379,
+          "fluxSolarUnits": 8.552735,
+          "fluxWm2": 11640.27,
+          "controlWm2": 13110.5
+        },
+        {
+          "day": 35.757,
+          "fluxSolarUnits": 8.632052,
+          "fluxWm2": 11748.22,
+          "controlWm2": 13202.12
+        },
+        {
+          "day": 37.136,
+          "fluxSolarUnits": 9.645414,
+          "fluxWm2": 13127.41,
+          "controlWm2": 13298.31
+        },
+        {
+          "day": 38.489,
+          "fluxSolarUnits": 11.074321,
+          "fluxWm2": 15072.15,
+          "controlWm2": 13394.55
+        },
+        {
+          "day": 39.867,
+          "fluxSolarUnits": 11.397468,
+          "fluxWm2": 15511.95,
+          "controlWm2": 13491.32
+        },
+        {
+          "day": 41.246,
+          "fluxSolarUnits": 10.305111,
+          "fluxWm2": 14025.26,
+          "controlWm2": 13583.74
+        },
+        {
+          "day": 42.624,
+          "fluxSolarUnits": 9.182008,
+          "fluxWm2": 12496.71,
+          "controlWm2": 13668.68
+        },
+        {
+          "day": 44.002,
+          "fluxSolarUnits": 8.879168,
+          "fluxWm2": 12084.55,
+          "controlWm2": 13743.08
+        },
+        {
+          "day": 45.38,
+          "fluxSolarUnits": 9.559942,
+          "fluxWm2": 13011.08,
+          "controlWm2": 13804.2
+        },
+        {
+          "day": 46.758,
+          "fluxSolarUnits": 11.007651,
+          "fluxWm2": 14981.41,
+          "controlWm2": 13849.67
+        },
+        {
+          "day": 48.136,
+          "fluxSolarUnits": 11.916625,
+          "fluxWm2": 16218.53,
+          "controlWm2": 13877.7
+        }
+      ]
+    },
+    "kepler_47b_10orbit": {
+      "nOrbits": 10,
+      "orbitalPeriodDays": 49.514,
+      "binaryPeriodDays": 7.448365,
+      "binarySynodicPeriodDays": 8.7672,
+      "binary": {
+        "meanSolarUnits": 9.842668,
+        "minSolarUnits": 8.228259,
+        "maxSolarUnits": 11.92808,
+        "stdSolarUnits": 1.032418,
+        "meanWm2": 13395.87,
+        "minWm2": 11198.66,
+        "maxWm2": 16234.12,
+        "semiAmplitude": 0.183556,
+        "semiAmplitudePct": 18.356,
+        "peakToTroughRatio": 1.44965,
+        "minAtDay": 420.821,
+        "maxAtDay": 346.308
+      },
+      "control": {
+        "meanSolarUnits": 9.781757,
+        "minSolarUnits": 9.381442,
+        "maxSolarUnits": 10.203653,
+        "meanWm2": 13312.97,
+        "minWm2": 12768.14,
+        "maxWm2": 13887.17,
+        "semiAmplitude": 0.041981,
+        "semiAmplitudePct": 4.198
+      },
+      "spectral": {
+        "dominantPeriodDays": 8.7665,
+        "dominantMode": "binary_synodic",
+        "dominantRelAmplitudePct": 13.941,
+        "relAmpAtBinarySynodicPct": 13.941,
+        "relAmpAtPlanetaryOrbitalPct": 4.814,
+        "relAmpAtBinaryPeriodPct": 0.177,
+        "relAmpAtSynodic2ndHarmonicPct": 1.21
+      },
+      "worldSunEmittersMaxRelDiff": 0.00049923
+    }
+  },
+  "polarSeasons": {
+    "kepler_16b": {
+      "winterSolsticeDay": 56.6956,
+      "winterSolsticeMinDecDeg": -23.44,
+      "byLatitude": {
+        "70N": {
+          "latDeg": 70,
+          "control": {
+            "firstSpringRiseDay": 73.8191,
+            "lastAutumnSetDay": 39.6811,
+            "polarNightDays": 34.138
+          },
+          "phases": [
+            {
+              "m0BinDeg": 0,
+              "starA": {
+                "firstSpringRiseDay": 71.8198,
+                "lastAutumnSetDay": 40.6964,
+                "sunriseShiftDays": -1.9993,
+                "polarNightDays": 31.1233,
+                "polarNightDeltaDays": -3.0147,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 75.8225,
+                "lastAutumnSetDay": 33.6876,
+                "sunriseShiftDays": 2.0034,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16a",
+                "firstSpringRiseDay": 71.8198,
+                "lastAutumnSetDay": 40.6964,
+                "sunriseShiftDays": -1.9993,
+                "polarNightDays": 31.1233,
+                "polarNightDeltaDays": -3.0147
+              }
+            },
+            {
+              "m0BinDeg": 90,
+              "starA": {
+                "firstSpringRiseDay": 76.8047,
+                "lastAutumnSetDay": 38.6783,
+                "sunriseShiftDays": 2.9856,
+                "polarNightDays": 38.1264,
+                "polarNightDeltaDays": 3.9884,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 69.8198,
+                "lastAutumnSetDay": 48.6909,
+                "sunriseShiftDays": -3.9993,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16b_star",
+                "firstSpringRiseDay": 69.8198,
+                "lastAutumnSetDay": 48.6909,
+                "sunriseShiftDays": -3.9993,
+                "polarNightDays": 21.129,
+                "polarNightDeltaDays": -13.009
+              }
+            },
+            {
+              "m0BinDeg": 180,
+              "starA": {
+                "firstSpringRiseDay": 73.8139,
+                "lastAutumnSetDay": 36.6819,
+                "sunriseShiftDays": -0.0052,
+                "polarNightDays": 37.1319,
+                "polarNightDeltaDays": 2.9939,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 84.8159,
+                "lastAutumnSetDay": 44.6911,
+                "sunriseShiftDays": 10.9968,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16a",
+                "firstSpringRiseDay": 73.8139,
+                "lastAutumnSetDay": 44.6911,
+                "sunriseShiftDays": -0.0052,
+                "polarNightDays": 29.1228,
+                "polarNightDeltaDays": -5.0152
+              }
+            },
+            {
+              "m0BinDeg": 270,
+              "starA": {
+                "firstSpringRiseDay": 71.8073,
+                "lastAutumnSetDay": 39.6794,
+                "sunriseShiftDays": -2.0117,
+                "polarNightDays": 32.1279,
+                "polarNightDeltaDays": -2.0101,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 81.8134,
+                "lastAutumnSetDay": 38.6986,
+                "sunriseShiftDays": 7.9943,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16a",
+                "firstSpringRiseDay": 71.8073,
+                "lastAutumnSetDay": 39.6794,
+                "sunriseShiftDays": -2.0117,
+                "polarNightDays": 32.1279,
+                "polarNightDeltaDays": -2.0101
+              }
+            }
+          ],
+          "sweep12PhaseBounds": {
+            "starAShiftRangeDays": [
+              -2.9989,
+              2.9856
+            ],
+            "anySunShiftRangeDays": [
+              -7.0008,
+              0.0005
+            ],
+            "maxStarAPolarNightExtensionDays": 3.9891
+          }
+        },
+        "75N": {
+          "latDeg": 75,
+          "control": {
+            "firstSpringRiseDay": 86.8644,
+            "lastAutumnSetDay": 26.6415,
+            "polarNightDays": 60.2229
+          },
+          "phases": [
+            {
+              "m0BinDeg": 0,
+              "starA": {
+                "firstSpringRiseDay": 88.8714,
+                "lastAutumnSetDay": 26.64,
+                "sunriseShiftDays": 2.0069,
+                "polarNightDays": 62.2313,
+                "polarNightDeltaDays": 2.0084,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 82.8419,
+                "lastAutumnSetDay": 26.6377,
+                "sunriseShiftDays": -4.0225,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16b_star",
+                "firstSpringRiseDay": 82.8419,
+                "lastAutumnSetDay": 26.64,
+                "sunriseShiftDays": -4.0225,
+                "polarNightDays": 56.2019,
+                "polarNightDeltaDays": -4.0211
+              }
+            },
+            {
+              "m0BinDeg": 90,
+              "starA": {
+                "firstSpringRiseDay": 86.8581,
+                "lastAutumnSetDay": 28.643,
+                "sunriseShiftDays": -0.0063,
+                "polarNightDays": 58.2151,
+                "polarNightDeltaDays": -2.0078,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 96.8688,
+                "lastAutumnSetDay": 20.6537,
+                "sunriseShiftDays": 10.0043,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16a",
+                "firstSpringRiseDay": 86.8581,
+                "lastAutumnSetDay": 28.643,
+                "sunriseShiftDays": -0.0063,
+                "polarNightDays": 58.2151,
+                "polarNightDeltaDays": -2.0078
+              }
+            },
+            {
+              "m0BinDeg": 180,
+              "starA": {
+                "firstSpringRiseDay": 84.8513,
+                "lastAutumnSetDay": 25.6468,
+                "sunriseShiftDays": -2.0131,
+                "polarNightDays": 59.2045,
+                "polarNightDeltaDays": -1.0185,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 94.8427,
+                "lastAutumnSetDay": 35.6498,
+                "sunriseShiftDays": 7.9783,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16a",
+                "firstSpringRiseDay": 84.8513,
+                "lastAutumnSetDay": 35.6498,
+                "sunriseShiftDays": -2.0131,
+                "polarNightDays": 49.2015,
+                "polarNightDeltaDays": -11.0214
+              }
+            },
+            {
+              "m0BinDeg": 270,
+              "starA": {
+                "firstSpringRiseDay": 84.8793,
+                "lastAutumnSetDay": 23.6446,
+                "sunriseShiftDays": -1.9851,
+                "polarNightDays": 61.2346,
+                "polarNightDeltaDays": 1.0117,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 88.8428,
+                "lastAutumnSetDay": 31.652,
+                "sunriseShiftDays": 1.9783,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16a",
+                "firstSpringRiseDay": 84.8793,
+                "lastAutumnSetDay": 31.652,
+                "sunriseShiftDays": -1.9851,
+                "polarNightDays": 53.2272,
+                "polarNightDeltaDays": -6.9957
+              }
+            }
+          ],
+          "sweep12PhaseBounds": {
+            "starAShiftRangeDays": [
+              -2.9961,
+              2.0115
+            ],
+            "anySunShiftRangeDays": [
+              -7.0141,
+              -0.0063
+            ],
+            "maxStarAPolarNightExtensionDays": 4.0076
+          }
+        },
+        "80N": {
+          "latDeg": 80,
+          "control": {
+            "firstSpringRiseDay": 96.8866,
+            "lastAutumnSetDay": 17.5892,
+            "polarNightDays": 79.2975,
+            "whenCrossCheckDiffMin": 0
+          },
+          "phases": [
+            {
+              "m0BinDeg": 0,
+              "starA": {
+                "firstSpringRiseDay": 96.9102,
+                "lastAutumnSetDay": 14.6063,
+                "sunriseShiftDays": 0.0235,
+                "polarNightDays": 82.3039,
+                "polarNightDeltaDays": 3.0064,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 88.8863,
+                "lastAutumnSetDay": 20.6259,
+                "sunriseShiftDays": -8.0003,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16b_star",
+                "firstSpringRiseDay": 88.8863,
+                "lastAutumnSetDay": 20.6259,
+                "sunriseShiftDays": -8.0003,
+                "polarNightDays": 68.2604,
+                "polarNightDeltaDays": -11.037
+              },
+              "sceneGeometryAndWhenCheck": {
+                "solsticeHorizonRegime": "diurnal_cycle",
+                "solsticeTwilightStage": "astronomical",
+                "solsticeSunCountAbove": 0,
+                "starAUpperLimbToDiscCenterGapDays": 0.9709,
+                "firstSpringCenterNoonHorizonRegime": "diurnal_cycle",
+                "firstSpringCenterNoonTwilightStage": "day",
+                "firstSpringCenterNoonSunCountAbove": 2,
+                "whenDayFirstStartDay": 88.8919,
+                "whenVsRiseSetCenterDiffMin": 0,
+                "whenAboveHorizonStarADiffMin": 0
+              }
+            },
+            {
+              "m0BinDeg": 90,
+              "starA": {
+                "firstSpringRiseDay": 94.8853,
+                "lastAutumnSetDay": 18.6084,
+                "sunriseShiftDays": -2.0014,
+                "polarNightDays": 76.2769,
+                "polarNightDeltaDays": -3.0205,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 104.8907,
+                "lastAutumnSetDay": 15.6035,
+                "sunriseShiftDays": 8.0041,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16a",
+                "firstSpringRiseDay": 94.8853,
+                "lastAutumnSetDay": 18.6084,
+                "sunriseShiftDays": -2.0014,
+                "polarNightDays": 76.2769,
+                "polarNightDeltaDays": -3.0205
+              }
+            },
+            {
+              "m0BinDeg": 180,
+              "starA": {
+                "firstSpringRiseDay": 93.9106,
+                "lastAutumnSetDay": 18.6172,
+                "sunriseShiftDays": -2.976,
+                "polarNightDays": 75.2934,
+                "polarNightDeltaDays": -4.004,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 98.9219,
+                "lastAutumnSetDay": 10.5897,
+                "sunriseShiftDays": 2.0353,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16a",
+                "firstSpringRiseDay": 93.9106,
+                "lastAutumnSetDay": 18.6172,
+                "sunriseShiftDays": -2.976,
+                "polarNightDays": 75.2934,
+                "polarNightDeltaDays": -4.004
+              }
+            },
+            {
+              "m0BinDeg": 270,
+              "starA": {
+                "firstSpringRiseDay": 98.9022,
+                "lastAutumnSetDay": 15.6151,
+                "sunriseShiftDays": 2.0156,
+                "polarNightDays": 83.2872,
+                "polarNightDeltaDays": 3.9897,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 92.8944,
+                "lastAutumnSetDay": 25.6114,
+                "sunriseShiftDays": -3.9923,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16b_star",
+                "firstSpringRiseDay": 92.8944,
+                "lastAutumnSetDay": 25.6114,
+                "sunriseShiftDays": -3.9923,
+                "polarNightDays": 67.283,
+                "polarNightDeltaDays": -12.0145
+              }
+            }
+          ],
+          "sweep12PhaseBounds": {
+            "starAShiftRangeDays": [
+              -2.9941,
+              2.0156
+            ],
+            "anySunShiftRangeDays": [
+              -8.0003,
+              -0.0129
+            ],
+            "maxStarAPolarNightExtensionDays": 4.9696
+          }
+        },
+        "85N": {
+          "latDeg": 85,
+          "control": {
+            "firstSpringRiseDay": 104.9405,
+            "lastAutumnSetDay": 8.6011,
+            "polarNightDays": 96.3395
+          },
+          "phases": [
+            {
+              "m0BinDeg": 0,
+              "starA": {
+                "firstSpringRiseDay": 103.9278,
+                "lastAutumnSetDay": 6.5943,
+                "sunriseShiftDays": -1.0127,
+                "polarNightDays": 97.3336,
+                "polarNightDeltaDays": 0.9941,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 114.8872,
+                "lastAutumnSetDay": 15.5979,
+                "sunriseShiftDays": 9.9467,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16a",
+                "firstSpringRiseDay": 103.9278,
+                "lastAutumnSetDay": 15.5979,
+                "sunriseShiftDays": -1.0127,
+                "polarNightDays": 88.33,
+                "polarNightDeltaDays": -8.0095
+              },
+              "sceneGeometryAndWhenCheck": {
+                "solsticeHorizonRegime": "diurnal_cycle",
+                "solsticeTwilightStage": "astronomical",
+                "solsticeSunCountAbove": 0,
+                "starAUpperLimbToDiscCenterGapDays": 0.9609,
+                "firstSpringCenterNoonHorizonRegime": "diurnal_cycle",
+                "firstSpringCenterNoonTwilightStage": "day",
+                "firstSpringCenterNoonSunCountAbove": 1
+              }
+            },
+            {
+              "m0BinDeg": 90,
+              "starA": {
+                "firstSpringRiseDay": 102.8974,
+                "lastAutumnSetDay": 7.5679,
+                "sunriseShiftDays": -2.0431,
+                "polarNightDays": 95.3295,
+                "polarNightDeltaDays": -1.01,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 109.8742,
+                "lastAutumnSetDay": 10.5896,
+                "sunriseShiftDays": 4.9337,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16a",
+                "firstSpringRiseDay": 102.8974,
+                "lastAutumnSetDay": 10.5896,
+                "sunriseShiftDays": -2.0431,
+                "polarNightDays": 92.3078,
+                "polarNightDeltaDays": -4.0317
+              }
+            },
+            {
+              "m0BinDeg": 180,
+              "starA": {
+                "firstSpringRiseDay": 107.8972,
+                "lastAutumnSetDay": 11.5674,
+                "sunriseShiftDays": 2.9567,
+                "polarNightDays": 96.3298,
+                "polarNightDeltaDays": -0.0097,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 102.9464,
+                "lastAutumnSetDay": 4.6224,
+                "sunriseShiftDays": -1.9941,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16b_star",
+                "firstSpringRiseDay": 102.9464,
+                "lastAutumnSetDay": 11.5674,
+                "sunriseShiftDays": -1.9941,
+                "polarNightDays": 91.3789,
+                "polarNightDeltaDays": -4.9605
+              }
+            },
+            {
+              "m0BinDeg": 270,
+              "starA": {
+                "firstSpringRiseDay": 106.8993,
+                "lastAutumnSetDay": 9.5924,
+                "sunriseShiftDays": 1.9588,
+                "polarNightDays": 97.3069,
+                "polarNightDeltaDays": 0.9675,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 97.8957,
+                "lastAutumnSetDay": 0.582,
+                "sunriseShiftDays": -7.0448,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_16b_star",
+                "firstSpringRiseDay": 97.8957,
+                "lastAutumnSetDay": 9.5924,
+                "sunriseShiftDays": -7.0448,
+                "polarNightDays": 88.3033,
+                "polarNightDeltaDays": -8.0361
+              }
+            }
+          ],
+          "sweep12PhaseBounds": {
+            "starAShiftRangeDays": [
+              -2.0431,
+              2.9655
+            ],
+            "anySunShiftRangeDays": [
+              -8.0277,
+              -0.0022
+            ],
+            "maxStarAPolarNightExtensionDays": 0.9941
+          }
+        }
+      }
+    },
+    "kepler_47c": {
+      "winterSolsticeDay": 71.5668,
+      "winterSolsticeMinDecDeg": -23.44,
+      "byLatitude": {
+        "70N": {
+          "latDeg": 70,
+          "control": {
+            "firstSpringRiseDay": 94.814,
+            "lastAutumnSetDay": 49.6766,
+            "polarNightDays": 45.1374
+          },
+          "phases": [
+            {
+              "m0BinDeg": 0,
+              "starA": {
+                "firstSpringRiseDay": 93.8124,
+                "lastAutumnSetDay": 48.6821,
+                "sunriseShiftDays": -1.0016,
+                "polarNightDays": 45.1302,
+                "polarNightDeltaDays": -0.0072,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 95.8085,
+                "lastAutumnSetDay": 48.7012,
+                "sunriseShiftDays": 0.9945,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_47a",
+                "firstSpringRiseDay": 93.8124,
+                "lastAutumnSetDay": 48.7012,
+                "sunriseShiftDays": -1.0016,
+                "polarNightDays": 45.1112,
+                "polarNightDeltaDays": -0.0262
+              }
+            },
+            {
+              "m0BinDeg": 90,
+              "starA": {
+                "firstSpringRiseDay": 95.8146,
+                "lastAutumnSetDay": 49.6935,
+                "sunriseShiftDays": 1.0006,
+                "polarNightDays": 46.1211,
+                "polarNightDeltaDays": 0.9837,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 94.8025,
+                "lastAutumnSetDay": 47.6965,
+                "sunriseShiftDays": -0.0116,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_47b_star",
+                "firstSpringRiseDay": 94.8025,
+                "lastAutumnSetDay": 49.6935,
+                "sunriseShiftDays": -0.0116,
+                "polarNightDays": 45.1089,
+                "polarNightDeltaDays": -0.0285
+              }
+            },
+            {
+              "m0BinDeg": 180,
+              "starA": {
+                "firstSpringRiseDay": 95.8026,
+                "lastAutumnSetDay": 49.675,
+                "sunriseShiftDays": 0.9886,
+                "polarNightDays": 46.1276,
+                "polarNightDeltaDays": 0.9902,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 93.8045,
+                "lastAutumnSetDay": 51.6821,
+                "sunriseShiftDays": -1.0095,
+                "falseSpringDarkDays": 2,
+                "falseSpringMaxGapDays": 2
+              },
+              "anySun": {
+                "firstStar": "kepler_47b_star",
+                "firstSpringRiseDay": 93.8045,
+                "lastAutumnSetDay": 51.6821,
+                "sunriseShiftDays": -1.0095,
+                "polarNightDays": 42.1224,
+                "polarNightDeltaDays": -3.015
+              }
+            },
+            {
+              "m0BinDeg": 270,
+              "starA": {
+                "firstSpringRiseDay": 94.805,
+                "lastAutumnSetDay": 48.6838,
+                "sunriseShiftDays": -0.009,
+                "polarNightDays": 46.1211,
+                "polarNightDeltaDays": 0.9837,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 96.8234,
+                "lastAutumnSetDay": 50.6834,
+                "sunriseShiftDays": 2.0094,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_47a",
+                "firstSpringRiseDay": 94.805,
+                "lastAutumnSetDay": 50.6834,
+                "sunriseShiftDays": -0.009,
+                "polarNightDays": 44.1216,
+                "polarNightDeltaDays": -1.0158
+              }
+            }
+          ],
+          "sweep12PhaseBounds": {
+            "starAShiftRangeDays": [
+              -1.0016,
+              1.0006
+            ],
+            "anySunShiftRangeDays": [
+              -2.0002,
+              -0.0021
+            ],
+            "maxStarAPolarNightExtensionDays": 0.9902
+          }
+        },
+        "75N": {
+          "latDeg": 75,
+          "control": {
+            "firstSpringRiseDay": 112.8594,
+            "lastAutumnSetDay": 33.6232,
+            "polarNightDays": 79.2362
+          },
+          "phases": [
+            {
+              "m0BinDeg": 0,
+              "starA": {
+                "firstSpringRiseDay": 113.8535,
+                "lastAutumnSetDay": 32.6187,
+                "sunriseShiftDays": 0.9941,
+                "polarNightDays": 81.2348,
+                "polarNightDeltaDays": 1.9985,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 111.8506,
+                "lastAutumnSetDay": 33.6502,
+                "sunriseShiftDays": -1.0088,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_47b_star",
+                "firstSpringRiseDay": 111.8506,
+                "lastAutumnSetDay": 33.6502,
+                "sunriseShiftDays": -1.0088,
+                "polarNightDays": 78.2004,
+                "polarNightDeltaDays": -1.0359
+              }
+            },
+            {
+              "m0BinDeg": 90,
+              "starA": {
+                "firstSpringRiseDay": 112.8569,
+                "lastAutumnSetDay": 34.6234,
+                "sunriseShiftDays": -0.0025,
+                "polarNightDays": 78.2335,
+                "polarNightDeltaDays": -1.0027,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 110.8524,
+                "lastAutumnSetDay": 32.6357,
+                "sunriseShiftDays": -2.007,
+                "falseSpringDarkDays": 2,
+                "falseSpringMaxGapDays": 2
+              },
+              "anySun": {
+                "firstStar": "kepler_47b_star",
+                "firstSpringRiseDay": 110.8524,
+                "lastAutumnSetDay": 34.6234,
+                "sunriseShiftDays": -2.007,
+                "polarNightDays": 76.229,
+                "polarNightDeltaDays": -3.0072
+              }
+            },
+            {
+              "m0BinDeg": 180,
+              "starA": {
+                "firstSpringRiseDay": 111.8623,
+                "lastAutumnSetDay": 33.641,
+                "sunriseShiftDays": -0.9971,
+                "polarNightDays": 78.2213,
+                "polarNightDeltaDays": -1.0149,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 114.839,
+                "lastAutumnSetDay": 35.6288,
+                "sunriseShiftDays": 1.9796,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_47a",
+                "firstSpringRiseDay": 111.8623,
+                "lastAutumnSetDay": 35.6288,
+                "sunriseShiftDays": -0.9971,
+                "polarNightDays": 76.2335,
+                "polarNightDeltaDays": -3.0027
+              }
+            },
+            {
+              "m0BinDeg": 270,
+              "starA": {
+                "firstSpringRiseDay": 111.8635,
+                "lastAutumnSetDay": 32.6455,
+                "sunriseShiftDays": -0.9959,
+                "polarNightDays": 79.218,
+                "polarNightDeltaDays": -0.0182,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 112.8651,
+                "lastAutumnSetDay": 34.652,
+                "sunriseShiftDays": 0.0057,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_47a",
+                "firstSpringRiseDay": 111.8635,
+                "lastAutumnSetDay": 34.652,
+                "sunriseShiftDays": -0.9959,
+                "polarNightDays": 77.2115,
+                "polarNightDeltaDays": -2.0248
+              }
+            }
+          ],
+          "sweep12PhaseBounds": {
+            "starAShiftRangeDays": [
+              -1.0017,
+              0.9996
+            ],
+            "anySunShiftRangeDays": [
+              -2.9865,
+              -0.0139
+            ],
+            "maxStarAPolarNightExtensionDays": 1.9985
+          }
+        },
+        "80N": {
+          "latDeg": 80,
+          "control": {
+            "firstSpringRiseDay": 125.9122,
+            "lastAutumnSetDay": 21.5969,
+            "polarNightDays": 104.3153,
+            "whenCrossCheckDiffMin": 0
+          },
+          "phases": [
+            {
+              "m0BinDeg": 0,
+              "starA": {
+                "firstSpringRiseDay": 124.9154,
+                "lastAutumnSetDay": 21.6213,
+                "sunriseShiftDays": -0.9967,
+                "polarNightDays": 103.2941,
+                "polarNightDeltaDays": -1.0212,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 126.8636,
+                "lastAutumnSetDay": 19.6152,
+                "sunriseShiftDays": 0.9514,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_47a",
+                "firstSpringRiseDay": 124.9154,
+                "lastAutumnSetDay": 21.6213,
+                "sunriseShiftDays": -0.9967,
+                "polarNightDays": 103.2941,
+                "polarNightDeltaDays": -1.0212
+              },
+              "sceneGeometryAndWhenCheck": {
+                "solsticeHorizonRegime": "diurnal_cycle",
+                "solsticeTwilightStage": "night",
+                "solsticeSunCountAbove": 0,
+                "starAUpperLimbToDiscCenterGapDays": 2.9871,
+                "firstSpringCenterNoonHorizonRegime": "diurnal_cycle",
+                "firstSpringCenterNoonTwilightStage": "day",
+                "firstSpringCenterNoonSunCountAbove": 2,
+                "whenDayFirstStartDay": 126.8667,
+                "whenVsRiseSetCenterDiffMin": 0,
+                "whenAboveHorizonStarADiffMin": 0
+              }
+            },
+            {
+              "m0BinDeg": 90,
+              "starA": {
+                "firstSpringRiseDay": 126.9036,
+                "lastAutumnSetDay": 20.6288,
+                "sunriseShiftDays": 0.9914,
+                "polarNightDays": 106.2748,
+                "polarNightDeltaDays": 1.9595,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 124.9011,
+                "lastAutumnSetDay": 23.5981,
+                "sunriseShiftDays": -1.0111,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_47b_star",
+                "firstSpringRiseDay": 124.9011,
+                "lastAutumnSetDay": 23.5981,
+                "sunriseShiftDays": -1.0111,
+                "polarNightDays": 101.303,
+                "polarNightDeltaDays": -3.0123
+              }
+            },
+            {
+              "m0BinDeg": 180,
+              "starA": {
+                "firstSpringRiseDay": 125.9201,
+                "lastAutumnSetDay": 20.5976,
+                "sunriseShiftDays": 0.0079,
+                "polarNightDays": 105.3225,
+                "polarNightDeltaDays": 1.0072,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 123.893,
+                "lastAutumnSetDay": 21.6393,
+                "sunriseShiftDays": -2.0192,
+                "falseSpringDarkDays": 3,
+                "falseSpringMaxGapDays": 3
+              },
+              "anySun": {
+                "firstStar": "kepler_47b_star",
+                "firstSpringRiseDay": 123.893,
+                "lastAutumnSetDay": 21.6393,
+                "sunriseShiftDays": -2.0192,
+                "polarNightDays": 102.2537,
+                "polarNightDeltaDays": -2.0616
+              }
+            },
+            {
+              "m0BinDeg": 270,
+              "starA": {
+                "firstSpringRiseDay": 125.8811,
+                "lastAutumnSetDay": 22.5957,
+                "sunriseShiftDays": -0.0311,
+                "polarNightDays": 103.2854,
+                "polarNightDeltaDays": -1.0299,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 127.8787,
+                "lastAutumnSetDay": 20.6317,
+                "sunriseShiftDays": 1.9666,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_47a",
+                "firstSpringRiseDay": 125.8811,
+                "lastAutumnSetDay": 22.5957,
+                "sunriseShiftDays": -0.0311,
+                "polarNightDays": 103.2854,
+                "polarNightDeltaDays": -1.0299
+              }
+            }
+          ],
+          "sweep12PhaseBounds": {
+            "starAShiftRangeDays": [
+              -1.0064,
+              1.0052
+            ],
+            "anySunShiftRangeDays": [
+              -2.0192,
+              -0.0211
+            ],
+            "maxStarAPolarNightExtensionDays": 1.9595
+          }
+        },
+        "85N": {
+          "latDeg": 85,
+          "control": {
+            "firstSpringRiseDay": 138.9027,
+            "lastAutumnSetDay": 10.6022,
+            "polarNightDays": 128.3005
+          },
+          "phases": [
+            {
+              "m0BinDeg": 0,
+              "starA": {
+                "firstSpringRiseDay": 137.9276,
+                "lastAutumnSetDay": 10.5693,
+                "sunriseShiftDays": -0.9751,
+                "polarNightDays": 127.3583,
+                "polarNightDeltaDays": -0.9422,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 135.9165,
+                "lastAutumnSetDay": 10.6383,
+                "sunriseShiftDays": -2.9863,
+                "falseSpringDarkDays": 3,
+                "falseSpringMaxGapDays": 3
+              },
+              "anySun": {
+                "firstStar": "kepler_47b_star",
+                "firstSpringRiseDay": 135.9165,
+                "lastAutumnSetDay": 10.6383,
+                "sunriseShiftDays": -2.9863,
+                "polarNightDays": 125.2781,
+                "polarNightDeltaDays": -3.0224
+              },
+              "sceneGeometryAndWhenCheck": {
+                "solsticeHorizonRegime": "circumpolar_night",
+                "solsticeTwilightStage": "night",
+                "solsticeSunCountAbove": 0,
+                "starAUpperLimbToDiscCenterGapDays": 0.9644,
+                "firstSpringCenterNoonHorizonRegime": "diurnal_cycle",
+                "firstSpringCenterNoonTwilightStage": "day",
+                "firstSpringCenterNoonSunCountAbove": 1
+              }
+            },
+            {
+              "m0BinDeg": 90,
+              "starA": {
+                "firstSpringRiseDay": 137.9001,
+                "lastAutumnSetDay": 11.6028,
+                "sunriseShiftDays": -1.0026,
+                "polarNightDays": 126.2974,
+                "polarNightDeltaDays": -2.0032,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 139.8628,
+                "lastAutumnSetDay": 9.6187,
+                "sunriseShiftDays": 0.96,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_47a",
+                "firstSpringRiseDay": 137.9001,
+                "lastAutumnSetDay": 11.6028,
+                "sunriseShiftDays": -1.0026,
+                "polarNightDays": 126.2974,
+                "polarNightDeltaDays": -2.0032
+              }
+            },
+            {
+              "m0BinDeg": 180,
+              "starA": {
+                "firstSpringRiseDay": 139.9026,
+                "lastAutumnSetDay": 10.6218,
+                "sunriseShiftDays": 0.9999,
+                "polarNightDays": 129.2808,
+                "polarNightDeltaDays": 0.9803,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 137.9166,
+                "lastAutumnSetDay": 13.5788,
+                "sunriseShiftDays": -0.9861,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_47b_star",
+                "firstSpringRiseDay": 137.9166,
+                "lastAutumnSetDay": 13.5788,
+                "sunriseShiftDays": -0.9861,
+                "polarNightDays": 124.3377,
+                "polarNightDeltaDays": -3.9628
+              }
+            },
+            {
+              "m0BinDeg": 270,
+              "starA": {
+                "firstSpringRiseDay": 138.9174,
+                "lastAutumnSetDay": 10.564,
+                "sunriseShiftDays": 0.0147,
+                "polarNightDays": 128.3534,
+                "polarNightDeltaDays": 0.0529,
+                "falseSpringDarkDays": 0
+              },
+              "starB": {
+                "firstSpringRiseDay": 136.8941,
+                "lastAutumnSetDay": 12.5724,
+                "sunriseShiftDays": -2.0086,
+                "falseSpringDarkDays": 0,
+                "falseSpringMaxGapDays": 0
+              },
+              "anySun": {
+                "firstStar": "kepler_47b_star",
+                "firstSpringRiseDay": 136.8941,
+                "lastAutumnSetDay": 12.5724,
+                "sunriseShiftDays": -2.0086,
+                "polarNightDays": 124.3217,
+                "polarNightDeltaDays": -3.9788
+              }
+            }
+          ],
+          "sweep12PhaseBounds": {
+            "starAShiftRangeDays": [
+              -1.9552,
+              0.9999
+            ],
+            "anySunShiftRangeDays": [
+              -2.9863,
+              -0.9626
+            ],
+            "maxStarAPolarNightExtensionDays": 0.9835
+          }
+        }
+      }
+    }
+  },
+  "mutualEclipses": {
+    "kepler_16b_coplanar": {
+      "planetInclDeg": 0,
+      "orbitDays": 228.776,
+      "totalEclipseCount": 10,
+      "primaryEclipseCount": 5,
+      "secondaryEclipseCount": 5,
+      "totalEclipseDurationHours": 67.722,
+      "primaryDurationHours": 26.23,
+      "secondaryDurationHours": 41.492,
+      "meanPrimaryDurationHours": 5.246,
+      "meanSecondaryDurationHours": 8.298,
+      "timeInEclipseFraction": 0.012334,
+      "timeInEclipsePct": 1.2334,
+      "maxPrimaryDiscOverlapFrac": 0.27374,
+      "maxPrimaryToaFluxDropPct": 25.255,
+      "maxSecondaryDiscOverlapFrac": 1,
+      "maxSecondaryToaFluxDropPct": 2.209,
+      "omittedToaInsolationLossFraction": 0.0007672,
+      "omittedToaInsolationLossPct": 0.07672,
+      "omittedPrimaryLossPct": 0.06314,
+      "omittedSecondaryLossPct": 0.01358,
+      "whenInEclipseCheck": {
+        "spanDays": 60.084,
+        "primaryIntervalsVisibleAtEquatorLon0": 1,
+        "secondaryIntervalsVisibleAtEquatorLon0": 1,
+        "topoVsPlanetocentricSepDiffArcsec": 49.1805
+      }
+    },
+    "kepler_16b_observed_incl": {
+      "planetInclDeg": 0.308,
+      "orbitDays": 228.776,
+      "totalEclipseCount": 10,
+      "primaryEclipseCount": 5,
+      "secondaryEclipseCount": 5,
+      "totalEclipseDurationHours": 66.307,
+      "primaryDurationHours": 25.391,
+      "secondaryDurationHours": 40.917,
+      "meanPrimaryDurationHours": 5.078,
+      "meanSecondaryDurationHours": 8.183,
+      "timeInEclipseFraction": 0.012076,
+      "timeInEclipsePct": 1.2076,
+      "maxPrimaryDiscOverlapFrac": 0.27372,
+      "maxPrimaryToaFluxDropPct": 25.253,
+      "maxSecondaryDiscOverlapFrac": 1,
+      "maxSecondaryToaFluxDropPct": 2.209,
+      "omittedToaInsolationLossFraction": 0.0007079,
+      "omittedToaInsolationLossPct": 0.07079,
+      "omittedPrimaryLossPct": 0.05752,
+      "omittedSecondaryLossPct": 0.01326
+    },
+    "kepler_47c_coplanar": {
+      "planetInclDeg": 0,
+      "orbitDays": 303.227,
+      "totalEclipseCount": 80,
+      "primaryEclipseCount": 40,
+      "secondaryEclipseCount": 40,
+      "totalEclipseDurationHours": 337.921,
+      "primaryDurationHours": 161.378,
+      "secondaryDurationHours": 176.543,
+      "meanPrimaryDurationHours": 4.034,
+      "meanSecondaryDurationHours": 4.414,
+      "timeInEclipseFraction": 0.046434,
+      "timeInEclipsePct": 4.6434,
+      "maxPrimaryDiscOverlapFrac": 0.1554,
+      "maxPrimaryToaFluxDropPct": 15.242,
+      "maxSecondaryDiscOverlapFrac": 1,
+      "maxSecondaryToaFluxDropPct": 1.387,
+      "omittedToaInsolationLossFraction": 0.0025259,
+      "omittedToaInsolationLossPct": 0.25259,
+      "omittedPrimaryLossPct": 0.22688,
+      "omittedSecondaryLossPct": 0.02571,
+      "whenInEclipseCheck": {
+        "spanDays": 9.163,
+        "primaryIntervalsVisibleAtEquatorLon0": 1,
+        "secondaryIntervalsVisibleAtEquatorLon0": 1,
+        "topoVsPlanetocentricSepDiffArcsec": 84.4244
+      }
+    },
+    "kepler_47c_observed_incl": {
+      "planetInclDeg": 1.16,
+      "orbitDays": 303.227,
+      "totalEclipseCount": 80,
+      "primaryEclipseCount": 40,
+      "secondaryEclipseCount": 40,
+      "totalEclipseDurationHours": 331.32,
+      "primaryDurationHours": 157.936,
+      "secondaryDurationHours": 173.385,
+      "meanPrimaryDurationHours": 3.948,
+      "meanSecondaryDurationHours": 4.335,
+      "timeInEclipseFraction": 0.045527,
+      "timeInEclipsePct": 4.5527,
+      "maxPrimaryDiscOverlapFrac": 0.1554,
+      "maxPrimaryToaFluxDropPct": 15.242,
+      "maxSecondaryDiscOverlapFrac": 1,
+      "maxSecondaryToaFluxDropPct": 1.387,
+      "omittedToaInsolationLossFraction": 0.0024119,
+      "omittedToaInsolationLossPct": 0.24119,
+      "omittedPrimaryLossPct": 0.21636,
+      "omittedSecondaryLossPct": 0.02483
+    },
+    "kepler_47b_coplanar": {
+      "planetInclDeg": 0,
+      "orbitDays": 49.514,
+      "totalEclipseCount": 12,
+      "primaryEclipseCount": 6,
+      "secondaryEclipseCount": 6,
+      "totalEclipseDurationHours": 56.551,
+      "primaryDurationHours": 23.287,
+      "secondaryDurationHours": 33.264,
+      "meanPrimaryDurationHours": 3.881,
+      "meanSecondaryDurationHours": 5.544,
+      "timeInEclipseFraction": 0.047589,
+      "timeInEclipsePct": 4.7589,
+      "maxPrimaryDiscOverlapFrac": 0.24157,
+      "maxPrimaryToaFluxDropPct": 23.445,
+      "maxSecondaryDiscOverlapFrac": 1,
+      "maxSecondaryToaFluxDropPct": 0.976,
+      "omittedToaInsolationLossFraction": 0.0028164,
+      "omittedToaInsolationLossPct": 0.28164,
+      "omittedPrimaryLossPct": 0.25782,
+      "omittedSecondaryLossPct": 0.02382,
+      "whenInEclipseCheck": {
+        "spanDays": 10.521,
+        "primaryIntervalsVisibleAtEquatorLon0": 1,
+        "secondaryIntervalsVisibleAtEquatorLon0": 1,
+        "topoVsPlanetocentricSepDiffArcsec": 87.0186
+      }
+    }
+  },
+  "skyClimateSummary": {
+    "kepler_16b": {
+      "0N": {
+        "binary": {
+          "spanDays": 228.776,
+          "binDays": 6.3549,
+          "windowDays": 1.0044,
+          "samplesPerBin": 24,
+          "solarDayDays": 1.00439,
+          "insolationMeanSolar": 0.095624,
+          "insolationMeanWm2": 130.14,
+          "insolationSeasonality": 0.173466,
+          "photoperiodMean": 0.53588,
+          "photoperiodMin": 0.5,
+          "photoperiodMax": 0.58333,
+          "peakFluxSolar": 0.367844,
+          "spectrumMeanTempK": 4406.39,
+          "sunShares": [
+            {
+              "id": "kepler_16a",
+              "share": 0.96171,
+              "effectiveTempK": 4450
+            },
+            {
+              "id": "kepler_16b_star",
+              "share": 0.03829,
+              "effectiveTempK": 3311
+            }
+          ],
+          "reportedEclipseLossFraction": 0
+        },
+        "control": {
+          "spanDays": 228.776,
+          "insolationMeanSolar": 0.09497,
+          "insolationMeanWm2": 129.25,
+          "insolationSeasonality": 0.05223,
+          "photoperiodMean": 0.50231,
+          "photoperiodMin": 0.5,
+          "photoperiodMax": 0.54167,
+          "peakFluxSolar": 0.314998,
+          "spectrumMeanTempK": 4409.09,
+          "reportedEclipseLossFraction": 0
+        }
+      },
+      "75N": {
+        "binary": {
+          "spanDays": 228.776,
+          "binDays": 6.3549,
+          "windowDays": 1.0044,
+          "samplesPerBin": 24,
+          "solarDayDays": 1.00439,
+          "insolationMeanSolar": 0.042451,
+          "insolationMeanWm2": 57.78,
+          "insolationSeasonality": 1,
+          "photoperiodMean": 0.54977,
+          "photoperiodMin": 0,
+          "photoperiodMax": 1,
+          "peakFluxSolar": 0.367815,
+          "spectrumMeanTempK": 4404.66,
+          "sunShares": [
+            {
+              "id": "kepler_16a",
+              "share": 0.96019,
+              "effectiveTempK": 4450
+            },
+            {
+              "id": "kepler_16b_star",
+              "share": 0.03981,
+              "effectiveTempK": 3311
+            }
+          ],
+          "reportedEclipseLossFraction": 0
+        },
+        "control": {
+          "spanDays": 228.776,
+          "insolationMeanSolar": 0.042618,
+          "insolationMeanWm2": 58,
+          "insolationSeasonality": 1,
+          "photoperiodMean": 0.51273,
+          "photoperiodMin": 0,
+          "photoperiodMax": 1,
+          "peakFluxSolar": 0.31497,
+          "spectrumMeanTempK": 4409.09,
+          "reportedEclipseLossFraction": 0
+        }
+      }
+    },
+    "kepler_47c": {
+      "0N": {
+        "binary": {
+          "spanDays": 303.227,
+          "binDays": 8.423,
+          "windowDays": 8.0265,
+          "samplesPerBin": 192,
+          "solarDayDays": 1.003309,
+          "insolationMeanSolar": 0.26678,
+          "insolationMeanWm2": 363.09,
+          "insolationSeasonality": 0.099702,
+          "photoperiodMean": 0.51432,
+          "photoperiodMin": 0.5,
+          "photoperiodMax": 0.54167,
+          "peakFluxSolar": 0.998204,
+          "spectrumMeanTempK": 5599.08,
+          "sunShares": [
+            {
+              "id": "kepler_47a",
+              "share": 0.9838,
+              "effectiveTempK": 5636
+            },
+            {
+              "id": "kepler_47b_star",
+              "share": 0.0162,
+              "effectiveTempK": 3357
+            }
+          ],
+          "reportedEclipseLossFraction": 0
+        },
+        "control": {
+          "spanDays": 303.227,
+          "insolationMeanSolar": 0.266585,
+          "insolationMeanWm2": 362.82,
+          "insolationSeasonality": 0.099212,
+          "photoperiodMean": 0.50347,
+          "photoperiodMin": 0.5,
+          "photoperiodMax": 0.54167,
+          "peakFluxSolar": 0.953562,
+          "spectrumMeanTempK": 5599.2,
+          "reportedEclipseLossFraction": 0
+        }
+      },
+      "75N": {
+        "binary": {
+          "spanDays": 303.227,
+          "binDays": 8.423,
+          "windowDays": 8.0265,
+          "samplesPerBin": 192,
+          "solarDayDays": 1.003309,
+          "insolationMeanSolar": 0.119736,
+          "insolationMeanWm2": 162.96,
+          "insolationSeasonality": 1,
+          "photoperiodMean": 0.51808,
+          "photoperiodMin": 0,
+          "photoperiodMax": 1,
+          "peakFluxSolar": 0.998149,
+          "spectrumMeanTempK": 5599.09,
+          "sunShares": [
+            {
+              "id": "kepler_47a",
+              "share": 0.9838,
+              "effectiveTempK": 5636
+            },
+            {
+              "id": "kepler_47b_star",
+              "share": 0.0162,
+              "effectiveTempK": 3357
+            }
+          ],
+          "reportedEclipseLossFraction": 0
+        },
+        "control": {
+          "spanDays": 303.227,
+          "insolationMeanSolar": 0.119672,
+          "insolationMeanWm2": 162.87,
+          "insolationSeasonality": 1,
+          "photoperiodMean": 0.5081,
+          "photoperiodMin": 0,
+          "photoperiodMax": 1,
+          "peakFluxSolar": 0.953497,
+          "spectrumMeanTempK": 5599.2,
+          "reportedEclipseLossFraction": 0
+        }
+      }
+    }
+  }
+}
