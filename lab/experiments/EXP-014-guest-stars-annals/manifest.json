@@ -1,0 +1,21 @@
+{
+  "id": "EXP-014-guest-stars-annals",
+  "title": "Guest Stars Annals (687 BCE to 1900) Checked Against the Caelus Sky",
+  "track": "research",
+  "status": "active",
+  "created": "2026-12-21",
+  "hypothesis": "Dated naked-eye records compiled by Guest Stars (guillochon.github.io/guest-stars) carry physical signal that Caelus geometry can recover: Venus-by-day records fall on dates when Caelus visibility() puts Venus above the daylight limit from the recording court; meteor-storm records fall on nights when the Sun's J2000 ecliptic longitude sits within 5 deg of a known annual shower; comets, novae and guest stars that name a sky region fall on dates when that region stood at least 10 deg up in a dark sky (Sun below -6 deg).",
+  "null_baseline": "The same records, same observers and same window lengths moved to random dates (seeded PRNG, 2 draws per record): T1 shifted 200 to 1460 days, T3 shifted 45 to 320 days. T2 control: every other day-dated, located record from the annals, which shares the recorders' calendar and weather seasonality.",
+  "success_bar": "Each of T1, T2 and T3 beats its null by at least 15 percentage points with a pooled two-proportion z >= 3. All three: pass. One or two: inconclusive.",
+  "kill_criterion": "No test clears the bar: recorded dates are indistinguishable from moved dates under Caelus geometry.",
+  "entrypoint": "experiment.mjs",
+  "runner": "node",
+  "tags": [
+    "historical-astronomy",
+    "guest-stars",
+    "venus-daylight",
+    "meteor-showers",
+    "sky-view",
+    "external-dataset"
+  ]
+}

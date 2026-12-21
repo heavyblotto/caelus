@@ -80,6 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/methods",
     "/how-it-was-built",
     "/lab",
+    "/lab/guest-stars",
     "/notes",
     "/changelog",
     "/privacy",

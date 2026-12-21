@@ -29,5 +29,6 @@ export const registry: Record<string, Loader> = {
   WorldAlmanac: () => import("@web/app/instruments/world-almanac/WorldAlmanacIsland").then((m) => m.default),
   WorldsDemo: () => import("@web/app/worlds/WorldsDemoIsland").then((m) => m.default),
   WorldsMini: () => import("@web/components/home/WorldsMiniIsland").then((m) => m.default),
+  GuestStars: () => import("@web/app/lab/guest-stars/GuestStarsIsland").then((m) => m.default),
   EngineOpener: () => import("@web/components/engine/EngineOpenerIsland").then((m) => m.default),
 };

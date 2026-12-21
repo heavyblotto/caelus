@@ -2,9 +2,9 @@
 
 Generated deterministically by `node lab/scripts/lab.mjs ledger` from `lab/experiments/*/manifest.json`, `results.json`, `lab/factory/*/manifest.json`, and `lab/graveyard/KILL-*.md`. Do not hand-edit metrics in this file.
 
-- **Branch**: `dev`
-- **Git HEAD**: `dab07f5`
-- **Research Experiments**: 12 (12 with verified receipts)
+- **Branch**: `claude/hopeful-cerf-qit75w`
+- **Git HEAD**: `ea9f009`
+- **Research Experiments**: 14 (14 with verified receipts)
 - **Feature Factory Tracks**: 7
 - **Graveyard Kills**: 7
 
@@ -24,6 +24,8 @@ Generated deterministically by `node lab/scripts/lab.mjs ledger` from `lab/exper
 | `EXP-011` | Synthetic Orbital Task-Space (synthetic.ts + when()) vs. Direct riseSet Modulo Interval Intersection | `killed` | `fail` (2026-11-22) | arm1_synthetic_engine_event_f1=0.0255, arm1_synthetic_engine_overlap_time_f1=0.046, arm2_worldframe_when_event_f1=0.9987, arm2_worldframe_when_overlap_time_f1=0.9992 | `lab/experiments/EXP-011-synthetic-orbit-collisions/` |
 | `EXP-012` | Pretrained Frozen LLM Transfer Test for Physical Slow-Clock Adapters | `killed` | `fail` (2026-11-22) | frozen_base_params=494032768, arm1b_trainable_params=1081344, arm2_arm2b_arm3_trainable_params=1552641, arm0_ood_solstice_travel_acc=0.2104 | `lab/experiments/EXP-012-pretrained-georope-adapter/` |
 | `EXP-013` | Typed-Null & Level-Tagged MCP Response Envelope (LEVELS_OF_I + FACT-002) | `proved` | `pass` (2026-11-22) | Arm0-Raw-Untagged.mean_latency_ms=2723.85, Arm1-Generic-Abstention-Null.mean_latency_ms=2400.51, Arm2-Constitution-Only.mean_latency_ms=2831.03, Arm3-Constitution+TypedNullEnvelope.mean_latency_ms=2984.18 | `lab/experiments/EXP-013-typed-null-envelope/` |
+| `EXP-014-guest-stars-annals` | Guest Stars Annals (687 BCE to 1900) Checked Against the Caelus Sky | `active` | `inconclusive` (2026-12-21) | records=3745, dated_records=3102, located_records=3049, scenes=2653 | `lab/experiments/EXP-014-guest-stars-annals/` |
+| `exp-circumbinary-seasons` | Circumbinary Science Reproduction (Kepler-16b & Kepler-47b/c) on Caelus v0.27 | `proved` | `pass` (2026-12-21) | runtime_ms=5865.7, kepler_16b_semi_amplitude_pct=14.825, kepler_47c_semi_amplitude_pct=13.035, kepler_47b_semi_amplitude_pct=18.285 | `lab/experiments/exp-circumbinary-seasons/` |
 
 ## 2. Experiment Receipts and Razor Records
 
@@ -698,6 +700,70 @@ Generated deterministically by `node lab/scripts/lab.mjs ledger` from `lab/exper
 | `macro_arm2_minus_arm1_pp` | `10.42` |
 | `median_envelope_prompt_token_delta` | `68.5` |
 | _additional detail_ | `82 more metric entries in lab/experiments/EXP-013-typed-null-envelope/results.json` |
+
+### EXP-014-guest-stars-annals: Guest Stars Annals (687 BCE to 1900) Checked Against the Caelus Sky
+
+- **Directory**: `lab/experiments/EXP-014-guest-stars-annals/`
+- **Status**: `active` | **Created**: `2026-12-21` | **Entrypoint**: `experiment.mjs`
+- **Tags**: `historical-astronomy`, `guest-stars`, `venus-daylight`, `meteor-showers`, `sky-view`, `external-dataset`
+- **Hypothesis**: Dated naked-eye records compiled by Guest Stars (guillochon.github.io/guest-stars) carry physical signal that Caelus geometry can recover: Venus-by-day records fall on dates when Caelus visibility() puts Venus above the daylight limit from the recording court; meteor-storm records fall on nights when the Sun's J2000 ecliptic longitude sits within 5 deg of a known annual shower; comets, novae and guest stars that name a sky region fall on dates when that region stood at least 10 deg up in a dark sky (Sun below -6 deg).
+- **Null Baseline**: The same records, same observers and same window lengths moved to random dates (seeded PRNG, 2 draws per record): T1 shifted 200 to 1460 days, T3 shifted 45 to 320 days. T2 control: every other day-dated, located record from the annals, which shares the recorders' calendar and weather seasonality.
+- **Success Bar**: Each of T1, T2 and T3 beats its null by at least 15 percentage points with a pooled two-proportion z >= 3. All three: pass. One or two: inconclusive.
+- **Kill Criterion**: No test clears the bar: recorded dates are indistinguishable from moved dates under Caelus geometry.
+
+**Latest Receipt**: `inconclusive` (run at `2026-12-21T15:46:31.755Z`, git SHA `ea9f009`)
+
+- **Summary**: Caelus 0.27.0 checks 3745 Guest Stars records. T1 Venus by day: 85.5% of 159 vs 44.0% null (z 8.7). T2 meteor storms within 5 deg of an annual shower: 42.0% of 69 vs 21.4% null (z 4.0). T3 named region up in a dark sky: 90.2% of 450 vs 92.1% null (z -1.2).
+- **Verdict**: INCONCLUSIVE: 2 of 3 tests clear the bar (>= 15 points over the null at z >= 3).
+
+| Metric | Value |
+|---|---|
+| `records` | `3745` |
+| `dated_records` | `3102` |
+| `located_records` | `3049` |
+| `scenes` | `2653` |
+| `t1_venus_n` | `159` |
+| `t1_venus_rate` | `0.8553` |
+| `t1_venus_null_rate` | `0.4403` |
+| `t1_venus_z` | `8.65` |
+| `t2_storm_n` | `69` |
+| `t2_storm_rate` | `0.4203` |
+| `t2_storm_null_rate` | `0.2138` |
+| `t2_storm_z` | `3.98` |
+| `t3_region_n` | `450` |
+| `t3_region_rate` | `0.9022` |
+| `t3_region_null_rate` | `0.9211` |
+| `t3_region_z` | `-1.17` |
+| `runtime_ms` | `111299.3` |
+
+### exp-circumbinary-seasons: Circumbinary Science Reproduction (Kepler-16b & Kepler-47b/c) on Caelus v0.27
+
+- **Directory**: `lab/experiments/exp-circumbinary-seasons/`
+- **Status**: `proved` | **Created**: `2026-12-21` | **Entrypoint**: `repro.mjs`
+- **Tags**: `circumbinary`, `kepler-16`, `kepler-47`, `world-frame`, `sky-climate`, `science-reproduction`
+- **Hypothesis**: Caelus v0.27 WorldFrame, binary_pair, kepler, riseSet, sceneGeometry, skyClimate, and when() APIs reproduce published circumbinary TOA instellation variability (Haqq-Misra et al. 2019, arXiv:1911.05577) and high-latitude seasonal sunrise shifts (Forgan et al. 2015, arXiv:1408.5277) for Kepler-16b and Kepler-47c against matched single-star barycenter controls, while quantifying the exact insolation fraction omitted by sunEclipseFraction() skipping sun-on-sun occultations.
+- **Null Baseline**: Matched single-star barycenter control worlds carrying the combined binary mass (M_A + M_B) and luminosity (L_A + L_B) at the binary center of mass with identical planetary orbits, 23.44 deg obliquity, 1.0 d rotation, and Earth-like erfcx atmosphere.
+- **Success Bar**: All 6 synthetic systems and WorldFrames pass diagnoseSyntheticSystem() and validateWorldFrame() with 0 issues; short-term TOA instellation semi-amplitude stays < 20% on Kepler-16b and Kepler-47c with dominant forcing period matching analytic synodic/orbital predictions within 1% over 10 orbits; high-latitude (70N-85N) primary-star first spring sunrise shows measurable phase-dependent delays (> 1.0 d on Kepler-16b, >= 1.0 d on Kepler-47c) relative to the single-star control; exact geometric mutual stellar eclipse loss is integrated to < 1e-6 precision.
+- **Kill Criterion**: Any synthetic system or WorldFrame fails validation, TOA instellation semi-amplitude contradicts Haqq-Misra et al. (2019) bounds (> 20% on Kepler-16b or Kepler-47c), high-latitude sunrise shifts vanish (< 0.5 d on Kepler-16b), or Caelus riseSet/when/sceneGeometry disagree on polar sunrise timing.
+
+**Latest Receipt**: `pass` (run at `2026-12-21T13:44:04.172Z`, git SHA `4a61031`)
+
+- **Summary**: Caelus v0.27 reproduces Haqq-Misra et al. (2019) bounded instellation swings (Kepler-16b 14.825%, Kepler-47c 13.035%, Kepler-47b 18.285%) and Forgan et al. (2015) high-latitude polar sunrise shifts (up to +2.0156 d on Kepler-16b and +1.0052 d on Kepler-47c at 80N); omitted coplanar sun-by-sun occultation in climate.ts removes 0.07672% (Kepler-16b) and 0.25259% (Kepler-47c) of orbit-averaged TOA insolation.
+- **Verdict**: PROVED (PASS): Both published circumbinary results reproduce quantitatively in Caelus v0.27 with all 6 synthetic systems and WorldFrames passing diagnoseSyntheticSystem() and validateWorldFrame() cleanly. Orbit-averaged mutual stellar eclipse omission in climate.ts is small (< 0.35% on coplanar Kepler-47c, < 0.08% on Kepler-16b) though instantaneous primary-eclipse flux drops reach 25.255% (Kepler-16b) and 15.242% (Kepler-47c).
+
+| Metric | Value |
+|---|---|
+| `all_worlds_validated` | `true` |
+| `runtime_ms` | `5865.7` |
+| `kepler_16b_semi_amplitude_pct` | `14.825` |
+| `kepler_47c_semi_amplitude_pct` | `13.035` |
+| `kepler_47b_semi_amplitude_pct` | `18.285` |
+| `kepler_16b_80n_starA_max_delay_days` | `2.0156` |
+| `kepler_47c_80n_starA_max_delay_days` | `1.0052` |
+| `kepler_16b_coplanar_omitted_eclipse_loss_pct` | `0.0767` |
+| `kepler_47c_coplanar_omitted_eclipse_loss_pct` | `0.2526` |
+| `kepler_16b_peak_primary_eclipse_drop_pct` | `25.255` |
+| `kepler_47c_peak_primary_eclipse_drop_pct` | `15.242` |
 
 ## 3. Feature Factory Queue
 

@@ -108,6 +108,7 @@ export default defineConfig({
           "app/worlds/WorldsDemoIsland.tsx": "src/islands/web/WorldsDemoIsland.tsx",
           "components/home/WorldsMiniIsland.tsx": "src/islands/web/WorldsMiniIsland.tsx",
           "components/engine/EngineOpenerIsland.tsx": "src/islands/web/EngineOpenerIsland.tsx",
+          "app/lab/guest-stars/GuestStarsIsland.tsx": "src/islands/web/GuestStarsIsland.tsx",
           // Reads apps/web/content/api relative to process.cwd() in apps/web.
           "lib/api-docs.ts": { to: "src/lib/api-docs.ts", always: true },
         },
