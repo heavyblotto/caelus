@@ -42,7 +42,7 @@ const SHIPPED: Capability[] = [
     id: "CLIMATE",
     status: "Any world",
     title: "Sky climate for ecology and survival",
-    body: "Summarize a full year of sky conditions at a location in one record, including ground insolation, seasonal swing, photoperiod, eclipse darkening, moonlight, and tidal pull. Use these numbers to drive biome placement, dark-season survival, and coastal tides.",
+    body: "Summarize a full year of sky conditions at a location in one record, including ground insolation, seasonal swing, photoperiod, eclipse darkening, moonlight, and yearly tidal forcing. Use these numbers to drive biome placement, dark-season survival, and mean tidal strength.",
     calls: ["skyClimate()"],
     href: "/docs/synthetic",
   },
@@ -58,7 +58,7 @@ const SHIPPED: Capability[] = [
     id: "SYNC",
     status: "Any world",
     title: "Deterministic sky state across clients",
-    body: "Every calculation depends only on the world definition and timestamp, with no network calls or hidden state. Multiplayer clients compute matching lighting, eclipses, and tides independently without syncing sky state over the wire, and CI verifies TypeScript against the Python reference.",
+    body: "Every calculation depends only on the world definition and timestamp, with no network calls or hidden state. Clients compute lighting, eclipse schedules, and yearly sky climate independently without syncing sky state over the wire. Outputs match across platforms after canonical rounding, because raw floating-point bits can vary across runtimes without a digest check, and CI verifies TypeScript against the Python reference.",
     calls: ["Engine.withWorld()", "chartDigest()"],
     href: "/docs/canonical",
   },
@@ -91,7 +91,7 @@ const SHIPPED: Capability[] = [
 const GAME_READS: Array<{ when: string; call: string; gives: string }> = [
   { when: "Every frame", call: "sceneGeometry()", gives: "Sun and moon directions, twilight stage, and eclipse state" },
   { when: "Ahead of time", call: "when(inEclipse())", gives: "Exact start and end times for eclipses and twilight" },
-  { when: "Per site", call: "skyClimate()", gives: "Annual insolation, seasonal swing, photoperiod, and tides" },
+  { when: "Per site", call: "skyClimate()", gives: "Annual insolation, seasonal swing, photoperiod, and yearly tidal forcing" },
   { when: "At build time", call: "diagnoseSyntheticSystem()", gives: "Validation checks for unstable orbits and invalid worlds" },
 ];
 
@@ -108,9 +108,9 @@ export default function GamesPage() {
           <h1>Sky mechanics for game worlds</h1>
           <p className="opener__lead">
             Define a star system once and query where every sun and moon sits, when the next
-            eclipse starts, and how a full year of light and tides affects any location. Caelus
-            computes deterministic sky state across every machine while your engine handles
-            rendering.
+            eclipse starts, and how a full year of light and tidal forcing affects any location.
+            Caelus computes repeatable sky state from the world definition and timestamp while your
+            engine handles rendering.
           </p>
         </header>
       </div>

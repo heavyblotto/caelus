@@ -23,6 +23,11 @@ import type {
   GrownWorldInfo,
 } from "../../lib/astrobotany-runtime-types";
 import { skyPressuresOf } from "../../lib/sky-pressures";
+import {
+  exoPlaSimSettings,
+  planetClimateSandboxUrl,
+  seasonsAndStarsPack,
+} from "../../lib/world-exports";
 
 type RuntimeModule = {
   mountAstrobotanyStage: (container: HTMLElement) => Promise<AstrobotanyStageHandle>;
@@ -131,6 +136,8 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
   const [stageError, setStageError] = useState<string | null>(null);
   const [grownInfo, setGrownInfo] = useState<GrownWorldInfo | null>(null);
   const [copiedBridge, setCopiedBridge] = useState<boolean>(false);
+  const [copiedExoPlaSim, setCopiedExoPlaSim] = useState<boolean>(false);
+  const [copiedCalendar, setCopiedCalendar] = useState<boolean>(false);
 
   // Latitude chosen for the site, remembered against the world it was chosen on:
   // switching world falls back to that world's own site.
@@ -148,18 +155,28 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
   );
 
   // Build Caelus v0.27 world engine and diagnosis synchronously for the active preset
-  const { engine, diagnosis, initialEclipse, climate, pressures } = useMemo(() => {
-    const diag = diagnosePreset(preset);
-    const eng = buildWorldEngine(embeddedData, preset);
-    const ecl = findNextEclipseWindow(eng, preset, preset.startJd - 0.02, 18);
-    // What this sky delivers to the site over a full year, and what that asks of a plant.
-    const clim = skyClimate(eng, preset.lat, preset.lon, {
-      elevationM: preset.elevationM,
-      bins: 24,
-      samplesPerDay: 12,
-    });
-    return { engine: eng, diagnosis: diag, initialEclipse: ecl, climate: clim, pressures: skyPressuresOf(clim) };
-  }, [preset]);
+  const { engine, diagnosis, initialEclipse, climate, pressures, pcsHandoff, exoPlaSim, calendarPack } =
+    useMemo(() => {
+      const diag = diagnosePreset(preset);
+      const eng = buildWorldEngine(embeddedData, preset);
+      const ecl = findNextEclipseWindow(eng, preset, preset.startJd - 0.02, 18);
+      // What this sky delivers to the site over a full year, and what that asks of a plant.
+      const clim = skyClimate(eng, preset.lat, preset.lon, {
+        elevationM: preset.elevationM,
+        bins: 24,
+        samplesPerDay: 12,
+      });
+      return {
+        engine: eng,
+        diagnosis: diag,
+        initialEclipse: ecl,
+        climate: clim,
+        pressures: skyPressuresOf(clim),
+        pcsHandoff: planetClimateSandboxUrl(preset, clim),
+        exoPlaSim: exoPlaSimSettings(preset, clim),
+        calendarPack: seasonsAndStarsPack(preset, eng),
+      };
+    }, [preset]);
 
   const [jd, setJd] = useState<number>(preset.startJd);
   const [eclipseWin, setEclipseWin] = useState<EclipseWindow | null>(initialEclipse);
@@ -498,6 +515,36 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }, []);
+
+  const handleCopyExoPlaSim = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(exoPlaSim.copyText);
+      setCopiedExoPlaSim(true);
+      setTimeout(() => setCopiedExoPlaSim(false), 1800);
+    } catch {
+      // Clipboard blocked in non-secure context; ignore silently
+    }
+  }, [exoPlaSim.copyText]);
+
+  const handleCopyCalendar = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(calendarPack.json);
+      setCopiedCalendar(true);
+      setTimeout(() => setCopiedCalendar(false), 1800);
+    } catch {
+      // Clipboard blocked in non-secure context; ignore silently
+    }
+  }, [calendarPack.json]);
+
+  const handleDownloadCalendar = useCallback(() => {
+    const blob = new Blob([calendarPack.json], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = calendarPack.filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }, [calendarPack.json, calendarPack.filename]);
 
   // Scrubber fractions
   const dayOffsetFrac = (((jd - preset.startJd) / preset.dayDays) % 1 + 1) % 1;
@@ -1007,6 +1054,170 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
         </div>
       </article>
 
+      {/* Climate hand-off & Foundry VTT calendar export (zero GPL bundled) */}
+      <article className="tile s12" id="world-exports">
+        <div className="tile__h">
+          <b>W-04</b>
+          <span>Climate hand-off and calendar export</span>
+          <i className="mono">{preset.planetName} · zero GPL bundled</i>
+        </div>
+        <div className="tile__b stack">
+          <p className="dim small">
+            Export orbital, stellar, rotational, and lunar parameters for{" "}
+            <strong>{preset.planetName}</strong> directly from Caelus without bundling external GPL
+            simulators. Planet Climate Sandbox accepts the world in its URL hash; web-exoplasim
+            takes manual settings from the table below; Foundry VTT Seasons &amp; Stars imports the
+            generated JSON calendar pack.
+          </p>
+
+          <details className="drawer" open>
+            <summary>
+              <span>Climate hand-off and calendar export tools</span>
+              <span className="dim small">
+                {exoPlaSim.warnings.length > 0
+                  ? `${exoPlaSim.warnings.length} ExoPlaSim range/model note${exoPlaSim.warnings.length === 1 ? "" : "s"}`
+                  : "All ExoPlaSim sliders in range"}
+              </span>
+            </summary>
+
+            <div className="tile__b stack">
+              {/* 1. Planet Climate Sandbox deep link */}
+              <div className="stack--sm">
+                <div className="row row--between row--wrap">
+                  <span className="field__label">Planet Climate Sandbox (URL hash deep link)</span>
+                  <a
+                    href={pcsHandoff.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-primary btn-sm"
+                  >
+                    Open in Planet Climate Sandbox
+                  </a>
+                </div>
+                <p className="dim small">
+                  Passes <code>insolation={pcsHandoff.params.insolation}</code>,{" "}
+                  <code>starTemp={pcsHandoff.params.starTemp}</code>,{" "}
+                  <code>rotationHours={pcsHandoff.params.rotationHours}</code>,{" "}
+                  <code>tidallyLocked={String(pcsHandoff.params.tidallyLocked)}</code>, and{" "}
+                  <code>obliquity={pcsHandoff.params.obliquity}</code> in the hash to the external
+                  GPL-3.0 sandbox.
+                </p>
+                <div className="note small">
+                  {pcsHandoff.caveats.join(" ")}
+                </div>
+              </div>
+
+              {/* 2. web-exoplasim copyable parameter table */}
+              <div className="stack--sm">
+                <div className="row row--between row--wrap">
+                  <span className="field__label">web-exoplasim (copyable GCM settings)</span>
+                  <div className="row row--wrap">
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={handleCopyExoPlaSim}
+                    >
+                      {copiedExoPlaSim ? "Copied settings" : "Copy settings"}
+                    </button>
+                    <a
+                      href={exoPlaSim.appUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-secondary btn-sm"
+                    >
+                      Open web-exoplasim
+                    </a>
+                  </div>
+                </div>
+                <div className="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Parameter</th>
+                        <th scope="col">Value</th>
+                        <th scope="col">ExoPlaSim range</th>
+                        <th scope="col">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {exoPlaSim.rows.map((row) => (
+                        <tr key={row.key}>
+                          <th scope="row">
+                            <code>{row.key}</code>
+                          </th>
+                          <td>{row.formattedValue}</td>
+                          <td className="dim">{row.range}</td>
+                          <td>
+                            <span className={`badge ${row.inRange ? "badge--ok" : "badge--warm"}`}>
+                              {row.inRange ? "In range" : "Out of range"}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {exoPlaSim.warnings.length > 0 ? (
+                  <div className="note small">
+                    {exoPlaSim.warnings.join(" ")}
+                  </div>
+                ) : null}
+              </div>
+
+              {/* 3. Foundry VTT Seasons & Stars JSON calendar pack */}
+              <div className="stack--sm">
+                <div className="row row--between row--wrap">
+                  <span className="field__label">Foundry VTT Seasons &amp; Stars calendar pack</span>
+                  <div className="row row--wrap">
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={handleDownloadCalendar}
+                    >
+                      Download JSON pack
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={handleCopyCalendar}
+                    >
+                      {copiedCalendar ? "Copied JSON" : "Copy JSON"}
+                    </button>
+                  </div>
+                </div>
+                <p className="dim small">
+                  {calendarPack.summary.wholeYearDays} local days/year ({calendarPack.calendar.time.hoursInDay}-hour clock;{" "}
+                  {calendarPack.summary.isTidallyLocked
+                    ? "tidally locked, 24-hour standard days"
+                    : `true solar day ${calendarPack.summary.solarDayHours} h`}
+                  ) · {calendarPack.calendar.months.length} months ·{" "}
+                  {calendarPack.calendar.seasons.length} seasons ·{" "}
+                  {calendarPack.summary.moonCycles.length > 0
+                    ? calendarPack.summary.moonCycles
+                        .map((m) => `${m.name} (${m.cycleCalendarDays} d synodic)`)
+                        .join(", ")
+                    : "No moons"}{" "}
+                  · {calendarPack.summary.leapSummary}.
+                </p>
+                <details className="drawer">
+                  <summary>
+                    <span>Preview {calendarPack.filename}</span>
+                    <span className="dim small">{calendarPack.json.length} bytes</span>
+                  </summary>
+                  <div className="tile__b">
+                    <CodeBlock
+                      label={calendarPack.filename}
+                      lang="json"
+                      code={calendarPack.json}
+                    />
+                  </div>
+                </details>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
       {/* Integration Band & Drop-In Kit for Adam Sturrock / AstrobotanyJS */}
       <div className="band" id="drop-in-kit">
         <span className="band__kicker">INTEGRATION KIT FOR ASTROBOTANYJS</span>
@@ -1029,7 +1240,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
       {/* Before / After Diff */}
       <article className="tile s12">
         <div className="tile__h">
-          <b>W-04</b>
+          <b>W-05</b>
           <span>Before and after · examples/planet-field.html</span>
           <i className="mono">~20 lines replaced</i>
         </div>
@@ -1056,7 +1267,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
       {/* Exact Uniform Mapping Table */}
       <article className="tile s12">
         <div className="tile__h">
-          <b>W-05</b>
+          <b>W-06</b>
           <span>Uniform and API mapping</span>
           <i className="mono">Zero changes to flora shaders</i>
         </div>
@@ -1087,7 +1298,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
       {/* Complete Standalone Drop-in Module */}
       <article className="tile s12">
         <div className="tile__h">
-          <b>W-06</b>
+          <b>W-07</b>
           <span>Standalone adapter module · caelus-sky.mjs</span>
           <i className="mono">MIT · zero extra deps</i>
         </div>
@@ -1107,7 +1318,7 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
       {/* 100% Attribution & Open-Source Provenance */}
       <article className="tile s12" id="attribution">
         <div className="tile__h">
-          <b>W-07</b>
+          <b>W-08</b>
           <span>Attribution and open-source provenance</span>
           <i className="mono">MIT · upstream pinned</i>
         </div>
