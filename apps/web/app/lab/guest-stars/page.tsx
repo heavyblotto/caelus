@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { A, Code, H2, P } from "../../../components/Prose";
+import CodeBlock from "../../../components/CodeBlock";
+import { A, Code, H2, H3, P } from "../../../components/Prose";
 import PageClose from "../../../components/PageClose";
 import PageHero from "../../../components/PageHero";
 import { pageMetadata } from "../../../lib/seo";
@@ -62,6 +63,69 @@ function loadReceipt(): Receipt | null {
   return null;
 }
 
+const MCP_URL = "https://www.ephemengine.com/api/mcp";
+const RESULTS_RAW =
+  "https://raw.githubusercontent.com/heavyblotto/caelus/main/lab/experiments/EXP-014-guest-stars-annals/results.json";
+
+const AI_PROMPT = `You have the Caelus MCP tools (astronomical ephemeris). Help me check records from
+my Guest Stars catalog (https://guillochon.github.io/guest-stars/) against the computed sky.
+
+For each record I give you (date, place or court, what was seen, sky region if any):
+
+1. Observer: use the recording court's coordinates (for example Luoyang 34.62N 112.45E,
+   Chang'an 34.27N 108.94E, Kaifeng 34.80N 114.31E, Kaesong 37.97N 126.55E,
+   Kyoto 35.01N 135.77E, Baghdad 33.31N 44.36E). Ask me if the place is unclear.
+2. Dates: the tools take UTC ISO times in the proleptic Gregorian calendar. Records
+   before 15 Oct 1582 are Julian, so convert first. BCE years use astronomical
+   numbering with a signed 6-digit year (687 BCE = -000686). Convert local time to UT
+   by subtracting longitude/15 hours. Then check the instant.utc the tool returns:
+   before 1582 it is shown in the Julian calendar and must match the record's date.
+   If it does not, shift the date and call again.
+3. Run the check that fits the record:
+   - Venus or a star "seen by day": call sky_view every hour of daylight, aimed at
+     the body; consistent if it is above the horizon with nakedEye true.
+   - Comet, guest star or nova in a named region: call sky_view at night with
+     overlays {"constellations": true}, aimed at the region; report how high the
+     region gets after dark and how far it is from the Sun.
+   - First or last sighting of a planet or star: use heliacal.
+   - Eclipses, conjunctions, rising and setting: use sky_events.
+4. For each record, report a verdict (consistent / inconsistent / can't tell), the
+   numbers behind it, and what might explain a miss (a misread date or month, a
+   different court, twilight viewing). Say plainly when a check cannot decide:
+   many regions are visible on most nights.
+
+Our batch results for 3,745 records, to compare with:
+${RESULTS_RAW}`;
+
+const ONE_RECORD_SETUP = `mkdir guest-check && cd guest-check
+npm init -y && npm i caelus`;
+
+const ONE_RECORD = `import { Engine, julianDay, visibility } from "caelus";
+import { embeddedData } from "caelus/data-embedded";
+
+const engine = new Engine(embeddedData);
+
+// Record: "Venus seen by day", Korea, 19 Mar 1032 (Julian calendar).
+// Observer: Kaesong, the Goryeo capital (latitude N, longitude E).
+const lat = 37.97, lon = 126.55;
+const day = julianDay(1032, 3, 19, 0, 0, 0, "julian") - lon / 360; // local midnight, in UT
+
+let best = null;
+for (let h = 6; h <= 18; h += 0.5) {
+  const v = visibility(engine, "venus", day + h / 24, lat, lon);
+  if (v.sunAltitude > 0 && (!best || v.margin > best.margin)) best = { hour: h, ...v };
+}
+console.log(best.margin > 0 ? "consistent" : "not visible",
+  \`margin \${best.margin.toFixed(2)} mag at \${best.hour}:00 local, Venus \${best.altitude.toFixed(0)}° up\`);`;
+
+const ONE_RECORD_RUN = `node check.mjs
+# consistent margin 0.89 mag at 15:00 local, Venus 73° up`;
+
+const FULL_RUN = `git clone https://github.com/heavyblotto/caelus && cd caelus
+npm ci && npm run build -w caelus
+node lab/experiments/EXP-014-guest-stars-annals/import.mjs      # pulls the live Guest Stars page
+node lab/experiments/EXP-014-guest-stars-annals/experiment.mjs  # about 2 minutes`;
+
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 
 function StatCell({ label, t, note }: { label: string; t: TestSummary; note: string }) {
@@ -99,7 +163,8 @@ export default function GuestStarsPage() {
           sky regions, grades and citations are theirs, used with credit. Open{" "}
           <A href={GUEST_STARS}>the Guest Stars timeline</A> for the full text of
           each record and its sources.
-          {receipt ? ` Snapshot retrieved ${receipt.source.retrieved}.` : ""}
+          {receipt ? ` Snapshot retrieved ${receipt.source.retrieved}.` : ""}{" "}
+          <a href="#run-it-yourself">Run the checks yourself</a>.
         </P>
       </PageHero>
 
@@ -121,6 +186,60 @@ export default function GuestStarsPage() {
         time.
       </P>
       <GuestStarsIsland />
+
+      <H2 id="run-it-yourself">Run the checks yourself</H2>
+      <P>
+        Caelus is open source (MIT). Three ways to check Guest Stars records
+        with it, from easiest to most complete.
+      </P>
+
+      <H3>1. Ask your AI (no code)</H3>
+      <P>
+        Caelus runs a free public MCP server; no account or key is needed. Add{" "}
+        <Code>{MCP_URL}</Code> as a custom connector in your AI app (in Claude:
+        Settings, Connectors, Add custom connector; in other MCP clients, add it
+        as a remote MCP server). In Claude Code, run{" "}
+        <Code>claude mcp add caelus -- npx caelus-mcp</Code>. Then paste this
+        prompt and give it the records you want checked:
+      </P>
+      <CodeBlock code={AI_PROMPT} lang="bash" label="Prompt" />
+      <P dim>
+        The AI path uses <Code>sky_view</Code>&apos;s naked-eye flag for daylight
+        Venus, a simpler test than the <Code>visibility()</Code> model below, and
+        checks named regions through constellation overlays. Good for spot checks;
+        use option 3 for the whole catalog.
+      </P>
+
+      <H3>2. Check one record in Node (2 minutes)</H3>
+      <P>Needs Node 22. Make a folder and install Caelus from npm:</P>
+      <CodeBlock code={ONE_RECORD_SETUP} lang="bash" />
+      <P>
+        Save this as <Code>check.mjs</Code>. It checks the 1032 Korean
+        &quot;Venus seen by day&quot; record from Kaesong:
+      </P>
+      <CodeBlock code={ONE_RECORD} lang="typescript" label="check.mjs" />
+      <CodeBlock code={ONE_RECORD_RUN} lang="bash" />
+      <P>
+        To check another record, change the date and coordinates. Use{" "}
+        <Code>&quot;julian&quot;</Code> for dates before 15 October 1582 and{" "}
+        <Code>&quot;gregorian&quot;</Code> after. Years are astronomical, so
+        1 BCE is <Code>0</Code> and 687 BCE is <Code>-686</Code>.
+      </P>
+
+      <H3>3. Re-run every check on the current catalog</H3>
+      <P>
+        This pulls the live Guest Stars page and runs all three tests, the nulls,
+        and a sky-view scene for every dated, located record:
+      </P>
+      <CodeBlock code={FULL_RUN} lang="bash" />
+      <P>
+        Results land in <Code>results.json</Code> next to the script: one row
+        per record with its test, verdict and the numbers behind it. To try
+        other observing sites, edit <Code>observerFor()</Code> in{" "}
+        <Code>experiment.mjs</Code>. The{" "}
+        <A href={`${SITE.repo}/blob/main/${EXP_DIR}/README.md`}>experiment README</A>{" "}
+        explains each test and its caveats.
+      </P>
 
       <H2>What was tested</H2>
       <P>
