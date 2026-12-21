@@ -1,0 +1,1628 @@
+{
+ "worlds": {
+  "kepler_16b_coplanar": {
+   "world": {
+    "id": "kepler_16b_coplanar",
+    "observerBodyId": "kepler_16b",
+    "ellipsoid": {
+     "equatorialRadiusKm": 6378.137,
+     "flattening": 0.0033528106647474805
+    },
+    "orientation": {
+     "mode": "authored_obliquity",
+     "obliquityDeg": 23.44,
+     "equinoxLonDeg": 0.0,
+     "epochJd": 2451545.0,
+     "primeMeridianDeg": 0.0,
+     "rotationPeriodDays": 1.0
+    },
+    "timescale": "linear_t",
+    "atmosphere": {
+     "model": "exponential_erfcx",
+     "datumPressureHpa": 1013.25,
+     "datumTempK": 288.15,
+     "refractivityStp": 0.000288,
+     "scaleHeightKm": 8.5,
+     "zenithExtinctionMag": 0.2
+    },
+    "emitters": {
+     "suns": [
+      "kepler_16a",
+      "kepler_16b_star"
+     ],
+     "moons": []
+    }
+   },
+   "system": {
+    "id": "sys-kepler_16b_coplanar",
+    "observer": "kepler_16b",
+    "bodies": [
+     {
+      "id": "kepler_16_ab",
+      "mode": "binary_pair",
+      "a": 0.22431,
+      "e": 0.15944,
+      "i": 0.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 0.0,
+      "periodDays": 41.07922,
+      "epoch": 2451545.0,
+      "secondaryMassFraction": 0.22701036704959374,
+      "primary": {
+       "id": "kepler_16a",
+       "physical": {
+        "radiusKm": 451634.4,
+        "gmKm3S2": 91531769896.47041,
+        "luminositySolar": 0.14876141564874756,
+        "effectiveTempK": 4450.0
+       }
+      },
+      "secondary": {
+       "id": "kepler_16b_star",
+       "physical": {
+        "radiusKm": 157456.08,
+        "gmKm3S2": 26880904730.36115,
+        "luminositySolar": 0.005541557250438611,
+        "effectiveTempK": 3311.0
+       }
+      }
+     },
+     {
+      "id": "kepler_16b",
+      "mode": "kepler",
+      "parentId": "kepler_16_ab",
+      "a": 0.7048,
+      "e": 0.0069,
+      "i": 0.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 0.0,
+      "periodDays": 228.776,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 6378.137,
+       "gmKm3S2": 398600.435507
+      },
+      "spinOrientation": {
+       "obliquityDeg": 23.44,
+       "equinoxLonDeg": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "kepler_16b_observed_incl": {
+   "world": {
+    "id": "kepler_16b_observed_incl",
+    "observerBodyId": "kepler_16b",
+    "ellipsoid": {
+     "equatorialRadiusKm": 6378.137,
+     "flattening": 0.0033528106647474805
+    },
+    "orientation": {
+     "mode": "authored_obliquity",
+     "obliquityDeg": 23.44,
+     "equinoxLonDeg": 0.0,
+     "epochJd": 2451545.0,
+     "primeMeridianDeg": 0.0,
+     "rotationPeriodDays": 1.0
+    },
+    "timescale": "linear_t",
+    "atmosphere": {
+     "model": "exponential_erfcx",
+     "datumPressureHpa": 1013.25,
+     "datumTempK": 288.15,
+     "refractivityStp": 0.000288,
+     "scaleHeightKm": 8.5,
+     "zenithExtinctionMag": 0.2
+    },
+    "emitters": {
+     "suns": [
+      "kepler_16a",
+      "kepler_16b_star"
+     ],
+     "moons": []
+    }
+   },
+   "system": {
+    "id": "sys-kepler_16b_observed_incl",
+    "observer": "kepler_16b",
+    "bodies": [
+     {
+      "id": "kepler_16_ab",
+      "mode": "binary_pair",
+      "a": 0.22431,
+      "e": 0.15944,
+      "i": 0.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 0.0,
+      "periodDays": 41.07922,
+      "epoch": 2451545.0,
+      "secondaryMassFraction": 0.22701036704959374,
+      "primary": {
+       "id": "kepler_16a",
+       "physical": {
+        "radiusKm": 451634.4,
+        "gmKm3S2": 91531769896.47041,
+        "luminositySolar": 0.14876141564874756,
+        "effectiveTempK": 4450.0
+       }
+      },
+      "secondary": {
+       "id": "kepler_16b_star",
+       "physical": {
+        "radiusKm": 157456.08,
+        "gmKm3S2": 26880904730.36115,
+        "luminositySolar": 0.005541557250438611,
+        "effectiveTempK": 3311.0
+       }
+      }
+     },
+     {
+      "id": "kepler_16b",
+      "mode": "kepler",
+      "parentId": "kepler_16_ab",
+      "a": 0.7048,
+      "e": 0.0069,
+      "i": 0.308,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 0.0,
+      "periodDays": 228.776,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 6378.137,
+       "gmKm3S2": 398600.435507
+      },
+      "spinOrientation": {
+       "obliquityDeg": 23.44,
+       "equinoxLonDeg": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "kepler_16b_non_eclipsing": {
+   "world": {
+    "id": "kepler_16b_non_eclipsing",
+    "observerBodyId": "kepler_16b",
+    "ellipsoid": {
+     "equatorialRadiusKm": 6378.137,
+     "flattening": 0.0033528106647474805
+    },
+    "orientation": {
+     "mode": "authored_obliquity",
+     "obliquityDeg": 23.44,
+     "equinoxLonDeg": 0.0,
+     "epochJd": 2451545.0,
+     "primeMeridianDeg": 0.0,
+     "rotationPeriodDays": 1.0
+    },
+    "timescale": "linear_t",
+    "atmosphere": {
+     "model": "exponential_erfcx",
+     "datumPressureHpa": 1013.25,
+     "datumTempK": 288.15,
+     "refractivityStp": 0.000288,
+     "scaleHeightKm": 8.5,
+     "zenithExtinctionMag": 0.2
+    },
+    "emitters": {
+     "suns": [
+      "kepler_16a",
+      "kepler_16b_star"
+     ],
+     "moons": []
+    }
+   },
+   "system": {
+    "id": "sys-kepler_16b_non_eclipsing",
+    "observer": "kepler_16b",
+    "bodies": [
+     {
+      "id": "kepler_16_ab",
+      "mode": "binary_pair",
+      "a": 0.22431,
+      "e": 0.15944,
+      "i": 0.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 0.0,
+      "periodDays": 41.07922,
+      "epoch": 2451545.0,
+      "secondaryMassFraction": 0.22701036704959374,
+      "primary": {
+       "id": "kepler_16a",
+       "physical": {
+        "radiusKm": 451634.4,
+        "gmKm3S2": 91531769896.47041,
+        "luminositySolar": 0.14876141564874756,
+        "effectiveTempK": 4450.0
+       }
+      },
+      "secondary": {
+       "id": "kepler_16b_star",
+       "physical": {
+        "radiusKm": 157456.08,
+        "gmKm3S2": 26880904730.36115,
+        "luminositySolar": 0.005541557250438611,
+        "effectiveTempK": 3311.0
+       }
+      }
+     },
+     {
+      "id": "kepler_16b",
+      "mode": "kepler",
+      "parentId": "kepler_16_ab",
+      "a": 0.7048,
+      "e": 0.0069,
+      "i": 10.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 0.0,
+      "periodDays": 228.776,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 6378.137,
+       "gmKm3S2": 398600.435507
+      },
+      "spinOrientation": {
+       "obliquityDeg": 23.44,
+       "equinoxLonDeg": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "kepler_47c_coplanar": {
+   "world": {
+    "id": "kepler_47c_coplanar",
+    "observerBodyId": "kepler_47c",
+    "ellipsoid": {
+     "equatorialRadiusKm": 6378.137,
+     "flattening": 0.0033528106647474805
+    },
+    "orientation": {
+     "mode": "authored_obliquity",
+     "obliquityDeg": 23.44,
+     "equinoxLonDeg": 0.0,
+     "epochJd": 2451545.0,
+     "primeMeridianDeg": 0.0,
+     "rotationPeriodDays": 1.0
+    },
+    "timescale": "linear_t",
+    "atmosphere": {
+     "model": "exponential_erfcx",
+     "datumPressureHpa": 1013.25,
+     "datumTempK": 288.15,
+     "refractivityStp": 0.000288,
+     "scaleHeightKm": 8.5,
+     "zenithExtinctionMag": 0.2
+    },
+    "emitters": {
+     "suns": [
+      "kepler_47a",
+      "kepler_47b_star"
+     ],
+     "moons": []
+    }
+   },
+   "system": {
+    "id": "sys-kepler_47c_coplanar",
+    "observer": "kepler_47c",
+    "bodies": [
+     {
+      "id": "kepler_47_ab",
+      "mode": "binary_pair",
+      "a": 0.08145,
+      "e": 0.0288,
+      "i": 0.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 0.0,
+      "periodDays": 7.448365,
+      "epoch": 2451545.0,
+      "secondaryMassFraction": 0.2632794457274827,
+      "primary": {
+       "id": "kepler_47a",
+       "physical": {
+        "radiusKm": 651456.0,
+        "gmKm3S2": 127005805119.5044,
+        "luminositySolar": 0.796398338936111,
+        "effectiveTempK": 5636.0
+       }
+      },
+      "secondary": {
+       "id": "kepler_47b_star",
+       "physical": {
+        "radiusKm": 235248.00000000003,
+        "gmKm3S2": 45387654494.11756,
+        "luminositySolar": 0.013071742251607859,
+        "effectiveTempK": 3357.0
+       }
+      }
+     },
+     {
+      "id": "kepler_47c",
+      "mode": "kepler",
+      "parentId": "kepler_47_ab",
+      "a": 0.9638,
+      "e": 0.044,
+      "i": 0.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 0.0,
+      "periodDays": 303.227,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 6378.137,
+       "gmKm3S2": 398600.435507
+      },
+      "spinOrientation": {
+       "obliquityDeg": 23.44,
+       "equinoxLonDeg": 0.0
+      }
+     }
+    ]
+   }
+  },
+  "kepler_47c_observed_incl": {
+   "world": {
+    "id": "kepler_47c_observed_incl",
+    "observerBodyId": "kepler_47c",
+    "ellipsoid": {
+     "equatorialRadiusKm": 6378.137,
+     "flattening": 0.0033528106647474805
+    },
+    "orientation": {
+     "mode": "authored_obliquity",
+     "obliquityDeg": 23.44,
+     "equinoxLonDeg": 0.0,
+     "epochJd": 2451545.0,
+     "primeMeridianDeg": 0.0,
+     "rotationPeriodDays": 1.0
+    },
+    "timescale": "linear_t",
+    "atmosphere": {
+     "model": "exponential_erfcx",
+     "datumPressureHpa": 1013.25,
+     "datumTempK": 288.15,
+     "refractivityStp": 0.000288,
+     "scaleHeightKm": 8.5,
+     "zenithExtinctionMag": 0.2
+    },
+    "emitters": {
+     "suns": [
+      "kepler_47a",
+      "kepler_47b_star"
+     ],
+     "moons": []
+    }
+   },
+   "system": {
+    "id": "sys-kepler_47c_observed_incl",
+    "observer": "kepler_47c",
+    "bodies": [
+     {
+      "id": "kepler_47_ab",
+      "mode": "binary_pair",
+      "a": 0.08145,
+      "e": 0.0288,
+      "i": 0.0,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 0.0,
+      "periodDays": 7.448365,
+      "epoch": 2451545.0,
+      "secondaryMassFraction": 0.2632794457274827,
+      "primary": {
+       "id": "kepler_47a",
+       "physical": {
+        "radiusKm": 651456.0,
+        "gmKm3S2": 127005805119.5044,
+        "luminositySolar": 0.796398338936111,
+        "effectiveTempK": 5636.0
+       }
+      },
+      "secondary": {
+       "id": "kepler_47b_star",
+       "physical": {
+        "radiusKm": 235248.00000000003,
+        "gmKm3S2": 45387654494.11756,
+        "luminositySolar": 0.013071742251607859,
+        "effectiveTempK": 3357.0
+       }
+      }
+     },
+     {
+      "id": "kepler_47c",
+      "mode": "kepler",
+      "parentId": "kepler_47_ab",
+      "a": 0.9638,
+      "e": 0.044,
+      "i": 1.16,
+      "node": 0.0,
+      "peri": 0.0,
+      "M0": 0.0,
+      "periodDays": 303.227,
+      "epoch": 2451545.0,
+      "physical": {
+       "radiusKm": 6378.137,
+       "gmKm3S2": 398600.435507
+      },
+      "spinOrientation": {
+       "obliquityDeg": 23.44,
+       "equinoxLonDeg": 0.0
+      }
+     }
+    ]
+   }
+  }
+ },
+ "probes": [
+  {
+   "id": "k16_prim3_peak",
+   "worldRef": "kepler_16b_coplanar",
+   "t": 2451644.08229167,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_16a": 0.27374848418499564,
+    "kepler_16b_star": 0.0
+   }
+  },
+  {
+   "id": "k16_prim3_ingress",
+   "worldRef": "kepler_16b_coplanar",
+   "t": 2451644.00229167,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_16a": 0.2735787055909114,
+    "kepler_16b_star": 0.0
+   }
+  },
+  {
+   "id": "k16_prim3_egress",
+   "worldRef": "kepler_16b_coplanar",
+   "t": 2451644.16229167,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_16a": 0.03298366718606496,
+    "kepler_16b_star": 0.0
+   }
+  },
+  {
+   "id": "k16_prim2_peak",
+   "worldRef": "kepler_16b_coplanar",
+   "t": 2451592.83333333,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_16a": 0.23471746966400733,
+    "kepler_16b_star": 0.0
+   }
+  },
+  {
+   "id": "k16_sec1_peak",
+   "worldRef": "kepler_16b_coplanar",
+   "t": 2451571.89166667,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_16a": 0.0,
+    "kepler_16b_star": 1.0
+   }
+  },
+  {
+   "id": "k16_quadrature",
+   "worldRef": "kepler_16b_coplanar",
+   "t": 2451555.0,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_16a": 0.0,
+    "kepler_16b_star": 0.0
+   }
+  },
+  {
+   "id": "k16_obs_incl_prim3",
+   "worldRef": "kepler_16b_observed_incl",
+   "t": 2451644.08229167,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_16a": 0.2647480537799219,
+    "kepler_16b_star": 0.0
+   }
+  },
+  {
+   "id": "k16_non_eclipsing_prim3",
+   "worldRef": "kepler_16b_non_eclipsing",
+   "t": 2451644.08229167,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_16a": 0.0,
+    "kepler_16b_star": 0.0
+   }
+  },
+  {
+   "id": "k16_non_eclipsing_sec1",
+   "worldRef": "kepler_16b_non_eclipsing",
+   "t": 2451571.89166667,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_16a": 0.0,
+    "kepler_16b_star": 0.0
+   }
+  },
+  {
+   "id": "k47c_prim1_peak",
+   "worldRef": "kepler_47c_coplanar",
+   "t": 2451545.00416667,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_47a": 0.15539679485787886,
+    "kepler_47b_star": 0.0
+   }
+  },
+  {
+   "id": "k47c_prim1_ingress",
+   "worldRef": "kepler_47c_coplanar",
+   "t": 2451545.06416667,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_47a": 0.07239854607712713,
+    "kepler_47b_star": 0.0
+   }
+  },
+  {
+   "id": "k47c_sec1_peak",
+   "worldRef": "kepler_47c_coplanar",
+   "t": 2451548.79166667,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_47a": 0.0,
+    "kepler_47b_star": 1.0
+   }
+  },
+  {
+   "id": "k47c_quadrature",
+   "worldRef": "kepler_47c_coplanar",
+   "t": 2451546.9,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_47a": 0.0,
+    "kepler_47b_star": 0.0
+   }
+  },
+  {
+   "id": "k47c_obs_incl_prim1",
+   "worldRef": "kepler_47c_observed_incl",
+   "t": 2451545.00416667,
+   "lat": 0.0,
+   "lon": 0.0,
+   "elevationM": 0.0,
+   "fractions": {
+    "kepler_47a": 0.15539679485839775,
+    "kepler_47b_star": 0.0
+   }
+  }
+ ],
+ "climates": [
+  {
+   "id": "kepler_16b_coplanar_full_orbit",
+   "worldRef": "kepler_16b_coplanar",
+   "lat": 0.0,
+   "lon": 0.0,
+   "opts": {
+    "startT": 2451545.0,
+    "bins": 36,
+    "samplesPerDay": 24,
+    "windowDays": 6.3548888888888895
+   },
+   "result": {
+    "worldId": "kepler_16b_coplanar",
+    "lat": 0.0,
+    "lonEast": 0.0,
+    "elevationM": 0.0,
+    "startT": 2451545.0,
+    "spanDays": 228.776,
+    "bins": 36,
+    "binDays": 6.3548888888888895,
+    "windowDays": 6.3548888888888895,
+    "samplesPerBin": 152,
+    "solarDayDays": 1.0043902781680247,
+    "insolation": {
+     "mean": 0.09594804787822574,
+     "min": 0.07904998080442542,
+     "max": 0.12321253711362404,
+     "seasonality": 0.2183427595175688,
+     "series": [
+      0.08866378308344638,
+      0.1060207003708016,
+      0.10195838710106449,
+      0.1058101173709964,
+      0.11905560873345515,
+      0.09669417693609945,
+      0.08484689049905754,
+      0.08887199075644042,
+      0.08112594211373121,
+      0.08297284198583821,
+      0.10125182952134375,
+      0.10132418499139753,
+      0.09739814820064978,
+      0.10018989488691595,
+      0.08653347999920323,
+      0.07998064047031526,
+      0.09207294085800742,
+      0.09238627728205255,
+      0.09562795220685649,
+      0.11329871479242706,
+      0.10313321014919892,
+      0.08881439765528999,
+      0.0908740965365054,
+      0.0842563449565523,
+      0.07904998080442542,
+      0.0915507891734372,
+      0.1020596101355248,
+      0.09830585564604497,
+      0.10257236358705875,
+      0.09617376779032956,
+      0.08365546771331289,
+      0.08818791203142268,
+      0.09638771626516589,
+      0.09713164182643803,
+      0.11267953007168521,
+      0.12321253711362404
+     ]
+    },
+    "photoperiod": {
+     "mean": 0.5380116959064327,
+     "min": 0.4868421052631579,
+     "max": 0.5921052631578947,
+     "series": [
+      0.506578947368421,
+      0.5723684210526315,
+      0.5526315789473685,
+      0.5263157894736842,
+      0.5657894736842105,
+      0.5460526315789473,
+      0.5197368421052632,
+      0.5328947368421053,
+      0.5526315789473685,
+      0.5657894736842105,
+      0.5723684210526315,
+      0.5263157894736842,
+      0.4868421052631579,
+      0.5657894736842105,
+      0.5460526315789473,
+      0.5131578947368421,
+      0.5657894736842105,
+      0.5460526315789473,
+      0.5131578947368421,
+      0.5328947368421053,
+      0.5328947368421053,
+      0.5131578947368421,
+      0.5592105263157895,
+      0.5460526315789473,
+      0.506578947368421,
+      0.5592105263157895,
+      0.5394736842105263,
+      0.4868421052631579,
+      0.5526315789473685,
+      0.5921052631578947,
+      0.5526315789473685,
+      0.506578947368421,
+      0.5592105263157895,
+      0.5131578947368421,
+      0.506578947368421,
+      0.5328947368421053
+     ]
+    },
+    "peakFlux": 0.3689539347305349,
+    "spectrum": {
+     "meanTempK": 4407.008500762076,
+     "suns": [
+      {
+       "id": "kepler_16a",
+       "share": 0.9622550489570445,
+       "effectiveTempK": 4450.0
+      },
+      {
+       "id": "kepler_16b_star",
+       "share": 0.03774495104295325,
+       "effectiveTempK": 3311.0
+      }
+     ]
+    },
+    "eclipse": {
+     "lossFraction": 0.0007802393719461564,
+     "litTimeFraction": 0.005434782608695652,
+     "maxFraction": 0.6816473168446545
+    },
+    "night": {
+     "fraction": 0.4619883040935672,
+     "moonlitFraction": 0.0,
+     "meanMoonlight": 0.0,
+     "maxMoonlight": 0.0
+    },
+    "tide": {
+     "totalMean": 1.2245898386248848,
+     "dominantId": "kepler_16a",
+     "bodies": [
+      {
+       "id": "kepler_16a",
+       "mean": 0.9194820556250143,
+       "min": 0.700249090815212,
+       "max": 1.202797156629201
+      },
+      {
+       "id": "kepler_16b_star",
+       "mean": 0.30510778299987057,
+       "min": 0.12723912340467253,
+       "max": 0.6976558490130284
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kepler_16b_coplanar_default",
+   "worldRef": "kepler_16b_coplanar",
+   "lat": 0.0,
+   "lon": 0.0,
+   "opts": {
+    "startT": 2451545.0
+   },
+   "result": {
+    "worldId": "kepler_16b_coplanar",
+    "lat": 0.0,
+    "lonEast": 0.0,
+    "elevationM": 0.0,
+    "startT": 2451545.0,
+    "spanDays": 228.776,
+    "bins": 36,
+    "binDays": 6.3548888888888895,
+    "windowDays": 1.0043902781680247,
+    "samplesPerBin": 24,
+    "solarDayDays": 1.0043902781680247,
+    "insolation": {
+     "mean": 0.09562337603073455,
+     "min": 0.08236017247932594,
+     "max": 0.11693036464333582,
+     "seasonality": 0.17346630032279056,
+     "series": [
+      0.09199620909331674,
+      0.09466727233069555,
+      0.10275374806666637,
+      0.10952200752334969,
+      0.11185877646065134,
+      0.10533628333856664,
+      0.09314414249095924,
+      0.08485000677683101,
+      0.08236017247932594,
+      0.08510885737160961,
+      0.09125866373221514,
+      0.10020658606394944,
+      0.10437191561586728,
+      0.09853527491358227,
+      0.08896122423483376,
+      0.08605954618264532,
+      0.08630916775757792,
+      0.08947805127891521,
+      0.09685349459826524,
+      0.10612670817395538,
+      0.10714200599166039,
+      0.09718314243815825,
+      0.08929830638225948,
+      0.08432630577420863,
+      0.08277672780882554,
+      0.08538241706033549,
+      0.09522902472950785,
+      0.10348593427941903,
+      0.10247504609218931,
+      0.09624213490409345,
+      0.08988729741987217,
+      0.0868926337224535,
+      0.08878326108926915,
+      0.09773570551351618,
+      0.10891312077356254,
+      0.11693036464333582
+     ]
+    },
+    "photoperiod": {
+     "mean": 0.5358796296296297,
+     "min": 0.5,
+     "max": 0.5833333333333334,
+     "series": [
+      0.5,
+      0.5416666666666666,
+      0.5833333333333334,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5,
+      0.5833333333333334,
+      0.5833333333333334,
+      0.5416666666666666,
+      0.5,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5833333333333334,
+      0.5,
+      0.5416666666666666,
+      0.5416666666666666,
+      0.5,
+      0.5
+     ]
+    },
+    "peakFlux": 0.3678441091846338,
+    "spectrum": {
+     "meanTempK": 4406.397717821576,
+     "suns": [
+      {
+       "id": "kepler_16a",
+       "share": 0.961718804057573,
+       "effectiveTempK": 4450.0
+      },
+      {
+       "id": "kepler_16b_star",
+       "share": 0.03828119594242707,
+       "effectiveTempK": 3311.0
+      }
+     ]
+    },
+    "eclipse": {
+     "lossFraction": 6.142730528901907e-06,
+     "litTimeFraction": 0.0021598272138228943,
+     "maxFraction": 0.6035553132359647
+    },
+    "night": {
+     "fraction": 0.46412037037037035,
+     "moonlitFraction": 0.0,
+     "meanMoonlight": 0.0,
+     "maxMoonlight": 0.0
+    },
+    "tide": {
+     "totalMean": 1.2246619596400197,
+     "dominantId": "kepler_16a",
+     "bodies": [
+      {
+       "id": "kepler_16a",
+       "mean": 0.9145636122219295,
+       "min": 0.7022681484610893,
+       "max": 1.1970429961859843
+      },
+      {
+       "id": "kepler_16b_star",
+       "mean": 0.3100983474180903,
+       "min": 0.12843101253874398,
+       "max": 0.6770595959300539
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kepler_16b_observed_incl_full_orbit",
+   "worldRef": "kepler_16b_observed_incl",
+   "lat": 0.0,
+   "lon": 0.0,
+   "opts": {
+    "startT": 2451545.0,
+    "bins": 36,
+    "samplesPerDay": 24,
+    "windowDays": 6.3548888888888895
+   },
+   "result": {
+    "worldId": "kepler_16b_observed_incl",
+    "lat": 0.0,
+    "lonEast": 0.0,
+    "elevationM": 0.0,
+    "startT": 2451545.0,
+    "spanDays": 228.776,
+    "bins": 36,
+    "binDays": 6.3548888888888895,
+    "windowDays": 6.3548888888888895,
+    "samplesPerBin": 152,
+    "solarDayDays": 1.0043902781680247,
+    "insolation": {
+     "mean": 0.09584776483481158,
+     "min": 0.07890949721947464,
+     "max": 0.1232102930156421,
+     "seasonality": 0.21918089141411815,
+     "series": [
+      0.08866307602600834,
+      0.1060071800231081,
+      0.10190558761021937,
+      0.10572618821394918,
+      0.11892086695004608,
+      0.09654369352837477,
+      0.08469132242588466,
+      0.08882022265520045,
+      0.08094598846974486,
+      0.08279069495302842,
+      0.10103241956296667,
+      0.10113898521799325,
+      0.09724599091974229,
+      0.1000711545069101,
+      0.08647828749582558,
+      0.08000797726926018,
+      0.09206205313767875,
+      0.09238747386881756,
+      0.09562409577325766,
+      0.11328497366187697,
+      0.10308681546494952,
+      0.08875634036392537,
+      0.09079352938030133,
+      0.08417314518102319,
+      0.07890949721947464,
+      0.09135694861252679,
+      0.10181008123067618,
+      0.09806258714464003,
+      0.10233049861443928,
+      0.09598812572940457,
+      0.0835252509648333,
+      0.08809129560022504,
+      0.09632964279413761,
+      0.09709257635804025,
+      0.11265467410907899,
+      0.1232102930156421
+     ]
+    },
+    "photoperiod": {
+     "mean": 0.5380116959064327,
+     "min": 0.4868421052631579,
+     "max": 0.5921052631578947,
+     "series": [
+      0.506578947368421,
+      0.5723684210526315,
+      0.5526315789473685,
+      0.5263157894736842,
+      0.5657894736842105,
+      0.5460526315789473,
+      0.5197368421052632,
+      0.5328947368421053,
+      0.5526315789473685,
+      0.5657894736842105,
+      0.5723684210526315,
+      0.5263157894736842,
+      0.4868421052631579,
+      0.5657894736842105,
+      0.5460526315789473,
+      0.5131578947368421,
+      0.5657894736842105,
+      0.5460526315789473,
+      0.5131578947368421,
+      0.5328947368421053,
+      0.5328947368421053,
+      0.5131578947368421,
+      0.5592105263157895,
+      0.5460526315789473,
+      0.506578947368421,
+      0.5592105263157895,
+      0.5394736842105263,
+      0.4868421052631579,
+      0.5526315789473685,
+      0.5921052631578947,
+      0.5526315789473685,
+      0.506578947368421,
+      0.5592105263157895,
+      0.5131578947368421,
+      0.506578947368421,
+      0.5328947368421053
+     ]
+    },
+    "peakFlux": 0.3689539233651093,
+    "spectrum": {
+     "meanTempK": 4407.013458664138,
+     "suns": [
+      {
+       "id": "kepler_16a",
+       "share": 0.9622594018122372,
+       "effectiveTempK": 4450.0
+      },
+      {
+       "id": "kepler_16b_star",
+       "share": 0.03774059818776335,
+       "effectiveTempK": 3311.0
+      }
+     ]
+    },
+    "eclipse": {
+     "lossFraction": 0.0007146544317038206,
+     "litTimeFraction": 0.005434782608695652,
+     "maxFraction": 0.6075789591947626
+    },
+    "night": {
+     "fraction": 0.4619883040935672,
+     "moonlitFraction": 0.0,
+     "meanMoonlight": 0.0,
+     "maxMoonlight": 0.0
+    },
+    "tide": {
+     "totalMean": 1.2245884578396429,
+     "dominantId": "kepler_16a",
+     "bodies": [
+      {
+       "id": "kepler_16a",
+       "mean": 0.9194817926289767,
+       "min": 0.7002493276902148,
+       "max": 1.2027971166116682
+      },
+      {
+       "id": "kepler_16b_star",
+       "mean": 0.3051066652106661,
+       "min": 0.12723913018172914,
+       "max": 0.6976537349967311
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kepler_16b_non_eclipsing",
+   "worldRef": "kepler_16b_non_eclipsing",
+   "lat": 0.0,
+   "lon": 0.0,
+   "opts": {
+    "startT": 2451545.0,
+    "bins": 12,
+    "samplesPerDay": 12
+   },
+   "result": {
+    "worldId": "kepler_16b_non_eclipsing",
+    "lat": 0.0,
+    "lonEast": 0.0,
+    "elevationM": 0.0,
+    "startT": 2451545.0,
+    "spanDays": 228.776,
+    "bins": 12,
+    "binDays": 19.064666666666668,
+    "windowDays": 1.0043902781680247,
+    "samplesPerBin": 12,
+    "solarDayDays": 1.0043902781680247,
+    "insolation": {
+     "mean": 0.09107569280571971,
+     "min": 0.07735118431127201,
+     "max": 0.10800118782613131,
+     "seasonality": 0.16536072973556654,
+     "series": [
+      0.09273999991766009,
+      0.10800118782613131,
+      0.08806244211137909,
+      0.07857423910699897,
+      0.09806672076629053,
+      0.08486851005413477,
+      0.09503819105234344,
+      0.09550620063964758,
+      0.07735118431127201,
+      0.09400693469286782,
+      0.08465105849654385,
+      0.09604164469336694
+     ]
+    },
+    "photoperiod": {
+     "mean": 0.5347222222222222,
+     "min": 0.5,
+     "max": 0.5833333333333334,
+     "series": [
+      0.5,
+      0.5,
+      0.5833333333333334,
+      0.5833333333333334,
+      0.5,
+      0.5,
+      0.5,
+      0.5833333333333334,
+      0.5,
+      0.5,
+      0.5833333333333334,
+      0.5833333333333334
+     ]
+    },
+    "peakFlux": 0.35502580634759734,
+    "spectrum": {
+     "meanTempK": 4405.094829940459,
+     "suns": [
+      {
+       "id": "kepler_16a",
+       "share": 0.9605749165412277,
+       "effectiveTempK": 4450.0
+      },
+      {
+       "id": "kepler_16b_star",
+       "share": 0.039425083458771874,
+       "effectiveTempK": 3311.0
+      }
+     ]
+    },
+    "eclipse": {
+     "lossFraction": 0.0,
+     "litTimeFraction": 0.0,
+     "maxFraction": 0.0
+    },
+    "night": {
+     "fraction": 0.4652777777777778,
+     "moonlitFraction": 0.0,
+     "meanMoonlight": 0.0,
+     "maxMoonlight": 0.0
+    },
+    "tide": {
+     "totalMean": 1.2205450899956243,
+     "dominantId": "kepler_16a",
+     "bodies": [
+      {
+       "id": "kepler_16a",
+       "mean": 0.9014132390318372,
+       "min": 0.7120120432085187,
+       "max": 1.1359061407466817
+      },
+      {
+       "id": "kepler_16b_star",
+       "mean": 0.3191318509637871,
+       "min": 0.13998214656334954,
+       "max": 0.6372017443911635
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kepler_47c_coplanar_default",
+   "worldRef": "kepler_47c_coplanar",
+   "lat": 0.0,
+   "lon": 0.0,
+   "opts": {
+    "startT": 2451545.0
+   },
+   "result": {
+    "worldId": "kepler_47c_coplanar",
+    "lat": 0.0,
+    "lonEast": 0.0,
+    "elevationM": 0.0,
+    "startT": 2451545.0,
+    "spanDays": 303.227,
+    "bins": 36,
+    "binDays": 8.42297222222222,
+    "windowDays": 8.026470169773052,
+    "samplesPerBin": 192,
+    "solarDayDays": 1.0033087712216315,
+    "insolation": {
+     "mean": 0.2661075836028493,
+     "min": 0.24858465486645512,
+     "max": 0.30503535990367664,
+     "seasonality": 0.10196651770377266,
+     "series": [
+      0.30298764288743646,
+      0.2997909049797298,
+      0.2973151255913177,
+      0.28787840708935225,
+      0.28306513664114946,
+      0.2742942510871021,
+      0.2670210942051764,
+      0.2612401435812176,
+      0.25331754153737823,
+      0.2527144434737086,
+      0.24879536125825466,
+      0.25040271337555,
+      0.24858465486645512,
+      0.25183296762061697,
+      0.25213379945460757,
+      0.25280035889613456,
+      0.25368662360008304,
+      0.25296658500273117,
+      0.25409921980067157,
+      0.2515433007345377,
+      0.2533467806024621,
+      0.2502438588628887,
+      0.2517233102280648,
+      0.2501620198084579,
+      0.24962414841446293,
+      0.25052445572460047,
+      0.25276742330660273,
+      0.25437305075665717,
+      0.2605384124054758,
+      0.26442642988463105,
+      0.27357051493761536,
+      0.28081504277198516,
+      0.2893561551091944,
+      0.29597459607046483,
+      0.3009211752321173,
+      0.30503535990367664
+     ]
+    },
+    "photoperiod": {
+     "mean": 0.5143229166666666,
+     "min": 0.5,
+     "max": 0.5416666666666666,
+     "series": [
+      0.5,
+      0.5416666666666666,
+      0.5,
+      0.53125,
+      0.5,
+      0.5104166666666666,
+      0.5104166666666666,
+      0.5,
+      0.5364583333333334,
+      0.5,
+      0.5364583333333334,
+      0.5,
+      0.53125,
+      0.5,
+      0.5364583333333334,
+      0.5,
+      0.5260416666666666,
+      0.5,
+      0.5,
+      0.5104166666666666,
+      0.5,
+      0.5416666666666666,
+      0.5,
+      0.53125,
+      0.5,
+      0.5416666666666666,
+      0.5,
+      0.53125,
+      0.5,
+      0.5052083333333334,
+      0.515625,
+      0.5,
+      0.5364583333333334,
+      0.5,
+      0.5416666666666666,
+      0.5
+     ]
+    },
+    "peakFlux": 0.998203872443228,
+    "spectrum": {
+     "meanTempK": 5599.55835217804,
+     "suns": [
+      {
+       "id": "kepler_47a",
+       "share": 0.9840098078885626,
+       "effectiveTempK": 5636.0
+      },
+      {
+       "id": "kepler_47b_star",
+       "share": 0.01599019211143475,
+       "effectiveTempK": 3357.0
+      }
+     ]
+    },
+    "eclipse": {
+     "lossFraction": 0.0025193627512754,
+     "litTimeFraction": 0.04135021097046414,
+     "maxFraction": 1.0
+    },
+    "night": {
+     "fraction": 0.4856770833333333,
+     "moonlitFraction": 0.0,
+     "meanMoonlight": 0.0,
+     "maxMoonlight": 0.0
+    },
+    "tide": {
+     "totalMean": 0.6703838109681263,
+     "dominantId": "kepler_47a",
+     "bodies": [
+      {
+       "id": "kepler_47a",
+       "mean": 0.4930051008833845,
+       "min": 0.4042467207594673,
+       "max": 0.6041608674155768
+      },
+      {
+       "id": "kepler_47b_star",
+       "mean": 0.17737871008474174,
+       "min": 0.13023411411840402,
+       "max": 0.244256532853025
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kepler_47c_observed_incl_default",
+   "worldRef": "kepler_47c_observed_incl",
+   "lat": 0.0,
+   "lon": 0.0,
+   "opts": {
+    "startT": 2451545.0
+   },
+   "result": {
+    "worldId": "kepler_47c_observed_incl",
+    "lat": 0.0,
+    "lonEast": 0.0,
+    "elevationM": 0.0,
+    "startT": 2451545.0,
+    "spanDays": 303.227,
+    "bins": 36,
+    "binDays": 8.42297222222222,
+    "windowDays": 8.026470169773052,
+    "samplesPerBin": 192,
+    "solarDayDays": 1.0033087712216315,
+    "insolation": {
+     "mean": 0.2650235793157056,
+     "min": 0.24699324361726113,
+     "max": 0.3049971724231923,
+     "seasonality": 0.10508140561933282,
+     "series": [
+      0.3029596070527676,
+      0.29962626712052204,
+      0.2968343976874292,
+      0.2870031020051585,
+      0.2817917554341784,
+      0.2725598946773063,
+      0.26508509398347607,
+      0.2589801654174538,
+      0.2512029448438085,
+      0.2505161877560956,
+      0.24699324361726113,
+      0.24873113393142862,
+      0.2474941665328433,
+      0.2508946514044696,
+      0.2516274684843266,
+      0.2525219084588043,
+      0.2535285256334459,
+      0.2529590328053047,
+      0.2540869490438954,
+      0.2514261853322743,
+      0.2530562520450188,
+      0.24975227561130028,
+      0.25082466303760736,
+      0.2489896350321422,
+      0.24813376360386932,
+      0.24863314527347227,
+      0.25065933450865224,
+      0.25214040886270844,
+      0.25829131504942765,
+      0.26252528267565706,
+      0.27177337797089246,
+      0.2795805736597022,
+      0.28843253181318246,
+      0.29549407822678975,
+      0.3007423643495856,
+      0.3049971724231923
+     ]
+    },
+    "photoperiod": {
+     "mean": 0.5138888888888888,
+     "min": 0.5,
+     "max": 0.5416666666666666,
+     "series": [
+      0.5,
+      0.5416666666666666,
+      0.5,
+      0.5364583333333334,
+      0.5,
+      0.5104166666666666,
+      0.5052083333333334,
+      0.5,
+      0.5364583333333334,
+      0.5,
+      0.53125,
+      0.5,
+      0.5208333333333334,
+      0.5,
+      0.5364583333333334,
+      0.5,
+      0.5260416666666666,
+      0.5,
+      0.5,
+      0.5208333333333334,
+      0.5,
+      0.5416666666666666,
+      0.5,
+      0.5208333333333334,
+      0.5,
+      0.5364583333333334,
+      0.5,
+      0.53125,
+      0.5,
+      0.5052083333333334,
+      0.515625,
+      0.5,
+      0.5416666666666666,
+      0.5,
+      0.5416666666666666,
+      0.5
+     ]
+    },
+    "peakFlux": 0.9982038700854448,
+    "spectrum": {
+     "meanTempK": 5599.5436827588555,
+     "suns": [
+      {
+       "id": "kepler_47a",
+       "share": 0.9840033711096374,
+       "effectiveTempK": 5636.0
+      },
+      {
+       "id": "kepler_47b_star",
+       "share": 0.01599662889036597,
+       "effectiveTempK": 3357.0
+      }
+     ]
+    },
+    "eclipse": {
+     "lossFraction": 0.0024099892436550974,
+     "litTimeFraction": 0.04054054054054054,
+     "maxFraction": 1.0
+    },
+    "night": {
+     "fraction": 0.4861111111111111,
+     "moonlitFraction": 0.0,
+     "meanMoonlight": 0.0,
+     "maxMoonlight": 0.0
+    },
+    "tide": {
+     "totalMean": 0.6703830876032153,
+     "dominantId": "kepler_47a",
+     "bodies": [
+      {
+       "id": "kepler_47a",
+       "mean": 0.4930049142643825,
+       "min": 0.40424672336886364,
+       "max": 0.604160850537759
+      },
+      {
+       "id": "kepler_47b_star",
+       "mean": 0.17737817333883277,
+       "min": 0.13023412757086297,
+       "max": 0.24425653275727197
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kepler_47c_coplanar_high_lat",
+   "worldRef": "kepler_47c_coplanar",
+   "lat": 75.0,
+   "lon": 0.0,
+   "opts": {
+    "startT": 2451545.0,
+    "bins": 12,
+    "samplesPerDay": 12
+   },
+   "result": {
+    "worldId": "kepler_47c_coplanar",
+    "lat": 75.0,
+    "lonEast": 0.0,
+    "elevationM": 0.0,
+    "startT": 2451545.0,
+    "spanDays": 303.227,
+    "bins": 12,
+    "binDays": 25.268916666666666,
+    "windowDays": 8.026470169773052,
+    "samplesPerBin": 96,
+    "solarDayDays": 1.0033087712216315,
+    "insolation": {
+     "mean": 0.1193848388920529,
+     "min": 0.0,
+     "max": 0.33552379342646743,
+     "seasonality": 1.0,
+     "series": [
+      0.06390941611786398,
+      0.0026799167416775758,
+      0.0,
+      0.0,
+      0.0,
+      0.017997249059846846,
+      0.07839280796385106,
+      0.17037001143997502,
+      0.2790641016731311,
+      0.33552379342646743,
+      0.30307728707298875,
+      0.18160348320883202
+     ]
+    },
+    "photoperiod": {
+     "mean": 0.515625,
+     "min": 0.0,
+     "max": 1.0,
+     "series": [
+      0.5,
+      0.16666666666666666,
+      0.0,
+      0.0,
+      0.0,
+      0.3333333333333333,
+      0.5729166666666666,
+      0.8541666666666666,
+      1.0,
+      1.0,
+      1.0,
+      0.7604166666666666
+     ]
+    },
+    "peakFlux": 0.9976938584368935,
+    "spectrum": {
+     "meanTempK": 5599.4852477528575,
+     "suns": [
+      {
+       "id": "kepler_47a",
+       "share": 0.9839777304751456,
+       "effectiveTempK": 5636.0
+      },
+      {
+       "id": "kepler_47b_star",
+       "share": 0.01602226952485421,
+       "effectiveTempK": 3357.0
+      }
+     ]
+    },
+    "eclipse": {
+     "lossFraction": 0.0028787644263265078,
+     "litTimeFraction": 0.045454545454545456,
+     "maxFraction": 1.0
+    },
+    "night": {
+     "fraction": 0.484375,
+     "moonlitFraction": 0.0,
+     "meanMoonlight": 0.0,
+     "maxMoonlight": 0.0
+    },
+    "tide": {
+     "totalMean": 0.6703972478028202,
+     "dominantId": "kepler_47a",
+     "bodies": [
+      {
+       "id": "kepler_47a",
+       "mean": 0.49292528424109416,
+       "min": 0.40425208739028257,
+       "max": 0.6039147274771829
+      },
+      {
+       "id": "kepler_47b_star",
+       "mean": 0.177471963561726,
+       "min": 0.1302845988134826,
+       "max": 0.24423097485680165
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

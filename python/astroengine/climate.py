@@ -64,14 +64,18 @@ def disc_overlap_fraction(r_sun_deg, r_occ_deg, sep_deg):
 
 def sun_eclipse_fraction(engine, sun_id, t, lat_deg, lon_east_deg, elevation_m=0.0):
     """Largest fraction (0..1) of `sun_id`'s disc covered by any moon of
-    `engine.world.emitters.moons` that lies nearer than the sun, as seen from
-    the site. Sun-by-sun occultations in a binary are not counted."""
+    `engine.world.emitters.moons` or any nearer sibling sun (`other != sun_id`)
+    in `engine.world.emitters.suns`, as seen from the site (exact geometric lens
+    overlap, uniform surface brightness)."""
     w = getattr(engine, "world", EARTH_WORLD_FRAME)
     r_sun_km = resolve_body_radius_km(engine, sun_id)
     if r_sun_km is None or r_sun_km <= 0.0:
         return 0.0
+    emitters = w.get("emitters") or {}
+    occulters = [m for m in (emitters.get("moons") or ()) if m != sun_id]
+    occulters.extend(s for s in (emitters.get("suns") or ()) if s != sun_id)
     best = 0.0
-    for occ_id in (w.get("emitters") or {}).get("moons") or ():
+    for occ_id in occulters:
         r_occ_km = resolve_body_radius_km(engine, occ_id)
         if r_occ_km is None or r_occ_km <= 0.0:
             continue
@@ -220,7 +224,11 @@ def sky_climate(
                 lit = True
                 flux_up += weights[j]
                 c = weights[j] * max(0.0, math.sin(s["altitudeApparentDeg"] * DEG))
-                ecl = sun_eclipse_fraction(engine, s["id"], t, lat_deg, lon_east_deg, elevation_m) if moon_ids else 0.0
+                ecl = (
+                    sun_eclipse_fraction(engine, s["id"], t, lat_deg, lon_east_deg, elevation_m)
+                    if (moon_ids or len(sun_ids) > 1)
+                    else 0.0
+                )
                 if ecl > worst:
                     worst = ecl
                 g = c * (1.0 - ecl)
