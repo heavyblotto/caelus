@@ -59,7 +59,7 @@ Gauquelin
 Besselian
 occultation
 occultations
-planetocentric
+[Pp]lanetocentric
 Schaefer
 monorepo
 repo
