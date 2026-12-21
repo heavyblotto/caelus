@@ -40,6 +40,12 @@ const nextConfig = {
   // keep one for good. The manifest beside them is revalidated as usual.
   async headers() {
     return [
+      // The 3D runtime and its poster stills keep their names across builds, so
+      // they are cached for a day and revalidated in the background, not forever.
+      {
+        source: "/demos/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
       {
         source: "/data/packs/cpk/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

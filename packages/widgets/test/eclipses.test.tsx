@@ -258,6 +258,13 @@ const SYDNEY = { lat: -33.87, lonEast: 151.21 };
     assert(html.includes(`<b>${id}</b>`), `tile ${id} renders`);
   }
   assert(html.includes("Instrument I-03") && html.includes("<h1>Eclipses</h1>"), "title tile");
+  {
+    // 2026 to 2028: a long tick at each year and the end, a short tick each quarter
+    const long = /<path class="grad-range__major" d="([^"]*)"/.exec(html)?.[1] ?? "";
+    const short = /<path class="grad-range__minor" d="([^"]*)"/.exec(html)?.[1] ?? "";
+    assert((html.match(/class="grad-axis"/g) ?? []).length === 1 && (long.match(/v10/g) ?? []).length === 4
+      && (short.match(/v5/g) ?? []).length === 9, `the year axis is the graduated scale (${long} | ${short})`);
+  }
   assert(html.includes('value="2026"') && html.includes('value="2028"'), "at rest the span is a fixed year and the two after it");
   assert(html.includes(">Madrid</option>") && html.includes(">Sydney</option>"), "preset places");
   assert(html.includes("solarEclipses(engine, from, to)"), "the call tile shows the opening query");

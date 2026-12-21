@@ -307,6 +307,24 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
     };
   }, []);
 
+  // Stop drawing while the stage is off screen or the tab is hidden.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!runtimeReady || !el || typeof IntersectionObserver === "undefined") return;
+    let inView = true;
+    const apply = () => stageRef.current?.setRendering(inView && !document.hidden);
+    const io = new IntersectionObserver((entries) => {
+      inView = entries.some((e) => e.isIntersecting);
+      apply();
+    });
+    io.observe(el);
+    document.addEventListener("visibilitychange", apply);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", apply);
+    };
+  }, [runtimeReady]);
+
   // Re-grow AstrobotanyJS forest when preset or seedOffset changes after initial boot
   const mountedPresetKeyRef = useRef<string>("");
   useEffect(() => {
@@ -940,10 +958,12 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
             </span>
             <p className="dim small">
               Plant genomes, growth rules, and planet fitness come directly from AstrobotanyJS.
-              This demo adds a sky fitness score that rates each genome against the site&apos;s
-              annual sky climate (for example, dark nights favor bioluminescence and strong
-              seasonal swings favor storage and leaf-fall) using uncalibrated heuristic weights.
-              Both scores run from 0 to 1 and carry equal weight during seeded selection.
+              This demo adds a sky fitness score: each sky pressure acts on a declared set of
+              plant traits (dark nights on lit veins, seasonal swing on leaf fall and deep roots,
+              thin light on head size and cover, a recurring eclipse on heartbeat), and every term
+              is standardised against the full range of species that planet can grow, so no
+              pressure carries a weight of its own. The sky score is placed on the planet
+              score&apos;s scale and the two carry equal weight during seeded selection.
             </p>
             {grownInfo?.selection ? (
               <p className="dim small">

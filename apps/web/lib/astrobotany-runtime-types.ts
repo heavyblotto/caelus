@@ -79,6 +79,10 @@ export interface AstrobotanyStageHandle {
   applySky(frame: SkyFrameInput): void;
   frameCameraToAzimuth(azimuthDeg: number, elevationDeg?: number): void;
   setPaused(paused: boolean): void;
+  /** Stop or restart drawing frames; a stage out of view should cost nothing. */
+  setRendering(on: boolean): void;
+  /** Resolves once the next frame has been drawn (never while drawing is stopped). */
+  nextFrame(): Promise<void>;
   resize(): void;
   dispose(): void;
 }

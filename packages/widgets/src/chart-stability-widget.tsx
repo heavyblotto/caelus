@@ -26,6 +26,7 @@ import {
   windowWheel,
   type StabilityQuery, type StabilityScan, type StabilityWindowId, type WindowWheel,
 } from "./chart-stability.js";
+import { GraduatedAxis } from "./graduated-range.js";
 
 const ZODIACS: Array<{ id: Zodiac; label: string }> = [
   { id: "tropical", label: "Tropical" },
@@ -99,6 +100,32 @@ function FactTrack({ fact, from, to }: { fact: StabilityFact; from: number; to: 
       })}
       <i className="strk__now" aria-hidden="true" />
     </div>
+  );
+}
+
+/** The time axis under the tracks as a graduated scale: long ticks at the
+ *  ends and at the stated time, short ticks every minute, 5 minutes, 10
+ *  minutes, or hour by the width of the window, and the index at the stated
+ *  time. */
+export function StabilityAxis({ from, to, halfWidthSeconds }: {
+  from: number; to: number; halfWidthSeconds: number;
+}): ReactElement {
+  const half = halfWidthSeconds;
+  const wide = half > 3600;
+  const mid = (from + to) / 2;
+  const tickSeconds = half <= 300 ? 60 : half <= 900 ? 300 : half <= 3600 ? 600 : 3600;
+  const minor: number[] = [];
+  for (let s = tickSeconds; s < half; s += tickSeconds) {
+    minor.push(0.5 - s / (2 * half), 0.5 + s / (2 * half));
+  }
+  return (
+    <GraduatedAxis major={[0, 0.5, 1]} minor={minor} index={0.5}>
+      <div className="tl__axis tl__axis--grad">
+        <span style={{ left: "0%" }}>{timeText(from, { withDate: wide })}</span>
+        <span style={{ left: "50%" }}>{timeText(mid, { withDate: wide })} stated</span>
+        <span style={{ left: "100%" }}>{timeText(to, { withDate: wide })}</span>
+      </div>
+    </GraduatedAxis>
   );
 }
 
@@ -332,11 +359,7 @@ export function ChartStability({ engine, initial = STABILITY_DEFAULT, wheelTheme
                 <div className="tl__row">
                   <div />
                   <div className="tl__plot">
-                    <div className="tl__axis">
-                      <span style={{ left: "0%" }}>{timeText(scan.from, { withDate: wide })}</span>
-                      <span style={{ left: "50%" }}>{timeText(mid, { withDate: wide })} stated</span>
-                      <span style={{ left: "100%" }}>{timeText(scan.to, { withDate: wide })}</span>
-                    </div>
+                    <StabilityAxis from={scan.from} to={scan.to} halfWidthSeconds={halfWidthOf(shown)} />
                   </div>
                 </div>
               </div>

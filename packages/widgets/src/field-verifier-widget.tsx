@@ -45,6 +45,7 @@ import {
   type FixMapGeometry,
   type TimelineGeometry,
 } from "./field-verifier.js";
+import { GraduatedRange, ScaleTickMarks } from "./graduated-range.js";
 
 export interface FieldVerifierProps {
   engine: Engine;
@@ -280,6 +281,16 @@ function CompassDialFigure({ geom }: { geom: CompassDialGeometry }): ReactElemen
           <line x1={bx0} y1={30} x2={bx1} y2={30} stroke="var(--line2)" strokeWidth={1} />
           <line x1={bx0} y1={27} x2={bx0} y2={33} stroke="var(--line2)" strokeWidth={1} />
           <line x1={bx1} y1={27} x2={bx1} y2={33} stroke="var(--line2)" strokeWidth={1} />
+          {/* graduated: a long tick at each whole ratio, a short tick at each half */}
+          <ScaleTickMarks
+            at={30}
+            long={5}
+            short={3}
+            marks={{
+              major: Array.from({ length: Math.floor(ratioBar.domainMax) + 1 }, (_, i) => xRatio(i)),
+              minor: Array.from({ length: Math.floor(ratioBar.domainMax * 2) + 1 }, (_, i) => xRatio(i / 2)),
+            }}
+          />
           <text x={bx0} y={45} textAnchor="middle" fill="var(--faint)" fontSize={9} fontFamily="var(--mono)">0</text>
           <text x={bx1} y={45} textAnchor="middle" fill="var(--faint)" fontSize={9} fontFamily="var(--mono)">
             {ratioBar.domainMax.toFixed(1)}x
@@ -334,7 +345,8 @@ function AnalemmaHeatmapFigure({ map }: { map: AnalemmaHeatmap }): ReactElement 
   const cellH = 14;
   const W = padL + 24 * cellW + padR;
   const H = padT + 12 * cellH + padB;
-  const hourTicks = [0, 3, 6, 9, 12, 15, 18, 21, 23];
+  const hourTicks = [0, 3, 6, 9, 12, 15, 18, 21];
+  const hourX = (h: number): number => r1(padL + h * cellW + cellW / 2);
 
   return (
     <div className="fv-heatmap">
@@ -398,12 +410,22 @@ function AnalemmaHeatmapFigure({ map }: { map: AnalemmaHeatmap }): ReactElement 
           );
         })}
 
-        {/* UTC Hour axis ticks */}
+        {/* UTC hour axis as a graduated scale: a short tick each hour, a long
+            tick and a label every 3 hours */}
+        <ScaleTickMarks
+          at={padT + 12 * cellH + 1}
+          long={5}
+          short={2.5}
+          marks={{
+            major: hourTicks.map(hourX),
+            minor: Array.from({ length: 24 }, (_, h) => hourX(h)),
+          }}
+        />
         {hourTicks.map((h) => (
           <text
             key={h}
-            x={r1(padL + h * cellW + cellW / 2)}
-            y={r1(padT + 12 * cellH + 14)}
+            x={hourX(h)}
+            y={r1(padT + 12 * cellH + 15)}
             textAnchor="middle"
             fill="var(--faint)"
             fontSize={9}
@@ -491,12 +513,20 @@ function TimelineFigure({ geom }: { geom: TimelineGeometry }): ReactElement {
 
         {/* Range-frame horizontal rail and ticks */}
         <line x1={padL} y1={botY} x2={r1(padL + plotW)} y2={botY} stroke="var(--line2)" strokeWidth={1} />
+        <ScaleTickMarks
+          at={botY}
+          long={6}
+          short={3}
+          marks={{
+            major: geom.ticks.map((t) => t.x),
+            minor: Array.from({ length: 21 }, (_, i) => r1(padL + (i * plotW) / 20)),
+          }}
+        />
         {geom.ticks.map((t, i) => (
           <g key={`${t.label}-${i}`}>
-            <line x1={t.x} y1={botY} x2={t.x} y2={botY + 4} stroke="var(--line2)" strokeWidth={1} />
             <text
               x={t.x}
-              y={botY + 15}
+              y={botY + 16}
               textAnchor={i === 0 ? "start" : i === geom.ticks.length - 1 ? "end" : "middle"}
               fill="var(--faint)"
               fontSize={9}
@@ -553,6 +583,27 @@ function FixMapFigure({ geom }: { geom: FixMapGeometry }): ReactElement {
         {/* Range-frame axes (bottom and left only, erasing 4-sided box) */}
         <line x1={padL} y1={padT} x2={padL} y2={r1(padT + plotH)} stroke="var(--line2)" strokeWidth={1} />
         <line x1={padL} y1={r1(padT + plotH)} x2={r1(padL + plotW)} y2={r1(padT + plotH)} stroke="var(--line2)" strokeWidth={1} />
+        {/* both axes as graduated scales: a long tick at each labelled
+            meridian and parallel, a short tick every 10 degrees */}
+        <ScaleTickMarks
+          at={r1(padT + plotH)}
+          long={5}
+          short={2.5}
+          marks={{
+            major: lonLines.map((ln) => ln.x),
+            minor: Array.from({ length: 37 }, (_, i) => r1(padL + (i * plotW) / 36)),
+          }}
+        />
+        <ScaleTickMarks
+          vertical
+          at={padL}
+          long={-3}
+          short={-1.5}
+          marks={{
+            major: latLines.map((lt) => lt.y),
+            minor: Array.from({ length: 19 }, (_, i) => r1(padT + (i * plotH) / 18)),
+          }}
+        />
 
         {/* Daylight terminator (antimeridian-safe polylines) */}
         {terminatorPolylines.map((pts, i) => (
@@ -1409,9 +1460,12 @@ export function FieldVerifier({
                   <label htmlFor="fv-north-offset">
                     Compass North offset: <strong>{Math.round(compassNorthDeg)}°</strong>
                   </label>
-                  <input
+                  <GraduatedRange
                     id="fv-north-offset"
-                    type="range"
+                    minorStep={15}
+                    majorStep={90}
+                    labels={["0°", "90°", "180°", "270°"]}
+                    style={{ flexBasis: "100%" }}
                     min={0}
                     max={359}
                     step={1}
@@ -1595,7 +1649,7 @@ export function FieldVerifier({
                                 <td>
                                   <div className="fv-resbar" title={`|residual| / tolerance = ${norm.toFixed(2)}x`}>
                                     <div className="fv-resbar__track">
-                                      <i className={`fv-resbar__fill ${fillTone}`} style={{ width: `${pct}%` }} />
+                                      <i className={`fv-resbar__fill ${fillTone}`} style={{ width: `${Number(pct.toFixed(3))}%` }} />
                                       <span className="fv-resbar__mark" aria-hidden="true" />
                                     </div>
                                   </div>

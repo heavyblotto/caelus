@@ -24,6 +24,7 @@ import {
   searchEclipses, seenCount, seenText, tracePath,
   type EclipseKinds, type EclipseQuery, type EclipseRow, type EclipseSearch,
 } from "./eclipses.js";
+import { GraduatedAxis } from "./graduated-range.js";
 
 const MAX_ROWS = 80;
 /** The opening year when the host gives none and before the clock is read. */
@@ -144,6 +145,20 @@ export function Eclipses({ engine, year }: EclipsesProps): ReactElement {
     if (out.length === 0 || out[0].pct > 0.01) out.unshift({ year: shown.startYear, pct: 0 });
     return out;
   }, [shown.startYear, shown.endYear]);
+
+  // The graduated scale under the timeline: a long tick at each labelled
+  // year, short ticks at a fifth of that step (a year under two, a quarter
+  // year under one).
+  const scale = useMemo(() => {
+    const span = shown.endYear - shown.startYear + 1;
+    const step = [1, 2, 5, 10, 20, 25].find((s) => span / s <= 8) ?? 50;
+    const sub = step >= 5 ? step / 5 : step === 2 ? 1 : 0.25;
+    const minor: number[] = [];
+    for (let y = Math.ceil(shown.startYear / sub) * sub; y <= shown.endYear + 1; y += sub) {
+      minor.push((y - shown.startYear) / span);
+    }
+    return { major: ticks.map((t) => t.pct / 100), minor };
+  }, [ticks, shown.startYear, shown.endYear]);
 
   const source = useMemo(() => eclipseSource(query), [query]);
   const returned = useMemo(() => eclipseReturned(rows), [rows]);
@@ -273,11 +288,13 @@ export function Eclipses({ engine, year }: EclipsesProps): ReactElement {
               <div className="tl__row">
                 <div />
                 <div className="tl__plot">
-                  <div className="tl__axis tl__axis--years">
-                    {ticks.map((t) => (
-                      <span key={t.year} style={{ left: `${t.pct}%` }}>{eraYear(t.year)}</span>
-                    ))}
-                  </div>
+                  <GraduatedAxis major={scale.major} minor={scale.minor}>
+                    <div className="tl__axis tl__axis--years tl__axis--grad">
+                      {ticks.map((t) => (
+                        <span key={t.year} style={{ left: `${t.pct}%` }}>{eraYear(t.year)}</span>
+                      ))}
+                    </div>
+                  </GraduatedAxis>
                 </div>
               </div>
             </div>

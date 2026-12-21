@@ -416,6 +416,8 @@ const names = (q: SkyQuery): string =>
     && withPacks.includes("embedded tier"), "with a pack source the form offers the two tiers, embedded first");
   const html = renderToStaticMarkup(<SkyDating engine={eng} />);
   assert(!html.includes('id="sd-tier"'), "without a pack source there is no tier control");
+  assert((html.match(/class="grad-axis"/g) ?? []).length === 1 && html.includes('class="grad-range__minor"')
+    && html.includes('class="tl__axis tl__axis--grad"'), "the timeline's year axis is the graduated scale");
   for (const id of ["IN", "OUT", "TBL", "CUT", "TS", "RET", "M-1", "M-2", "M-3"]) {
     assert(html.includes(`<b>${id}</b>`), `tile ${id} renders`);
   }

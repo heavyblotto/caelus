@@ -499,6 +499,16 @@ function buildSyntheticExifJpeg(opts: {
   assert(htmlVerify.includes("100% local, never uploaded"), "SSR includes zero-upload privacy badge");
   assert(htmlVerify.includes("<svg") && htmlVerify.includes("Outer ring L/H = 4.0"), "Verify SSR renders non-empty Compass Dial SVG");
   assert(!htmlVerify.includes("\u2014"), "Verify SSR contains zero em-dashes");
+  {
+    // the compass north offset is the graduated scale over a native range
+    const m = /<span class="grad-range"[^>]*>(.*?)<\/span>/s.exec(htmlVerify)?.[1] ?? "";
+    assert((htmlVerify.match(/type="range"/g) ?? []).length === 1
+      && /<input type="range" id="fv-north-offset" min="0" max="359" step="1"[^>]* value="\d+"/.test(m),
+      "the north offset keeps its native range input inside the scale");
+    assert((m.match(/<text /g) ?? []).length === 4 && m.includes(">0°</text>") && m.includes(">270°</text>"),
+      "with a label at each quarter turn, in degrees");
+    assert(htmlVerify.includes('class="grad-scale"'), "the ratio bar carries graduated ticks");
+  }
   assert(!/<script|<animate|<foreignObject|onload=/i.test(htmlVerify), "Verify SSR SVGs are 100% inert");
 
   const htmlSpoof = renderToStaticMarkup(<FieldVerifier engine={eng} initialPreset="tz-shift-spoof" />);
@@ -508,10 +518,13 @@ function buildSyntheticExifJpeg(opts: {
   const htmlChrono = renderToStaticMarkup(<FieldVerifier engine={eng} initialMode="chronolocate" />);
   assert(htmlChrono.includes("<b>ANL</b>") && htmlChrono.includes("fv-heatmap") && htmlChrono.includes("fv-timeline"), "Chronolocate SSR renders 12x24 Analemma Heatmap and Timeline Track SVGs");
   assert(!htmlChrono.includes("\u2014"), "Chronolocate SSR contains zero em-dashes");
+  assert((htmlChrono.match(/class="grad-scale"/g) ?? []).length === 2 && htmlChrono.includes(">21h</text>") && !htmlChrono.includes(">23h</text>"),
+    "the hour axis and the timeline axis are graduated scales, labelled every 3 hours");
 
   const htmlGeo = renderToStaticMarkup(<FieldVerifier engine={eng} initialMode="geolocate" />);
   assert(htmlGeo.includes("fv-map") && htmlGeo.includes("Sub-solar") && htmlGeo.includes("Fix #1"), "Geolocate SSR renders Equirectangular Global Fix Plot SVG");
   assert(!htmlGeo.includes("\u2014"), "Geolocate SSR contains zero em-dashes");
+  assert((htmlGeo.match(/class="grad-scale"/g) ?? []).length === 2, "the map's two axes are graduated scales");
 }
 
 console.log(`\n${checks} checks, ${failures} failures`);

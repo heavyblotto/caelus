@@ -25,6 +25,15 @@ Where things stand:
 - What remains is the cutover itself. The steps only the owner can do are the
   last section of this report.
 
+Update, 2026-12-21, branch `v0.27`: the report below predates the Tables and
+curves design system and the `/games`, `/developers`, and `/ephemeris-engine`
+pages. The route table, the font notes, and the redirects are brought up to
+date. The measurements and the verification table are as recorded on
+2026-11-12 and were not taken again. On this date nine routes and the three
+new redirects were compared with the Next dev server in a browser at 1024 px,
+and the home and developers pages at 375 px: every element had the same size,
+font, and colour, and the islands hydrated.
+
 ## The float difference in `/api/chart`: accepted
 
 Decision, 2026-11-11: the difference described here is accepted. Raw float
@@ -108,8 +117,10 @@ Four small modules restate logic that could not be imported as it stands:
 directory), `src/pages/sitemap.xml.ts` (same reason; it reads the route list
 from the original's source), `src/pages/robots.txt.ts`, and
 `src/pages/docs/api/[slug].astro`. `src/styles/fonts.css` replaces `next/font`
-and holds the only style rules in `apps/site`: the self-hosted faces for
-Barlow, Barlow Condensed, and JetBrains Mono.
+with the self-hosted faces for Newsreader, Source Sans 3, and JetBrains Mono.
+`src/styles/islands.css` restates one child selector from `globals.css` that
+an island's marker element breaks. These two files hold the only style rules
+in `apps/site`.
 
 The restyle confirmed the split. It changed `globals.css` and the components
 in `apps/web`, and in `apps/site` it touched the three layouts, `fonts.css`,
@@ -119,19 +130,23 @@ and one island.
 
 | Route | Status |
 |-------|--------|
-| `/`, `/playground`, `/features`, `/validation`, `/methods`, `/provenance`, `/notes`, `/how-it-was-built`, `/changelog`, `/privacy` | Static. Rendered from the same page components. |
+| `/`, `/games`, `/developers`, `/ephemeris-engine`, `/features`, `/validation`, `/methods`, `/provenance`, `/notes`, `/lab`, `/how-it-was-built`, `/changelog`, `/privacy` | Static. Rendered from the same page components. |
 | `/docs`, the 25 MDX guides, `/docs/visualizations` | Static. MDX is compiled by Astro's MDX integration from the files in `apps/web/app/docs`. |
 | `/docs/api`, `/docs/api/[slug]` (615 pages) | Static, from the TypeDoc markdown in `apps/web/content/api`. |
 | `/embed/chart` | Static shell, hydrated on load. |
-| `/instruments/sky-dating` | Static, with the widget prerendered and then hydrated in the browser. |
+| `/instruments/sky-dating` and the four other instruments | Static, with the widget prerendered and then hydrated in the browser. |
 | `/api/chart` | Worker. See the section on the float difference above. |
 | `/api/mcp` | Worker. Stateless, JSON responses, 37 tools. |
 | `robots.txt`, `sitemap.xml`, `/icon.svg`, `/opengraph-image` | Static files written at build time. |
 | `/about`, `/favicon.ico` | 307 redirects, via `_redirects`. |
+| `/playground`, `/instruments`, `/worlds` | 308 redirects, via `_redirects`: the first two to `/ephemeris-engine`, the third to `/games`. The target has no fragment, so a shared chart link (`/playground#c=...`) keeps its own. |
 | Unknown paths | 404 with the existing not-found page. |
 
 The home page is static. The New York clock is read in the browser when the
-island mounts, so the page no longer needs a server render per request.
+island mounts, so the page no longer needs a server render per request. The
+three other pieces the Next page dates per request (the summed line, the date
+in its caption, and the longitude scale) are prerendered with the build time
+and redrawn from the reader's clock when they hydrate.
 
 The Sky Dating widget is prerendered with its default form, as Next
 prerenders it, so the page's HTML is the same in both builds. In the browser
@@ -159,8 +174,9 @@ no compatibility flags, and the built bundle contains no `node:` import.
 and the `Search` component work unchanged, so keeping them cost nothing.
 Pagefind would have meant a new index format and a rewritten search dialog.
 
-**Fonts.** Barlow, Barlow Condensed, and JetBrains Mono are self-hosted from
-Fontsource packages, with the same fallback metrics `next/font` generated.
+**Fonts.** Newsreader, Source Sans 3, and JetBrains Mono are self-hosted from
+Fontsource packages, with the same axes, weight ranges, and fallback metrics
+`next/font` generates for `apps/web`.
 
 **Open Graph image.** `@vercel/og` renders it at build time, pinned to 0.7.2,
 the release Next 15 bundles. It is an image library with no tie to Vercel
@@ -177,7 +193,7 @@ account and no secret, and it deploys nothing.
 stats the site quotes, generates the API markdown and the search index, and
 runs `astro build`. `smoke:site` serves `apps/site/dist` with `wrangler dev`,
 which runs the Worker and the static assets in workerd on the runner, and
-crawls it: every page 200, no dead in-site link, both redirects, the 404
+crawls it: every page 200, no dead in-site link, the five redirects, the 404
 page, `/api/chart`, and an MCP `tools/list` round trip.
 
 On this machine `build:site` takes 14 seconds and `smoke:site` 2.4 seconds,

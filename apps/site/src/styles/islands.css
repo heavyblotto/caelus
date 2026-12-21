@@ -1,0 +1,9 @@
+/*
+ * A nested island sits inside a marker element (src/islands/nested.tsx). The
+ * marker has no box, but it is still the island's parent, so a child selector
+ * in apps/web/app/globals.css that reaches an island's root does not match
+ * here. Each such rule is restated below with the marker in the path.
+ */
+.bench > [data-island] > .home-sky-tile {
+  grid-column: span 12;
+}

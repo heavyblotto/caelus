@@ -6647,3 +6647,732 @@ main {
     display: none;
   }
 }
+
+/* ---- phone and tablet, pass 2 ----
+   Phone below 640px, tablet 640 to 1023px. Everything here is scoped to those
+   widths, so desktop is untouched. */
+
+/* The Ephemeris Engine inputs: a summary and a Change button on a phone, the
+   form itself everywhere else. */
+.engine-form__summary {
+  display: none;
+}
+
+.engine-form__fields {
+  display: contents;
+}
+
+@media (max-width: 1023px) {
+  /* Touch targets are 44px. */
+  .btn,
+  .btn-sm,
+  .control,
+  .control--sm,
+  .seg__btn,
+  .seg > button,
+  .chip,
+  .preset-chip,
+  .tabs__tab,
+  .install-tabs .tabs__tab,
+  .fv-cf-apply,
+  .scrubber-steps button,
+  .home-sky__transport button,
+  .codeblock__h button,
+  .tile__h button,
+  .tile__h a,
+  td > button {
+    min-height: 44px;
+  }
+
+  .home-sky__transport button,
+  .codeblock__h button,
+  .tile__h button,
+  .seg > button {
+    min-width: 44px;
+  }
+
+  .fld {
+    min-height: 44px;
+  }
+
+  .fld :is(select, input, output) {
+    height: 44px;
+  }
+
+  .check {
+    min-height: 44px;
+  }
+
+  .fv-stage__controls input[type="range"] {
+    height: 44px;
+  }
+
+  .faq summary {
+    padding-block: 10px;
+  }
+
+  .tile__h a,
+  .columns a,
+  .tile__b.stack > a,
+  .site-footer__col a:not(.bar__cell),
+  .site-footer__col .bar__mark,
+  .site-footer__meta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .tile__b.stack > a,
+  .columns a {
+    display: flex;
+  }
+
+  .site-footer__col ul {
+    gap: 0;
+  }
+
+  /* Titles sit above their text, so they take the page-title size. */
+  .head,
+  .page-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-3);
+  }
+
+  .head h1,
+  .front .claim h1,
+  .engine-page > .opener h1,
+  .opener--split h1 {
+    font-size: var(--fs-2xl);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* Page title 60px, and 64px on Home. */
+  :root {
+    --fs-2xl: 3.75rem;
+  }
+
+  .home-page > .opener h1 {
+    font-size: 4rem;
+  }
+
+  main.page {
+    padding-inline: 32px;
+  }
+
+  .engine-page {
+    gap: 56px;
+  }
+
+  /* Ephemeris Engine: the form beside the chart, then the table beside the
+     listing across the full width. */
+  .engine-opener {
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .engine-results {
+    display: contents;
+  }
+
+  .engine-form {
+    padding: 20px;
+  }
+
+  .engine-figure > svg {
+    max-width: 400px;
+  }
+
+  .engine-pair {
+    grid-column: 1 / -1;
+    grid-template-columns: 372px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .engine-pair > .sheet {
+    padding: 20px;
+  }
+
+  .engine-pair table {
+    font-size: 0.9375rem;
+  }
+
+  .engine-pair :is(td, th) {
+    padding-inline: 6px;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Page title 40px, and 44px on Home. */
+  :root {
+    --fs-2xl: 2.5rem;
+  }
+
+  .home-page > .opener h1 {
+    font-size: 2.75rem;
+  }
+
+  main.page {
+    padding-inline: 16px;
+  }
+
+  /* Ephemeris Engine: the inputs are a summary until Change is pressed. */
+  .engine-form {
+    padding: 16px 20px;
+  }
+
+  .engine-form__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+  }
+
+  .engine-form__summary p {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .engine-form__summary span {
+    color: var(--dim);
+  }
+
+  .engine-form__fields {
+    display: none;
+  }
+
+  .engine-form[data-open="true"] .engine-form__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .engine-form__fields > h2 {
+    display: none;
+  }
+
+  .engine-form__fields > .btn {
+    width: 100%;
+  }
+
+  .engine-figure > svg {
+    max-width: 330px;
+  }
+
+  .engine-pair > .sheet:has(table) {
+    padding: 16px;
+  }
+
+  /* Tables are set at 15px and listings at 12px, whatever sheet holds them. */
+  main table,
+  main .table-scroll > table {
+    font-size: 0.9375rem;
+  }
+
+  main pre,
+  main .codeblock pre,
+  main .sheet pre {
+    font-size: 0.75rem;
+  }
+}
+
+/* The compact world stage keeps its side margin inside the sheet. */
+.home-page .worlds-stage-wrap--mini {
+  width: auto;
+}
+
+@media (max-width: 639px) {
+  /* Proof: the rosette beside the heading, each reading a row with the number
+     on the left, each link a row. */
+  .verified {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px var(--sp-4);
+    padding: 20px;
+  }
+
+  .verified__body {
+    display: contents;
+  }
+
+  .verified__body h2 {
+    font-size: 1.75rem;
+  }
+
+  .verified .readings,
+  .verified .link-line {
+    grid-column: 1 / -1;
+  }
+
+  .verified .readings {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sp-4) var(--sp-3);
+    align-items: baseline;
+  }
+
+  .verified .reading {
+    display: contents;
+  }
+
+  .verified .reading b {
+    min-width: 124px;
+  }
+
+  .link-line a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    min-height: 44px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .link-line a::after {
+    content: "\2192";
+  }
+
+  /* The sky figure's transport sits above its scale, not beside it. */
+  .home-sky__controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .home-sky__transport {
+    justify-content: center;
+  }
+
+  /* The footer's link lists run two abreast. */
+  .site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__col:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- home world tile: still, start control, renderer note (WorldsMiniFrame) ----
+   The still sits over the canvas and fades out once the canvas has drawn the
+   same world. It comes back at once when the world changes. */
+.worlds-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.worlds-poster[data-live="true"] {
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .worlds-poster[data-live="true"] {
+    transition: none;
+  }
+}
+
+.worlds-run {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: fit-content;
+  height: fit-content;
+  margin: auto;
+}
+
+.worlds-note {
+  position: absolute;
+  left: var(--sp-3);
+  right: var(--sp-3);
+  bottom: var(--sp-3);
+  z-index: 5;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--panel);
+  border: 1px solid var(--line2);
+  border-radius: var(--r-ctl);
+}
+
+/* On a phone the tile's four figures hold a fixed three-row layout, so a value
+   changing length (the still's caption, then the live count) moves nothing. */
+@media (max-width: 640px) {
+  .worlds-mini .telemetry {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .worlds-mini .telemetry__item:nth-child(n + 3) {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .worlds-mini .telemetry__item:nth-child(2) {
+    border-right: 0;
+  }
+}
+
+/* A segmented choice written as bare buttons (the Worlds speed and latitude
+   controls) reads the same as one written with .seg__btn. */
+.seg > button:not(.seg__btn) {
+  font: 400 var(--fs-sm) / 1 var(--sans);
+  min-height: 38px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+}
+
+.seg > button:not(.seg__btn):hover {
+  color: var(--text);
+}
+
+.seg > button.is-active {
+  background: var(--panel);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--line2);
+}
+
+.codeblock__h button {
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .seg > button:not(.seg__btn) {
+    min-height: 44px;
+  }
+
+  .seg {
+    flex-wrap: wrap;
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Tables: 15px with 4px cell padding in every sheet. A table of three or
+     more columns takes the width its content needs and scrolls sideways inside
+     its sheet; its row-name column stays pinned. Rows are never turned into
+     cards. */
+  :root main table:is(.rd, .data-table, .cmp-table, table),
+  :root main table:is(.rd, .data-table, .cmp-table, table) :is(th, td) {
+    font-size: 0.9375rem;
+  }
+
+  :root main table:is(.rd, .data-table, .cmp-table, table) :is(th, td) {
+    padding-inline: 4px;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  :root main :is(.table-scroll, .scroll) > table:not(.rd):has(tr > :nth-child(3)) {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  :root main :is(.table-scroll, .scroll) > table:not(.rd):has(tr > :nth-child(3)) :is(th, td) {
+    min-width: 0;
+    max-width: 15rem;
+  }
+
+  :root main :is(.table-scroll, .scroll) > table:not(.rd):has(tr > :nth-child(3)) tr > :first-child {
+    max-width: 9rem;
+  }
+
+  :where(.table-scroll, .scroll) > table :where(thead, tbody) > tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--panel);
+  }
+
+  :where(.table-scroll, .scroll) > table.rd tr.picked > td:first-child {
+    background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--panel);
+  }
+
+  /* Listings scroll sideways and never wrap. */
+  :root main pre:is(.code, pre) {
+    font-size: 0.75rem;
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+  }
+}
+
+/* ---- graduated scale inside the instruments (caelus-widgets) ----
+   The timeline axes draw their ticks as a graduated scale, so the old tick
+   under each label is off; the field verifier's slider fills its row. */
+.tl__axis--grad span::before {
+  display: none;
+}
+
+.tl__axis--grad span {
+  color: var(--dim);
+}
+
+/* the numbered pins stand on the scale's baseline, above its 12px tick row */
+.tl__plot:has(> .grad-axis) > .pin {
+  bottom: calc(1.55rem + 12px);
+}
+
+.fv-stage__controls .grad-range input[type="range"] {
+  flex: none;
+  min-width: 0;
+  max-width: none;
+}
+
+/* the slider's row is narrower than the scale's 580 units, so its labels are
+   set larger to print at a readable size */
+.fv-stage__controls .grad-range text {
+  font-size: 15px;
+}
+
+@media (max-width: 639px) {
+  .fv-stage__controls .grad-range text {
+    font-size: 18px;
+  }
+}
+
+/* ---- phone and tablet, pass 2 (continued) ---- */
+/* The sky tile is wrapped by its island, so it is not a direct child of the
+   bench; it still spans the bench. */
+.bench > div > .home-sky-tile {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 639px) {
+  /* A reference table with no scroller of its own scrolls inside itself. */
+  :is(.api-doc, .docs-content) > table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 1023px) {
+  .api-doc a.mono.small {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root main :is(.table-scroll, .scroll, .api-doc, .docs-content) > table :is(th, td) {
+    overflow-wrap: break-word;
+  }
+
+  :root main :is(.table-scroll, .scroll) > table:not(.rd):has(tr > :nth-child(3)) tr > :first-child {
+    overflow-wrap: anywhere;
+  }
+
+  :root main .api-doc > table td:last-child {
+    min-width: 14rem;
+  }
+
+  :where(.api-doc, .docs-content) > table :where(thead, tbody) > tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--panel);
+  }
+}
+
+@media (max-width: 639px) {
+  :root main .api-doc > table tr > :first-child {
+    max-width: 8.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  :root main .rd td.wrap {
+    min-width: 10rem;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Menu rows: the name on the left, an arrow on the right. */
+  .bar__nav[data-open="true"] a {
+    justify-content: space-between;
+    font-size: 1.125rem;
+  }
+
+  .bar__nav[data-open="true"] a::after {
+    content: "\2192";
+    font-weight: 400;
+  }
+}
+
+/* A graduated scale stacked under its label takes its own height, not the
+   12rem basis it uses when it shares a row. */
+.worlds-scrubber > .grad-range {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 639px) {
+  /* A page's install command and buttons stack full width. */
+  .page-hero .cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-hero .cta > * {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* Navigation: the wordmark, the links, and GitHub on one row. The check
+     count and the version are in the footer and on Validation. */
+  .bar__in {
+    flex-wrap: nowrap;
+    gap: 24px;
+  }
+
+  .bar__nav {
+    order: 0;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    gap: 4px 20px;
+    min-width: 0;
+  }
+
+  .bar__nav a {
+    white-space: nowrap;
+  }
+
+  .bar__opt,
+  .bar__ver {
+    display: none;
+  }
+
+  /* Audience cards: the figure is centred beside its text. */
+  .sheets > .sheet > :is(pre, .well) {
+    align-self: center;
+  }
+
+  /* Proof: three readings across. */
+  .verified {
+    flex-wrap: nowrap;
+    gap: 28px;
+    padding: 32px;
+  }
+
+  .verified__body {
+    flex: 1 1 0;
+  }
+
+  .verified .readings {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .verified .reading b {
+    font-size: 2.25rem;
+  }
+
+  /* Ephemeris Engine: the speed column head drops its first word so the table
+     fits its 372px sheet, and the instruments run in two columns. */
+  .engine-pair .wide-only {
+    display: none;
+  }
+
+  .engine-page #instruments .link-rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* The footer fills the page width instead of shrinking to its links. */
+  .site-footer {
+    width: 100%;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  :root main .engine-pair table :is(th, td) {
+    padding-inline: 6px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  /* Three plain columns stay three across, never two and one. */
+  .columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-6);
+  }
+
+  /* A table in a half-width sheet is as narrow as on a phone: it takes the
+     width its content needs and scrolls, with the row-name column pinned. */
+  :root main :is(.table-scroll, .scroll, .api-doc, .docs-content) > table :is(th, td) {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  :root main :is(.table-scroll, .scroll) > table:not(.rd):has(tr > :nth-child(3)) {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  :root main :is(.table-scroll, .scroll) > table:not(.rd):has(tr > :nth-child(3)) :is(th, td) {
+    max-width: 18rem;
+  }
+
+  :root main :is(.table-scroll, .scroll) > table:not(.rd):has(tr > :nth-child(3)) tr > :first-child {
+    max-width: 11rem;
+  }
+
+  :where(.table-scroll, .scroll, .api-doc, .docs-content) > table :where(thead, tbody) > tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--panel);
+  }
+
+  :where(.table-scroll, .scroll) > table.rd tr.picked > td:first-child {
+    background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--panel);
+  }
+}
+
+/* An instrument on a narrow tablet: the inputs sit above the results, so the
+   timeline keeps the width its year and time labels need. */
+@media (min-width: 761px) and (max-width: 899px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app > .code {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 1023px) {
+  main a.mono.small {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 639px) {
+  /* A long name in the pinned column breaks instead of running under the
+     next column. */
+  :root main .api-doc > table tr > :first-child :is(a, code) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

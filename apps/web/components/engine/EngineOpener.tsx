@@ -36,6 +36,10 @@ function parse(inp: Inputs) {
 
 const houseName = (h: string) => h.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const pad2 = (n: number) => String(n).padStart(2, "0");
+const GREENWICH = { lat: 51.4779, lon: -0.0015 };
+
 /**
  * The Ephemeris Engine page's opener: a moment and a place go in, and the
  * chart, its positions as a table, and the call that produced both come out.
@@ -45,6 +49,8 @@ export default function EngineOpener() {
   const [draft, setDraft] = useState<Inputs>(DEFAULTS);
   const [inputs, setInputs] = useState<Inputs>(DEFAULTS);
   const [view, setView] = useState<"wheel" | "strip">("wheel");
+  // Phone only: the inputs are collapsed to a summary until Change is pressed.
+  const [formOpen, setFormOpen] = useState(false);
   const engine = useMemo(() => new Engine(embeddedData), []);
   // On a phone the wheel is drawn small, so its small labels go up.
   const [phone, setPhone] = useState(false);
@@ -67,6 +73,9 @@ export default function EngineOpener() {
     const b = chart.bodies[id];
     return b ? [{ id, name, short, ...b }] : [];
   });
+  const atGreenwich = Math.abs(q.lat - GREENWICH.lat) < 0.005 && Math.abs(q.lon - GREENWICH.lon) < 0.005;
+  const summaryWhen = `${q.d} ${MONTHS[q.mo - 1]} ${q.y}, ${pad2(q.h)}:${pad2(q.mi)} UT`;
+  const summaryWhere = `${atGreenwich ? "Greenwich" : `${q.lat.toFixed(2)}, ${q.lon.toFixed(2)}`} · ${houseName(inputs.house)}`;
   const stamp = `${inputs.when} UT, at ${q.lat.toFixed(4)}, ${q.lon.toFixed(4)}`;
   const listing = `import { Engine } from "caelus";
 import { embeddedData } from "caelus/data-embedded";
@@ -79,11 +88,32 @@ const chart = engine.chart(${q.y}, ${q.mo}, ${q.d}, ${q.h}, ${q.mi}, 0,
     <div className="engine-opener">
       <form
         className="sheet engine-form"
+        data-open={formOpen}
         onSubmit={(e) => {
           e.preventDefault();
-          if (draftOk) setInputs(draft);
+          if (draftOk) {
+            setInputs(draft);
+            setFormOpen(false);
+          }
         }}
       >
+        <div className="engine-form__summary">
+          <p>
+            <strong>{summaryWhen}</strong>
+            <br />
+            <span>{summaryWhere}</span>
+          </p>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            aria-expanded={formOpen}
+            aria-controls="eo-fields"
+            onClick={() => setFormOpen((v) => !v)}
+          >
+            Change
+          </button>
+        </div>
+        <div id="eo-fields" className="engine-form__fields">
         <h2>Date, time, and location</h2>
         <div className="engine-field">
           <label htmlFor="eo-when">Date and time (UT)</label>
@@ -129,6 +159,7 @@ const chart = engine.chart(${q.y}, ${q.mo}, ${q.d}, ${q.h}, ${q.mi}, 0,
         <p className="engine-form__foot">
           All calculations run locally in your browser.
         </p>
+        </div>
       </form>
 
       <div className="engine-results">

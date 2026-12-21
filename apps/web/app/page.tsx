@@ -1,11 +1,9 @@
 import Link from "next/link";
-import { Engine, julianDay } from "caelus";
-import { embeddedData } from "caelus/data-embedded";
 import HomeLiveIsland from "../components/home/HomeLiveIsland";
 import WorldsMiniIsland from "../components/home/WorldsMiniIsland";
-import LongitudeScale from "../components/motifs/LongitudeScale";
+import HomeLongitudes from "../components/home/HomeLongitudes";
+import { HomeDate, HomeSummedLine } from "../components/home/HomeNow";
 import Rosette from "../components/motifs/Rosette";
-import SummedLine from "../components/motifs/SummedLine";
 import { FACTS, formatGoldenChecks, formatWorstNano } from "../lib/facts";
 import { SITE } from "../lib/site";
 import { CAPABILITIES } from "../lib/showcase";
@@ -21,19 +19,6 @@ export const metadata = pageMetadata({
     "Caelus computes planetary positions, eclipses, lighting, and astrological charts for Earth or custom star systems. It runs offline with deterministic output in TypeScript, Python, and MCP under the MIT license.",
   path: "/",
 });
-
-const BODIES: Array<[id: string, short: string]> = [
-  ["sun", "Su"],
-  ["moon", "Mo"],
-  ["mercury", "Me"],
-  ["venus", "Ve"],
-  ["mars", "Ma"],
-  ["jupiter", "Ju"],
-  ["saturn", "Sa"],
-  ["uranus", "Ur"],
-  ["neptune", "Ne"],
-  ["pluto", "Pl"],
-];
 
 const APP_SNIPPET = `const chart = engine.chart(
   2026, 12, 21, 0, 0, 0,
@@ -67,9 +52,6 @@ const jsonLd = {
     "sky engine, game development, procedural worlds, ephemeris, astronomy, astrology, natal chart, MCP, TypeScript, Python",
 };
 
-const fmtDate = (d: Date) =>
-  `${d.getUTCDate()} ${d.toLocaleString("en-GB", { month: "long", timeZone: "UTC" })} ${d.getUTCFullYear()}`;
-
 /**
  * Home orients and routes three kinds of reader: game developers, application
  * developers, and astrologers. It opens on the claim and the summed line,
@@ -78,19 +60,10 @@ const fmtDate = (d: Date) =>
  * table, and closes on the measured proof.
  */
 export default function Home() {
-  const now = new Date();
-  const jd = julianDay(
-    now.getUTCFullYear(),
-    now.getUTCMonth() + 1,
-    now.getUTCDate(),
-    now.getUTCHours(),
-    now.getUTCMinutes(),
-    0,
-  );
-  const engine = new Engine(embeddedData);
-  const marks = BODIES.map(([id, short]) => ({ id, short, lon: engine.position(id, jd).lon }));
+  // The dated pieces take the render time as a prop: the request time under
+  // Next, and under the static Astro build the reader's clock once hydrated.
+  const at = Date.now();
   const preview = CAPABILITIES.filter((c) => PREVIEW_TITLES.includes(c.title));
-  const stamp = `${fmtDate(now)}, ${String(now.getUTCHours()).padStart(2, "0")}:${String(now.getUTCMinutes()).padStart(2, "0")} UT`;
 
   return (
     <main>
@@ -117,13 +90,13 @@ export default function Home() {
             </Link>
           </div>
           <figure className="fig">
-            <SummedLine
-              jd={jd}
+            <HomeSummedLine
+              at={at}
               label="Four periodic terms of the Moon's longitude in grey and their sum in indigo"
             />
             <figcaption className="caption">
               Fig. 1. The four largest periodic terms of the Moon&apos;s longitude and their sum
-              over 60 days starting {fmtDate(now)} (mean arguments from Meeus, Chapter 47).
+              over 60 days starting <HomeDate at={at} /> (mean arguments from Meeus, Chapter 47).
             </figcaption>
           </figure>
         </header>
@@ -189,11 +162,7 @@ export default function Home() {
                 planetary positions in your browser or backend.
               </p>
               <div className="well">
-                <LongitudeScale
-                  marks={marks}
-                  numbers={false}
-                  label={`Ten bodies marked on a scale of ecliptic longitude, ${stamp}`}
-                />
+                <HomeLongitudes at={at} label="Ten bodies marked on a scale of ecliptic longitude" />
               </div>
               <div className="link-rows">
                 <Link href="/ephemeris-engine">

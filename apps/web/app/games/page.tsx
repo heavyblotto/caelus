@@ -2,7 +2,6 @@ import Link from "next/link";
 import WorldsDemoIsland from "../worlds/WorldsDemoIsland";
 import CodeBlock from "../../components/CodeBlock";
 import { GAME_SAMPLE } from "../../lib/game-sample";
-import { SITE } from "../../lib/site";
 import { pageMetadata } from "../../lib/seo";
 
 export const metadata = pageMetadata({
@@ -25,7 +24,7 @@ type Capability = {
 const SHIPPED: Capability[] = [
   {
     id: "LIGHT",
-    status: "v0.27",
+    status: "Any world",
     title: "Suns, moons, and twilight",
     body: "A single call returns the direction, apparent angular diameter, and flux weight of every sun and moon over a location. Twilight continues until every sun has set, and polar day or polar night returns an explicit named horizon state instead of NaN.",
     calls: ["sceneGeometry()", "riseSet()"],
@@ -33,7 +32,7 @@ const SHIPPED: Capability[] = [
   },
   {
     id: "EVENT",
-    status: "v0.27",
+    status: "Any world",
     title: "Eclipse and twilight schedules",
     body: "Query exact start and end timestamps for eclipses, twilight stages, or visibility windows. Because the root finder checks sub-interval bounds, it catches brief events like a 90-second eclipse that would fall between fixed time steps.",
     calls: ["when()", "inEclipse()", "aboveHorizon()"],
@@ -41,7 +40,7 @@ const SHIPPED: Capability[] = [
   },
   {
     id: "CLIMATE",
-    status: "v0.27",
+    status: "Any world",
     title: "Sky climate for ecology and survival",
     body: "Summarize a full year of sky conditions at a location in one record, including ground insolation, seasonal swing, photoperiod, eclipse darkening, moonlight, and tidal pull. Use these numbers to drive biome placement, dark-season survival, and coastal tides.",
     calls: ["skyClimate()"],
@@ -49,7 +48,7 @@ const SHIPPED: Capability[] = [
   },
   {
     id: "LINT",
-    status: "v0.27",
+    status: "Any world",
     title: "Author-time world validation",
     body: "Validate custom star systems before shipping to catch broken parent-child hierarchies, moons inside the Roche limit or outside the Hill sphere, orbits that violate Kepler's third law, and atmospheres that cause super-refraction.",
     calls: ["diagnoseSyntheticSystem()", "validateWorldFrame()"],
@@ -57,7 +56,7 @@ const SHIPPED: Capability[] = [
   },
   {
     id: "SYNC",
-    status: "Live",
+    status: "Any world",
     title: "Deterministic sky state across clients",
     body: "Every calculation depends only on the world definition and timestamp, with no network calls or hidden state. Multiplayer clients compute matching lighting, eclipses, and tides independently without syncing sky state over the wire, and CI verifies TypeScript against the Python reference.",
     calls: ["Engine.withWorld()", "chartDigest()"],
@@ -65,7 +64,7 @@ const SHIPPED: Capability[] = [
   },
   {
     id: "FATE",
-    status: "Earth sky today",
+    status: "Earth sky",
     title: "Character charts and transits",
     body: "Assign a character or item a birth timestamp and coordinates to generate a compact chart state. You can derive character traits from natal placements, relationship compatibility from synastry aspects, and daily modifiers from transits without exposing astrological terms to the player.",
     calls: ["engine.chart()", "synastryAspects()", "transitAspects()"],
@@ -73,7 +72,7 @@ const SHIPPED: Capability[] = [
   },
   {
     id: "NAV",
-    status: "Earth only",
+    status: "Earth sky",
     title: "Sun and shadow navigation",
     body: "Recover observer coordinates from solar altitude sightings or local time from shadow angles in games without a minimap. These functions support Earth skies only and throw an error if called on a synthetic world.",
     calls: ["geolocate()", "chronolocate()"],
@@ -81,35 +80,11 @@ const SHIPPED: Capability[] = [
   },
   {
     id: "AGENT",
-    status: "Live",
+    status: "Any client",
     title: "Ready for AI coding agents",
     body: "With zero runtime dependencies, an MIT license, an llms.txt guide, and an MCP server, coding agents can call verified orbital functions instead of writing ad-hoc sky math. For Earth scenes, verifyObservation() checks rendered shadows against astronomical ground truth.",
     calls: ["caelus-mcp", "verifyObservation()"],
     href: "/docs/mcp",
-  },
-];
-
-// Designed, not built. Source: docs/v0.27-games-showcase-plan.md.
-const PLANNED: Array<{ id: string; title: string; body: string }> = [
-  {
-    id: "BRIDGE",
-    title: "Render bridge",
-    body: "A per-frame GPU buffer of sky state interpolated between exact evaluations, with advance warnings for upcoming eclipses and twilight transitions.",
-  },
-  {
-    id: "LUX",
-    title: "Radiometry and eclipse volumes",
-    body: "Illuminance, exposure, and eclipse color values for lighting pipelines, plus eclipse shadow-cone geometry for volumetric fog and clouds.",
-  },
-  {
-    id: "ZODIAC",
-    title: "Charts on invented worlds",
-    body: "House cusps, custom zodiacs, and synastry calculated inside synthetic world frames so character charts work on non-Earth worlds.",
-  },
-  {
-    id: "ENGINES",
-    title: "Engine adapters and guides",
-    body: "Coordinate-system conventions, starter projects, and integration guides for Godot, Unity, Unreal Engine, and Three.js.",
   },
 ];
 
@@ -123,8 +98,7 @@ const GAME_READS: Array<{ when: string; call: string; gives: string }> = [
 /**
  * Games: what Caelus does for a game. Opens on the full Worlds stage (the live
  * proof), then the table of what a game reads, an index of what works today
- * with the calls behind each entry, a runnable listing, and what is planned,
- * set apart as planned.
+ * with the calls behind each entry, and a runnable listing.
  */
 export default function GamesPage() {
   return (
@@ -137,11 +111,6 @@ export default function GamesPage() {
             eclipse starts, and how a full year of light and tides affects any location. Caelus
             computes deterministic sky state across every machine while your engine handles
             rendering.
-          </p>
-          <p className="status-line">
-            <span className="led led--next" aria-hidden="true" />
-            World frames ship in v0.27 (in development). The current release on npm and PyPI is{" "}
-            {SITE.version}.
           </p>
         </header>
       </div>
@@ -208,31 +177,6 @@ export default function GamesPage() {
               your browser.
             </p>
           </div>
-        </section>
-
-        <section className="planned">
-          <h2>Planned features</h2>
-          <p>
-            These features are designed for upcoming releases and are not yet available to
-            install.{" "}
-            <a
-              href={`${SITE.repo}/blob/main/docs/v0.27-games-showcase-plan.md`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Read the roadmap
-            </a>
-          </p>
-          <ul>
-            {PLANNED.map((c) => (
-              <li key={c.id}>
-                <span className="led led--next" aria-hidden="true" />
-                <span>
-                  <strong>{c.title}.</strong> {c.body}
-                </span>
-              </li>
-            ))}
-          </ul>
         </section>
       </div>
     </main>

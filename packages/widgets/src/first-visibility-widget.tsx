@@ -26,6 +26,7 @@ import {
   type CrescentDay, type TwilightCurve, type TwilightPoint, type VisibilityQuery,
   type VisibilitySearch, type VisibilityTargetId,
 } from "./first-visibility.js";
+import { GraduatedAxis, ScaleTickMarks } from "./graduated-range.js";
 
 export interface FirstVisibilityProps {
   engine: Engine;
@@ -101,6 +102,17 @@ function TwilightPlot({ curve, ev }: { curve: TwilightCurve; ev: HeliacalEvent }
           </text>
         </g>
       ))}
+      {/* the time axis as a graduated scale: a long tick at each labelled
+          time, short ticks at a fifth of that step */}
+      <ScaleTickMarks
+        at={H}
+        long={4}
+        short={2}
+        marks={{
+          major: ticks.map(x),
+          minor: Array.from({ length: 21 }, (_, i) => x(-span + (i * span) / 10)),
+        }}
+      />
       {/* a nested svg clips the curves to the frame where they run off the scale */}
       <svg x={0} y={0} width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
         {lines(curve.beside).map((d, i) => <polyline key={`b${i}`} className="tw-beside" points={d} />)}
@@ -137,6 +149,8 @@ function CrescentPlot({ days, ev }: { days: CrescentDay[]; ev: HeliacalEvent }):
           )}
         </g>
       ))}
+      {/* one long tick under each day */}
+      <ScaleTickMarks at={H} long={5} marks={{ major: days.map((_, i) => slot * (i + 0.5)) }} />
       {days.map((d, i) => {
         const cx = slot * (i + 0.5);
         const hit = d.chosen;
@@ -433,9 +447,14 @@ export function FirstVisibility({ engine, initialPreset = "sirius" }: FirstVisib
               <div className="tl__row">
                 <div />
                 <div className="tl__plot">
-                  <div className="tl__axis tl__axis--months">
-                    {months.map((m) => <span key={m.label} style={{ left: `${pct(m.jd)}%` }}>{m.label}</span>)}
-                  </div>
+                  <GraduatedAxis
+                    major={[...months.map((m) => pct(m.jd) / 100), 1]}
+                    minor={months.flatMap((m) => [pct(m.jd + 10) / 100, pct(m.jd + 20) / 100])}
+                  >
+                    <div className="tl__axis tl__axis--months tl__axis--grad">
+                      {months.map((m) => <span key={m.label} style={{ left: `${pct(m.jd)}%` }}>{m.label}</span>)}
+                    </div>
+                  </GraduatedAxis>
                 </div>
               </div>
             </div>

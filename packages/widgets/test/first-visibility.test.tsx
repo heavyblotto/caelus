@@ -241,6 +241,8 @@ const moon = await run(preset("crescent").query);
 {
   const html = renderToStaticMarkup(<FirstVisibility engine={eng} />);
   assert(html.includes("Instrument I-04") && html.includes("<h1>First visibility</h1>"), "the title tile");
+  assert((html.match(/class="grad-axis"/g) ?? []).length === 1
+    && html.includes('class="tl__axis tl__axis--months tl__axis--grad"'), "the month axis is the graduated scale");
   for (const id of ["IN", "OUT", "TWL", "TBL", "TS", "RET", "M-1", "M-2", "M-3"]) {
     assert(html.includes(`<b>${id}</b>`), `tile ${id} renders`);
   }

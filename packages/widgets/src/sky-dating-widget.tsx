@@ -25,6 +25,7 @@ import {
   heliacalKindsFor, SIGNS, VERSION,
   type Engine, type HeliacalKind, type PackManifest, type Zodiac,
 } from "caelus";
+import { GraduatedAxis } from "./graduated-range.js";
 import { kindLabel, VISIBILITY_PLACES, VISIBILITY_TARGETS } from "./first-visibility.js";
 import {
   buildConstraints, callSource, eraYear, jdOfYear, megabytes, packBytes,
@@ -311,6 +312,28 @@ export function SkyDating({ engine, initialPreset = "babylon", packs }: SkyDatin
     }
     return out.sort((a, b) => a.year - b.year);
   }, [shown.startYear, shown.endYear, jd0, jd1]);
+
+  // The graduated scale under the timeline: a long tick at each labelled
+  // year, short ticks at a fifth of the labelled step (a half for two years,
+  // a quarter year for one). Years before 1 CE are round in BCE terms.
+  const scale = useMemo(() => {
+    const step = niceStep(shown.endYear - shown.startYear);
+    const sub = step >= 5 ? step / 5 : step === 2 ? 1 : 0.25;
+    const fracOf = (y: number): number => {
+      const whole = Math.floor(y);
+      const a = jdOfYear(whole);
+      const jd = y === whole ? a : a + (y - whole) * (jdOfYear(whole + 1) - a);
+      return (jd - jd0) / (jd1 - jd0);
+    };
+    const minor: number[] = [];
+    for (let y = sub; y <= shown.endYear + 1 && minor.length < 400; y += sub) {
+      if (y >= shown.startYear) minor.push(fracOf(y));
+    }
+    for (let n = sub; 1 - n >= shown.startYear && minor.length < 400; n += sub) {
+      if (1 - n <= shown.endYear + 1) minor.push(fracOf(1 - n));
+    }
+    return { major: ticks.map((t) => t.pct / 100), minor };
+  }, [ticks, shown.startYear, shown.endYear, jd0, jd1]);
 
   // Greedy horizontal deconfliction for numbered match pins (Tufte B4)
   const placedPins = useMemo(() => {
@@ -611,11 +634,13 @@ export function SkyDating({ engine, initialPreset = "babylon", packs }: SkyDatin
                       <b>{p.num}</b>
                     </div>
                   ))}
-                  <div className="tl__axis">
-                    {ticks.map((t) => (
-                      <span key={t.year} style={{ left: `${t.pct}%` }}>{eraYear(t.year)}</span>
-                    ))}
-                  </div>
+                  <GraduatedAxis major={scale.major} minor={scale.minor}>
+                    <div className="tl__axis tl__axis--grad">
+                      {ticks.map((t) => (
+                        <span key={t.year} style={{ left: `${t.pct}%` }}>{eraYear(t.year)}</span>
+                      ))}
+                    </div>
+                  </GraduatedAxis>
                 </div>
               </div>
             </div>

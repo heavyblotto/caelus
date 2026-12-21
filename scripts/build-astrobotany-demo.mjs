@@ -13,6 +13,7 @@
 import { build } from "esbuild";
 import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -34,6 +35,18 @@ const notice = [
 ].join("\n").replaceAll("*/", "* /");
 
 
+// The vendored engine and OrbitControls import bare "three", which resolves to
+// the WebGL build; the runtime itself uses "three/webgpu". Bundling both puts
+// two renderers' worth of three in the file (about 160 KB minified). Point the
+// bare specifier at the WebGPU build so there is one copy.
+const threeWebGPU = createRequire(import.meta.url).resolve("three/webgpu");
+const oneThree = {
+  name: "one-three-build",
+  setup(b) {
+    b.onResolve({ filter: /^three$/ }, () => ({ path: threeWebGPU }));
+  },
+};
+
 const res = await build({
   entryPoints: [entry],
   outfile,
@@ -44,6 +57,7 @@ const res = await build({
   minify: true,
   legalComments: "eof",
   banner: { js: `/*!\n${notice}\n*/` },
+  plugins: [oneThree],
   metafile: true,
   logLevel: "warning",
 });

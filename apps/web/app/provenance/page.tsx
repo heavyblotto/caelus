@@ -35,7 +35,7 @@ const FIELD: Array<[string, string, string, string, string]> = [
 
 const SOURCES: Array<[string, string, React.ReactNode]> = [
   ["Planets", "VSOP87D analytical theory", "Bretagnon & Francou, 1988, Bureau des Longitudes"],
-  ["Moon", "Chebyshev fit of JPL DE423 (2010)", "NASA JPL (public domain); differs from DE440 by <0.1″ here; re-fit planned"],
+  ["Moon", "Chebyshev fit of JPL DE423 (2010)", "NASA JPL (public domain); differs from DE440 by <0.1″ here"],
   ["Moon (embedded)", "ELP2000-82 abridged series", "Chapront-Touzé & Chapront, as published in Meeus ch. 47"],
   ["Pluto", "Published periodic series and Horizons barycenter pack", "Meeus, Astronomical Algorithms, ch. 37; JPL Horizons DE441 pack"],
   ["Chiron", "Chebyshev fit of JPL Horizons", "NASA JPL small-body system (public domain); raw Horizons samples committed in-repo"],

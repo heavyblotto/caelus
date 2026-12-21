@@ -7,6 +7,7 @@
  * was run, and the instrument renders its Workbench tiles at rest.
  */
 import { renderToStaticMarkup } from "react-dom/server";
+import { StabilityAxis } from "../src/chart-stability-widget.js";
 import { Engine, chartStability, julianDay, type StabilityFact, type StabilityResult } from "caelus";
 import { embeddedData } from "caelus/data-embedded";
 import {
@@ -247,6 +248,23 @@ function sameAsDirect(label: string, facts: StabilityFact[], direct: StabilityRe
   assert(!bare.placed && bare.samples.every((x) => x.angles === undefined) && bare.anglesCrossing.length === 0, "no place: no angles in the samples");
   assert(bare.chart.angles.asc === 0 && bare.chart.cusps.length === 12 && bare.chart.aspects.length > 0
     && Math.abs(bare.chart.bodies.sun!.lon - direct.bodies.sun!.lon) < 1e-9, "no place: bodies and aspects only, set with 0° Aries at the left");
+}
+
+// the time axis under the tracks is the graduated scale
+{
+  const jd = 2448053.2708333335;
+  const axis = (half: number): string =>
+    renderToStaticMarkup(<StabilityAxis from={jd - half / 86400} to={jd + half / 86400} halfWidthSeconds={half} />);
+  const count = (h: string, cls: string, len: string): number =>
+    (new RegExp(`<path class="${cls}" d="([^"]*)"`).exec(h)?.[1].match(new RegExp(`v${len}(?!\\d)`, "g")) ?? []).length;
+  const hour = axis(3600);
+  assert(hour.includes('class="grad-axis"') && count(hour, "grad-range__major", "10") === 3, "long ticks at the ends and the stated time");
+  assert(count(hour, "grad-range__minor", "5") === 10, "an hour either side has a short tick every 10 minutes");
+  assert(count(axis(300), "grad-range__minor", "5") === 8 && count(axis(900), "grad-range__minor", "5") === 4
+    && count(axis(21600), "grad-range__minor", "5") === 10 && count(axis(43200), "grad-range__minor", "5") === 22,
+    "5 minutes by the minute, 15 by 5 minutes, 6 and 12 hours by the hour");
+  assert(hour.includes('class="grad-range__index"') && hour.includes("left:50%"), "the index is at the stated time");
+  assert(hour.includes(" stated</span>") && (hour.match(/<span /g) ?? []).length === 3, "the three labels are unchanged");
 }
 
 // the instrument at rest

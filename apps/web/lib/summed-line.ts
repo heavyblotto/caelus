@@ -56,12 +56,13 @@ export function summedLine(jd0: number, days = 60, width = 1120, height = 150, s
 }
 
 /** A rosette (guilloché): `rings` closed curves of `lobes` lobes in a 200 by 200 box. */
-export function rosettePath(lobes: number, rings = 20): string {
+export function rosettePath(lobes: number, rings = 12): string {
   let d = "";
   for (let j = 0; j < rings; j++) {
     const R = 88 - j * (48 / rings);
-    for (let i = 0; i <= 240; i++) {
-      const t = (i / 240) * Math.PI * 2;
+    const steps = Math.max(120, lobes * 6);
+    for (let i = 0; i <= steps; i++) {
+      const t = (i / steps) * Math.PI * 2;
       const r = R + 8 * Math.sin(lobes * t + j * 0.26);
       d += `${i ? "L" : "M"}${(100 + r * Math.cos(t)).toFixed(1)} ${(100 + r * Math.sin(t)).toFixed(1)}`;
     }

@@ -31,7 +31,9 @@ function staticHeaders() {
         await appendFile(
           new URL("./_headers", dir),
           "\n/opengraph-image\n  Content-Type: image/png\n  Cache-Control: public, max-age=86400\n"
-            + "\n/data/packs/cpk/*\n  Cache-Control: public, max-age=31536000, immutable\n",
+            + "\n/data/packs/cpk/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+            // The 3D runtime and its poster stills keep their names across builds.
+            + "\n/demos/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=604800\n",
         );
       },
     },
@@ -93,6 +95,10 @@ export default defineConfig({
           "components/PlaygroundPanels.tsx": "src/islands/web/PlaygroundPanels.tsx",
           "components/PlaygroundStickyBar.tsx": "src/islands/web/PlaygroundStickyBar.tsx",
           "components/home/HomeLiveIsland.tsx": "src/islands/web/HomeLiveIsland.tsx",
+          // Not client components in apps/web: the home page's dated pieces,
+          // made islands here so a static page shows the reader's date.
+          "components/home/HomeNow.tsx": "src/islands/web/HomeNow.tsx",
+          "components/home/HomeLongitudes.tsx": "src/islands/web/HomeLongitudes.tsx",
           "app/instruments/sky-dating/SkyDatingIsland.tsx": "src/islands/web/SkyDatingIsland.tsx",
           "app/instruments/uncertain-time/ChartStabilityIsland.tsx": "src/islands/web/ChartStabilityIsland.tsx",
           "app/instruments/eclipses/EclipsesIsland.tsx": "src/islands/web/EclipsesIsland.tsx",

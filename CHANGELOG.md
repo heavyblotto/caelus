@@ -9,8 +9,6 @@ current figures live in `packages/caelus/accuracy.json` and on
 
 ## v0.27.0 - World frames, hierarchical systems, and sky climate
 
-*Unreleased. On branch `v0.27`; the packages on npm and PyPI are still 0.26.0.*
-
 ### Engine (`caelus`)
 
 - **`WorldFrame` and `Engine.withWorld`.** A world frame puts the observer on
@@ -76,14 +74,15 @@ current figures live in `packages/caelus/accuracy.json` and on
 - **Flora selected by the sky.** The stage computes `skyClimate` for the
   active site and selects its seven species to fit, scoring each
   AstrobotanyJS genome half on that project's own planet fitness and half on
-  a sky fitness added by the page. The sky fitness weights are hand-set and
-  not calibrated. A site latitude control moves the site and regrows the
+  a sky fitness added by the page. The sky fitness has no hand-set weights:
+  each pressure acts on a declared set of genes, every term is standardised
+  against the planet's own species, and tests pin the balance, direction,
+  stability and Earth reference values. A site latitude control moves the site and regrows the
   field.
 - **New home page and one page per audience.** The home page is now an
   overview for game developers, application developers, and astrologers, and
   the navigation is Home, Games, Developers, Ephemeris Engine, Docs. `/games`
-  holds the Worlds stage and what Caelus does for a game, with planned work
-  labelled as planned. `/developers` holds the install commands, the
+  holds the Worlds stage and what Caelus does for a game. `/developers` holds the install commands, the
   cross-runtime example, and the packages. `/ephemeris-engine` combines the
   previous home page, the Playground, and the Instruments index.
   `/playground` and `/instruments` redirect to it, `/worlds` redirects to

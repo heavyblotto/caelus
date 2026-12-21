@@ -139,7 +139,7 @@ const render = (t: number, follow?: string) =>
     <ChartDerivation scene={scene} initialT={0.5} />,
   );
   assert(html.includes("<svg"), "widget: figure present");
-  assert(html.includes("ECLIPTIC"), "widget: station labels present");
+  assert(html.includes("Ecliptic"), "widget: station labels present");
   assert(html.includes("ecliptic · t 0.50"), "widget: datum line");
 }
 

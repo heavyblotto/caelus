@@ -624,6 +624,11 @@ export async function mountAstrobotanyStage(container) {
     const forest = picked
       ? plantGenomes(currentWorldDef, picked.species, 56, fieldOpts)
       : plantWorld(currentWorldDef, 56, { ...fieldOpts, species: 7 });
+    // A load that started while another was still growing: drop what that one planted.
+    if (forestGroup) {
+      scene.remove(forestGroup);
+      disposeGroup(forestGroup);
+    }
     scene.add(forest);
     forestGroup = forest;
 
@@ -680,7 +685,10 @@ export async function mountAstrobotanyStage(container) {
   const onResize = () => resize();
   window.addEventListener("resize", onResize);
 
-  renderer.setAnimationLoop(() => {
+  // Callers waiting for a drawn frame (the pages cross-fade from a still once one exists).
+  let frameWaiters = [];
+
+  const renderFrame = () => {
     if (disposed) return;
     controls.update();
     if (pipeline) {
@@ -693,11 +701,30 @@ export async function mountAstrobotanyStage(container) {
     } else {
       renderer.render(scene, camera);
     }
-  });
+    if (frameWaiters.length) {
+      const done = frameWaiters;
+      frameWaiters = [];
+      for (const fn of done) fn();
+    }
+  };
+
+  let rendering = true;
+  renderer.setAnimationLoop(renderFrame);
+
+  /** Stop or restart drawing. A stage nobody can see should cost no GPU or battery. */
+  const setRendering = (on) => {
+    if (disposed || rendering === Boolean(on)) return;
+    rendering = Boolean(on);
+    renderer.setAnimationLoop(rendering ? renderFrame : null);
+  };
+
+  /** Resolves once the next frame has been drawn (never while drawing is stopped). */
+  const nextFrame = () => new Promise((resolve) => frameWaiters.push(resolve));
 
   const dispose = () => {
     if (disposed) return;
     disposed = true;
+    frameWaiters = [];
     renderer.setAnimationLoop(null);
     window.removeEventListener("resize", onResize);
     renderer.domElement.removeEventListener("pointermove", onPointerMove);
@@ -719,6 +746,8 @@ export async function mountAstrobotanyStage(container) {
     applySky,
     frameCameraToAzimuth,
     setPaused,
+    setRendering,
+    nextFrame,
     resize,
     dispose,
   };

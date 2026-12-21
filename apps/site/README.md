@@ -33,6 +33,12 @@ shows up in both builds. What lives here is the Astro shell around them.
 - `src/layouts` holds the document shell, the docs shell, and the instrument
   shell, the counterparts of the Next layouts. `src/lib/meta.ts` turns a page's `metadata` into the
   `<head>` tags Next emitted.
+- `src/styles/fonts.css` self-hosts Newsreader, Source Sans 3, and JetBrains
+  Mono from Fontsource, with the axes, weight ranges, and fallback metrics
+  `next/font` uses in `apps/web/app/layout.tsx`. `src/styles/islands.css`
+  restates the few child selectors that an island's marker element breaks.
+- `astro.config.mjs` lists the redirects: `/playground` and `/instruments` to
+  `/ephemeris-engine`, `/worlds` to `/games`, `/about`, and `/favicon.ico`.
 - `src/shims` stands in for the five `next/*` modules the sources import:
   `next/link`, `next/navigation`, `next/dynamic`, `next/server`, and `next/og`.
   `astro.config.mjs` aliases them.
@@ -54,6 +60,16 @@ component fails this build with a message naming both files. Add a wrapper
 under `src/islands/web`, register its loader in `src/islands/registry.ts`, and
 list the redirect in `astro.config.mjs`. Props that cross into an island must
 be JSON-serialisable, which is the rule Next applies at the same boundary.
+
+## Values that depend on the time
+
+A page here is rendered once, at build time, so anything a Next page computes
+per request would go stale. Such a piece is made an island that is prerendered
+with the build time and redrawn from the reader's clock when it hydrates. The
+home page has three: the summed line, the date in its caption, and the
+longitude scale (`components/home/HomeNow.tsx` and `HomeLongitudes.tsx` in
+`apps/web`, wrapped by `src/islands/HomeNowClient.tsx` and
+`HomeLongitudesClient.tsx`). The live sky tile reads the clock the same way.
 
 ## Two dependencies that look out of place
 

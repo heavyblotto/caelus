@@ -43,8 +43,9 @@ Workbench markup; the migration list at the end says what is left.
    qualifies.
 5. **Every number carries its unit and its source.** Units go in the table
    head. Counts are read from the engine at build time (`lib/facts.ts`).
-6. **State the status in a plain word.** Live, Verified, or Planned, with a dot
-   beside it. Placeholder data is tagged in the place it is shown.
+6. **State the status in a plain word.** Live or Verified, with a dot beside
+   it. The site describes what ships. It does not advertise work that is not
+   built, and carries no "coming soon", "planned", or "not yet released" text. Placeholder data is tagged in the place it is shown.
 7. **Sentence case everywhere.** Never capitals, in headings, labels, or
    buttons.
 
@@ -191,7 +192,7 @@ capitals, no label tracking, labels out of the mono face) and redefines the
 shared classes in the "Tables and curves" section at its end.
 
 Home, Games, Developers, and the Ephemeris Engine opener are written in the new
-grammar (`.opener`, `.section`, `.sheet`, `.index`, `.columns`, `.planned`,
+grammar (`.opener`, `.section`, `.sheet`, `.index`, `.columns`,
 `.caption`). Every other page still uses `.bench` and `.tile` markup, and the
 stylesheet carries it:
 

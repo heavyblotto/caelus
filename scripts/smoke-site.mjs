@@ -11,7 +11,7 @@
  *   - every internal <a href> resolves (no dead in-site links)
  *   - the endpoints nothing links to still answer: the MCP chart widget
  *     bundle, the chart embed, robots.txt, the icon, the Open Graph image,
- *     /api/chart, /api/mcp, and the two redirects
+ *     /api/chart, /api/mcp, and the five redirects
  *   - an unknown path returns 404 with the not-found page
  *
  * With --against <url> it also crawls a running Next build and requires
@@ -276,12 +276,20 @@ async function checkUnlinked(base) {
     fail(`/data/packs -> ${err.message}`);
   }
 
-  for (const [from, to] of [["/about", "/how-it-was-built"], ["/favicon.ico", "/icon.svg"]]) {
+  for (const [from, to, status] of [
+    ["/about", "/how-it-was-built", 307],
+    ["/favicon.ico", "/icon.svg", 307],
+    ["/playground", "/ephemeris-engine", 308],
+    ["/instruments", "/ephemeris-engine", 308],
+    ["/worlds", "/games", 308],
+  ]) {
     const res = await get(from);
     const location = res.headers.get("location");
-    const target = location ? new URL(location, base).pathname : null;
-    if (res.status !== 307 || target !== to) fail(`${from} -> ${res.status} ${target} (expected 307 ${to})`);
-    else ok(`${from} -> 307 ${to}`);
+    const target = location ? new URL(location, base) : null;
+    // A fragment in the target would replace the one on a shared chart link.
+    if (res.status !== status || target?.pathname !== to || target.hash) {
+      fail(`${from} -> ${res.status} ${location} (expected ${status} ${to})`);
+    } else ok(`${from} -> ${status} ${to}`);
   }
 
   {

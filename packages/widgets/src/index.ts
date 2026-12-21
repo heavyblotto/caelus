@@ -11,3 +11,4 @@ export * from "./spec.js";
 export * from "./registry.js";
 export * from "./frame.js";
 export * from "./console.js";
+export * from "./graduated-range.js";
