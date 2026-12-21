@@ -1,0 +1,14 @@
+{
+  "name": "exp-planet-renderer-spike",
+  "private": true,
+  "type": "module",
+  "description": "Empirical compatibility spike: planetory@0.2.0 vs procedural-planets@0.7.0 driven by Caelus v0.27 against three@0.187.0",
+  "dependencies": {
+    "planetory": "0.2.0",
+    "procedural-planets": "0.7.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
