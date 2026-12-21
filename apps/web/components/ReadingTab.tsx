@@ -34,10 +34,12 @@ export interface ReadingTabProps {
   partner?: { chart: Chart; label?: string };
   /** Optional focused body from figure selection; bubbles matching essays to the top. */
   selectedBody?: string | null;
+  /** Show internal fact atom keys (`[pattern:...]`); off in Casual mode. */
+  showIds?: boolean;
 }
 
 export default function ReadingTab({
-  chart, engine, lat, lonEast, zodiac, stars, lots, partner, selectedBody,
+  chart, engine, lat, lonEast, zodiac, stars, lots, partner, selectedBody, showIds = false,
 }: ReadingTabProps) {
   const withPartner = Boolean(partner);
   const [sources, setSources] = useState<InterpretationSource[] | null>(null);
@@ -150,7 +152,7 @@ export default function ReadingTab({
           >
             {fact && (
               <div className="reading-group__fact mono">
-                {fact.text} <span className="mute">[{fact.id}]</span>
+                {fact.text}{showIds ? <> <span className="mute">[{fact.id}]</span></> : null}
               </div>
             )}
             {g.entries.slice(0, MAX_PER_GROUP).map((e, ei) => {
@@ -158,12 +160,14 @@ export default function ReadingTab({
               return (
                 <div key={ei} className="reading-group__entry">
                   <span>{truncate(e.text)}</span>
-                  <div className="reading-meta mono mute">
-                    {family && <span className="reading-meta__family">{family}</span>}
-                    {e.atomIds.map((id) => (
-                      <span key={id} className="reading-meta__atom">[{id}]</span>
-                    ))}
-                  </div>
+                  {(family || showIds) ? (
+                    <div className="reading-meta mono mute">
+                      {family && <span className="reading-meta__family">{family}</span>}
+                      {showIds && e.atomIds.map((id) => (
+                        <span key={id} className="reading-meta__atom">[{id}]</span>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               );
             })}

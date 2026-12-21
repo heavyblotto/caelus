@@ -870,6 +870,7 @@ export default function Workspace() {
                     stars={readingInputs.stars}
                     lots={readingInputs.lots}
                     selectedBody={selectedBody}
+                    showIds={advanced}
                   />
                 )}
                 {rail === "reading" && docKind === "form" && compiled && (

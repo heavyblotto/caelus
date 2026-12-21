@@ -483,7 +483,7 @@ export const WORLD_DEMO_PRESETS: readonly WorldDemoPreset[] = [
     lon: 0.0,
     elevationM: 0,
     defaultSeed: 4,
-    startJd: J2000 + 14.992,
+    startJd: J2000 + 9.016, // daytime partial eclipse (~39° alt) heading into totality
     defaultRateDaysPerSec: 0.0014, // ~2 min/sec so eclipses unfold cinematically
     yearDays: RED_DWARF_YEAR,
     dayDays: 1.0,

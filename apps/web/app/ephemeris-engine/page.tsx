@@ -7,7 +7,6 @@ import { A } from "../../components/Prose";
 import EngineOpenerIsland from "../../components/engine/EngineOpenerIsland";
 import HomeLiveIsland from "../../components/home/HomeLiveIsland";
 import { SkyNow, PlaygroundExamples } from "../../components/PlaygroundPanels";
-import PlaygroundStickyBar from "../../components/PlaygroundStickyBar";
 import { FACTS, formatGoldenChecks, formatWorstNanoProse } from "../../lib/facts";
 import { SITE } from "../../lib/site";
 import { CAPABILITIES, PACKAGES, PROOF, RUNTIME_TABS } from "../../lib/showcase";
@@ -112,7 +111,7 @@ const jsonLd = {
  */
 export default function EphemerisEngine() {
   return (
-    <main className="page--sticky-cta">
+    <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="engine-page">
@@ -366,7 +365,6 @@ export default function EphemerisEngine() {
         <PageClose />
       </div>
 
-      <PlaygroundStickyBar />
       <script dangerouslySetInnerHTML={{ __html: SCROLL_TO_SHARED_CHART }} />
     </main>
   );

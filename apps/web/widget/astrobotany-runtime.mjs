@@ -265,10 +265,10 @@ export async function mountAstrobotanyStage(container) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 600);
-  camera.position.set(0, 6.2, 27);
+  camera.position.set(0, 4.4, 21);
 
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 3.0, 0);
+  controls.target.set(0, 3.4, 0);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
   controls.minDistance = 6;
@@ -365,16 +365,20 @@ export async function mountAstrobotanyStage(container) {
     moonVisuals.push({ disc, discMat, rim, rimMat });
   }
 
+  // MRT + bloom post-processing runs on WebGPU only. On WebGL2 fallback,
+  // Three.js RenderPipeline MRT blits trigger repeated GPU ReadPixels stalls.
   let pipeline = null;
-  try {
-    const rp = new THREE.RenderPipeline(renderer);
-    const view = pass(scene, camera, { samples: isWebGPU ? 4 : 1 });
-    view.setMRT(mrt({ output, emissive }));
-    const halo = bloom(view.getTextureNode("emissive"), 0.58, 0.55, 0);
-    rp.outputNode = view.getTextureNode("output").add(halo);
-    pipeline = rp;
-  } catch {
-    pipeline = null;
+  if (isWebGPU) {
+    try {
+      const rp = new THREE.RenderPipeline(renderer);
+      const view = pass(scene, camera, { samples: 4 });
+      view.setMRT(mrt({ output, emissive }));
+      const halo = bloom(view.getTextureNode("emissive"), 0.58, 0.55, 0);
+      rp.outputNode = view.getTextureNode("output").add(halo);
+      pipeline = rp;
+    } catch {
+      pipeline = null;
+    }
   }
 
   const raycaster = new THREE.Raycaster();
@@ -659,12 +663,12 @@ export async function mountAstrobotanyStage(container) {
 
   const frameCameraToAzimuth = (azimuthDeg, elevationDeg = 12) => {
     const az = (azimuthDeg + 180) * DEG;
-    const dist = 28;
+    const dist = 22;
     const camX = dist * Math.sin(az);
     const camZ = -dist * Math.cos(az);
-    camera.position.set(camX, 5.8, camZ);
+    camera.position.set(camX, 4.4, camZ);
     const lookAz = azimuthDeg * DEG;
-    const lookY = 3.0 + Math.sin(Math.max(4, Math.min(32, elevationDeg)) * DEG) * 14;
+    const lookY = 2.6 + Math.sin(Math.max(4, Math.min(26, elevationDeg)) * DEG) * 9;
     controls.target.set(Math.sin(lookAz) * 10, lookY, -Math.cos(lookAz) * 10);
     controls.update();
   };

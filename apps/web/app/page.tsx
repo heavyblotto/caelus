@@ -78,16 +78,13 @@ export default function Home() {
             published astronomical formulas, so you can reproduce and verify every result.
           </p>
           <div className="opener__actions">
-            <code className="install-line">npm install caelus</code>
             <Link href="/games" className="btn btn-primary">
               Explore game worlds
             </Link>
             <Link href="/ephemeris-engine" className="btn btn-secondary">
               Open the Ephemeris Engine
             </Link>
-            <Link href="/docs" className="btn btn-secondary">
-              Read the docs
-            </Link>
+            <code className="install-line">npm install caelus</code>
           </div>
           <figure className="fig">
             <HomeSummedLine

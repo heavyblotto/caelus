@@ -577,20 +577,19 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
         </div>
         <div className="stack--sm">
           <p>
-            This demo integrates Caelus <code>v0.27</code> (<code>WorldFrame</code>,{" "}
-            <code>SyntheticSystem</code>, <code>sceneGeometry</code>, and{" "}
-            <code>when(inEclipse)</code>) into{" "}
+            Watch four custom alien worlds run in real time: Caelus drives the suns, moons,
+            eclipses, and seasonal light while{" "}
             <a href={ASTROBOTANY_REPO} target="_blank" rel="noreferrer">
               AstrobotanyJS
-            </a>
-            , Adam Sturrock&apos;s MIT-licensed procedural alien flora engine for Three.js WebGPU.
-            The <code>skyClimate</code> function summarizes a full year of sunlight, seasons,
-            eclipses, and tides at the chosen latitude, and the page selects seven species that
-            match those conditions. Change the site latitude to see the species list update, toggle
-            between the original static sky and the live Caelus sky below, or download the drop-in{" "}
-            <code>caelus-sky.mjs</code> adapter for your own scenes.
+            </a>{" "}
+            grows procedural flora adapted to each world&apos;s sky climate. Switch worlds, move
+            the site latitude to regrow the field, or compare the live Caelus sky against the
+            original static sky below.
           </p>
           <div className="row row--wrap">
+            <a href="#drop-in-kit" className="btn btn-primary btn-sm">
+              Drop-in adapter kit
+            </a>
             <a
               href={ASTROBOTANY_STUDIO}
               target="_blank"
@@ -598,9 +597,6 @@ export default function WorldsDemoIsland({ embedded = false }: { embedded?: bool
               className="btn btn-secondary btn-sm"
             >
               Open AstrobotanyJS Studio
-            </a>
-            <a href="#drop-in-kit" className="btn btn-primary btn-sm">
-              Drop-in adapter kit
             </a>
             <a href="#attribution" className="btn btn-secondary btn-sm">
               MIT attribution
