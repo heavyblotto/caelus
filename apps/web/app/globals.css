@@ -6302,6 +6302,7 @@ td.now {
 
 /* Titles that share a row with other content are sized to their column. */
 .head h1,
+.page-hero h1,
 .front .claim h1 {
   font-size: clamp(2.25rem, 4.2vw, 3.5rem);
   line-height: 1.02;
@@ -6576,6 +6577,18 @@ main {
   padding: 0 0 var(--sp-6);
   background: transparent;
   border-bottom: 1px solid var(--line);
+}
+
+/* Inside the 3-column docs shell the center rail is ~650px wide; stack the
+   title above its intro so long words like "Documentation" never split. */
+.docs-content .page-hero {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+}
+
+.docs-content .page-hero h1 {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1.05;
 }
 
 .page--bench > h2,
