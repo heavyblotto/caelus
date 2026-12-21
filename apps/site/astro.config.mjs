@@ -104,6 +104,7 @@ export default defineConfig({
           "app/instruments/eclipses/EclipsesIsland.tsx": "src/islands/web/EclipsesIsland.tsx",
           "app/instruments/first-visibility/FirstVisibilityIsland.tsx": "src/islands/web/FirstVisibilityIsland.tsx",
           "app/instruments/field-verifier/FieldVerifierIsland.tsx": "src/islands/web/FieldVerifierIsland.tsx",
+          "app/instruments/world-almanac/WorldAlmanacIsland.tsx": "src/islands/web/WorldAlmanacIsland.tsx",
           "app/worlds/WorldsDemoIsland.tsx": "src/islands/web/WorldsDemoIsland.tsx",
           "components/home/WorldsMiniIsland.tsx": "src/islands/web/WorldsMiniIsland.tsx",
           "components/engine/EngineOpenerIsland.tsx": "src/islands/web/EngineOpenerIsland.tsx",

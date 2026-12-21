@@ -26,6 +26,7 @@ export const registry: Record<string, Loader> = {
   Eclipses: () => import("@web/app/instruments/eclipses/EclipsesIsland").then((m) => m.default),
   FirstVisibility: () => import("@web/app/instruments/first-visibility/FirstVisibilityIsland").then((m) => m.default),
   FieldVerifier: () => import("@web/app/instruments/field-verifier/FieldVerifierIsland").then((m) => m.default),
+  WorldAlmanac: () => import("@web/app/instruments/world-almanac/WorldAlmanacIsland").then((m) => m.default),
   WorldsDemo: () => import("@web/app/worlds/WorldsDemoIsland").then((m) => m.default),
   WorldsMini: () => import("@web/components/home/WorldsMiniIsland").then((m) => m.default),
   EngineOpener: () => import("@web/components/engine/EngineOpenerIsland").then((m) => m.default),
