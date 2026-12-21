@@ -104,4 +104,20 @@ export const INSTRUMENTS: Instrument[] = [
       { id: "sloped-alpine", label: "Sloped alpine 20 deg" },
     ],
   },
+  {
+    id: "I-06",
+    href: "/instruments/world-almanac",
+    title: "World Almanac",
+    line: "Explore synthetic multi-moon worlds with a synced 3D globe, per-day sunrise and sunset tables, solar eclipse windows, and equilibrium tide curves.",
+    status: "live",
+    category: "World almanac & tides",
+    apiCalls: ["worldAlmanac()", "tideSeries()", "skyClimate()"],
+    mcpTool: "world_almanac · equilibrium_tide",
+    spanNote: "3D globe + almanac + tides",
+    presets: [
+      { id: "eclipse-triad", label: "Aurelia (3-moon eclipses)" },
+      { id: "extreme-seasons", label: "Hyperborea (42° obliquity)" },
+      { id: "tidal-archipelago", label: "Pelagis (2-moon tides)" },
+    ],
+  },
 ];

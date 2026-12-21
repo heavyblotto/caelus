@@ -1,0 +1,13 @@
+---
+/**
+ * /instruments/world-almanac: renders
+ * apps/web/app/instruments/world-almanac/page.tsx. The almanac tables, eclipse
+ * calendar, and equilibrium tide curve prerender on the server; in the browser
+ * the island hydrates and lazily loads /demos/planetory-runtime.mjs for the
+ * synced 3D WebGL2 globe.
+ */
+import Instrument from "../../layouts/Instrument.astro";
+import Page, { metadata } from "@web/app/instruments/world-almanac/page";
+---
+
+<Instrument meta={metadata}><Page /></Instrument>
