@@ -113,8 +113,14 @@ export interface SeasonsStarsSeason {
   readonly endMonth: number;
   readonly endDay: number;
   readonly icon: "spring" | "summer" | "fall" | "winter";
-  readonly color: string;
 }
+
+export type SeasonsStarsSource =
+  | string
+  | {
+      readonly citation: string;
+      readonly notes?: string;
+    };
 
 export interface SeasonsStarsMoonPhase {
   readonly name: string;
@@ -157,7 +163,7 @@ export interface SeasonsStarsCalendar {
       readonly setting: string;
     };
   };
-  readonly sources: readonly string[];
+  readonly sources: readonly SeasonsStarsSource[];
   readonly year: {
     readonly epoch: number;
     readonly currentYear: number;
@@ -724,15 +730,22 @@ function buildMoonPhases(cycleLength: number): SeasonsStarsMoonPhase[] {
     const sumBeforeLast = raw.slice(0, -1).reduce((acc, p) => acc + p.length, 0);
     raw[raw.length - 1] = {
       ...raw[raw.length - 1],
-      length: roundTo(Math.max(0.0001, cycleLength - sumBeforeLast), 4),
+      length: roundTo(Math.max(0.1, cycleLength - sumBeforeLast), 4),
     };
     return raw;
   }
 
-  // Fast moons (< 8 calendar days per cycle) split the synodic cycle evenly into 8 phases
-  // so every phase keeps a strictly positive duration.
-  const even = roundTo(cycleLength / 8, 4);
-  const raw = PHASE_SPECS.map((p) => ({
+  // Seasons & Stars schema requires every phase length >= 0.1 days.
+  // Pick 8 phases when cycleLength >= 0.8 d, else 4 quarters (>= 0.4 d), else 2 halves.
+  const specs =
+    cycleLength >= 0.8
+      ? PHASE_SPECS
+      : cycleLength >= 0.4
+        ? PHASE_SPECS.filter((p) => p.isQuarter)
+        : [PHASE_SPECS[0], PHASE_SPECS[4]];
+
+  const even = roundTo(Math.max(0.1, cycleLength / specs.length), 4);
+  const raw = specs.map((p) => ({
     name: p.name,
     length: even,
     singleDay: false,
@@ -741,9 +754,33 @@ function buildMoonPhases(cycleLength: number): SeasonsStarsMoonPhase[] {
   const sumBeforeLast = raw.slice(0, -1).reduce((acc, p) => acc + p.length, 0);
   raw[raw.length - 1] = {
     ...raw[raw.length - 1],
-    length: roundTo(Math.max(0.0001, cycleLength - sumBeforeLast), 4),
+    length: roundTo(Math.max(0.1, cycleLength - sumBeforeLast), 4),
   };
   return raw;
+}
+
+/**
+ * Find a positive rational leap adjustment `extraDays / interval` approximating
+ * `frac` (in (0, 1)) within Seasons & Stars calendar-v1.0.0.json bounds
+ * (`extraDays` integer 1..10, `interval` integer 2..1000).
+ */
+function bestPositiveLeapRule(frac: number): { readonly interval: number; readonly extraDays: number } {
+  let bestInterval = 2;
+  let bestExtra = 1;
+  let bestErr = Infinity;
+
+  for (let interval = 2; interval <= 100; interval++) {
+    const k = Math.max(1, Math.min(10, Math.min(interval - 1, Math.round(frac * interval))));
+    const err = Math.abs(k / interval - frac);
+    if (err < bestErr - 1e-9) {
+      bestErr = err;
+      bestInterval = interval;
+      bestExtra = k;
+      if (err <= 0.01) break;
+    }
+  }
+
+  return { interval: bestInterval, extraDays: bestExtra };
 }
 
 function resolveMoonSiderealPeriodDays(
@@ -775,8 +812,9 @@ export function seasonsAndStarsPack(
 
   // Tidally locked worlds have no sunrise-sunset day, so the tabletop calendar uses
   // standard 24-hour days while the year tracks one orbital libration cycle.
+  // Seasons & Stars schema bounds time.hoursInDay to integer 1..48.
   const calendarDayEarthDays = ori.tidallyLocked ? 1.0 : rawSolarDayEarthDays;
-  const hoursInDay = Math.max(1, Math.round(calendarDayEarthDays * 24));
+  const hoursInDay = Math.max(1, Math.min(48, Math.round(calendarDayEarthDays * 24)));
   const calendarDayHours = roundTo(calendarDayEarthDays * 24, 2);
 
   const exactYearCalendarDays = roundTo(yearEarthDays / calendarDayEarthDays, 4);
@@ -788,16 +826,12 @@ export function seasonsAndStarsPack(
   let leapInterval: number | undefined;
   let leapExtraDays: number | undefined;
 
-  if (frac >= 0.05 && frac <= 0.5) {
+  if (frac >= 0.05 && frac <= 0.95) {
     wholeYearDays = floorDays;
     leapRule = "custom";
-    leapInterval = Math.max(2, Math.round(1 / frac));
-    leapExtraDays = 1;
-  } else if (frac > 0.5 && frac <= 0.95) {
-    wholeYearDays = floorDays + 1;
-    leapRule = "custom";
-    leapInterval = Math.max(2, Math.round(1 / (1 - frac)));
-    leapExtraDays = -1;
+    const best = bestPositiveLeapRule(frac);
+    leapInterval = best.interval;
+    leapExtraDays = best.extraDays;
   } else {
     wholeYearDays = Math.max(4, Math.round(exactYearCalendarDays));
   }
@@ -831,7 +865,7 @@ export function seasonsAndStarsPack(
 
   const leapSummary =
     leapRule === "custom" && leapInterval !== undefined && leapExtraDays !== undefined
-      ? `${leapExtraDays > 0 ? "+1" : "-1"} day every ${leapInterval} years in ${lastMonthName}`
+      ? `+${leapExtraDays} ${leapExtraDays === 1 ? "day" : "days"} every ${leapInterval} years in ${lastMonthName}`
       : "No leap adjustment needed";
 
   const weekdays: SeasonsStarsWeekday[] = [
@@ -855,7 +889,6 @@ export function seasonsAndStarsPack(
       endMonth: q,
       endDay: months[q - 1].days,
       icon: "spring",
-      color: "#4F7355",
     },
     {
       name: "Bloom (Summer)",
@@ -865,7 +898,6 @@ export function seasonsAndStarsPack(
       endMonth: 2 * q,
       endDay: months[2 * q - 1].days,
       icon: "summer",
-      color: "#A8791F",
     },
     {
       name: "Spore (Autumn)",
@@ -875,7 +907,6 @@ export function seasonsAndStarsPack(
       endMonth: 3 * q,
       endDay: months[3 * q - 1].days,
       icon: "fall",
-      color: "#B23A22",
     },
     {
       name: "Dormant (Winter)",
@@ -885,7 +916,6 @@ export function seasonsAndStarsPack(
       endMonth: monthCount,
       endDay: months[monthCount - 1].days,
       icon: "winter",
-      color: "#2F4A8A",
     },
   ];
 
@@ -905,7 +935,7 @@ export function seasonsAndStarsPack(
     const denom = Math.abs(yearEarthDays - pSidereal);
     const pSynodicEarthDays =
       denom > 1e-6 ? (pSidereal * yearEarthDays) / denom : pSidereal;
-    const cycleLength = roundTo(pSynodicEarthDays / calendarDayEarthDays, 4);
+    const cycleLength = Math.max(0.1, Math.min(1000, roundTo(pSynodicEarthDays / calendarDayEarthDays, 4)));
 
     // Determine initial phase age at J2000 (0 = new, 0.5 = full) by checking whether
     // phaseAngleDeg (180 = new, 0 = full) is decreasing (waxing) or increasing (waning).
@@ -965,7 +995,9 @@ export function seasonsAndStarsPack(
     },
     sources: [
       "https://ephemengine.com/games",
-      `Caelus WorldFrame "${preset.world.id}" / SyntheticSystem "${preset.system.id}"`,
+      {
+        citation: `Caelus WorldFrame "${preset.world.id}" / SyntheticSystem "${preset.system.id}"`,
+      },
     ],
     year: {
       epoch: 0,

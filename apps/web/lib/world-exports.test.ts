@@ -123,20 +123,104 @@ for (const preset of WORLD_DEMO_PRESETS) {
 
   const parsed = JSON.parse(ss1.json);
   ok(parsed.id === `caelus-${preset.id}`, `${preset.id}: calendar id matches preset`);
+  ok(
+    /^[a-z0-9-]+$/.test(parsed.id) && parsed.id.length <= 50,
+    `${preset.id}: calendar id matches calendar-v1.0.0.json pattern`,
+  );
   ok(typeof parsed.translations?.en?.label === "string", `${preset.id}: translations.en.label present`);
   ok(
-    Number.isInteger(parsed.time?.hoursInDay) && parsed.time.hoursInDay >= 1,
-    `${preset.id}: time.hoursInDay is positive integer`,
+    Number.isInteger(parsed.time?.hoursInDay) &&
+      parsed.time.hoursInDay >= 1 &&
+      parsed.time.hoursInDay <= 48,
+    `${preset.id}: time.hoursInDay is integer in 1..48`,
   );
   ok(parsed.time.minutesInHour === 60 && parsed.time.secondsInMinute === 60, `${preset.id}: standard 60m/60s clock`);
+
+  // Upstream calendar-v1.0.0.json strict schema checks (additionalProperties: false + bounds)
+  const allowedRootKeys = new Set([
+    "id",
+    "translations",
+    "sources",
+    "year",
+    "leapYear",
+    "months",
+    "weekdays",
+    "intercalary",
+    "seasons",
+    "moons",
+    "time",
+  ]);
+  ok(
+    Object.keys(parsed).every((k) => allowedRootKeys.has(k)),
+    `${preset.id}: root keys match calendar-v1.0.0.json`,
+  );
+
+  for (const src of parsed.sources) {
+    if (typeof src === "string") {
+      ok(/^https?:\/\/.+/.test(src), `${preset.id}: string source is valid URI (${src})`);
+    } else {
+      const srcKeys = Object.keys(src);
+      ok(
+        typeof src.citation === "string" &&
+          src.citation.length >= 1 &&
+          srcKeys.every((k) => k === "citation" || k === "notes"),
+        `${preset.id}: citation object matches calendar-v1.0.0.json`,
+      );
+    }
+  }
+
+  if (parsed.leapYear.rule === "custom") {
+    ok(
+      Number.isInteger(parsed.leapYear.interval) &&
+        parsed.leapYear.interval >= 2 &&
+        parsed.leapYear.interval <= 1000,
+      `${preset.id}: custom leapYear.interval in 2..1000`,
+    );
+    ok(
+      Number.isInteger(parsed.leapYear.extraDays) &&
+        parsed.leapYear.extraDays >= 1 &&
+        parsed.leapYear.extraDays <= 10,
+      `${preset.id}: custom leapYear.extraDays in 1..10 (got ${parsed.leapYear.extraDays})`,
+    );
+    ok(
+      parsed.months.some((m: { name: string }) => m.name === parsed.leapYear.month),
+      `${preset.id}: leapYear.month matches a defined month`,
+    );
+  } else {
+    ok(parsed.leapYear.rule === "none", `${preset.id}: leapYear.rule is none or custom`);
+  }
 
   const totalMonthDays = parsed.months.reduce((acc: number, m: { days: number }) => acc + m.days, 0);
   ok(
     totalMonthDays === ss1.summary.wholeYearDays,
     `${preset.id}: sum of month days (${totalMonthDays}) equals wholeYearDays (${ss1.summary.wholeYearDays})`,
   );
+  ok(
+    parsed.months.length >= 1 &&
+      parsed.months.length <= 24 &&
+      parsed.months.every((m: { days: number }) => Number.isInteger(m.days) && m.days >= 1 && m.days <= 500),
+    `${preset.id}: months count (1..24) and days (1..500) within schema bounds`,
+  );
   ok(parsed.weekdays.length === 7, `${preset.id}: 7 weekdays defined`);
   ok(parsed.seasons.length === 4, `${preset.id}: 4 seasons defined`);
+  const allowedSeasonKeys = new Set([
+    "name",
+    "startMonth",
+    "startDay",
+    "endMonth",
+    "endDay",
+    "icon",
+    "iconUrl",
+    "description",
+    "sunrise",
+    "sunset",
+  ]);
+  for (const s of parsed.seasons) {
+    ok(
+      Object.keys(s).every((k) => allowedSeasonKeys.has(k)),
+      `${preset.id}/season ${s.name}: only schema-allowed keys (no color)`,
+    );
+  }
   ok(
     parsed.seasons[0].startMonth === 1 &&
       parsed.seasons[parsed.seasons.length - 1].endMonth === parsed.months.length,
@@ -148,11 +232,14 @@ for (const preset of WORLD_DEMO_PRESETS) {
   );
 
   for (const moon of parsed.moons) {
-    ok(moon.cycleLength > 0, `${preset.id}/${moon.name}: cycleLength > 0`);
+    ok(
+      moon.cycleLength >= 0.1 && moon.cycleLength <= 1000,
+      `${preset.id}/${moon.name}: cycleLength in 0.1..1000`,
+    );
     ok(moon.phases.length === 8, `${preset.id}/${moon.name}: 8 lunar phases`);
     ok(
-      moon.phases.every((ph: { length: number }) => ph.length > 0),
-      `${preset.id}/${moon.name}: every phase length is strictly positive`,
+      moon.phases.every((ph: { length: number }) => ph.length >= 0.1),
+      `${preset.id}/${moon.name}: every phase length >= 0.1 (calendar-v1.0.0.json minimum)`,
     );
     const phaseSum = moon.phases.reduce((acc: number, ph: { length: number }) => acc + ph.length, 0);
     near(phaseSum, moon.cycleLength, 0.01, `${preset.id}/${moon.name}: phase lengths sum to cycleLength`);
