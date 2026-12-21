@@ -23,6 +23,8 @@ export * from "./compiler.js";
 export * from "./synthetic.js";
 export * from "./world.js";
 export * from "./climate.js";
+export * from "./tide.js";
+export * from "./almanac.js";
 export * from "./lots.js";
 export * from "./profections.js";
 export * from "./firdaria.js";
