@@ -1,0 +1,21 @@
+{
+  "id": "exp-circumbinary-seasons",
+  "title": "Circumbinary Science Reproduction (Kepler-16b & Kepler-47b/c) on Caelus v0.27",
+  "track": "research",
+  "status": "proved",
+  "created": "2026-12-21",
+  "hypothesis": "Caelus v0.27 WorldFrame, binary_pair, kepler, riseSet, sceneGeometry, skyClimate, and when() APIs reproduce published circumbinary TOA instellation variability (Haqq-Misra et al. 2019, arXiv:1911.05577) and high-latitude seasonal sunrise shifts (Forgan et al. 2015, arXiv:1408.5277) for Kepler-16b and Kepler-47c against matched single-star barycenter controls, while quantifying the exact insolation fraction omitted by sunEclipseFraction() skipping sun-on-sun occultations.",
+  "null_baseline": "Matched single-star barycenter control worlds carrying the combined binary mass (M_A + M_B) and luminosity (L_A + L_B) at the binary center of mass with identical planetary orbits, 23.44 deg obliquity, 1.0 d rotation, and Earth-like erfcx atmosphere.",
+  "success_bar": "All 6 synthetic systems and WorldFrames pass diagnoseSyntheticSystem() and validateWorldFrame() with 0 issues; short-term TOA instellation semi-amplitude stays < 20% on Kepler-16b and Kepler-47c with dominant forcing period matching analytic synodic/orbital predictions within 1% over 10 orbits; high-latitude (70N-85N) primary-star first spring sunrise shows measurable phase-dependent delays (> 1.0 d on Kepler-16b, >= 1.0 d on Kepler-47c) relative to the single-star control; exact geometric mutual stellar eclipse loss is integrated to < 1e-6 precision.",
+  "kill_criterion": "Any synthetic system or WorldFrame fails validation, TOA instellation semi-amplitude contradicts Haqq-Misra et al. (2019) bounds (> 20% on Kepler-16b or Kepler-47c), high-latitude sunrise shifts vanish (< 0.5 d on Kepler-16b), or Caelus riseSet/when/sceneGeometry disagree on polar sunrise timing.",
+  "entrypoint": "repro.mjs",
+  "runner": "node",
+  "tags": [
+    "circumbinary",
+    "kepler-16",
+    "kepler-47",
+    "world-frame",
+    "sky-climate",
+    "science-reproduction"
+  ]
+}
