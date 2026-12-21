@@ -39,7 +39,15 @@ const notice = [
 // the WebGL build; the runtime itself uses "three/webgpu". Bundling both puts
 // two renderers' worth of three in the file (about 160 KB minified). Point the
 // bare specifier at the WebGPU build so there is one copy.
-const threeWebGPU = createRequire(import.meta.url).resolve("three/webgpu");
+// Resolve from apps/web first (Vercel installs apps/web deps locally), then
+// fall back to the repo root where workspaces hoist devDependencies.
+const threeWebGPU = (() => {
+  try {
+    return createRequire(entry).resolve("three/webgpu");
+  } catch {
+    return createRequire(import.meta.url).resolve("three/webgpu");
+  }
+})();
 const oneThree = {
   name: "one-three-build",
   setup(b) {
