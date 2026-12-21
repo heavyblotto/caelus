@@ -21,7 +21,7 @@ export default function Privacy() {
 
       <H2>What stays on your device</H2>
       <P>
-        The <A href="/playground">Playground</A> computes charts entirely in your
+        The <A href="/ephemeris-engine#playground">Playground</A> computes charts entirely in your
         browser. Birth dates, times, and coordinates never leave your device,
         and share links store inputs inside the URL fragment (after{" "}
         <code>#</code>), which browsers do not send to servers unless you copy

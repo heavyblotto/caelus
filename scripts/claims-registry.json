@@ -155,6 +155,7 @@
       ],
       "competing": "~([5-9]\\d|1[0-4]\\d) KB(?=[^\\n]{0,30}(total|gz))",
       "appearsIn": [
+        "apps/web/lib/showcase.tsx",
         "apps/web/app/page.tsx",
         "apps/web/app/docs/data-tiers/page.mdx",
         "apps/web/app/provenance/page.tsx",
@@ -175,7 +176,7 @@
       ],
       "competing": "~[1-9](\\.\\d)? KB\\b",
       "appearsIn": [
-        "apps/web/app/page.tsx"
+        "apps/web/lib/showcase.tsx"
       ]
     },
     {

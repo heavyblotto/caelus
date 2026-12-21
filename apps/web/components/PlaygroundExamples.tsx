@@ -75,7 +75,7 @@ export default function PlaygroundExamples() {
       {EXAMPLES.map((ex) => (
         <a
           key={ex.id}
-          href={`/playground#c=${b64urlEncode(ex.share)}`}
+          href={`/ephemeris-engine#c=${b64urlEncode(ex.share)}`}
           className="tile s4 example-card"
         >
           <div className="tile__h">

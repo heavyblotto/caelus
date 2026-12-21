@@ -15,18 +15,25 @@ OKLCH tokens with complete surface, text, border, and chart-ink parity.
 ## Principles
 
 1. **One page, one job.** Nothing appears on a page before that job is served.
-   - Home orients and routes: what Caelus computes, proof it is verified, how to
-     install it, and where to explore.
+   - Home orients and routes three kinds of reader (game developers,
+     application developers, and astrologers): what Caelus computes, proof it
+     is verified, how to install it, one working example for each reader, and
+     where to explore.
+   - Ephemeris Engine is the one long page for astrology and ephemeris work:
+     the live sky, the Playground, the Instruments index, and the capability
+     list. The Playground and the Instruments index are sections of it, not
+     pages of their own.
    - An instrument answers one astronomical or astrological question from a
      small input.
-   - Playground demonstrates the working engine in the browser with paired
-     visualizations, live telemetry, and reproducible code export.
+   - The Playground section demonstrates the working engine in the browser
+     with paired visualizations, live telemetry, and reproducible code export.
    - Features inventories; Docs teach; Validation, Methods, Provenance, and
      Build Notes prove.
 2. **Open on a computed thing.** The first tile on every page is output from
    the engine (a sky, a chart, a timeline, a table), stamped with the timestamp,
-   observer coordinates, and engine version. On Home the claim, install
-   commands, and proof figures sit beside the live sky stage on the first
+   observer coordinates, and engine version. On Home the claim and
+   install commands sit beside a live alien world on the first screen, and on
+   Ephemeris Engine the claim and proof figures sit beside the live sky stage on the first
    screen.
 3. **Every number carries its unit and its source.** A figure is shown with a
    unit and a label, and it links to the page or file that produced it. Counts

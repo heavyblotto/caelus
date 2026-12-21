@@ -22,7 +22,7 @@ const CLOSE_BY_PATH: Record<string, CloseConfig> = {
   "/docs/charts": { title: "Ship a chart in your app" },
   "/docs/visualizations": {
     title: "Try it in the Playground",
-    secondaryHref: "/playground",
+    secondaryHref: "/ephemeris-engine#playground",
     secondaryLabel: "Playground →",
   },
   "/docs/corpus": {

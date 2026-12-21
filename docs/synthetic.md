@@ -93,6 +93,48 @@ skyView(engine, jd, view, {
 Authored `sizeDeg`, `magnitude`, and `color` land on each `SkyBody` and in the
 serialized prompt so `skyViewSequence` frames stay visually consistent.
 
+## Sky climate
+
+`skyClimate` answers a different question from `sceneGeometry`. A scene is one
+instant; a sky climate is what one site receives over a whole cycle. It is the
+input a game needs for anything slower than the frame: which plants suit a
+latitude, how long the dark season lasts, how often an eclipse interrupts the
+day, how strong the tides are.
+
+```ts
+import { Engine, skyClimate } from "caelus";
+import { embeddedData } from "caelus/data-embedded";
+
+// world: a WorldFrame; system: the SyntheticSystem it belongs to
+const engine = new Engine(embeddedData).withWorld(world, system);
+const climate = skyClimate(engine, 54, 0, { bins: 24, samplesPerDay: 12 });
+
+climate.insolation.mean;        // 1.0 = the Sun at 1 AU on a facing surface
+climate.insolation.seasonality; // 0 flat year, 1 a season with no light at all
+climate.photoperiod.min;        // shortest lit share of a day in the cycle
+climate.eclipse.lossFraction;   // share of the light taken by eclipses
+climate.night.fraction;         // share of the cycle that is night
+climate.tide.totalMean;         // tide raised, the Moon's on Earth = 1
+```
+
+The span defaults to one orbit of the observer's world and is cut into `bins`.
+Each bin is sampled over whole solar days, so a bin's figures are daily means
+and not the value at one hour. `sky_climate` in `python/astroengine/climate.py`
+is the reference; the TypeScript port replays 13 golden cases against it.
+
+What the record leaves out:
+
+- No atmosphere beyond the world frame's own refraction: no clouds,
+  absorption, or scattering. Flux is geometric.
+- Eclipses of a sun by a moon are counted. A sun passing behind another sun
+  is not.
+- `tide.totalMean` adds every body's tide as if all were aligned, so it is an
+  upper bound.
+- A cycle longer than one bin and shorter than the span can alias. Lower
+  `bins` until a bin is longer than the cycle.
+- It is a summary of forcing. Caelus does not model weather, ecology, or
+  biomes; `/games` shows one way a game can consume the record.
+
 ## Validation
 
 `validateSyntheticSystem(sys)` reports duplicate ids, bad periods, invalid

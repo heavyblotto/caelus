@@ -150,10 +150,10 @@ export default function InstrumentWorkbench({
               <a href={`#${codeSectionId}`} className="btn btn-ghost btn-sm">
                 Code &amp; JSON &darr;
               </a>
-              <Link href="/instruments" className="btn btn-ghost btn-sm">
+              <Link href="/ephemeris-engine#instruments" className="btn btn-ghost btn-sm">
                 All instruments
               </Link>
-              <Link href="/playground" className="btn btn-secondary btn-sm">
+              <Link href="/ephemeris-engine#playground" className="btn btn-secondary btn-sm">
                 Playground
               </Link>
             </div>

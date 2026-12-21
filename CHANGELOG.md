@@ -7,6 +7,88 @@ semver (currently 0.1.x). Numbers quoted here are as measured at release time;
 current figures live in `packages/caelus/accuracy.json` and on
 [ephemengine.com/validation](https://www.ephemengine.com/validation).
 
+## v0.27.0 - World frames, hierarchical systems, and sky climate
+
+*Unreleased. On branch `v0.27`; the packages on npm and PyPI are still 0.26.0.*
+
+### Engine (`caelus`)
+
+- **`WorldFrame` and `Engine.withWorld`.** A world frame puts the observer on
+  any body: its ellipsoid, its orientation (a fixed spin axis or a tidal
+  lock), and its atmosphere or vacuum. `Engine.withWorld` returns an engine
+  whose horizon, rise and set, and twilight belong to that world.
+  `EARTH_WORLD_FRAME` and `MARS_WORLD_FRAME` ship built in. Refraction uses
+  an exponential atmosphere evaluated with `erfcx`; an omitted atmosphere is
+  a vacuum with a hard horizon. The spec is `docs/v0.27-world-frame-spec.md`.
+- **Hierarchical `SyntheticSystem`.** Bodies form a tree: moons of planets,
+  planets of stars, and closed-form binary pairs. A 6D state bridge places a
+  synthetic system in the real solar system. `diagnoseSyntheticSystem`
+  returns a `WorldDiagnosis` that flags broken hierarchies, Roche limit
+  breaches, Hill sphere escapes, and orbits that break Kepler's third law,
+  and `validateWorldFrame` checks the frame itself.
+- **World-aware `riseSet` and `sceneGeometry`.** Both accept a world. A scene
+  on a multi-sun world lists every sun and moon as an emitter, holds twilight
+  until every sun is below its threshold, and reports a typed-null
+  `horizonRegime` (`tidally_locked_day`, `circumpolar_night`, and so on)
+  where a rise or set does not exist, with no `NaN` or `Infinity`.
+  `planetaryHour` is `null` off Earth.
+- **`when()` no longer misses short events.** The search step is bounded by
+  the fastest motion in the predicate, and a bracketed peak and dip search
+  recovers events that begin and end between two samples. On the grazing
+  eclipse suite it finds 546 of 546. World predicates `aboveHorizon`,
+  `inTwilight`, and `inEclipse` take a world. This changes results for
+  searches that previously skipped a short event.
+- **`skyClimate`.** `skyClimate(engine, latDeg, lonEastDeg, options)`
+  summarises what a world's sky delivers to one site over a cycle, by default
+  one orbit of the observer's world: mean, minimum, and maximum insolation
+  with a per-bin series, the lit share of the day, peak flux, each sun's
+  share and the mean star temperature, the light lost to eclipses, how much
+  of the cycle is night and how bright its moonlight is, and the tide raised
+  by each body relative to the Moon's on Earth. Flux is in units of the Sun
+  at 1 AU on a facing surface. It is a summary of sky geometry, with no
+  atmosphere, weather, or ecology model, and its limits are listed in the
+  Synthetic Ephemeris guide. `sunEclipseFraction`, `discOverlapFraction`,
+  `resolveBodyEffectiveTempK`, and `resolveBodyGmKm3S2` are exported with it.
+- **Earth-only guards.** `verifyObservation`, `chronolocate`, `geolocate`,
+  `heliacal`, the eclipse functions, `pheno`, `equationOfTime`,
+  `gauquelinSector`, `lunarPhases`, `fixedStar`, and `Engine.ecliptic` now
+  refuse a non-Earth world instead of returning Earth numbers for it.
+- **Fixes to the first v0.27 cut.** A tidal lock keeps the prime meridian on
+  the parent for any equinox longitude. The solar day of a moon is the period
+  that carries it around its sun, where it had been its own month. The Mars
+  equinox longitude is corrected from 82.908 to 262.908 degrees. Retrograde
+  rotation is honoured in `nightCrossed`. The refraction curvature
+  coefficient is `2(sqrt 2 - 1)`, matching a ray trace at the horizon.
+- **Parity.** `world-golden.json` pins 400 world fixtures (13,517 checks)
+  against the Python reference with a worst difference of 0.41
+  nano-arcseconds, and `sky-climate-golden.json` pins 13 sky climate cases
+  (1,224 checks) to a relative difference of 3.4e-16.
+
+### Site
+
+- **Worlds, on the new `/games` page.** A live scene pairing the v0.27 world frame with
+  [AstrobotanyJS](https://github.com/AdamJSturrock/AstrobotanyJS), the
+  MIT-licensed procedural alien flora engine by Adam Sturrock, copied
+  unmodified into `third_party/astrobotanyjs`. Four worlds (a red dwarf with a fast
+  eclipsing moon, a twin-sun ice moon, a 65 degree obliquity world, and a
+  tidally locked terminator) drive the suns, twilight, eclipses, and season
+  clock from Caelus, with a downloadable `caelus-sky.mjs` adapter.
+- **Flora selected by the sky.** The stage computes `skyClimate` for the
+  active site and selects its seven species to fit, scoring each
+  AstrobotanyJS genome half on that project's own planet fitness and half on
+  a sky fitness added by the page. The sky fitness weights are hand-set and
+  not calibrated. A site latitude control moves the site and regrows the
+  field.
+- **New home page and one page per audience.** The home page is now an
+  overview for game developers, application developers, and astrologers, and
+  the navigation is Home, Games, Developers, Ephemeris Engine, Docs. `/games`
+  holds the Worlds stage and what Caelus does for a game, with planned work
+  labelled as planned. `/developers` holds the install commands, the
+  cross-runtime example, and the packages. `/ephemeris-engine` combines the
+  previous home page, the Playground, and the Instruments index.
+  `/playground` and `/instruments` redirect to it, `/worlds` redirects to
+  `/games`, and each instrument keeps its own page.
+
 ## v0.26.0 - Deep time, binary packs, sky dating, heliacal visibility, and observation
 
 *2026-11-22*

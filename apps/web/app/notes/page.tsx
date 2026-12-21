@@ -98,7 +98,7 @@ export default function Notes() {
 
       <div className="row row--wrap">
         <Link href="/lab" className="btn btn-sm btn-primary">Lab Notes →</Link>
-        <Link href="/playground" className="btn btn-sm btn-secondary">Open Playground →</Link>
+        <Link href="/ephemeris-engine#playground" className="btn btn-sm btn-secondary">Open Playground →</Link>
         <Link href="/validation" className="btn btn-sm btn-ghost">Validation</Link>
         <Link href="/provenance" className="btn btn-sm btn-ghost">Provenance</Link>
         <a href="https://github.com/heavyblotto/caelus" target="_blank" rel="noreferrer" className="btn btn-sm btn-ghost">
@@ -108,7 +108,7 @@ export default function Notes() {
 
       <PageClose
         title="Try the engine"
-        secondaryHref="/playground"
+        secondaryHref="/ephemeris-engine#playground"
         secondaryLabel="Playground →"
       />
     </main>

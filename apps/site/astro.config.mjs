@@ -73,6 +73,12 @@ export default defineConfig({
   redirects: {
     "/about": { status: 307, destination: "/how-it-was-built" },
     "/favicon.ico": { status: 307, destination: "/icon.svg" },
+    // The Playground and the Instruments index are sections of one page now.
+    // No fragment in the destination, so a shared chart link (#c=...) keeps its own.
+    "/playground": { status: 308, destination: "/ephemeris-engine" },
+    "/instruments": { status: 308, destination: "/ephemeris-engine" },
+    // Worlds is the live stage of the Games page.
+    "/worlds": { status: 308, destination: "/games" },
   },
   vite: {
     plugins: [
@@ -93,6 +99,7 @@ export default defineConfig({
           "app/instruments/first-visibility/FirstVisibilityIsland.tsx": "src/islands/web/FirstVisibilityIsland.tsx",
           "app/instruments/field-verifier/FieldVerifierIsland.tsx": "src/islands/web/FieldVerifierIsland.tsx",
           "app/worlds/WorldsDemoIsland.tsx": "src/islands/web/WorldsDemoIsland.tsx",
+          "components/home/WorldsMiniIsland.tsx": "src/islands/web/WorldsMiniIsland.tsx",
           // Reads apps/web/content/api relative to process.cwd() in apps/web.
           "lib/api-docs.ts": { to: "src/lib/api-docs.ts", always: true },
         },

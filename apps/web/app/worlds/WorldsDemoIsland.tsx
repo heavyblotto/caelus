@@ -110,7 +110,12 @@ const UNIFORM_MAPPING = [
   },
 ] as const;
 
-export default function WorldsDemoIsland() {
+/**
+ * `embedded`: the island sits under a page that has its own H1 (Games), so its
+ * heading drops to H2.
+ */
+export default function WorldsDemoIsland({ embedded = false }: { embedded?: boolean } = {}) {
+  const Heading = embedded ? "h2" : "h1";
   const [presetId, setPresetId] = useState<string>(WORLD_DEMO_PRESETS[0].id);
   const [skyMode, setSkyMode] = useState<SkyMode>("caelus");
   const [staticNight, setStaticNight] = useState<boolean>(false);
@@ -493,14 +498,14 @@ export default function WorldsDemoIsland() {
   }, [skyMode, skyEval.eclipseFraction, skyEval.horizonRegime, eclipseWin, jd]);
 
   return (
-    <div className="bench">
+    <div className="bench" id="worlds">
       <header className="head">
         <div>
           <span className="lab">
             <span className="led led--live" aria-hidden="true" />
             Live real-world integration · Caelus v0.27 × AstrobotanyJS
           </span>
-          <h1>Alien Worlds, Driven by Caelus</h1>
+          <Heading>Alien Worlds, Driven by Caelus</Heading>
         </div>
         <div className="stack--sm">
           <p>

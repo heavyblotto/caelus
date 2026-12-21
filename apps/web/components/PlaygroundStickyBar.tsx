@@ -29,7 +29,7 @@ export default function PlaygroundStickyBar() {
         </p>
         <div className="sticky-cta__actions">
           <InstallButton label="install" className="btn-sm" />
-          <Link href="/instruments" className="btn btn-ghost btn-sm">
+          <Link href="#instruments" className="btn btn-ghost btn-sm">
             Instruments
           </Link>
           <Link href="/docs/quickstart" className="btn btn-secondary btn-sm">

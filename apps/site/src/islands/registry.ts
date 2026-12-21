@@ -24,4 +24,5 @@ export const registry: Record<string, Loader> = {
   FirstVisibility: () => import("@web/app/instruments/first-visibility/FirstVisibilityIsland").then((m) => m.default),
   FieldVerifier: () => import("@web/app/instruments/field-verifier/FieldVerifierIsland").then((m) => m.default),
   WorldsDemo: () => import("@web/app/worlds/WorldsDemoIsland").then((m) => m.default),
+  WorldsMini: () => import("@web/components/home/WorldsMiniIsland").then((m) => m.default),
 };

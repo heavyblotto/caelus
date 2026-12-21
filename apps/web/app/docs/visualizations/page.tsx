@@ -188,7 +188,7 @@ export default function Visualizations() {
         coordinates. <code>skyViewSequence</code> steps the camera across time
         for time-lapse sequences, reporting celestial pole position and frame
         rotation per step. Explore interactive overlays and animation controls on
-        the <a href="/playground">playground</a> Sky View tab.
+        the <a href="/ephemeris-engine#playground">playground</a> Sky View tab.
       </P>
 
       <H2>Next steps</H2>

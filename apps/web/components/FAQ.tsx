@@ -90,7 +90,7 @@ const ITEMS: QA[] = [
         Yes. The engine has zero network or filesystem dependencies, so your app can
         calculate charts entirely client-side without transmitting birth details to a
         backend. You can test client-side execution in the{" "}
-        <A href="/playground">Playground</A> or read more on{" "}
+        <A href="/ephemeris-engine#playground">Playground</A> or read more on{" "}
         <A href="/privacy">Privacy</A>.
       </>
     ),

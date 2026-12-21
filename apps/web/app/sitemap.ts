@@ -65,14 +65,14 @@ function sourceFor(route: string): string {
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
-    "/playground",
-    "/instruments",
+    "/ephemeris-engine",
     "/instruments/sky-dating",
     "/instruments/uncertain-time",
     "/instruments/eclipses",
     "/instruments/first-visibility",
     "/instruments/field-verifier",
-    "/worlds",
+    "/games",
+    "/developers",
     "/features",
     "/validation",
     "/provenance",

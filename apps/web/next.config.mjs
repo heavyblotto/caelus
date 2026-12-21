@@ -27,6 +27,12 @@ const nextConfig = {
       // Legacy/direct /favicon.ico requests 404 otherwise (the icon is the SVG
       // in app/icon.svg, which modern browsers load via the emitted <link>).
       { source: "/favicon.ico", destination: "/icon.svg", permanent: false },
+      // The Playground and the Instruments index are sections of one page now.
+      // No fragment in the destination, so a shared chart link (#c=...) keeps its own.
+      { source: "/playground", destination: "/ephemeris-engine", permanent: true },
+      { source: "/instruments", destination: "/ephemeris-engine", permanent: true },
+      // Worlds is the live stage of the Games page (a ?world= query carries over).
+      { source: "/worlds", destination: "/games", permanent: true },
     ];
   },
   // The binary packs a page fetches on demand (scripts/build-pack-manifest.mjs)

@@ -129,7 +129,7 @@ export default function Cta({
         <>
           <InstallTabs />
           <div className="cta__actions">
-            <Link href="/playground" className="btn btn-primary">
+            <Link href="/ephemeris-engine#playground" className="btn btn-primary">
               Open Playground
             </Link>
             <Link href={secondaryHref} className="btn btn-secondary">

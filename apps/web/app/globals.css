@@ -5070,6 +5070,67 @@ a.tile:hover h3 {
   }
 }
 
+/* ---- front page bench ----
+   The home page opens on the claim beside a compact /worlds stage, then a
+   full-width proof strip. The astrology section pairs the live sky stage with
+   the Ephemeris Engine tile. Below 1101px every one of them is full width,
+   claim first. */
+.front .claim,
+.front .worlds-mini,
+.front .home-sky-tile,
+.front .dev-code {
+  grid-column: span 12;
+}
+
+.front .home-sky-tile {
+  min-height: 18rem;
+}
+
+@media (min-width: 1101px) {
+  .front .claim,
+  .front .home-sky-tile {
+    grid-column: span 5;
+  }
+
+  .front .worlds-mini,
+  .front .dev-code {
+    grid-column: span 7;
+  }
+}
+
+.worlds-mini {
+  display: flex;
+  flex-direction: column;
+}
+
+.worlds-stage-wrap--mini {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: clamp(280px, 42vh, 420px);
+}
+
+/* A long example on the home page scrolls inside its tile. */
+.code-clip .codeblock pre {
+  max-height: 26rem;
+  overflow: auto;
+}
+
+.proof-strip .proof {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 641px) {
+  .proof-strip .proof {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1101px) {
+  .proof-strip .proof {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
 .claim h1 {
   font-size: clamp(2rem, 2.75vw, 2.75rem);
   line-height: 0.98;

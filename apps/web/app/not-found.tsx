@@ -25,7 +25,7 @@ export default function NotFound() {
       </Lead>
       <P dim>
         <A href="/">Home</A> · <A href="/docs">Docs</A> ·{" "}
-        <A href="/playground">Playground</A> · <A href="/validation">Validation</A>
+        <A href="/ephemeris-engine">Ephemeris Engine</A> · <A href="/validation">Validation</A>
       </P>
     </main>
   );

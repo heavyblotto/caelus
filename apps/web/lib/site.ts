@@ -19,8 +19,8 @@ export const SITE = {
   name: "Caelus",
   version: "0.26.0",
   url: "https://www.ephemengine.com",
-  title: "Caelus · Validated astrology computation",
-  tagline: "Validated astrology computation in TypeScript.",
+  title: "Caelus · A sky engine for games, apps, and astrology",
+  tagline: "A deterministic sky engine for games, apps, and astrology.",
   shortDescription:
     "MIT-licensed TypeScript ephemeris and astrology library with charts, events, timing techniques, Vedic calculations, and an MCP server, verified against JPL Horizons and Swiss Ephemeris.",
   repo: "https://github.com/heavyblotto/caelus",
@@ -43,14 +43,17 @@ export const PYPI = {
 
 export type NavItem = { href: string; label: string };
 
-/** Primary navigation (home is reached through the wordmark). */
+/**
+ * Primary navigation: Home, then one tab for each kind of reader the home page
+ * addresses, then Docs. Features and Lab are reached from the footer and from
+ * the pages that cite them.
+ */
 export const NAV: NavItem[] = [
+  { href: "/", label: "Home" },
+  { href: "/games", label: "Games" },
+  { href: "/developers", label: "Developers" },
+  { href: "/ephemeris-engine", label: "Ephemeris Engine" },
   { href: "/docs", label: "Docs" },
-  { href: "/features", label: "Features" },
-  { href: "/playground", label: "Playground" },
-  { href: "/instruments", label: "Instruments" },
-  { href: "/worlds", label: "Worlds" },
-  { href: "/lab", label: "Lab" },
 ];
 
 export type FooterColumn = { title: string; links: Array<NavItem & { external?: boolean }> };
@@ -128,6 +131,7 @@ export const FOOTER: FooterColumn[] = [
     title: "Documentation",
     links: [
       { href: "/docs", label: "Docs home" },
+      { href: "/features", label: "Features" },
       { href: "/docs/api", label: "API reference" },
       { href: "/docs/quickstart", label: "Quickstart" },
       { href: "/docs/mcp", label: "MCP setup" },

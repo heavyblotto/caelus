@@ -423,7 +423,7 @@ export default function Features() {
           coordinates and image-generation prompts including magnitudes, Moon
           phase, twilight, and Milky Way geometry.
         </Feature>
-        <Feature title="Interactive instruments" tag={`${INSTRUMENTS.length} live tools`} href="/instruments" hrefLabel="Browse Instruments">
+        <Feature title="Interactive instruments" tag={`${INSTRUMENTS.length} live tools`} href="/ephemeris-engine#instruments" hrefLabel="Browse Instruments">
           {INSTRUMENTS.length} focused browser tools run directly on embedded
           ephemeris data and show the TypeScript call used for each result:{" "}
           {INSTRUMENTS.map((inst, i) => (

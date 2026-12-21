@@ -2,7 +2,7 @@ import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
   title: "Synthetic Ephemeris",
-  description: "Model custom orbital or periodic bodies in placement, periodic, and Kepler modes, register them on Engine, and project them into Sky View frames.",
+  description: "Model custom orbital or periodic bodies in placement, periodic, and Kepler modes, register them on Engine, project them into Sky View frames, and summarise a site's sky climate.",
   path: "/docs/synthetic",
 });
 
@@ -60,6 +60,47 @@ const frame = skyView(engine, jd, {
 }, { bodies: ["sun", "verdant"] });
 // frame.bodies[].color, sizePx, and frame.prompt carry the authored appearance
 ```
+
+## Sky climate
+
+`sceneGeometry` describes one instant. `skyClimate` describes what one site
+receives over a whole cycle, by default one orbit of the observer's world. Use
+it for anything slower than the frame: which plants suit a latitude, how long
+the dark season lasts, how often an eclipse interrupts the day, how strong the
+tides are.
+
+```ts
+import { Engine, skyClimate } from "caelus";
+import { embeddedData } from "caelus/data-embedded";
+
+// world: a WorldFrame; system: the SyntheticSystem it belongs to
+const engine = new Engine(embeddedData).withWorld(world, system);
+const climate = skyClimate(engine, 54, 0, { bins: 24, samplesPerDay: 12 });
+
+climate.insolation.mean;        // 1.0 = the Sun at 1 AU on a facing surface
+climate.insolation.seasonality; // 0 flat year, 1 a season with no light at all
+climate.photoperiod.min;        // shortest lit share of a day in the cycle
+climate.eclipse.lossFraction;   // share of the light taken by eclipses
+climate.night.fraction;         // share of the cycle that is night
+climate.tide.totalMean;         // tide raised, the Moon's on Earth = 1
+```
+
+| Field | What it holds |
+|-------|---------------|
+| `insolation` | Mean, minimum, maximum, seasonality, and a per-bin series of light on level ground |
+| `photoperiod` | Lit share of the day: mean, minimum, maximum, and series |
+| `spectrum` | Each sun's share of the light and the mean star temperature |
+| `eclipse` | Light lost to eclipses, share of lit time in eclipse, deepest eclipse |
+| `night` | Share of the cycle that is night and its moonlight; the moonlight fields are `null` where it is never dark |
+| `tide` | Tide raised by each body, relative to the Moon's on Earth |
+
+The record is a summary of sky geometry. Flux is geometric, with no clouds or
+absorption. Eclipses of a sun by a moon are counted; a sun passing behind
+another sun is not. `tide.totalMean` adds every body as if all were aligned, so
+it is an upper bound. A cycle longer than one bin can alias: lower `bins` until
+a bin is longer than the cycle. Caelus does not model weather, ecology, or biomes. The
+[Games](/games) page shows one consumer, which selects alien flora to fit
+each site's record.
 
 ## Validation
 

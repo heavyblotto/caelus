@@ -330,7 +330,7 @@ chart.bodies.saturn.retrograde; // ${satRx}`;
               <CodeBlock lang="typescript" label="chart.ts" code={sample} />
               <p>
                 Full walkthrough in the <A href="/docs/quickstart">Quickstart</A>, or try it live in the{" "}
-                <A href="/playground">Playground</A>. For a complete app, the{" "}
+                <A href="/ephemeris-engine#playground">Playground</A>. For a complete app, the{" "}
                 <A href={SITE.starter}>caelus-starter</A> template is a Next.js project with a
                 birth form, timezone handling, and a chart wheel, deployable to Vercel in one click.
               </p>

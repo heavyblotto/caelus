@@ -10,13 +10,15 @@ import { join, relative } from "node:path";
 const root = join(import.meta.dirname, "..");
 const files = [
   "apps/web/app/page.tsx",
+  "apps/web/app/games/page.tsx",
+  "apps/web/app/developers/page.tsx",
   "apps/web/app/notes/page.tsx",
   "apps/web/app/provenance/page.tsx",
   "apps/web/app/validation/page.tsx",
   "apps/web/app/methods/page.tsx",
   "apps/web/app/how-it-was-built/page.tsx",
   "apps/web/app/features/page.tsx",
-  "apps/web/app/playground/page.tsx",
+  "apps/web/app/ephemeris-engine/page.tsx",
 ];
 
 const chunks = ["# Web prose extract (auto-generated for Vale)\n"];

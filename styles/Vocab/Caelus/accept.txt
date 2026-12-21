@@ -127,3 +127,5 @@ Censorinus
 Schaefer's
 Krisciunas
 cosmical
+Sturrock
+AstrobotanyJS
