@@ -1,5 +1,7 @@
 /** Shared TypeScript interfaces for the lazy-loaded AstrobotanyJS Three.js WebGPU runtime. */
 
+import type { SkyPressures } from "./sky-pressures";
+
 export interface SkySunInput {
   id: string;
   azimuthDeg: number;
@@ -42,6 +44,21 @@ export interface ForestSpeciesSummary {
   family: string;
   copies: number;
   layer: number;
+  /** AstrobotanyJS fitness against the planet, 0..1; null when species were drawn at random. */
+  planetFit: number | null;
+  /** Fitness against the site's sky climate, 0..1; null when species were drawn at random. */
+  skyFit: number | null;
+}
+
+/** Mean fitness of the selected species against the same number of unselected draws. */
+export interface FloraSelectionSummary {
+  baseline: { planet: number; sky: number };
+  selected: { planet: number; sky: number };
+}
+
+/** What the runtime needs to select flora under a sky. */
+export interface FloraSkyInput {
+  pressures: SkyPressures;
 }
 
 export interface GrownWorldInfo {
@@ -49,6 +66,7 @@ export interface GrownWorldInfo {
   backend: "WebGPU" | "WebGL2";
   totalPlants: number;
   species: ForestSpeciesSummary[];
+  selection: FloraSelectionSummary | null;
   skyHex: string;
   groundHex: string;
   starTempK: number;
@@ -57,7 +75,7 @@ export interface GrownWorldInfo {
 }
 
 export interface AstrobotanyStageHandle {
-  loadPlanet(planetName: string, seed?: number): Promise<GrownWorldInfo>;
+  loadPlanet(planetName: string, seed?: number, sky?: FloraSkyInput | null): Promise<GrownWorldInfo>;
   applySky(frame: SkyFrameInput): void;
   frameCameraToAzimuth(azimuthDeg: number, elevationDeg?: number): void;
   setPaused(paused: boolean): void;

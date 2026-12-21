@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { J2000, type Engine } from "caelus";
+import { J2000, skyClimate, type Engine } from "caelus";
 import { embeddedData } from "caelus/data-embedded";
 import CodeBlock from "../../components/CodeBlock";
 import {
@@ -21,6 +21,7 @@ import type {
   AstrobotanyStageHandle,
   GrownWorldInfo,
 } from "../../lib/astrobotany-runtime-types";
+import { skyPressuresOf } from "../../lib/sky-pressures";
 
 type RuntimeModule = {
   mountAstrobotanyStage: (container: HTMLElement) => Promise<AstrobotanyStageHandle>;
@@ -97,6 +98,16 @@ const UNIFORM_MAPPING = [
     caelus: "diagnoseSyntheticSystem() + validateWorldFrame()",
     effect: "Checks Roche limits, Hill spheres, Kepler 3rd law, and super-refraction before shipping",
   },
+  {
+    astro: "planet.starTemperature",
+    caelus: "skyClimate().spectrum.meanTempK",
+    effect: "Tints the planet's pigments by the blend of starlight that reaches the site, not an authored number",
+  },
+  {
+    astro: "Which genomes are planted (evolvePlanet + fitnessOf)",
+    caelus: "skyClimate() light, seasons, nights, eclipses, tide",
+    effect: "Chooses seven species that fit the planet and the site's sky, so orbit and latitude change what grows",
+  },
 ] as const;
 
 export default function WorldsDemoIsland() {
@@ -113,17 +124,33 @@ export default function WorldsDemoIsland() {
   const [grownInfo, setGrownInfo] = useState<GrownWorldInfo | null>(null);
   const [copiedBridge, setCopiedBridge] = useState<boolean>(false);
 
-  const preset: WorldDemoPreset = useMemo(
+  // Latitude chosen for the site, remembered against the world it was chosen on:
+  // switching world falls back to that world's own site.
+  const [siteChoice, setSiteChoice] = useState<{ presetId: string; lat: number } | null>(null);
+  const siteLat = siteChoice && siteChoice.presetId === presetId ? siteChoice.lat : null;
+
+  const basePreset: WorldDemoPreset = useMemo(
     () => WORLD_DEMO_PRESETS.find((p) => p.id === presetId) ?? WORLD_DEMO_PRESETS[0],
     [presetId],
   );
+  // The site the sky is evaluated at and the flora is selected for.
+  const preset: WorldDemoPreset = useMemo(
+    () => (siteLat === null || siteLat === basePreset.lat ? basePreset : { ...basePreset, lat: siteLat }),
+    [basePreset, siteLat],
+  );
 
   // Build Caelus v0.27 world engine and diagnosis synchronously for the active preset
-  const { engine, diagnosis, initialEclipse } = useMemo(() => {
+  const { engine, diagnosis, initialEclipse, climate, pressures } = useMemo(() => {
     const diag = diagnosePreset(preset);
     const eng = buildWorldEngine(embeddedData, preset);
     const ecl = findNextEclipseWindow(eng, preset, preset.startJd - 0.02, 18);
-    return { engine: eng, diagnosis: diag, initialEclipse: ecl };
+    // What this sky delivers to the site over a full year, and what that asks of a plant.
+    const clim = skyClimate(eng, preset.lat, preset.lon, {
+      elevationM: preset.elevationM,
+      bins: 24,
+      samplesPerDay: 12,
+    });
+    return { engine: eng, diagnosis: diag, initialEclipse: ecl, climate: clim, pressures: skyPressuresOf(clim) };
   }, [preset]);
 
   const [jd, setJd] = useState<number>(preset.startJd);
@@ -135,6 +162,7 @@ export default function WorldsDemoIsland() {
   const engineRef = useRef<Engine>(engine);
   const presetRef = useRef<WorldDemoPreset>(preset);
   const diagnosisRef = useRef(diagnosis);
+  const pressuresRef = useRef(pressures);
   const jdRef = useRef<number>(preset.startJd);
   const skyModeRef = useRef<SkyMode>(skyMode);
   const staticNightRef = useRef<boolean>(staticNight);
@@ -145,6 +173,7 @@ export default function WorldsDemoIsland() {
   engineRef.current = engine;
   presetRef.current = preset;
   diagnosisRef.current = diagnosis;
+  pressuresRef.current = pressures;
   skyModeRef.current = skyMode;
   staticNightRef.current = staticNight;
   playingRef.current = playing;
@@ -222,8 +251,10 @@ export default function WorldsDemoIsland() {
         setStageStatus("growing");
         const activePreset = presetRef.current;
         const bootSeed = activePreset.defaultSeed;
-        mountedPresetKeyRef.current = `${activePreset.id}:${bootSeed}`;
-        const info = await handle.loadPlanet(activePreset.planetName, bootSeed);
+        mountedPresetKeyRef.current = `${activePreset.id}:${activePreset.lat}:${bootSeed}`;
+        const info = await handle.loadPlanet(activePreset.planetName, bootSeed, {
+          pressures: pressuresRef.current,
+        });
         if (cancelled) return;
         setGrownInfo(info);
 
@@ -272,14 +303,14 @@ export default function WorldsDemoIsland() {
   const mountedPresetKeyRef = useRef<string>("");
   useEffect(() => {
     if (!runtimeReady || !stageRef.current) return;
-    const key = `${preset.id}:${preset.defaultSeed + seedOffset}`;
+    const key = `${preset.id}:${preset.lat}:${preset.defaultSeed + seedOffset}`;
     if (mountedPresetKeyRef.current === key) return;
     mountedPresetKeyRef.current = key;
 
     let cancelled = false;
     setStageStatus("growing");
     stageRef.current
-      .loadPlanet(preset.planetName, preset.defaultSeed + seedOffset)
+      .loadPlanet(preset.planetName, preset.defaultSeed + seedOffset, { pressures })
       .then((info) => {
         if (cancelled) return;
         setGrownInfo(info);
@@ -312,7 +343,7 @@ export default function WorldsDemoIsland() {
     return () => {
       cancelled = true;
     };
-  }, [runtimeReady, preset, seedOffset, engine, diagnosis]);
+  }, [runtimeReady, preset, seedOffset, engine, diagnosis, pressures]);
 
   // 60 fps Caelus simulation loop driving Three.js lights/uniforms + 10 Hz React telemetry
   useEffect(() => {
@@ -480,8 +511,11 @@ export default function WorldsDemoIsland() {
               AstrobotanyJS
             </a>
             , Adam Sturrock&apos;s MIT-licensed procedural alien flora engine for Three.js WebGPU.
-            Toggle between AstrobotanyJS&apos;s original static sky and Caelus below, or grab the
-            drop-in <code>caelus-sky.mjs</code> adapter for your own scenes.
+            Caelus also decides what grows: <code>skyClimate</code> sums up a year of light,
+            seasons, nights, eclipses and tide at the site, and the seven species are selected to
+            fit it. Move the site latitude to see the list change. Toggle between
+            AstrobotanyJS&apos;s original static sky and Caelus below, or grab the drop-in{" "}
+            <code>caelus-sky.mjs</code> adapter for your own scenes.
           </p>
           <div className="row row--wrap">
             <a
@@ -679,6 +713,20 @@ export default function WorldsDemoIsland() {
             >
               Re-seed Flora
             </button>
+
+            <div className="seg" role="group" aria-label="Site latitude">
+              {[...new Set([basePreset.lat, 0, 35, 70])].map((lat) => (
+                <button
+                  key={lat}
+                  type="button"
+                  className={preset.lat === lat ? "is-active" : undefined}
+                  title={lat === basePreset.lat ? "This world's demo site" : "Move the site and reselect the flora"}
+                  onClick={() => setSiteChoice({ presetId, lat })}
+                >
+                  {lat === 0 ? "Equator" : `${Math.abs(lat)}°${lat < 0 ? "S" : "N"}`}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="worlds-scrubbers">
@@ -845,7 +893,52 @@ export default function WorldsDemoIsland() {
           </div>
 
           <div className="stack--sm">
-            <span className="field__label">Grown species on this patch (AstrobotanyJS plantWorld)</span>
+            <span className="field__label">
+              Sky climate at {Math.abs(preset.lat)}°{preset.lat < 0 ? "S" : "N"} over one year (Caelus skyClimate)
+            </span>
+            <div className="stat-grid">
+              <div className="stat-cell">
+                <span className="stat-cell__k">Light on the ground</span>
+                <span className="stat-cell__v mono">{climate.insolation.mean.toFixed(2)} of a sun overhead</span>
+              </div>
+              <div className="stat-cell">
+                <span className="stat-cell__k">Seasonal swing</span>
+                <span className="stat-cell__v mono">{(climate.insolation.seasonality * 100).toFixed(0)}%</span>
+              </div>
+              <div className="stat-cell">
+                <span className="stat-cell__k">Lit share of the day</span>
+                <span className="stat-cell__v mono">
+                  {(climate.photoperiod.min * 100).toFixed(0)}% to {(climate.photoperiod.max * 100).toFixed(0)}%
+                </span>
+              </div>
+              <div className="stat-cell">
+                <span className="stat-cell__k">Tide (Earth's Moon = 1)</span>
+                <span className="stat-cell__v mono">
+                  {climate.tide.totalMean >= 100
+                    ? Math.round(climate.tide.totalMean).toLocaleString("en-US")
+                    : climate.tide.totalMean.toFixed(1)}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="stack--sm">
+            <span className="field__label">
+              Species selected for this planet under this sky (AstrobotanyJS genomes)
+            </span>
+            <p className="dim small">
+              The genomes, their growth and the planet fit are AstrobotanyJS&apos;s own. The sky fit
+              is added on this page: it scores each genome against the site&apos;s sky climate
+              (for example, dark nights favour glow, and a strong seasonal swing favours storage
+              and leaf-fall), using hand-set weights that are not calibrated against anything. Each
+              score runs from 0 to 1, and the two count equally in a short seeded selection.
+            </p>
+            {grownInfo?.selection ? (
+              <p className="dim small">
+                Mean sky fit {grownInfo.selection.selected.sky.toFixed(2)}, against{" "}
+                {grownInfo.selection.baseline.sky.toFixed(2)} for the same number of unselected draws.
+              </p>
+            ) : null}
             {grownInfo && grownInfo.species.length > 0 ? (
               <div className="table-scroll">
                 <table>
@@ -854,6 +947,8 @@ export default function WorldsDemoIsland() {
                       <th>Common name</th>
                       <th>Latin</th>
                       <th>Family</th>
+                      <th>Planet fit</th>
+                      <th>Sky fit</th>
                       <th>Copies</th>
                     </tr>
                   </thead>
@@ -865,6 +960,8 @@ export default function WorldsDemoIsland() {
                           <em>{sp.latin}</em>
                         </td>
                         <td className="mono">{sp.family}</td>
+                        <td className="mono">{sp.planetFit === null ? "n/a" : sp.planetFit.toFixed(2)}</td>
+                        <td className="mono">{sp.skyFit === null ? "n/a" : sp.skyFit.toFixed(2)}</td>
                         <td className="mono">{sp.copies}</td>
                       </tr>
                     ))}
@@ -987,8 +1084,9 @@ export default function WorldsDemoIsland() {
             Every alien tree, coral, bloom, mushroom, shader motion wave, bioluminescent pulse,
             and planet pigment palette on this page is generated by{" "}
             <strong>AstrobotanyJS</strong>, created by <strong>Adam Sturrock</strong> under the
-            MIT license. Caelus replaces only the sky, sun/moon orbits, atmospheric twilight,
-            eclipse timing, and orbital season clock.
+            MIT license. Caelus supplies the sky, sun/moon orbits, atmospheric twilight, eclipse
+            timing, and orbital season clock, and chooses which AstrobotanyJS genomes are planted
+            at each site. It does not change how any plant is grown or drawn.
           </p>
           <div className="table-scroll">
             <table>
@@ -1032,6 +1130,12 @@ export default function WorldsDemoIsland() {
                   <td>Caelus v0.27 (clean-room TypeScript ephemeris engine)</td>
                   <td className="mono">MIT</td>
                   <td className="mono">packages/caelus/src/world.ts</td>
+                </tr>
+                <tr>
+                  <td>Sky climate record, sky fit and species selection</td>
+                  <td>Caelus v0.27 and this page</td>
+                  <td className="mono">MIT</td>
+                  <td className="mono">packages/caelus/src/climate.ts</td>
                 </tr>
               </tbody>
             </table>

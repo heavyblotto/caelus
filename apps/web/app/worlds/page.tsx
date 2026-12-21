@@ -5,7 +5,7 @@ import { pageMetadata } from "../../lib/seo";
 export const metadata = pageMetadata({
   title: "Alien Worlds · Caelus × AstrobotanyJS",
   description:
-    "Live Three.js WebGPU integration driving Adam Sturrock's MIT AstrobotanyJS alien flora with Caelus v0.27 multi-sun skies, fast-moon eclipses, orbital seasons, and tidally locked terminators.",
+    "Live Three.js WebGPU integration driving Adam Sturrock's MIT AstrobotanyJS alien flora with Caelus v0.27 multi-sun skies, fast-moon eclipses, orbital seasons, and tidally locked terminators, with the species at each site selected to fit its sky climate.",
   path: "/worlds",
 });
 

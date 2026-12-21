@@ -17,12 +17,18 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import {
   PLANETS,
   clock,
+  createField,
+  grow,
+  layerOf,
+  layoutWorld,
   plantWorld,
   setSeason,
   step,
   world as astroWorld,
   worldOf,
 } from "../../../third_party/astrobotanyjs/src/three/index.js";
+import { Rng } from "../../../third_party/astrobotanyjs/src/core/rng.js";
+import { selectFlora } from "./sky-selection.mjs";
 
 const DEG = Math.PI / 180;
 const SKY_RADIUS = 260;
@@ -55,6 +61,113 @@ function tempToRgb(tempK, out) {
     b = 1;
   }
   return out.setRGB(r, g, b);
+}
+
+/**
+ * Plant a chosen list of genomes over the ground. AstrobotanyJS's plantWorld() draws
+ * its own species at random and takes no list, so this follows its steps (several
+ * individuals per species, layoutWorld for where they stand, one instanced field per
+ * individual) with the species supplied by the caller. Adapted from plantWorld in
+ * AstrobotanyJS src/three/forest.js (MIT, Adam Sturrock).
+ */
+function plantGenomes(worldDef, genomes, area, { seed = 1, individuals = 3, density = 1, gaps = 0.3, detail = 0.2, vary = 0.12, tint = 0.06, most = 3000, triangles = 2e6 } = {}) {
+  const r = new Rng("forest:" + seed);
+  // The list arrives best-fitted first, so the best-fitted species are the common ones.
+  const kinds = genomes.map((g, i) => {
+    const ds = Array.from({ length: Math.max(1, individuals) }, (_, j) =>
+      grow(j ? { ...g, seed: g.seed + 7919 * j } : g, { detail }),
+    );
+    const radius = ds.reduce((s, d) => s + Math.max(0.05, Math.max(d.max[0] - d.min[0], d.max[2] - d.min[2]) * 0.45), 0) / ds.length;
+    return {
+      genome: g,
+      ds,
+      radius,
+      height: ds.reduce((s, d) => s + d.height, 0) / ds.length,
+      share: 0.62 ** i,
+      triangles: ds.reduce((s, d) => s + d.triangles, 0) / ds.length,
+    };
+  });
+  const tallest = Math.max(...kinds.map((k) => k.height));
+  // layoutWorld's own thinning scales every species by one factor, so a small ground plant that wants
+  // thousands of copies rounds the trees down to none. Lay out unthinned instead, then keep copies
+  // layer by layer: tall plants get their triangles first, and what a layer leaves passes down.
+  const placed = layoutWorld(kinds.map((k) => ({ ...k, triangles: 0 })), area, { seed, density, gaps, most: 4000, triangles: Infinity });
+  const byKind = kinds.map(() => []);
+  for (const p of placed) byKind[p.kind].push(p);
+  const layers = kinds.map((k) => layerOf(k.height, tallest));
+  const keep = kinds.map(() => 0);
+  let carry = 0;
+  [0.45, 0.3, 0.25].forEach((part, L) => {
+    const budget = triangles * part + carry;
+    const mine = kinds.map((_, i) => i).filter((i) => layers[i] === L && byKind[i].length);
+    const shares = mine.reduce((sum, i) => sum + kinds[i].share, 0);
+    let spent = 0;
+    for (const i of mine) {
+      const allow = Math.max(1, Math.floor((budget * kinds[i].share) / shares / Math.max(1, kinds[i].triangles)));
+      // No one species takes more than two fifths of the patch, however cheap it is to draw.
+      keep[i] = Math.min(byKind[i].length, allow, Math.ceil(most * 0.4));
+      spent += keep[i] * kinds[i].triangles;
+    }
+    carry = Math.max(0, budget - spent);
+  });
+  // Too many copies in all: thin the low layer first, then the middle, never below one of a species.
+  for (const L of [2, 1, 0]) {
+    const total = keep.reduce((sum, n) => sum + n, 0);
+    const mine = keep.reduce((sum, n, i) => sum + (layers[i] === L ? n : 0), 0);
+    if (total <= most || !mine) continue;
+    const f = Math.max(0, 1 - (total - most) / mine);
+    keep.forEach((n, i) => { if (layers[i] === L && n) keep[i] = Math.max(1, Math.round(n * f)); });
+  }
+  // An even stride through each species' spots, so the copies kept still cover the whole patch.
+  const spots = [];
+  byKind.forEach((list, i) => {
+    for (let n = 0; n < keep[i]; n++) spots.push(list[Math.floor((n * list.length) / keep[i])]);
+  });
+  const group = new THREE.Group();
+  const m = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const up = new THREE.Vector3(0, 1, 0);
+  const c = new THREE.Color();
+  const copies = kinds.map((k) => k.ds.map(() => []));
+  for (const p of spots) {
+    const k = p.kind;
+    const j = r.int(0, kinds[k].ds.length - 1);
+    const sc = Math.min(1 + vary * 2, Math.max(1 - vary * 2, 1 + r.gauss() * vary));
+    copies[k][j].push({
+      m: m.compose(new THREE.Vector3(p.x, 0, p.z), q.setFromAxisAngle(up, r.range(0, Math.PI * 2)), new THREE.Vector3(sc, sc, sc)).clone(),
+      shade: r.gauss(),
+      warm: r.gauss(),
+    });
+  }
+  kinds.forEach((k, i) =>
+    k.ds.forEach((d, j) => {
+      const list = copies[i][j];
+      if (!list.length) return;
+      const field = createField(d, list.map((x) => x.m));
+      field.name = `${d.genome.name.common} ${j + 1}`;
+      if (tint > 0) {
+        list.forEach((x, n) => {
+          const v = 1 + x.shade * tint;
+          const h = x.warm * tint * 0.4;
+          field.setColorAt(n, c.setRGB(v * (1 + h), v, v * (1 - h)));
+        });
+        field.instanceColor.needsUpdate = true;
+      }
+      group.add(field);
+    }),
+  );
+  group.name = "forest";
+  group.userData = {
+    planet: worldDef.planet,
+    species: kinds.map((k, i) => ({
+      genome: k.genome,
+      layer: layerOf(k.height, tallest),
+      individuals: k.ds.length,
+      copies: copies[i].reduce((s, l) => s + l.length, 0),
+    })),
+    copies: spots.length,
+  };
+  return group;
 }
 
 function clamp01(x) {
@@ -474,9 +587,14 @@ export async function mountAstrobotanyStage(container) {
     setSeason(((frame.season % 4) + 4) % 4);
   };
 
-  const loadPlanet = async (planetName, seed = 4) => {
+  // sky: { pressures } from apps/web/lib/sky-pressures.ts. With it the species are selected
+  // under that sky and the star colour comes from the light that reaches the site; without
+  // it AstrobotanyJS draws them at random as before.
+  const loadPlanet = async (planetName, seed = 4, sky = null) => {
     const t0 = performance.now();
-    const planetSpec = PLANETS[planetName] ?? PLANETS["Red dwarf jungle"];
+    const basePlanet = PLANETS[planetName] ?? PLANETS["Red dwarf jungle"];
+    const skyTempK = sky?.pressures?.starTempK;
+    const planetSpec = skyTempK ? { ...basePlanet, starTemperature: Math.round(skyTempK) } : basePlanet;
     currentWorldDef = worldOf(planetSpec);
 
     if (forestGroup) {
@@ -489,26 +607,35 @@ export async function mountAstrobotanyStage(container) {
 
     await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 
-    const forest = plantWorld(currentWorldDef, 56, {
+    const fieldOpts = {
       seed,
-      species: 7,
       individuals: 2,
       detail: 0.2,
       density: 0.95,
       gaps: 0.34,
       most: 240,
       triangles: 550_000,
-    });
+      // No per-copy shade. A tint goes through three's instance colour, which costs the plant
+      // material a 17th fragment input on its two-sided lists (16 outputs plus front_facing), one
+      // over WebGPU's limit: the pipeline fails and every frame that uses it is dropped.
+      tint: 0,
+    };
+    const picked = sky?.pressures ? selectFlora(currentWorldDef, sky.pressures, seed, { species: 7 }) : null;
+    const forest = picked
+      ? plantGenomes(currentWorldDef, picked.species, 56, fieldOpts)
+      : plantWorld(currentWorldDef, 56, { ...fieldOpts, species: 7 });
     scene.add(forest);
     forestGroup = forest;
 
     const ud = forest.userData ?? {};
-    const speciesList = (ud.species ?? []).map((s) => ({
+    const speciesList = (ud.species ?? []).map((s, i) => ({
       common: s.genome.name.common,
       latin: s.genome.name.latin,
       family: s.genome.family,
       copies: s.copies,
       layer: s.layer,
+      planetFit: picked ? picked.scores[i].planet : null,
+      skyFit: picked ? picked.scores[i].sky : null,
     }));
 
     return {
@@ -516,6 +643,7 @@ export async function mountAstrobotanyStage(container) {
       backend,
       totalPlants: ud.copies ?? 0,
       species: speciesList,
+      selection: picked ? { baseline: picked.baseline, selected: picked.selected } : null,
       skyHex: currentWorldDef.sky,
       groundHex: currentWorldDef.ground,
       starTempK: currentWorldDef.planet.starTemperature ?? 5772,
