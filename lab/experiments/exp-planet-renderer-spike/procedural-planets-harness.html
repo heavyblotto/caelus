@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Procedural Planets 0.7.0 x Caelus v0.27 Spike</title>
+  <style>
+    body { margin: 0; background: #05070b; color: #ddd; font-family: ui-monospace, monospace; }
+    canvas { display: block; width: 512px; height: 512px; }
+    pre { padding: 8px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="512" height="512"></canvas>
+  <pre id="status">Loading Procedural Planets...</pre>
+  <script type="module">
+    import { mountProceduralPlanetsSpike } from "./dist/procedural-planets-spike.mjs";
+    const status = document.getElementById("status");
+    try {
+      const api = await mountProceduralPlanetsSpike(document.getElementById("c"));
+      status.textContent = `READY (${api.readyMs.toFixed(0)} ms) | ${api.webglInfo.renderer}`;
+      window.__spikeReady = true;
+    } catch (err) {
+      status.textContent = `ERROR: ${err?.stack || err}`;
+      window.__spikeError = String(err?.stack || err);
+    }
+  </script>
+</body>
+</html>
