@@ -1,0 +1,21 @@
+---
+/**
+ * The /blog/<slug> shell: the Astro counterpart of the per-slug Next layouts
+ * wrapping apps/web/components/blog/BlogLayout.tsx.
+ */
+import Base from "./Base.astro";
+import BlogLayout from "@web/components/blog/BlogLayout";
+
+interface Props {
+  slug: string;
+  meta?: object;
+}
+
+const { slug, meta } = Astro.props;
+---
+
+<Base meta={meta}>
+  <BlogLayout slug={slug}>
+    <slot />
+  </BlogLayout>
+</Base>

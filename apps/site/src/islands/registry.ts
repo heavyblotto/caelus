@@ -30,5 +30,6 @@ export const registry: Record<string, Loader> = {
   WorldsDemo: () => import("@web/app/worlds/WorldsDemoIsland").then((m) => m.default),
   WorldsMini: () => import("@web/components/home/WorldsMiniIsland").then((m) => m.default),
   GuestStars: () => import("@web/app/lab/guest-stars/GuestStarsIsland").then((m) => m.default),
+  BlogToy: () => import("@web/components/blog/BlogToy").then((m) => m.default),
   EngineOpener: () => import("@web/components/engine/EngineOpenerIsland").then((m) => m.default),
 };

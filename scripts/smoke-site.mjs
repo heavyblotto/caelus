@@ -222,6 +222,7 @@ async function checkUnlinked(base) {
     ["/icon.svg", "site icon", (b) => b.includes("<svg")],
     ["/search-index.json", "search index", (b) => b.startsWith("[")],
     ["/llms.txt", "llms.txt", (b) => b.length > 0],
+    ["/blog/rss.xml", "blog RSS feed", (b) => b.includes("<rss") && b.includes("/blog/")],
     ["/api/chart?date=2000-01-01T12:00:00Z&lat=51.5&lon=-0.12", "REST chart", (b) => "bodies" in JSON.parse(b)],
     ["/api/mcp", "MCP endpoint description", (b) => JSON.parse(b).tools.length > 0],
   ]) {

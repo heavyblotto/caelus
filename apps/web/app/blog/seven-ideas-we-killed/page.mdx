@@ -1,0 +1,86 @@
+import { pageMetadata } from "../../../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Seven ideas we killed before writing a line of product code",
+  description:
+    "How pre-registered null baselines and falsification receipts inside lab/ killed seven flashy astronomy-for-agents proposals and saved the production engine from poetic reskinning.",
+  path: "/blog/seven-ideas-we-killed",
+  type: "article",
+});
+
+AI coding agents are extraordinarily good at making a weak idea look plausible. Ask a model to design "celestial infrastructure for autonomous agents" and within five minutes it will hand you crisp TypeScript interfaces, poetic docstrings, and a demo that compiles on the first try. If you judge that output by aesthetic appeal or whether a happy-path test passes, you end up shipping folklore disguised as systems engineering.
+
+When we opened `lab/` to explore whether Caelus's deterministic ephemeris math had genuine uses outside cultural astrology and games, we wrote one rule into `lab/CHARTER.md` before running a single benchmark. We called it the Caelus Razor: every experiment must pre-register a trivial non-ephemeris null baseline (`Date.now()`, `HMAC-SHA256`, `sha256`, direct horizon geometry, or plain-text prompts) inside `manifest.json`, produce a reproducible `results.json` receipt, and go straight into `lab/graveyard/` if it ties or loses. No edits to `packages/caelus` are allowed while an experiment is still unproven.
+
+That rule killed seven of our own ideas cleanly. Writing them down publicly is the most useful workshop note we can share, because negative results save other teams from rediscovering the same dead ends and explain why Caelus keeps strict boundaries around what each API is for.
+
+## The quick graveyard tour: KILL-001 through KILL-004
+
+Our first four kills never even needed long GPU runs, because simple arithmetic and measured baseline distributions knocked them out immediately.
+
+- **`KILL-001`: Secret-asteroid spacetime TOTP.** The pitch was to hide a secret subset of 5 minted numbered asteroids (loaded via `.cpk` binary packs) and hash their positions with `chartDigest` as an air-gapped one-time passcode. Picking 5 asteroids out of roughly `6 × 10^5` numbered minor planets yields only about `89 bits` of keyspace entropy, compared with `256 bits` for a standard 32-byte key in `HMAC-SHA256`. Both nodes would still need an out-of-band secret exchange, except now they would also haul five binary packs around and risk desync whenever a longitude grazed a rounding boundary.
+- **`KILL-002`: Synastry swarm routing.** Could we assign multi-agent roles (verifier vs. synthesizer) or break ties using `synastryAspects(agentGenesis, taskGenesis)`? Measured across Caelus's 10-body feature vectors, any two charts created within the same week have a mean cosine similarity of **`r = 0.911`**, because Mars through Pluto barely move over days. Every agent and task spawned in the same sprint floods the output with self-conjunctions, and baseline element/modality distributions skew heavily (`33%` Fire, `43%` Cardinal). `uint32(sha256(agentId || taskId)) mod N` runs in microseconds and stays uniform when an entire swarm launches in the same second.
+- **`KILL-003`: Retrograde duty cycles and Zodiacal Releasing maintenance.** Pausing forward code commits during Mercury retrograde (`~21 days` every `~116-day` synodic cycle) or scheduling daemon compaction on Hellenistic Zodiacal Releasing transitions (`5–30 years` per L1 period) fails on timescale alone. A daemon whose context window fills up cannot wait 90 days for a planetary station. State-driven triggers (context budget, error rate) and real local solar twilight beat synodic calendars outright.
+- **`KILL-004`: Void-of-Course execution freezes and `parans` latitude sharding.** Measuring the calendar directly showed that the Moon is Void-of-Course **`24.3%` of the time**, with a median duration of **`14.2 hours`**. Freezing external tool mutations for half a day nearly a quarter of the calendar breaks SLA-bound agents with zero causal link to system health. On the sharding side, fixed-star `parans` depend on *latitude*, whereas distributed compute fleets route by network RTT and *longitude* (solar time zones).
+
+<BlogToy
+  id="kill-bench"
+  figure={1}
+  caption="Measured outcomes from four pre-registered Caelus lab checks comparing proposed mechanisms against plain baselines."
+  instrumentHref="/lab"
+  instrumentLabel="Open full lab ledger"
+/>
+
+## `KILL-005 / EXP-010`: When `chartStability` created 23.8 phantom alarms a day
+
+Once we moved past obvious poetic reskins, the dead ends became genuinely instructive. In `EXP-010`, we tested whether `chartStability` (built to test which chart facts survive an uncertain birth time) could double as an adaptive sleep-step controller for an agent waking up around human circadian cliffs (sunrise, sunset, civil dawn, and civil dusk).
+
+Across `20` deterministic 24-hour episodes (`5` latitudes × `4` seasons, `74` ground-truth physical cliffs), running unfiltered `chartStability` over a rolling `±30 min` window triggered **`23.8` phantom alarms per 24 hours** (`476` false wakeups) from non-physical sign, house, and aspect boundary crossings. It burned `383.9 ms/24h` while catching only `43.2%` of the physical transitions. Filtering strictly to `kind === "sect"` eliminated the phantom alarms, yet still evaluated full multi-body charts across a finite-difference grid (`238.2 ms/24h`), missed atmospheric refraction and dip (`80.6%` sunrise/sunset recall), and missed almost every civil twilight cliff (`2.6%` recall, `40.5%` combined).
+
+Calling `sceneGeometry(engine, t, lat, lon).diurnal.minutesToNextTwilight` directly wiped both arms off the board: **`100.0%`** coverage across all four cliff classes, `0.00 min` median timing error, `11.9` wakeups per 24 hours (`-75.2%` vs. 30-minute polling), and `11.2 ms/24h` CPU (**`21.3×` faster** than sect-filtered `chartStability`). `chartStability` stayed right where it belongs: analyzing uncertain timestamps in Instrument I-02.
+
+## `KILL-006 / EXP-011`: Why we do not pitch `when()` as a generic cron job
+
+We wanted to know whether `registerSyntheticSystem()` plus `when()` could serve as a geometric task-deadline scheduler (modeling 6-hour CI cadences, 24-hour standups, and 14-day sprints as circular `periodic` orbits to detect collisions with local night).
+
+Across `30` deterministic 28-day scenarios (`787` ground-truth collision events), placing circular orbits heliocentrically with Kepler's `a = P^(2/3)` AU rule produced a parallax disaster when viewed from real Earth at `1 AU`:
+
+- The 6-hour CI orbit sat at `0.3969 AU` inside Earth's orbit, permanently trapped within `23.04°` of the Sun (`F1 = 0.0000`, `0/592` recall).
+- The 24-hour standup orbit sat at `1.0000 AU` co-orbital with Earth, causing discontinuous parallax jumps (`F1 = 0.0000`, `0/173` recall, `138` false positives).
+- The 14-day sprint orbit sat at `5.8088 AU` and suffered `±10.52°` (`9.8 hours`) of annual Earth-orbit parallax (`F1 = 0.6154`).
+
+Combined, that arm scored **`F1 = 0.0255`** (overlap-time `F1 = 0.0460`). Even after stripping out Earth parallax by evaluating longitudes directly in a synthetic world frame inside `when()`, it still took **`2,587.1 ms`** (`F1 = 0.9987`), while computing `riseSet("sun")` once per city window and intersecting modular intervals directly hit **`F1 = 1.0000`** (`787/787`, `0.0000 min` boundary error) in **`841.6 ms`** (**`3.07×` faster**).
+
+That killed two temptations at once. First, it taught us to keep `when()` scoped to genuine multi-body astronomical queries (like eclipses and twilight intersections, where closed-form interval endpoints do not exist) rather than pitching it as a generic cron replacement. Second, the parallax collapse directly motivated v0.27.0's hierarchical planetocentric `WorldFrame` for real fictional astronomy.
+
+## `KILL-007 / EXP-012`: Plain text beat our custom neural clock adapter
+
+Our most expensive kill ran on an Apple M5 Pro using frozen `Qwen/Qwen2.5-0.5B-Instruct` (`494,032,768` weights) across `1,720` strictly held-out evaluation prompts (`580` in-distribution, `1,140` out-of-distribution including Oslo solstices and NYC-to-Tokyo travel).
+
+The hypothesis sounded compelling: project Caelus's 32-D physical slow-clock torus through a 2-layer MLP adapter (`471,297` parameters) into two continuous soft tokens per event alongside rank-8 LoRA (`1,081,344` params), matching plain-text `FACT-002` headers while cutting clock tokens by more than `95%`.
+
+Against other continuous adapters, our physical torus crushed it. On Oslo solstices, `Arm3-LoRA-Caelus-GeoAdapter` hit **`88.0%`** vs. `38.1%` for location-aware `UnixFourier+LatLon` (`+49.8 pp`) and `36.4%` for plain UTC Fourier. Over all `1,140` OOD prompts, `Arm3` reached **`88.8%`** (`90.1%` Solstice+Travel).
+
+Then we checked the boring baseline. Feeding the exact same frozen backbone compact plain-text `[CAELUS-CHRONO]` headers with identical LoRA weights and **`471,297` fewer trainable parameters** (`Arm1b-LoRA-TextPrompt`) scored **`97.3%` OOD All** (`96.9%` Solstice+Travel, **`100.0%`** OOD compaction). Because pretrained attention heads spent trillions of tokens reading discrete text, two compressed soft tokens gave up fine-grained pairwise deltas and breached our pre-registered `-3.0 pp` kill threshold (`-8.5 pp` OOD All). We killed it for general frozen LLMs and documented the only narrow regime where it makes sense to revisit: extreme edge token budgets (`-95.35%` per-event clock tokens, `2.55×` faster MPS inference) or from-scratch pretraining (`EXP-007`).
+
+## What actually survived: `EXP-013` and hard CI gates
+
+Having a graveyard makes the survivors much easier to trust. When we tested wrapping MCP outputs in compact typed-null, level-tagged response envelopes (`EXP-013`: `24` tasks across `16` collapse traps and `8` positive controls on local `gemma4:12b` and `qwen3.5:9b`, `temperature = 0`), macro composite accuracy climbed from `62.5%` (raw untagged) and `72.9%` (generic anti-hallucination prompt) and `83.3%` (static 7-level constitution alone) to **`100.0%`** with `+68.5` median added prompt tokens.
+
+We still refuse to oversell that result. Digging into the diagnostic breakdown in the receipt shows that on *behavioral-only* accuracy (ignoring taxonomy labels), the macro average across both models was already `91.7%` with a generic prompt (`91.7%` on each model) and `93.8%` with the constitution alone (`95.8%` on `gemma4:12b` and `91.7%` on `qwen3.5:9b`), climbing to `100.0%` with the envelope. Most of the headline `+27.1 pp` lift came from fixing label confusion on `qwen3.5:9b`, plus shutting down three stubborn collapses (such as an agent trusting unverified sibling worker prose as a passing test receipt). Reporting that nuance alongside the headline keeps our research honest.
+
+The same discipline protects our production repository when AI coding agents write code and prose:
+
+- **Reference-first golden suites** catch numerical regressions immediately (43 `*-golden.json` files across `packages/caelus/test/`).
+- **Automated prose and claims checks** (`scripts/check-claims.mjs`, `scripts/check-em-dashes.mjs`, `scripts/lint-prose.sh` with Vale) guard `3,462` golden checks, `0.41` nano-arcsecond parity, `12` house systems, `7` ayanamsas, and `43` MCP tools against silent copy drift.
+- **Publish-path tarball checks** (`scripts/check-tarball.mjs` wired into `release.yml` after the `v0.24.0` miss in `65eb8ac`) verify that packed artifacts match what the loaders expect.
+
+Working with non-deterministic agents works best when you spend your design energy building deterministic checks, pre-registering the baseline that has to be beaten, and being completely willing to archive a clever prototype the afternoon its receipt comes back red.
+
+## Read the receipts yourself
+
+Every killed hypothesis, reproducible script, and raw JSON receipt lives in `lab/`:
+
+- Browse the full summary and charts on [Lab Notes](/lab), including `EXP-012 / KILL-007` and `EXP-013`.
+- Check the workflow overview on [How this was built](/how-it-was-built).
+- Inspect the graveyard directly in `lab/graveyard/KILL-001` through `KILL-007` and run `node lab/scripts/lab.mjs status` in a local checkout.

@@ -5,6 +5,7 @@ import Cta from "./components/Cta";
 import PageClose from "./components/PageClose";
 import { Note, Eyebrow } from "./components/Prose";
 import { Tabs, Tab } from "./components/Tabs";
+import BlogToy from "./components/blog/BlogToy";
 
 /**
  * Required by @next/mdx in the App Router. Most elements are styled globally
@@ -30,6 +31,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     Eyebrow,
     Tabs,
     Tab,
+    BlogToy,
     ...components,
   };
 }

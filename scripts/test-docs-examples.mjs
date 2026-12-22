@@ -18,13 +18,14 @@
  *   node scripts/test-docs-examples.mjs            # every guide
  *   node scripts/test-docs-examples.mjs --show     # also print each block's result
  */
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execute, extractRunnable, formatValue } from "../apps/web/lib/runnable-core.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DOCS = join(ROOT, "apps", "web", "app", "docs");
+const BLOG = join(ROOT, "apps", "web", "app", "blog");
 const SHOW = process.argv.includes("--show");
 /**
  * The browser stops a run at 15 s (RUN_TIME_LIMIT_MS in runnable-client.ts).
@@ -57,7 +58,8 @@ let blocksRun = 0;
 let guidesWithBlocks = 0;
 let failures = 0;
 
-for (const file of findGuides(DOCS)) {
+const mdxFiles = [DOCS, BLOG].flatMap((dir) => (existsSync(dir) ? findGuides(dir) : []));
+for (const file of mdxFiles) {
   const blocks = extractRunnable(readFileSync(file, "utf8"));
   if (blocks.length === 0) continue;
   guidesWithBlocks++;

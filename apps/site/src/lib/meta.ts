@@ -7,13 +7,27 @@ import { SITE } from "@web/lib/site";
 
 type Robots = { index?: boolean; follow?: boolean; googleBot?: { index?: boolean; follow?: boolean } };
 
+type OgImage = { url: string; width?: number; height?: number; alt?: string; type?: string };
+
 /** The subset of Next's Metadata that apps/web uses. */
 export type PageMeta = {
   title?: string | { absolute: string };
   description?: string;
   alternates?: { canonical?: string };
-  openGraph?: { type?: string; siteName?: string; url?: string; title?: string; description?: string };
-  twitter?: { card?: string; title?: string; description?: string };
+  openGraph?: {
+    type?: string;
+    siteName?: string;
+    url?: string;
+    title?: string;
+    description?: string;
+    images?: OgImage[] | string[];
+  };
+  twitter?: {
+    card?: string;
+    title?: string;
+    description?: string;
+    images?: string[] | OgImage[];
+  };
   robots?: Robots;
 };
 
@@ -74,33 +88,56 @@ export function headTags(meta: PageMeta): HeadTag[] {
   // sets neither inherits the root values and the image. All three cases are
   // reproduced as they are today.
   const og = meta.openGraph;
-  const withImage = (own: object | undefined) => !own || isHome;
+  const ogImages = og?.images?.map((img) =>
+    typeof img === "string"
+      ? { url: img, alt: title, type: "image/png", width: "1200", height: "630" }
+      : {
+          url: img.url,
+          alt: img.alt ?? title,
+          type: img.type ?? "image/png",
+          width: String(img.width ?? 1200),
+          height: String(img.height ?? 630),
+        },
+  );
+  const resolvedOgImages = ogImages && ogImages.length > 0 ? ogImages : !og || isHome ? [OG_IMAGE] : [];
   tags.push({ tag: "meta", property: "og:title", content: og?.title ?? title });
   tags.push({ tag: "meta", property: "og:description", content: og?.description ?? description });
   if (og?.url) tags.push({ tag: "meta", property: "og:url", content: isHome ? SITE.url : og.url });
   tags.push({ tag: "meta", property: "og:site_name", content: og?.siteName ?? SITE.name });
-  if (withImage(og)) {
+  for (const img of resolvedOgImages) {
     tags.push(
-      { tag: "meta", property: "og:image:alt", content: OG_IMAGE.alt },
-      { tag: "meta", property: "og:image:type", content: OG_IMAGE.type },
-      { tag: "meta", property: "og:image", content: OG_IMAGE.url },
-      { tag: "meta", property: "og:image:width", content: OG_IMAGE.width },
-      { tag: "meta", property: "og:image:height", content: OG_IMAGE.height },
+      { tag: "meta", property: "og:image:alt", content: img.alt },
+      { tag: "meta", property: "og:image:type", content: img.type },
+      { tag: "meta", property: "og:image", content: img.url },
+      { tag: "meta", property: "og:image:width", content: img.width },
+      { tag: "meta", property: "og:image:height", content: img.height },
     );
   }
   tags.push({ tag: "meta", property: "og:type", content: og?.type ?? "website" });
 
   const tw = meta.twitter;
+  const twImages = tw?.images?.map((img) =>
+    typeof img === "string"
+      ? { url: img, alt: tw?.title ?? title, type: "image/png", width: "1200", height: "630" }
+      : {
+          url: img.url,
+          alt: img.alt ?? tw?.title ?? title,
+          type: img.type ?? "image/png",
+          width: String(img.width ?? 1200),
+          height: String(img.height ?? 630),
+        },
+  );
+  const resolvedTwImages = twImages && twImages.length > 0 ? twImages : !tw || isHome ? [OG_IMAGE] : [];
   tags.push({ tag: "meta", name: "twitter:card", content: tw?.card ?? "summary_large_image" });
   tags.push({ tag: "meta", name: "twitter:title", content: tw?.title ?? title });
   tags.push({ tag: "meta", name: "twitter:description", content: tw?.description ?? description });
-  if (withImage(tw)) {
+  for (const img of resolvedTwImages) {
     tags.push(
-      { tag: "meta", name: "twitter:image:alt", content: OG_IMAGE.alt },
-      { tag: "meta", name: "twitter:image:type", content: OG_IMAGE.type },
-      { tag: "meta", name: "twitter:image", content: OG_IMAGE.url },
-      { tag: "meta", name: "twitter:image:width", content: OG_IMAGE.width },
-      { tag: "meta", name: "twitter:image:height", content: OG_IMAGE.height },
+      { tag: "meta", name: "twitter:image:alt", content: img.alt },
+      { tag: "meta", name: "twitter:image:type", content: img.type },
+      { tag: "meta", name: "twitter:image", content: img.url },
+      { tag: "meta", name: "twitter:image:width", content: img.width },
+      { tag: "meta", name: "twitter:image:height", content: img.height },
     );
   }
   return tags;

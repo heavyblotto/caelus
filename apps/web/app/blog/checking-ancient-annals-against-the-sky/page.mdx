@@ -1,0 +1,122 @@
+import { pageMetadata } from "../../../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Checking 2,500 years of court records against the sky",
+  description:
+    "Testing 3,745 dated sky chronicles from 687 BCE to 1900 CE in EXP-014: daylight Venus and meteor storms clear the null baseline, while a third test exposes why statistical power matters.",
+  path: "/blog/checking-ancient-annals-against-the-sky",
+  type: "article",
+});
+
+Historical chronicles of comets, daylight planets, and meteor storms are usually read as literature or political omens. They are also timestamped sensor logs written by trained observers standing at named courts for more than two millennia. When we ran Caelus `v0.27.0` over the 3,745 records compiled in [Guest Stars](https://guillochon.github.io/guest-stars/) (by [@spallingerrer](https://x.com/spallingerrer) on X, [announcement](https://x.com/spallingerrer/status/2134869977606066377)), the experiment tested whether ancient dates carry measurable physical signal when evaluated against modern ephemeris geometry and pre-registered null baselines.
+
+Across all dated, located records spanning 687 BCE to 1900 CE, the result in `EXP-014` (`lab/experiments/EXP-014-guest-stars-annals/`) landed on **2 of 3 pre-registered bars cleared** (officially `inconclusive` under our strict all-three rule). Daylight Venus sightings and meteor storms beat their moved-date nulls decisively, ancient Leonid storms revealed a millennium of orbital node regression inside the raw residuals, and the third test returned an instructive tie that shows why a 90% hit rate proves nothing on its own.
+
+## Before touching a single ancient date: calendars and ΔT
+
+Running modern JavaScript timestamps directly on ancient Chinese, Korean, Japanese, Islamic, or European annals produces garbage unless three conversions are explicit.
+
+First, every record dated before **15 October 1582** belongs to the **Julian calendar**, while later records use the Gregorian calendar. Caelus's `julianDay()` takes the calendar flag explicitly (`"julian"` or `"gregorian"`), and uses **astronomical year numbering** where 1 BCE is `0` and 687 BCE is `-686`. Mixing those up shifts a spring sighting across weeks or drops a whole year.
+
+Second, historical observers wrote local time rather than UTC, so each recording court needs representative coordinates (such as Qufu, Luoyang, Chang'an, Kaifeng, Hangzhou, Nanjing, or Beijing for China; Gyeongju, Kaesong, or Hanseong for Korea; Nara, Kyoto, or Tokyo for Japan; plus Baghdad, Constantinople, Rome, Paris, and London). Subtracting `lon / 15` hours converts local mean time to UT. Cultures lacking a single representative site in a given era, such as Europe as a whole or the Americas, stay unlocated and excluded from location-dependent tests.
+
+Third, the rotation of Earth slows irregularly, so the offset `ΔT = TT - UT` between uniform ephemeris time and Earth's clock grows rapidly before modern telescopic observations. In `v0.26.0` (commits `81d5519` and `8e2bdb6`), Caelus replaced its old parabola before 1800 with the Morrison, Stephenson, Hohenkerk, and Zawilski (2021) spline from 720 BCE to 1948 CE. That old parabola missed the 1800 polynomial join by `32.4 s` and sat **`481 s` off at 1000 CE** (`4.4′` of Moon longitude). The 2020 revision shifted ΔT at 1000 CE by **`180 s`** at an epoch where the 2016 table stated a `15 s` standard error, so Caelus's `deltaTSigma` now jumps to `180 s` at 1000 CE, `1,440 s` before 1000 BCE, and `3,600 s` at 3000 BCE (`15°` on the local angles). For daylight Venus and meteor-shower solar longitudes, hours or minutes of clock error barely move the numbers, while lunar eclipses and occultations remain deeply sensitive to ΔT.
+
+## T1: Venus seen by day (`85.5%` vs `44.0%` null, `z = 8.7`)
+
+Court astronomers across East Asia, Baghdad, and Europe treated daytime Venus sightings as major portents, recording them with exact calendar days. For `T1`, we took all **159 day-dated, located daylight-Venus records** and evaluated `visibility()` every half hour of daylight from local sunrise to sunset at the recording court. A record passed if Venus stood above the horizon with a positive daylight visibility margin (`margin > 0`, accounting for sky brightness, atmospheric extinction, and naked-eye limiting magnitude) at some half hour on the recorded date.
+
+Our null baseline moved the exact same 159 records, observers, and window lengths by random shifts between **200 and 1,460 days** (two seeded draws per record, `n = 318`).
+
+| Test | Records (`n`) | Recorded rate | Null rate (`baselineN`) | `z` score | Pre-registered bar (`+15 pp`, `z >= 3`) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| T1 Venus seen by day | 159 | **85.5%** | 44.0% (318) | **8.65** | Cleared |
+| T2 Meteor storms near a shower | 69 | **42.0%** | 21.4% (1,113) | **3.98** | Cleared |
+| T3 Named region up after dark | 450 | 90.2% | **92.1%** (900) | -1.17 | Not cleared (null ties) |
+
+Chronicles match the physical window nearly twice as often as shifted dates (`+41.5` percentage points, `z = 8.65`). Inspecting the 23 misses reveals how sharp the threshold is: **17 of the 23 misses sit within `-0.5 mag` of zero**, including `163 Dec 27` at Luoyang (`-0.04 mag`, elongation `41.5°`) and `1123 Jul 21` at Kaesong (`-0.01 mag`, elongation `19.4°`). That sits right inside the precision floor of a clear-sky brightness model where thin high-altitude haze or crisp mountain air shifts human detection easily. Only **three** records in the entire catalog put Venus under `10°` from the Sun (`117 CE` at `6.6°`, `1382 CE` at `8.1°`, and `1746 CE` at `8.3°`), which no brightness model can rescue and which point directly to candidate transcription errors or date shifts in the underlying source.
+
+<BlogToy
+  id="daylight-venus"
+  figure={1}
+  caption="Scrub local solar time on curated records from EXP-014 to test whether each chronicled sighting sits above the horizon with positive visibility margin."
+  instrumentHref="/lab/guest-stars"
+  instrumentLabel="Open full Guest Stars catalog"
+/>
+
+Take the `19 Mar 1032` Korean entry recorded at Kaesong (`37.97°N, 126.55°E`, Julian calendar). At 15:00 local mean time, Venus stands `73.2°` above the horizon, `45.8°` from the Sun, at magnitude `-4.48`, clearing the daylight limit by **`+0.89 mag`**. Scrubbing the hour slider turns an archival sentence into a physical check you can see fail at dawn and clear in mid-afternoon.
+
+## T2: Meteor storms and the drifting Leonid node (`42.0%` vs `21.4%` null, `z = 4.0`)
+
+Calendar dates drift relative to the seasons across centuries because of leap-year rules and axial precession, so comparing "April 22" in 687 BCE against "April 22" today is meaningless. Meteor-shower dust streams stay nearly anchored against the background stars, so we measured the **Sun's ecliptic longitude in the fixed J2000 frame** on the pre-dawn morning of each storm record and compared it against the modern peaks of nine annual showers from the International Meteor Organization list (within `5°` counts as a match).
+
+The control group (`n = 1,113`) was every other day-dated, located record in the Guest Stars catalog, which automatically preserves the recorders' exact calendar rules, dynastic gaps, and seasonal weather bias. Storms still hit annual shower peaks nearly twice as often as the control (`42.0%` vs `21.4%`, `z = 3.98`), breaking down into 10 Perseids, 5 Lyrids, 5 eta Aquariids, 4 Leonids, 2 Orionids, and 1 each of Geminids, Draconids, and Ursids.
+
+Two numbers in that table stand out immediately:
+
+- **687 BCE Mar 23, Qufu (Lu).** The classic *Chunqiu* / *Hanshu 27* line *"Stars fell like rain"* lands at J2000 solar longitude **`32.8°`**, just **`0.5°`** from the modern Lyrid peak (`32.3°`), more than 2,700 years before today.
+- **Perseids across 1,032 years.** Ten located records from `830 Jul 22` through `1862 Aug 10` all land within `0.3°` to `1.8°` of the modern Perseid peak (`140.0°`), tracing the Julian-to-Gregorian calendar crawl from late July straight into early August.
+
+The even more striking result hides in the *misses*. Four located tenth-century storms (`931 Oct 15–16` at Chang'an, `934 Oct 13–14` at Chang'an, `935 Oct 13` at Baghdad, and `967 Oct 14` at Kyoto) land tightly clustered between **`220.0°` and `221.8°`** J2000 solar longitude. That is roughly `13.5°` to `15.3°` before the modern Leonid peak (`235.3°`), which reflects the gravitational **regression of the Leonid orbital node** over a millennium. Because the fixed modern table marks `235.3°` as Leonids and `208.0°` as Orionids, our naive nearest-peak script actually tagged the 934, 935, and 967 CE Leonid storms as `"Orionids"` (`12.0°–12.5°` off) and counted them as misses. A `42.0%` hit rate understates the true signal in the annals, and the exact miss cluster exposes real celestial mechanics inside the chronicles.
+
+*(One archival detail worth noting: the famous 902 CE Oct 13–14 "year of the stars" record carries multiple cultures `["Islamic world", "Europe"]` with no single court site in `records.json`, so `EXP-014` leaves it unlocated and outside T2. Only the located 931–967 CE entries enter the cluster above.)*
+
+## T3: Why a 90.2% hit rate failed its own test
+
+Without a null baseline, `T3` would look like a triumph: across **450** comets, novae, supernovae, and guest stars that named a specific sky region, **`90.2%`** placed that region at least `10°` above the horizon with the Sun below `-6°` on the recorded date.
+
+Then the moved-date null (the exact same 450 records shifted randomly by 45 to 320 days, `n = 900`) scored **`92.1%`** (`z = -1.17`). That happens because most named regions in the catalog are northern Chinese asterisms that stand above `10°` in a dark sky on almost any night of the year. When a null test scores higher than the real observations, the experiment has no statistical power, and we left `EXP-014` marked `inconclusive` (2 of 3 bars cleared) instead of lowering the bar or dropping T3 after seeing the results.
+
+Even a powerless test yields useful leads when you inspect its exceptions. **30 of the 44 misses** fall within **`20°` solar elongation** of the Sun, matching bright comets glimpsed low in evening or morning twilight (or by their tails rising after sunset) rather than high in a dark sky. Examples like `54 CE Jun 9` ("A star at Dongjing became a broom star", solar elongation `7.4°`, `maxDarkAlt: -3.9°`) tell a historian to check twilight conditions or calendar conversion rather than discarding the chronicle.
+
+## What this branch opens next
+
+Treating old chronicles as testable numerical inputs points in three directions that go well beyond historical curiosity:
+
+- **Dating undated manuscripts with `dateSky()`.** When a text omits a year and names only planetary positions ("Saturn in Libra, Jupiter in Gemini, a waning Moon") plus an optional first or last visibility via `heliacal()`, `dateSky()` (`packages/caelus/src/datesky.ts`) prunes millennia from the slowest body down to the Moon and returns every candidate window inside classical CPK1 binary packs (`3000 BCE–1000 CE`).
+- **Closing the pre-1948 ΔT validation gap (`EXP-008`).** Both JPL Horizons and Swiss Ephemeris validate Caelus in Uniform Terrestrial Time (TT). Our next queued lab item, `EXP-008`, cross-checks Caelus's UT-to-TT path against independent historical eclipse contact records (Stephenson, Morrison, and Hohenkerk 2016) where earth-rotation drift actually shows up.
+- **Forensic sky reconstruction.** The same `skyView()` and `visibility()` primitives that check a 1032 Korean annal power [Instrument I-05 (Field Verifier)](/instruments/field-verifier) for checking modern shadows, lunar bright-limb angles, and timestamps against physical geometry.
+
+## Run the checks yourself
+
+Browse all 2,653 generated sky-view scenes and per-record verdicts on [/lab/guest-stars](/lab/guest-stars), or reproduce the checks from easiest to most complete.
+
+### 1. Ask an AI over the public MCP server
+
+Connect `https://www.ephemengine.com/api/mcp` as a remote MCP server (no account or key required), or run `claude mcp add caelus -- npx caelus-mcp` in Claude Code. Remind the prompt to convert dates before 15 October 1582 from Julian to proleptic Gregorian UTC, use signed 6-digit astronomical years (`687 BCE = -000686`), and check `sky_view` hourly for daylight Venus or `constellations: true` overlays for named regions.
+
+### 2. Check one record in Node
+
+```ts
+import { Engine, julianDay, visibility } from "caelus";
+import { embeddedData } from "caelus/data-embedded";
+
+const engine = new Engine(embeddedData);
+const lat = 37.97;
+const lon = 126.55; // Kaesong, east-positive
+const day = julianDay(1032, 3, 19, 0, 0, 0, "julian") - lon / 360;
+
+let best = { hour: 0, margin: -Infinity, altitude: 0 };
+for (let h = 6; h <= 18; h += 0.5) {
+  const v = visibility(engine, "venus", day + h / 24, lat, lon);
+  if (v.sunAltitude > 0 && v.margin > best.margin) {
+    best = { hour: h, margin: v.margin, altitude: v.altitude };
+  }
+}
+console.log(
+  best.margin > 0 ? "consistent" : "not visible",
+  `margin ${best.margin.toFixed(2)} mag at ${best.hour}:00 local, Venus ${best.altitude.toFixed(0)}° up`,
+);
+// consistent margin 0.89 mag at 15:00 local, Venus 73° up
+```
+
+### 3. Re-run the full 3,745-record catalog
+
+```bash
+git clone https://github.com/heavyblotto/caelus && cd caelus
+npm ci && npm run build -w caelus
+node lab/experiments/EXP-014-guest-stars-annals/import.mjs      # pulls live Guest Stars data
+node lab/experiments/EXP-014-guest-stars-annals/experiment.mjs  # about 2 minutes
+```
+
+Every record row, test statistic, null seed, and sky-view scene parameter lives in `lab/experiments/EXP-014-guest-stars-annals/results.json`. Credit for the compiled catalog, grades, titles, and citations belongs to [@spallingerrer](https://x.com/spallingerrer) and the [Guest Stars](https://guillochon.github.io/guest-stars/) timeline.

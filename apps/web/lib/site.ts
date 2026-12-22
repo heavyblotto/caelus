@@ -55,6 +55,7 @@ export const NAV: NavItem[] = [
   { href: "/games", label: "Games" },
   { href: "/developers", label: "Developers" },
   { href: "/ephemeris-engine", label: "Ephemeris Engine" },
+  { href: "/blog", label: "Blog" },
   { href: "/docs", label: "Docs" },
 ];
 
@@ -158,6 +159,8 @@ export const FOOTER: FooterColumn[] = [
       { href: SITE.x, label: "X (@vibecodemogul)", external: true },
       { href: SITE.starter, label: "Starter template", external: true },
       { href: `${SITE.repo}/blob/main/ROADMAP.md`, label: "Roadmap", external: true },
+      { href: "/blog", label: "Blog" },
+      { href: "/blog/rss.xml", label: "RSS feed" },
       { href: "/changelog", label: "Changelog" },
       { href: "/api/chart?lat=27.94&lon=-82.46", label: "REST API", external: true },
       { href: "/api/mcp", label: "MCP endpoint", external: true },

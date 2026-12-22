@@ -1,0 +1,21 @@
+---
+/**
+ * /blog/<slug>: renders the MDX essays from apps/web/app/blog/<slug>/page.mdx
+ * (see src/lib/blog.ts). Interactive <BlogToy> embeds hydrate as nested
+ * islands via src/islands/web/BlogToy.tsx.
+ */
+import Blog from "../../layouts/Blog.astro";
+import { blogPosts } from "../../lib/blog";
+import { mdxComponents } from "../../lib/mdx-components";
+
+export function getStaticPaths() {
+  return [...blogPosts.keys()].map((slug) => ({ params: { slug } }));
+}
+
+const slug = Astro.params.slug as string;
+const post = blogPosts.get(slug);
+if (!post) throw new Error(`No MDX blog post for "${slug}"`);
+const { Content, metadata } = post;
+---
+
+<Blog slug={slug} meta={metadata}><Content components={mdxComponents} /></Blog>

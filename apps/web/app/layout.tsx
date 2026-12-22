@@ -86,6 +86,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${serif.variable} ${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          href="/blog/rss.xml"
+          title="Caelus Blog"
+        />
+      </head>
       <body>
         <script dangerouslySetInnerHTML={{ __html: NO_FLASH }} />
         <script

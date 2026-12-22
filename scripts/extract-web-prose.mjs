@@ -19,6 +19,7 @@ const files = [
   "apps/web/app/how-it-was-built/page.tsx",
   "apps/web/app/features/page.tsx",
   "apps/web/app/ephemeris-engine/page.tsx",
+  "apps/web/app/blog/page.tsx",
 ];
 
 const chunks = ["# Web prose extract (auto-generated for Vale)\n"];
@@ -52,7 +53,10 @@ for (const file of files) {
 // and import/export lines all carry identifiers that read as spelling errors
 // and as sentence fragments. What survives is the paragraph text, which is what
 // the voice rules are meant to see.
-const mdxFiles = globSync("apps/web/app/docs/**/page.mdx", { cwd: root }).sort();
+const mdxFiles = [
+  ...globSync("apps/web/app/docs/**/page.mdx", { cwd: root }).sort(),
+  ...globSync("apps/web/app/blog/**/page.mdx", { cwd: root }).sort(),
+];
 
 for (const file of mdxFiles) {
   const text = readFileSync(join(root, file), "utf8");
