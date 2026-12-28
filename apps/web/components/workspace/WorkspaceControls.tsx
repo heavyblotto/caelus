@@ -8,13 +8,13 @@ import { houseSystemName, parseIso, fmtIso, readableIso, type CompanionView, typ
 
 const ZODIACS: Array<[string, Zodiac]> = [
   ["Tropical", "tropical"],
-  ["Sidereal, Lahiri", "sidereal:lahiri"],
-  ["Sidereal, Fagan/Bradley", "sidereal:fagan_bradley"],
-  ["Sidereal, Krishnamurti", "sidereal:krishnamurti"],
-  ["Sidereal, Raman", "sidereal:raman"],
-  ["Sidereal, Yukteshwar", "sidereal:yukteshwar"],
-  ["Sidereal, Galactic Center at 0 Sagittarius", "sidereal:galcent_0sag"],
-  ["Sidereal, True Citra", "sidereal:true_citra"],
+  ["Sidereal (Lahiri)", "sidereal:lahiri"],
+  ["Sidereal (Fagan/Bradley)", "sidereal:fagan_bradley"],
+  ["Sidereal (Krishnamurti)", "sidereal:krishnamurti"],
+  ["Sidereal (Raman)", "sidereal:raman"],
+  ["Sidereal (Yukteshwar)", "sidereal:yukteshwar"],
+  ["Sidereal (Galactic Center at 0° Sagittarius)", "sidereal:galcent_0sag"],
+  ["Sidereal (True Citra)", "sidereal:true_citra"],
 ];
 
 const BESIDE: Array<[CompanionView | "none", string]> = [
@@ -144,11 +144,11 @@ export default function WorkspaceControls(p: WorkspaceControlsProps) {
       </div>
 
       <div className="chart-inputs__fields" id={`${id}-fields`}>
-        <h2 className="tool__title" id={`${id}-h`}>{form ? "Archetypal form" : "Date and place"}</h2>
+        <h2 className="tool__title" id={`${id}-h`}>{form ? "Archetypal form" : "Date and location"}</h2>
 
         {form ? (
           <p className="help">
-            A form is a list of placements with no date and no place. Edit the list under the chart.
+            An archetypal form defines planetary placements without tying them to a specific date or location. Edit the constraints below the chart.
           </p>
         ) : (
           <>
@@ -202,21 +202,21 @@ export default function WorkspaceControls(p: WorkspaceControlsProps) {
 
             <label className="chart-check">
               <input type="checkbox" checked={p.timeUnknown} onChange={(e) => p.setTimeUnknown(e.target.checked)} />
-              I don&rsquo;t know the time
+              Birth time unknown
             </label>
 
             {p.error ? <p className="field__error" role="alert">{p.error}</p> : null}
             {p.clockNote ? <p className="help">{p.clockNote}</p> : null}
 
             <button type="button" className="btn btn-secondary btn-sm" onClick={p.onUseNow}>
-              Use the current time
+              Use current time
             </button>
 
             <details className="chart-more">
               <summary>Exact UT and coordinates</summary>
               <div className="chart-more__body">
                 <div className="field">
-                  <label htmlFor={`${id}-ut`}>Date and time, UT</label>
+                  <label htmlFor={`${id}-ut`}>Date and time (UT)</label>
                   <PausedInput
                     id={`${id}-ut`}
                     type="text"
@@ -224,7 +224,7 @@ export default function WorkspaceControls(p: WorkspaceControlsProps) {
                     onCommit={p.setExactUt}
                     aria-describedby={`${id}-ut-help`}
                   />
-                  <p className="help" id={`${id}-ut-help`}>Put a minus sign before years before 0: -0043 is 44 BCE.</p>
+                  <p className="help" id={`${id}-ut-help`}>Use a minus sign for BCE dates (for example, -0043 is 44 BCE).</p>
                 </div>
                 <div className="chart-inputs__pair">
                   <div className="field">
@@ -236,7 +236,7 @@ export default function WorkspaceControls(p: WorkspaceControlsProps) {
                     <PausedInput id={`${id}-lon`} type="text" inputMode="text" value={p.lon} onCommit={(v) => p.setCoords(p.lat, v, "")} />
                   </div>
                 </div>
-                <p className="help">North and east are positive.</p>
+                <p className="help">North latitude and east longitude are positive.</p>
               </div>
             </details>
           </>
@@ -248,10 +248,10 @@ export default function WorkspaceControls(p: WorkspaceControlsProps) {
           </summary>
           <div className="chart-more__body">
             <div className="field">
-              <label htmlFor={`${id}-kind`}>Chart from</label>
+              <label htmlFor={`${id}-kind`}>Chart source</label>
               <select id={`${id}-kind`} value={p.docKind} onChange={(e) => p.onSwitchDocKind(e.target.value as DocKind)}>
-                <option value="birth">A date and place</option>
-                <option value="form">A list of placements</option>
+                <option value="birth">Date and location</option>
+                <option value="form">List of placements</option>
               </select>
             </div>
             {form ? null : (
@@ -285,11 +285,11 @@ export default function WorkspaceControls(p: WorkspaceControlsProps) {
                   </select>
                 </div>
                 <div className="field">
-                  <label htmlFor={`${id}-orb`}>Aspect orb, degrees</label>
-                  <PausedInput id={`${id}-orb`} type="text" inputMode="decimal" value={p.orbOverride} placeholder="Set per aspect" onCommit={p.setOrbOverride} />
+                  <label htmlFor={`${id}-orb`}>Aspect orb (degrees)</label>
+                  <PausedInput id={`${id}-orb`} type="text" inputMode="decimal" value={p.orbOverride} placeholder="Default per aspect" onCommit={p.setOrbOverride} />
                 </div>
                 <div className="field">
-                  <label htmlFor={`${id}-beside`}>Second figure</label>
+                  <label htmlFor={`${id}-beside`}>Side-by-side view</label>
                   <select
                     id={`${id}-beside`}
                     value={p.beside ?? "none"}
@@ -300,20 +300,20 @@ export default function WorkspaceControls(p: WorkspaceControlsProps) {
                 </div>
                 <label className="chart-check">
                   <input type="checkbox" checked={p.extras} onChange={(e) => p.setExtras(e.target.checked)} />
-                  Asteroids, Lilith, and Uranian points
+                  Include asteroids, Lilith, and Uranian points
                 </label>
                 <label className="chart-check">
                   <input type="checkbox" checked={p.topocentric} onChange={(e) => p.setTopocentric(e.target.checked)} />
-                  Positions seen from the place, not from Earth&rsquo;s center
+                  Topocentric positions (from observer&rsquo;s location)
                 </label>
                 <label className="chart-check">
                   <input type="checkbox" checked={p.spatial} onChange={(e) => p.setSpatial(e.target.checked)} />
-                  Measure aspects across the sky, with latitude
+                  Use 3D spatial separation for aspects
                 </label>
               </>
             )}
             <div className="field">
-              <label htmlFor={`${id}-label`}>Name for this chart</label>
+              <label htmlFor={`${id}-label`}>Chart label</label>
               <PausedInput id={`${id}-label`} type="text" value={p.label} onCommit={p.setLabel} />
             </div>
           </div>
@@ -346,7 +346,7 @@ export default function WorkspaceControls(p: WorkspaceControlsProps) {
               })}
             </ul>
             <button type="button" className="btn btn-secondary btn-sm" onClick={p.onShareSet}>
-              {p.copied === "set" ? "Link copied" : "Copy a link to the saved charts"}
+              {p.copied === "set" ? "Link copied" : "Copy link to saved charts"}
             </button>
           </div>
         ) : null}

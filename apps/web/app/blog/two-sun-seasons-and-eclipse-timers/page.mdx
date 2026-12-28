@@ -3,29 +3,29 @@ import { pageMetadata } from "../../../lib/seo";
 export const metadata = pageMetadata({
   title: "Two-sun seasons and eclipse timers",
   description:
-    "How to model circumbinary worlds, eclipse windows, seasonal forcing, and equilibrium tides in Caelus v0.27 using Kepler-16b and Kepler-47c as worked checks.",
+    "How to model circumbinary worlds, eclipse windows, seasonal forcing, and equilibrium tides in Caelus v0.27 using Kepler-16b and Kepler-47c as worked examples.",
   path: "/blog/two-sun-seasons-and-eclipse-timers",
   type: "article",
 });
 
-Games and worldbuilding tools usually fake their skies with a single directional light, a fixed moon-phase counter, and a random timer for eclipses. That approach works until a player notices that a solar panel went dark before the moon reached the sun, or until a worldbuilder asks when three moons line up over a harbour across a century. Caelus v0.27 adds `WorldFrame`, hierarchical `SyntheticSystem` orbits, `binary_pair` stellar motion, `skyClimate()`, `equilibriumTide()`, and `worldAlmanac()` so a simulation can query real orbital geometry at any timestamp instead of running a separate tick script.
+Games and worldbuilding tools usually fake their skies with a single directional light, a fixed moon-phase counter, and a random timer for eclipses. That holds up until a player notices a solar panel went dark before the moon reached the sun, or a worldbuilder wants to know when three moons line up over a harbor across a century. Caelus v0.27 adds `WorldFrame`, hierarchical `SyntheticSystem` orbits, `binary_pair` stellar motion, `skyClimate()`, `equilibriumTide()`, and `worldAlmanac()` so a simulation can query real orbital geometry at any timestamp without maintaining a separate sky tick loop.
 
 <BlogToy
   id="nyquist-trap"
   figure={1}
-  caption="A 40-minute eclipse of a red dwarf by its moon. Fixed checks can step over it, while when() finds its start and end."
+  caption="A 40-minute eclipse of a red dwarf by a close-in moon. Fixed-interval polling can step right over it, while when() brackets the exact start and end."
   snippet="when(engine, inEclipse(sunA, moonB, lat, lon), jdStart, jdEnd)"
   instrumentHref="/instruments/world-almanac"
   instrumentLabel="Open World Almanac"
 />
 
-To make sure those new primitives hold up on extreme systems, we built an offline reproduction script in `lab/experiments/exp-circumbinary-seasons/repro.mjs` using real published elements for **Kepler-16b** (Doyle et al. 2011, *Science* 333, 1602) and **Kepler-47b and Kepler-47c** (Orosz et al. 2012, *Science* 337, 1511; Orosz et al. 2019, *AJ* 157, 174). Running real circumbinary worlds through the API confirmed two peer-reviewed papers, uncovered three non-obvious physical effects, and caught a missing eclipse term inside `skyClimate()` that we closed right afterward.
+To test how those new primitives hold up on extreme systems, we wrote an offline reproduction script in `lab/experiments/exp-circumbinary-seasons/repro.mjs` using real published elements for **Kepler-16b** (Doyle et al. 2011, *Science* 333, 1602) and **Kepler-47b and Kepler-47c** (Orosz et al. 2012, *Science* 337, 1511; Orosz et al. 2019, *AJ* 157, 174). Running real circumbinary worlds through the API reproduced two peer-reviewed papers, turned up three non-obvious physical effects, and caught a missing eclipse term inside `skyClimate()` that we fixed right away.
 
 ## Building a circumbinary world in `v0.27.0`
 
-A quick version note helps if you read older docs or release posts. Flat `SyntheticSystem` lists shipped in `v0.23.0`, whereas `WorldFrame` and the hierarchical `SyntheticSystem` DAG (`barycenter`, `binary_pair`, `parentId`, spin orientation, and generalized atmospheres) landed in **`v0.27.0`**. In that model, a circumbinary planet orbits a `binary_pair` node whose two stars orbit their shared barycenter with exact 6D inertial state conservation.
+A quick version note if you are reading older docs: flat `SyntheticSystem` lists shipped in `v0.23.0`, whereas `WorldFrame` and the hierarchical `SyntheticSystem` DAG (`barycenter`, `binary_pair`, `parentId`, spin orientation, and generalized atmospheres) landed in **`v0.27.0`**. In that model, a circumbinary planet orbits a `binary_pair` node whose two stars orbit their shared barycenter with exact 6D inertial state conservation.
 
-The minimal setup below builds an Earth-analog observer around Kepler-16AB, validates the system for Roche limits, Hill spheres, and Kepler's third law, and binds both the `WorldFrame` and the `SyntheticSystem` to an `Engine`:
+The setup below builds an Earth-analog observer around Kepler-16AB, validates the system for Roche limits, Hill spheres, and Kepler's third law, and attaches both the `WorldFrame` and `SyntheticSystem` to an `Engine`:
 
 <details>
 <summary>Show the full Kepler-16b listing</summary>
@@ -156,17 +156,17 @@ console.log(
 
 </details>
 
-Notice the two validation calls before `withWorld()`. Running `diagnoseSyntheticSystem()` and `validateWorldFrame()` at author time catches impossible orbital elements, Roche breaches, bad twilight thresholds, and missing orientation fields before a player ever sees a broken terminator. All six benchmark worlds in our reproduction (three binaries and three matched single-star barycenter controls) pass both validators with zero warnings and match Kepler's third law within 0.13%.
+Running `diagnoseSyntheticSystem()` and `validateWorldFrame()` before calling `withWorld()` catches impossible orbital elements, Roche breaches, bad twilight thresholds, and missing orientation fields at authoring time before players ever see a broken sky. All six benchmark worlds in our reproduction (three binaries and three matched single-star barycenter controls) pass both validators with zero warnings and match Kepler's third law within 0.13%.
 
 ## Why fixed-step polling misses eclipses
 
-If a game polls sky state once per in-game hour, short eclipses disappear between ticks. That is aliasing, as Figure 1 shows, and it gets worse on close-in moons or fast red-dwarf systems where totality lasts only minutes. `when()` avoids that failure mode by computing a Nyquist-safe step from the body speeds and using bracketed peak/dip refinement so grazing windows are caught inside exact `[start, end]` intervals.
+If a game polls sky state once per in-game hour, short eclipses slip right between ticks. That aliasing gets worse on close-in moons or fast red-dwarf systems where totality lasts only minutes (as shown in Figure 1). `when()` avoids that trap by picking a Nyquist-safe step from the body speeds and refining bracketed peaks and dips so grazing windows land inside exact `[start, end]` intervals.
 
-If you are scheduling software cron jobs or agent wakeups against real Earth sunrise and sunset, keep the right tool on the job. In `EXP-011` (`KILL-006`), injecting periodic software tasks as fake heliocentric bodies inside `synthetic.ts` broke on Earth parallax (`F1 = 0.0255`). Use `riseSet()` and `sceneGeometry().diurnal.minutesToNextTwilight` for real-Earth wall clocks, and save `synthetic.ts` plus `when()` for multi-body celestial queries where closed-form interval endpoints do not exist.
+For software cron jobs or agent wakeups tied to real Earth sunrise and sunset, stick with the direct Earth helpers. In `EXP-011` (`KILL-006`), injecting periodic software tasks as fake heliocentric bodies inside `synthetic.ts` broke on Earth parallax (`F1 = 0.0255`). Use `riseSet()` and `sceneGeometry().diurnal.minutesToNextTwilight` for real-Earth wall clocks, and save `synthetic.ts` plus `when()` for multi-body celestial queries where closed-form interval endpoints do not exist.
 
-## What Kepler-16b and Kepler-47c actually do
+## Checking Kepler-16b and Kepler-47c against published papers
 
-We paired each circumbinary world with a matched single-star barycenter control holding total mass `M_A + M_B`, total Stefan-Boltzmann luminosity `L_A + L_B`, and primary radius `R_A`, with `1.0` Caelus flux mapped to `1361.0 W/m^2`. Two published results came straight back out of the geometry:
+We paired each circumbinary world with a matched single-star barycenter control holding total mass `M_A + M_B`, total Stefan-Boltzmann luminosity `L_A + L_B`, and primary radius `R_A`, with `1.0` Caelus flux mapped to `1361.0 W/m^2`. Our runs reproduced two findings from the astronomy literature:
 
 | Planet | Span | Mean TOA (`W/m^2`) | Binary semi-amplitude | Control semi-amplitude | Dominant forcing period |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -176,11 +176,11 @@ We paired each circumbinary world with a matched single-star barycenter control 
 | Kepler-47c | 10 orbits (`3032.3 d`) | 1187.84 | 13.041% | 8.783% | `302.802 d` (planetary orbit) |
 | Kepler-47b | 1 orbit (`49.5 d`) | 13444.29 | 18.285% | 4.198% | `8.767 d` (binary synodic) |
 
-Haqq-Misra et al. (2019, `arXiv:1911.05577`) found that short-term top-of-atmosphere instellation semi-amplitudes `(S_max - S_min) / (S_max + S_min)` stay below 20% for habitable-zone circumbinary worlds. Caelus lands at 14.9% on Kepler-16b and 13.0% on Kepler-47c over ten orbits, and the Fourier breakdown explains why the two worlds feel different. Kepler-16b has a nearly circular orbit (`e = 0.0069`) around an eccentric binary (`e = 0.15944`), so the 50.07-day synodic beat dominates at 11.9% relative amplitude. Kepler-47c has a tighter binary (`0.08145 AU`) and a more eccentric planet orbit (`e = 0.044`), so its 302.8-day orbital season dominates at 9.0%. Because Caelus uses fixed osculating Keplerian elements without N-body integration, these results cover short multi-orbit timescales and omit multi-decade secular eccentricity pumping.
+Haqq-Misra et al. (2019, `arXiv:1911.05577`) found that short-term top-of-atmosphere instellation semi-amplitudes `(S_max - S_min) / (S_max + S_min)` stay below 20% for habitable-zone circumbinary worlds. Caelus lands at 14.9% on Kepler-16b and 13.0% on Kepler-47c over ten orbits, and the Fourier breakdown explains why the two worlds feel so different. Kepler-16b has a nearly circular orbit (`e = 0.0069`) around an eccentric binary (`e = 0.15944`), so the 50.07-day synodic beat dominates at 11.9% relative amplitude. Kepler-47c has a tighter binary (`0.08145 AU`) and a more eccentric planet orbit (`e = 0.044`), so its 302.8-day orbital season dominates at 9.0%. Because Caelus uses fixed osculating Keplerian elements without N-body integration, these results cover short multi-orbit timescales and omit multi-decade secular eccentricity pumping.
 
 The second test reproduced Forgan et al. (2015, `arXiv:1408.5277`), who showed that binary motion shifts the first sunrise of spring and last sunset of autumn above a planet's polar circles. Across 12 starting binary phases from 70°N to 85°N (`sweep12PhaseBounds` in `results.json`), Kepler-16's primary star (96.2% of total flux) shifted its first spring sunrise by `-3.00` to `+2.99` days (`-2.9989` to `+2.9856` days at 70°N) and extended continuous polar night by up to **`+4.97` days** (`4.9696` days at 80°N). On Kepler-47c, Star A extended polar night by up to **`+2.00` days** (`1.9985` days at 75°N).
 
-Three stranger effects appeared once we inspected the raw timelines:
+Inspecting the full timelines also turned up three less obvious effects:
 
 1. **Binary anti-symmetry shortens any-sun darkness.** Because Star A and Star B sit 180° opposite across the barycenter, whenever Star A dips south and delays spring, the fainter M-dwarf Star B swings further north (up to 16.6° off-axis on Kepler-16b) and peeks above the horizon 4 to 8 days earlier. For photosynthesis or solar-power budgets, track the dominant primary star instead of `min(riseA, riseB)`.
 2. **Retrograde "false spring" on Kepler-47c.** Star B circles its binary faster (`3.02°/d`) than Kepler-47c orbits the pair (`1.19°/d`), so once every 7.64-day synodic cycle Star B moves retrograde in ecliptic longitude. At several polar starting phases (`70°N M0=180°`, `75°N M0=90°`, `80°N M0=180°`, `85°N M0=0°`), Star B rises briefly and then sinks back into 2 to 3 continuous days of darkness before rising again.
@@ -188,13 +188,13 @@ Three stranger effects appeared once we inspected the raw timelines:
 
 ## A bug the reproduction caught in `skyClimate()`
 
-When we first ran `repro.mjs`, `skyClimate()` reported `eclipse.lossFraction === 0` on both coplanar circumbinary planets, even though `when(inEclipse("kepler_16a", "kepler_16b_star", ...))` cleanly found every occultation. The reason was a single loop in `sunEclipseFraction()` inside `packages/caelus/src/climate.ts` that checked only `emitters.moons` and skipped sibling suns.
+When we first ran `repro.mjs`, `skyClimate()` reported `eclipse.lossFraction === 0` on both coplanar circumbinary planets, even though `when(inEclipse("kepler_16a", "kepler_16b_star", ...))` found every occultation cleanly. A single loop in `sunEclipseFraction()` inside `packages/caelus/src/climate.ts` checked only `emitters.moons` and skipped sibling suns.
 
-Quantifying the omitted loss showed an interesting split. In annual-mean energy balance, skipping mutual stellar eclipses changed total insolation by only `0.077%` on Kepler-16b and `0.253%` on Kepler-47c (0.241% at observed inclination). Instantaneously, however, Kepler-47c suffers a 15.2% primary flux drop roughly every 3.8 days, spending 4.64% of its orbit in stellar eclipse. Closing that inconsistency in commit `3c8df18` took only a few lines in both `climate.ts` and `python/astroengine/climate.py`, pinned by a new `binary-eclipse-climate-golden.json` fixture wired into CI.
+Measuring the missing loss showed a split between long-term averages and short-term events. Over an entire year, skipping mutual stellar eclipses changed mean insolation by only `0.077%` on Kepler-16b and `0.253%` on Kepler-47c (`0.241%` at observed inclination). Over a single transit, though, Kepler-47c loses 15.2% of its primary flux roughly every 3.8 days, spending 4.64% of its orbit in stellar eclipse. Fixing that in commit `3c8df18` took only a few lines in `climate.ts` and `python/astroengine/climate.py`, backed by a new `binary-eclipse-climate-golden.json` fixture wired into CI.
 
-## `WorldFrame` traps to avoid
+## `WorldFrame` traps to watch out for
 
-If you author custom worlds, commit `b63a241` provides a useful checklist of subtle frame bugs we hit and fixed during `v0.27.0`:
+If you author custom worlds, commit `b63a241` collects several subtle frame bugs we hit and fixed during `v0.27.0`:
 
 - **Check `equinoxLonDeg` for real planets.** Mars requires `equinoxLonDeg: 262.908°`; an earlier constant had it 180° off at `82.908°`. On tidally locked worlds, `W` must subtract `equinoxLonDeg` (and its precession rate) so the prime meridian stays aligned with the parent body.
 - **Keep solar day separate from orbital month.** On a moon orbiting a gas giant, the solar day depends on the synodic period around its sun rather than its planet-centered month.
@@ -204,13 +204,13 @@ If you author custom worlds, commit `b63a241` provides a useful checklist of sub
 
 ## Multi-moon almanacs and equilibrium tides
 
-Caelus `v0.27.0` also ships two higher-level modules built on the same `WorldFrame` state: `packages/caelus/src/tide.ts` (`equilibriumTide()`, `tideSeries()`) and `packages/caelus/src/almanac.ts` (`worldAlmanac()`). `tideSeries()` sums Newtonian quadrupole gravitational gradients from every sun and moon geometrically (gravity does not refract) and locates high and low extrema with bracketed Brent minimization, which makes exotic multi-moon regimes such as three high tides per day (`arXiv:physics/0701301`) directly computable. `worldAlmanac()` wraps daily sun/moon rise and set times, moon phase snapshots, eclipse windows, and optional tide extrema into one structured table.
+Caelus `v0.27.0` also ships two higher-level modules built on the same `WorldFrame` state: `packages/caelus/src/tide.ts` (`equilibriumTide()`, `tideSeries()`) and `packages/caelus/src/almanac.ts` (`worldAlmanac()`). `tideSeries()` sums Newtonian quadrupole gravitational gradients from every sun and moon geometrically (gravity does not refract) and locates high and low extrema with bracketed Brent minimization, making exotic multi-moon regimes like three high tides per day (`arXiv:physics/0701301`) straightforward to compute. `worldAlmanac()` bundles daily sun/moon rise and set times, moon phase snapshots, eclipse windows, and optional tide extrema into one structured table.
 
-Keep the physics boundary explicit when you plug these into a game or showcase. `skyClimate()` returns geometric forcing before clouds, atmospheric absorption, or thermal inertia; `equilibriumTide()` computes the static quadrupole water surface without ocean basin resonance or bathymetry. Weather, biomes, and ecology belong in your own simulation or a dedicated partner model such as ExoPlaSim, so our [/games](/games) page pairs Caelus forcing with Adam Sturrock's (`@AJSturrock`) AstrobotanyJS renderer rather than claiming an ecology solver inside `caelus`.
+Keep the model boundaries in mind when plugging these functions into a game or visualization. `skyClimate()` returns geometric forcing before clouds, atmospheric absorption, or thermal inertia, and `equilibriumTide()` computes the static quadrupole water surface without ocean basin resonance or bathymetry. Weather, biomes, and ecology belong in your own simulation or a dedicated partner model like ExoPlaSim, so our [/games](/games) page pairs Caelus forcing with Adam Sturrock's (`@AJSturrock`) AstrobotanyJS renderer and lets each library handle its own layer.
 
-## Run the checks yourself
+## Try it yourself
 
-Explore a live multi-moon globe and generated timetable in [World Almanac](/instruments/world-almanac), or inspect the colony and flora examples on [/games](/games). To re-run the Kepler-16b and Kepler-47 reproduction offline with zero network calls:
+Explore a live multi-moon globe and generated timetable in [World Almanac](/instruments/world-almanac), or browse the colony and flora demos on [/games](/games). To re-run the Kepler-16b and Kepler-47 reproduction offline with no network calls:
 
 ```bash
 git clone https://github.com/heavyblotto/caelus && cd caelus
@@ -218,4 +218,4 @@ npm ci && npm run build -w caelus
 node lab/experiments/exp-circumbinary-seasons/repro.mjs
 ```
 
-The script completes in roughly six seconds and writes full instellation series, Fourier mode amplitudes, polar sunrise shift tables, and mutual eclipse quadrature totals to `lab/experiments/exp-circumbinary-seasons/results.json`.
+The script finishes in roughly six seconds and writes full instellation series, Fourier mode amplitudes, polar sunrise shift tables, and mutual eclipse quadrature totals to `lab/experiments/exp-circumbinary-seasons/results.json`.

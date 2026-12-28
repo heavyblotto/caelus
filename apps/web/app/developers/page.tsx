@@ -17,7 +17,7 @@ import { pageMetadata } from "../../lib/seo";
 export const metadata = pageMetadata({
   title: "Caelus for developers",
   description:
-    "Install Caelus in TypeScript or Python, or connect it as an MCP server. It is MIT licensed, needs no data files, and is tested to give the same numbers in both languages.",
+    "Install Caelus in TypeScript or Python, or connect it over MCP. It is MIT licensed, bundles its own ephemeris data, and produces matching numbers in both languages.",
   path: "/developers",
 });
 
@@ -82,32 +82,31 @@ const swiss = RIVAL_ROWS.find((r) => r.name.startsWith("Swiss Ephemeris"))!;
 
 const COMPARISON: Array<[string, string, string]> = [
   [
-    "Largest error",
-    `${accuracy.summary.find((s) => s.label === "Sun–Saturn")!.bound} for the Sun and Mercury to Saturn. Moon: ${max("Moon (precise tier)")}″ with precise data, ${max("Moon (embedded series)")}″ with the short series.`,
-    `${swiss.accuracy}, as its authors state`,
+    "Max error",
+    `${accuracy.summary.find((s) => s.label === "Sun–Saturn")!.bound} for the Sun and Mercury through Saturn. Moon: ${max("Moon (precise tier)")}″ with the precise tier, or ${max("Moon (embedded series)")}″ with the embedded series.`,
+    `${swiss.accuracy} (as documented by its authors)`,
   ],
   ["License", "MIT", "AGPL-3.0, or a paid license (700 CHF)"],
-  ["Runs in the browser", "Yes, about 162 KB gzipped with its data", "Through WASM ports, 250 KB to 1.7 MB plus data files"],
-  ["Data files", "None needed", "Needed for full precision; a built-in mode runs without them at lower precision"],
-  ["Years covered", "1000 to 3000, or from 3000 BC with an optional pack", "About 13,000 years either side of the present, with its full set of files"],
+  ["Browser support", "Runs natively at about 162 KB gzipped, including data", "Via WASM ports (250 KB to 1.7 MB) plus external data files"],
+  ["External data files", "None required", "Required for full precision (a built-in mode runs without them at lower precision)"],
+  ["Date coverage", "AD 1000 to 3000, or back to 3000 BC with an optional era pack", "Roughly 13,000 years before and after the present with the full file set"],
 ];
 
 const GUIDES = [
-  { href: "/docs/charts", title: "Computing charts", line: "What a chart contains, and how times and places are read." },
-  { href: "/docs/cookbook", title: "Common tasks", line: "Short listings to copy." },
-  { href: "/docs/data-tiers", title: "Data tiers", line: "Which data to load for which years, and what each costs in size." },
-  { href: "/docs/api", title: "API reference", line: "Every exported function, class, and type." },
+  { href: "/docs/charts", title: "Computing charts", line: "Explore what a chart contains and how Caelus handles dates, times, and coordinates." },
+  { href: "/docs/cookbook", title: "Common tasks", line: "Copy-and-paste TypeScript snippets for everyday calculations." },
+  { href: "/docs/data-tiers", title: "Data tiers", line: "Pick the right data pack for your date range and see what each adds to bundle size." },
+  { href: "/docs/api", title: "API reference", line: "Look up every exported function, class, and TypeScript type." },
 ];
 
-/** Install it, see its result, compare it, and find out why the numbers can be trusted. */
 export default function DevelopersPage() {
   return (
     <main>
       <div className="landing developers">
         <Opener
           layout="split"
-          title="One engine for TypeScript, Python, and MCP"
-          lead="Caelus computes positions, charts, and sky events with no runtime dependencies and no data files. It runs offline in browsers, edge workers, Node.js, and Python."
+          title="One ephemeris engine for TypeScript, Python, and MCP"
+          lead="Caelus calculates planetary positions, natal charts, and sky events with zero runtime dependencies and no external data files. Run it offline in browsers, edge workers, Node.js, or Python."
           actions={
             <>
               <Link href="/docs/quickstart" className="btn btn-primary">Read the Quickstart</Link>
@@ -123,13 +122,13 @@ export default function DevelopersPage() {
               </div>
             </div>
           }
-          caption="The chart for New York at 18:00 UT on 21 June 2026. Python prints the same longitudes in degrees."
+          caption="Chart output for New York City at 18:00 UT on 21 June 2026. The Python snippet prints the same longitudes in decimal degrees."
         />
 
         <Section
           id="swiss-ephemeris"
-          title="Compared with Swiss Ephemeris"
-          lead="Swiss Ephemeris is more precise and reaches further back. Caelus is smaller, needs no files, and has a permissive license."
+          title="How it compares with Swiss Ephemeris"
+          lead="Swiss Ephemeris offers tighter precision and a wider historical span. Caelus focuses on a smaller footprint, zero external files, and an MIT license."
           aside={<Link href="/features#compare">Compare ten libraries</Link>}
         >
           <figure className="figure">
@@ -152,14 +151,14 @@ export default function DevelopersPage() {
               </tbody>
             </table>
             <Caption>
-              Caelus errors are measured against JPL Horizons from 1000 to 3000. Swiss Ephemeris figures come from{" "}
-              <A href={swiss.href}>its documentation</A>, read {COMPARISON_REVIEWED}. The <Link href="/validation">Accuracy</Link>{" "}
-              page lists every body.
+              Caelus errors are measured against JPL Horizons across AD 1000 to 3000. Swiss Ephemeris details come from{" "}
+              <A href={swiss.href}>its documentation</A>, reviewed {COMPARISON_REVIEWED}. See the{" "}
+              <Link href="/validation">Accuracy</Link> page for the full per-body breakdown.
             </Caption>
           </figure>
         </Section>
 
-        <Section id="packages" title="Packages" lead="Install only what you need. Each one is MIT licensed.">
+        <Section id="packages" title="Packages" lead="Install only the packages you need. Every package is published under the MIT license.">
           <table className="rd dev-packages">
             <thead>
               <tr>
@@ -182,37 +181,38 @@ export default function DevelopersPage() {
           </table>
         </Section>
 
-        <Section id="run" title="Ways to run it">
+        <Section id="run" title="Ways to run Caelus">
           <EntryList
             columns={2}
             headingLevel={3}
             entries={[
-              { href: "/docs/quickstart", title: "Browser", line: "Import the caelus package. Charts are computed on the reader's device, so no birth data leaves it." },
-              { href: "https://pypi.org/project/caelus-engine/", title: "Python", line: "Install caelus-engine, the reference implementation, written with the standard library alone." },
-              { href: "/docs/mcp", title: "MCP", line: `Give an AI client ${formatMcpToolsProse()} tools, from a local server or the hosted endpoint at /api/mcp.` },
-              { href: "/api/chart?date=2026-06-21T18:00:00Z&lat=40.71&lon=-74.01", title: "REST", line: "Request a chart as JSON from /api/chart, for dates from 1920 to 2080." },
+              { href: "/docs/quickstart", title: "Browser", line: "Import caelus directly in your app. Charts compute right in the user's browser, so birth data never leaves their device." },
+              { href: "https://pypi.org/project/caelus-engine/", title: "Python", line: "Install caelus-engine, the Python reference implementation built with the standard library." },
+              { href: "/docs/mcp", title: "MCP", line: `Give an AI assistant ${formatMcpToolsProse()} astronomical tools via a local MCP server or the hosted endpoint at /api/mcp.` },
+              { href: "/api/chart?date=2026-06-21T18:00:00Z&lat=40.71&lon=-74.01", title: "REST", line: "Fetch a chart as JSON from /api/chart for any date between 1920 and 2080." },
             ]}
           />
         </Section>
 
         <Section
           id="proof"
-          title="The same numbers in both languages"
-          aside={<Link href="/how-it-was-built">How it was tested</Link>}
+          title="Identical results in TypeScript and Python"
+          aside={<Link href="/how-it-was-built">How it was built and tested</Link>}
         >
           <div className="dev-proof">
             <p>
-              Each algorithm is written first in Python. On every change, the TypeScript engine repeats {formatGoldenChecks()}{" "}
-              checks exported from it, and the two differ by at most {formatWorstNano()} nano-arcseconds.
+              Every astronomical model is implemented in Python first. On every commit, the TypeScript engine replays{" "}
+              {formatGoldenChecks()} golden test fixtures exported from Python, matching within {formatWorstNano()}{" "}
+              nano-arcseconds.
             </p>
             <p>
-              That figure says how closely TypeScript and Python agree. It is not the accuracy against the sky, which is the
-              largest error in the table above.
+              That number measures how closely TypeScript and Python match each other. Accuracy against the sky is shown
+              in the error table above.
             </p>
             <p>
-              Different JavaScript engines can still differ in the last bit of a number.{" "}
-              <Link href="/docs/canonical">Canonical mode</Link> rounds a chart to a fixed grid and gives it a SHA-256 digest,
-              so two machines can confirm that they have the same one.
+              Because JavaScript runtimes can still differ in the last floating-point bit,{" "}
+              <Link href="/docs/canonical">canonical mode</Link> rounds chart outputs to a fixed grid and computes a
+              SHA-256 digest so different machines can confirm they produced the exact same chart.
             </p>
           </div>
         </Section>

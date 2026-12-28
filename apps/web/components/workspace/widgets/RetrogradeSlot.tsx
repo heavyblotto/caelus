@@ -37,7 +37,7 @@ export default function RetrogradeSlot({
       {scene ? (
         <RetrogradeScrub key={`${body}-${scene.jdUt}`} scene={scene} size={880} theme={WHEEL_THEME_PLOT} />
       ) : (
-        <p>{bodyName(body)} makes no retrograde loop near this date.</p>
+        <p>{bodyName(body)} does not form a retrograde loop near this date.</p>
       )}
     </div>
   );

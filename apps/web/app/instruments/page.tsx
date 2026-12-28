@@ -4,7 +4,7 @@ import { pageMetadata } from "../../lib/seo";
 export const metadata = pageMetadata({
   title: "Instruments",
   description:
-    "Interactive tools that run Caelus in your browser: compute a chart, search eclipses, date a sky, test an uncertain birth time, check a shadow, and explore an invented world.",
+    "Interactive astronomy tools that run Caelus directly in your browser: build charts, search eclipses, date planetary alignments, test uncertain birth times, verify shadows, and explore multi-moon worlds.",
   path: "/instruments",
 });
 
@@ -17,8 +17,8 @@ export default function InstrumentsPage() {
           <h1>Instruments</h1>
           <div className="page-opener__lead">
             <p>
-              Each instrument answers one question about the sky from a small input, runs in your
-              browser, and shows the call it used.
+              Interactive tools for exploring what Caelus can calculate. Each one runs locally in your
+              browser and includes the exact TypeScript, Python, and MCP code behind the result.
             </p>
           </div>
           <div className="page-opener__figure" data-figure="">

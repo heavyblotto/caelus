@@ -12,7 +12,7 @@ import { SITE } from "../../lib/site";
 export const metadata = pageMetadata({
   title: "Ephemeris Engine",
   description:
-    "Compute a natal chart in your browser for any date and place: wheel, transits, sphere, houses, map, and readings, with the matching TypeScript, Python, and MCP call.",
+    "Calculate a natal chart right in your browser for any date and location: wheel, transits, celestial sphere, houses, astrocartography map, and readings, paired with matching TypeScript, Python, and MCP code.",
   path: "/ephemeris-engine",
 });
 
@@ -41,15 +41,15 @@ export default function EphemerisEngine() {
         <Opener
           layout="wide"
           title="Ephemeris Engine"
-          lead="Enter a date and place to compute the chart in your browser. Nothing you type is sent to a server."
+          lead="Enter a date, time, and location to calculate a chart right in your browser. Everything runs locally on your device, so nothing you enter is sent to a server."
           figure={<EngineOpenerIsland />}
         />
 
-        <Section id="instruments" title="Instruments" lead="Each one answers a single question about the sky.">
+        <Section id="instruments" title="Interactive instruments" lead="Focused tools for exploring eclipses, visibility, sky dating, shadows, and custom worlds.">
           <InstrumentCards chartTool={false} compact />
         </Section>
 
-        <Section id="charts" title="Everything about charts" aside={<Link href="/features">All features</Link>}>
+        <Section id="charts" title="What charts include" aside={<Link href="/features">All features</Link>}>
           <EntryList
             columns={2}
             headingLevel={3}
@@ -57,7 +57,7 @@ export default function EphemerisEngine() {
           />
         </Section>
 
-        <Section title="What else the engine computes">
+        <Section title="Beyond natal charts">
           <EntryList
             entries={OTHERS.map((g) => ({ href: `/features#${g.id}`, title: g.title, line: g.summary }))}
           />
@@ -65,14 +65,14 @@ export default function EphemerisEngine() {
 
         <FAQ />
 
-        <Section title="Use it and check it">
+        <Section title="Get started and verify the numbers">
           <EntryList
             columns={2}
             entries={[
-              { href: "/developers", title: "Developers", line: "Install the packages and run them in TypeScript, Python, or MCP." },
-              { href: "/validation", title: "Accuracy", line: "The measured error of every body against JPL Horizons and Swiss Ephemeris." },
-              { href: "/provenance", title: "Sources and licensing", line: "Where the numbers come from, and why the license is MIT." },
-              { href: "/how-it-was-built", title: "How it was built", line: "How each part was tested, and the bugs that were found." },
+              { href: "/developers", title: "Developers", line: "Install the packages and run Caelus in TypeScript, Python, or MCP." },
+              { href: "/validation", title: "Accuracy", line: "See the measured error of every body against JPL Horizons and Swiss Ephemeris." },
+              { href: "/provenance", title: "Sources and licensing", line: "Check where the astronomical data comes from and what the MIT license allows." },
+              { href: "/how-it-was-built", title: "How it was built", line: "Read how the engine was built and tested, including the bugs our benchmarks caught." },
             ]}
           />
         </Section>

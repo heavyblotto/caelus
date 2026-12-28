@@ -124,7 +124,7 @@ export default function HarmonicDrawer({
     <Toy
       answer={
         terms === LUNAR_TERMS.length
-          ? "All 12 waves together make the full line."
+          ? "All 12 waves together match the full 12-term curve."
           : `With ${terms} of 12 waves, the Moon is off by up to ${stats.maxAbsRes.toFixed(2)}°.`
       }
       detail={
@@ -136,7 +136,7 @@ export default function HarmonicDrawer({
     >
       <ToyChoice
         legend="Show"
-        options={[["curve", "The waves and their sum"], ["residual", "The error left over"]]}
+        options={[["curve", "Waves and sum"], ["residual", "Remaining error"]]}
         value={view}
         onChange={setView}
       />

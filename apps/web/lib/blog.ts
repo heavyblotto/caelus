@@ -41,9 +41,9 @@ export type BlogPost = {
 export const BLOG_POSTS: readonly BlogPost[] = [
   {
     slug: "the-remainder-set-trick",
-    title: "The remainder-set trick: float-free proofs without hiding drift",
+    title: "The remainder-set trick for stable chart hashes across runtimes",
     description:
-      "How Caelus keeps chart digests stable across runtimes and platforms using integer quantization, IEEE-754 bit inspection, and explicit boundary flags instead of masking floating-point drift.",
+      "How Caelus keeps SHA-256 chart digests identical across Node.js, Cloudflare Workers, and Python by rounding onto an integer grid and storing leftover fractions in a separate sidecar.",
     track: "Under the hood",
     publishedAt: "2026-12-22",
     author: "Caelus",
@@ -59,7 +59,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: "plain-text-beat-our-neural-clock-adapter",
     title: "Plain text beat our custom neural clock adapter",
     description:
-      "Why a continuous Geo-RoPE soft-token adapter cut 95% of clock tokens on a frozen Qwen2.5-0.5B model yet still lost to a plain-text physical-horizon header, earning KILL-007.",
+      "We trained a continuous Geo-RoPE adapter for a frozen Qwen2.5-0.5B model that cut clock tokens by 95%, and a plain-text sky header still beat it by 8.5 points.",
     track: "Workshop",
     publishedAt: "2026-12-22",
     author: "Caelus",
@@ -74,9 +74,9 @@ export const BLOG_POSTS: readonly BlogPost[] = [
   },
   {
     slug: "full-moon-next-to-the-setting-sun",
-    title: "The prompt layer that keeps full moons off the setting sun",
+    title: "Stopping image models from putting full moons next to the setting sun",
     description:
-      "How skyView() computes lunar bright-limb angles, elongation, and twilight surface brightness so image prompts and 3D renderers stop placing impossible moons beside a setting Sun.",
+      "How skyView() calculates lunar phase orientation, apparent size, and twilight brightness so image generators and 3D renderers get the sky right.",
     track: "Field guide",
     publishedAt: "2026-12-22",
     author: "Caelus",
@@ -93,7 +93,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: "catching-a-faked-photo-with-a-stick-shadow",
     title: "Catching a faked photo with a stick shadow and a crescent moon",
     description:
-      "How sloped-ground shadow geometry, refraction, and lunar zenith angles turn a photograph into a falsifiable spherical-astronomy check that runs offline in milliseconds.",
+      "How sloped-ground shadow geometry, atmospheric refraction, and the tilt of a crescent moon let you check a photo's time and location offline in milliseconds.",
     track: "Strange skies",
     publishedAt: "2026-12-22",
     author: "Caelus",
@@ -111,7 +111,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: "when-the-sky-passes-every-spot-check",
     title: "When the sky passes every spot check",
     description:
-      "How multi-decade sweeps against Swiss Ephemeris and JPL Horizons exposed a 500-arcsecond lunar node frame bug, a double-counted Chiron light-time offset, and post-2016 ΔT drift.",
+      "Seven subtle bugs that multi-century sweeps against Swiss Ephemeris and JPL Horizons caught, from a missing aberration term on Pallas to a silent npm packaging miss.",
     track: "Under the hood",
     publishedAt: "2026-12-21",
     author: "Caelus",
@@ -127,7 +127,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: "seven-ideas-we-killed",
     title: "Seven ideas we killed before writing a line of product code",
     description:
-      "How pre-registered kill criteria in Caelus's R&D sandbox stopped weak ideas early, including a frozen-LLM slow-clock adapter that lost to a plain-text header.",
+      "How testing every prototype against a simple baseline inside our lab sandbox caught seven weak ideas early, including a custom neural clock adapter that lost to plain text.",
     track: "Workshop",
     publishedAt: "2026-12-21",
     author: "Caelus",
@@ -144,7 +144,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: "two-sun-seasons-and-eclipse-timers",
     title: "Two-sun seasons and eclipse timers",
     description:
-      "How to drive circumbinary seasons, equilibrium tides, and eclipse windows without fragile polling loops using world frames and event-bracketed queries.",
+      "Simulating seasons, tides, and eclipses on two-sun worlds like Kepler-16b and Kepler-47c with WorldFrame and event-based queries instead of fixed polling loops.",
     track: "Field guide",
     publishedAt: "2026-12-21",
     author: "Caelus",
@@ -161,7 +161,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     slug: "checking-ancient-annals-against-the-sky",
     title: "Checking 2,500 years of court records against the sky",
     description:
-      "Testing historical records of daylight Venus, meteor storms, and comets from 687 BCE to 1900 against computed sky geometry, including the tests that tied their null.",
+      "Testing 3,745 historical sky records from 687 BCE to 1900 CE against computed sky geometry, including daylight Venus sightings, drifting meteor storms, and one test that tied its baseline.",
     track: "Strange skies",
     publishedAt: "2026-12-21",
     author: "Caelus",
@@ -242,7 +242,7 @@ export function buildRssXml(): string {
     "  <channel>",
     `    <title>${escapeXml(`${SITE.name} Blog`)}</title>`,
     `    <link>${SITE.url}/blog</link>`,
-    `    <description>${escapeXml("Essays on deterministic astronomy, world simulation, and building software with AI agents under strict numerical verification.")}</description>`,
+    `    <description>${escapeXml("Engineering stories about orbital math, custom world simulation, historical sky records, and testing software built with AI agents.")}</description>`,
     "    <language>en</language>",
     `    <lastBuildDate>${toRfc822(latest)}</lastBuildDate>`,
     `    <atom:link href="${SITE.url}/blog/rss.xml" rel="self" type="application/rss+xml" />`,

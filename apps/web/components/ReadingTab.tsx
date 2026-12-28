@@ -107,7 +107,7 @@ export default function ReadingTab({
   }, [sources, chart, engine, lat, lonEast, zodiac, stars, lots, partner]);
 
   if (!computed) {
-    return <p className="help">Loading the reading.</p>;
+    return <p className="help">Loading chart reading...</p>;
   }
 
   const { groups, atomById, statements, notes, enriched } = computed;
@@ -124,7 +124,7 @@ export default function ReadingTab({
   if (!groups.length) {
     return (
       <p className="help">
-        No corpus essay matched this chart&rsquo;s facts.
+        No interpretation entries matched the placements in this chart.
       </p>
     );
   }
@@ -140,8 +140,8 @@ export default function ReadingTab({
   return (
     <div className="chart-parts">
       <p>
-        {statements} short essays apply to this chart, each tied to the placement it describes.
-        {selectedBody ? ` Those about ${bodyName(selectedBody)} come first.` : enriched && !partner ? " They include transits and time-lords for today." : ""}
+        {statements} matching interpretation notes for this chart, grouped by placement.
+        {selectedBody ? ` Notes for ${bodyName(selectedBody)} are shown first.` : enriched && !partner ? " Includes today's active transits and time-lords." : ""}
       </p>
 
       <div className="chart-reading">
@@ -181,14 +181,14 @@ export default function ReadingTab({
                   ) : null}
                   {showIds ? (
                     <span className="help">
-                      {" "}{family ? `Source family: ${family}. ` : ""}Rests on <code>{e.atomIds.join(", ")}</code>.
+                      {" "}{family ? `Category: ${family}. ` : ""}Matched facts: <code>{e.atomIds.join(", ")}</code>.
                     </span>
                   ) : null}
                 </p>
               );
             })}
             {extra > 0 && (
-              <p className="help">{extra} more on this placement.</p>
+              <p className="help">{extra} more note{extra === 1 ? "" : "s"} for this placement.</p>
             )}
           </article>
         );
@@ -206,8 +206,8 @@ export default function ReadingTab({
 
       <p className="help">
         {notes.map((n) => n.note).join(" ")}{notes.length ? " " : ""}
-        The essays are original to Caelus. The <a href="/docs/interpretation">interpretation guide</a> explains how each
-        one is matched to a chart.
+        These notes are written specifically for Caelus. See the <a href="/docs/interpretation">interpretation guide</a> to learn how
+        rules are matched to chart placements.
       </p>
     </div>
   );

@@ -35,7 +35,7 @@ export default function SiteFooter() {
             Caelus
           </Link>
           <p className="site-footer__claim dim small">
-            {SITE.tagline} MIT-licensed with embedded ephemeris data.
+            {SITE.tagline} It is MIT-licensed and ships with embedded ephemeris data.
           </p>
           <div className="site-footer__mark" aria-hidden="true">
             <CaelusMark size={52} title="Caelus, holding the veil of the sky" />

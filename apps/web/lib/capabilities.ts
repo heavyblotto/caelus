@@ -62,26 +62,26 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   {
     id: "charts",
     title: "Charts",
-    question: "What is where at this moment?",
+    question: "Where is every planet, star, and house cusp right now?",
     summary:
-      "Positions, stars, asteroids, houses, zodiacs, aspects, derived charts, Hellenistic and Vedic techniques, and astrocartography.",
+      "Planetary positions, fixed stars, asteroids, houses, zodiacs, aspects, derived charts, Hellenistic and Vedic techniques, and astrocartography.",
     tools: [{ href: PLAYGROUND, label: "Ephemeris Engine" }],
     instruments: [],
     guides: [
       {
         href: "/docs/houses-and-zodiacs",
         label: "Houses and zodiacs",
-        line: `Compare ${houses} house systems, tropical and sidereal zodiacs, and the fallbacks at high latitudes.`,
+        line: `Compare ${houses} house systems, tropical and sidereal zodiacs, and how high-latitude fallbacks work.`,
       },
       {
         href: "/docs/derived",
         label: "Derived charts",
-        line: "Compute returns, progressions, solar arcs, composites, harmonics, dignities, and sect.",
+        line: "Compute solar and lunar returns, progressions, solar arcs, composites, harmonics, dignities, and sect.",
       },
       {
         href: "/docs/hellenistic",
         label: "Hellenistic time-lords",
-        line: "Calculate lots, profections, firdaria, zodiacal releasing, and primary directions.",
+        line: "Calculate Hermetic lots, profections, firdaria, zodiacal releasing, and primary directions.",
       },
       {
         href: "/docs/vedic",
@@ -91,63 +91,63 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       {
         href: "/docs/astrocartography",
         label: "Astrocartography",
-        line: "Draw the lines where each planet rises, sets, or culminates, and score places against them.",
+        line: "Plot where each planet rises, sets, or culminates, and score locations along those lines.",
       },
       {
         href: "/docs/minted-bodies",
         label: "Minted bodies",
-        line: "Fit any numbered asteroid to JPL Horizons and load it with its error certificate.",
+        line: "Fit any numbered asteroid to JPL Horizons and load it with a verified error bound.",
       },
     ],
     capabilities: [
       {
         title: "Planetary positions",
-        line: `${capitalise(formatCountProse(FACTS.defaultBodies))} bodies in the default chart, in ecliptic and equatorial coordinates, geocentric or from a place on the ground.`,
+        line: `${capitalise(formatCountProse(FACTS.defaultBodies))} bodies in the default chart, returned in ecliptic and equatorial coordinates, either geocentric or topocentric for an observer on the ground.`,
         guide: "/docs/charts",
       },
       {
         title: "Fixed stars",
-        line: "A catalog of 319 stars, with proper motion and precession applied for the date.",
+        line: "A built-in catalog of 319 stars, adjusted for proper motion and precession on the requested date.",
         guide: "/docs/charts",
       },
       {
         title: "Asteroids and extra points",
-        line: "Ceres, Pallas, Juno, Vesta, Pholus, mean and true Lilith, the Uranian points, and any numbered asteroid you mint.",
+        line: "Ceres, Pallas, Juno, Vesta, Pholus, mean and true Lilith, the Uranian points, and any numbered asteroid you fit yourself.",
         guide: "/docs/minted-bodies",
       },
       {
         title: "Houses and angles",
-        line: `${capitalise(houses)} house systems with Ascendant, Midheaven, vertex, and east point, and an explicit fallback above the polar circles.`,
+        line: `${capitalise(houses)} house systems with the Ascendant, Midheaven, vertex, and east point, plus an explicit whole-sign fallback above the polar circles.`,
         guide: "/docs/houses-and-zodiacs",
       },
       {
         title: "Zodiacs",
-        line: `The tropical zodiac and ${formatSiderealProse()} sidereal ayanamsas.`,
+        line: `Tropical zodiac support alongside ${formatSiderealProse()} sidereal ayanamsas.`,
         guide: "/docs/houses-and-zodiacs",
       },
       {
         title: "Aspects and patterns",
-        line: "Major and minor aspects with your own orbs, plus T-squares, grand trines, grand crosses, yods, kites, and stelliums.",
+        line: "Major and minor aspects with custom orbs, plus T-squares, grand trines, grand crosses, yods, kites, and stelliums.",
         guide: "/docs/charts",
       },
       {
         title: "Derived charts and dignities",
-        line: "Returns, progressions, solar arcs, composite and Davison charts, harmonics, antiscia, dignities, and sect.",
+        line: "Returns, progressions, solar arcs, composite and Davison charts, harmonics, antiscia, essential dignities, and sect.",
         guide: "/docs/derived",
       },
       {
         title: "Hellenistic time-lords",
-        line: "Seven sect-aware lots, profections, firdaria, four-level zodiacal releasing, and primary directions.",
+        line: "Seven sect-aware Hermetic lots, annual and monthly profections, firdaria, four-level zodiacal releasing, and primary directions.",
         guide: "/docs/hellenistic",
       },
       {
         title: "Vedic and Jyotish",
-        line: "Nakshatras, Vimshottari, Yogini, and Ashtottari dashas, divisional charts, Ashtakavarga, and yogas.",
+        line: "Nakshatras, Vimshottari, Yogini, and Ashtottari dashas, divisional charts, Ashtakavarga, and classical yogas.",
         guide: "/docs/vedic",
       },
       {
         title: "Astrocartography",
-        line: "Rising, setting, and culminating lines for every body, and a score for any location against them.",
+        line: "Rising, setting, and culminating lines for every body, plus location scoring along each line.",
         guide: "/docs/astrocartography",
       },
     ],
@@ -155,9 +155,9 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   {
     id: "events",
     title: "Events",
-    question: "When does it happen?",
+    question: "When do eclipses, stations, and risings happen?",
     summary:
-      "Rise and set, Moon phases, stations, crossings, eclipses, and first and last visibility.",
+      "Rise and set times, Moon phases, planetary stations, sign crossings, eclipses, and first and last visibility.",
     tools: [
       { href: "/instruments/eclipses", label: "Eclipses" },
       { href: "/instruments/first-visibility", label: "First Visibility" },
@@ -167,12 +167,12 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       {
         href: "/docs/sky-events",
         label: "Rise, set, and sky events",
-        line: "Compute rise, set, and transit times, Moon phases, stations, and degree crossings.",
+        line: "Compute rise, set, and transit times, Moon phases, planetary stations, and degree crossings.",
       },
       {
         href: "/docs/eclipses",
         label: "Eclipses",
-        line: "Search solar and lunar eclipses, map the central path, and compute contact times for a place.",
+        line: "Search for solar and lunar eclipses, trace the central path, and calculate local contact times.",
       },
       {
         href: "/docs/heliacal",
@@ -183,12 +183,12 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     capabilities: [
       {
         title: "Rise, set, and transit",
-        line: "Times for any body and place, with Gauquelin sectors and parans.",
+        line: "Rise, set, and meridian transit times for any body and location, plus Gauquelin sectors and parans.",
         guide: "/docs/sky-events",
       },
       {
         title: "Phases, stations, and crossings",
-        line: "Lunar phases, planetary stations, sign ingresses, and degree crossings.",
+        line: "Lunar phases, planetary stations, sign ingresses, and exact degree crossings.",
         guide: "/docs/sky-events",
       },
       {
@@ -199,7 +199,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       },
       {
         title: "First and last visibility",
-        line: "The dates a star, planet, or the Moon vanishes into the Sun's glare and returns, as a window that reflects air clarity.",
+        line: "Find when a star, planet, or the Moon disappears into the Sun's glare and returns, reported as a date window that accounts for atmospheric clarity.",
         guide: "/docs/heliacal",
         instrument: "/instruments/first-visibility",
       },
@@ -208,8 +208,8 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   {
     id: "finding-times",
     title: "Finding times",
-    question: "Which moments fit?",
-    summary: "Time queries, sky dating, electional search, and uncertain birth times.",
+    question: "Which dates and times match a sky condition?",
+    summary: "Time queries, sky dating, electional search, and uncertain birth-time analysis.",
     tools: [
       { href: "/instruments/uncertain-time", label: "Uncertain Time" },
       { href: "/instruments/sky-dating", label: "Sky Dating" },
@@ -219,44 +219,44 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       {
         href: "/docs/time-queries",
         label: "Time queries",
-        line: "Describe a sky condition with when() and get every interval in which it holds.",
+        line: "Describe a sky condition with when() to find every time interval where it holds.",
       },
       {
         href: "/docs/sky-dating",
         label: "Sky dating",
-        line: "Find the dates that match recorded placements, aspects, phases, or visibility.",
+        line: "Find dates that match a recorded set of placements, aspects, lunar phases, or visibility events.",
       },
       {
         href: "/docs/electional",
         label: "Electional search",
-        line: "Score candidate moments across a date range and keep the best windows.",
+        line: "Score candidate times across a date range and pull out the highest-ranked windows.",
       },
       {
         href: "/docs/uncertain-time",
         label: "Uncertain times",
-        line: "Sweep an approximate birth time to see which placements hold and when others change.",
+        line: "Sweep across an approximate birth time to see which placements stay fixed and when others shift.",
       },
     ],
     capabilities: [
       {
         title: "Time queries",
-        line: "Combine conditions with allOf, anyOf, and notOf and get exact start and end times.",
+        line: "Combine sky conditions with allOf, anyOf, and notOf to get exact start and end timestamps.",
         guide: "/docs/time-queries",
       },
       {
         title: "Sky dating",
-        line: "Every date range that matches a set of placements, with a count of what each condition ruled out.",
+        line: "Find every date range that matches a set of placements, and see how many candidates each condition filtered out.",
         guide: "/docs/sky-dating",
         instrument: "/instruments/sky-dating",
       },
       {
         title: "Electional search",
-        line: "Ranked windows scored on applying aspects, solar phase, planetary hours, void-of-course Moon, and house placement.",
+        line: "Rank candidate windows by applying aspects, solar phase, planetary hours, void-of-course Moon, and house placement.",
         guide: "/docs/electional",
       },
       {
         title: "Uncertain birth times",
-        line: "Which signs, houses, and aspects hold across the whole window, and the time at which each of the others changes.",
+        line: "See which signs, houses, and aspects stay stable across an uncertainty window, and the exact time when each changing factor flips.",
         guide: "/docs/uncertain-time",
         instrument: "/instruments/uncertain-time",
       },
@@ -265,9 +265,9 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   {
     id: "observation",
     title: "Observation",
-    question: "What would you see from here?",
+    question: "What does the sky look like from the ground?",
     summary:
-      "Shadows, twilight, the sky view, and checking the time and place a photo claims.",
+      "Shadows, twilight stages, camera sky views, and verifying the time and location of a photo.",
     tools: [
       { href: "/instruments/field-verifier", label: "Field Verifier" },
       { href: "/lab/guest-stars", label: "Guest Stars demo" },
@@ -277,34 +277,34 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       {
         href: "/docs/observation",
         label: "Physical observation",
-        line: "Compute shadows and scene geometry, check a claimed time and place, or solve for them.",
+        line: "Calculate shadows and scene geometry, verify a claimed time and location, or solve for them from observations.",
       },
       {
         href: "/docs/chronosense",
         label: "Chronosense middleware",
-        line: "Give an AI agent the state of the sky at its location and audit what it writes back.",
+        line: "Pass local sky and lighting context into an AI agent and flag stale readings in its responses.",
       },
     ],
     capabilities: [
       {
         title: "Shadows and light",
-        line: "Sun and Moon altitude and direction, shadows on flat or sloped ground, twilight stage, and the tilt of the Moon.",
+        line: "Sun and Moon altitude and azimuth, shadow angles on flat or sloped ground, twilight stage, and lunar tilt.",
         guide: "/docs/observation",
       },
       {
-        title: "Checking a claimed time and place",
-        line: "Compare observed shadows and light with a stated timestamp, or solve for the matching times or locations.",
+        title: "Verifying a time and location",
+        line: "Compare observed shadows and lighting against a stated timestamp, or solve for the times and locations that match.",
         guide: "/docs/observation",
         instrument: "/instruments/field-verifier",
       },
       {
         title: "Sky view",
-        line: "What stands in a camera's frame: bodies, stars, Moon phase, twilight, and the Milky Way.",
+        line: "Compute what appears inside a camera's field of view, including planets, stars, Moon phase, twilight, and the Milky Way.",
         guide: "/docs/visualizations",
       },
       {
         title: "Sky state for agents",
-        line: "A compact line of physical time and light for a model's context, with an audit of stale readings.",
+        line: "Generate a compact summary of local time and lighting for an LLM prompt, with automatic checks for stale context.",
         guide: "/docs/chronosense",
       },
     ],
@@ -312,9 +312,9 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   {
     id: "worlds",
     title: "Worlds",
-    question: "What if the sky were different?",
+    question: "How do you model a custom star system or alien sky?",
     summary:
-      "Custom suns and moons, their light, eclipses, sky climate, almanac, tides, and exports.",
+      "Custom suns and moons, surface lighting, eclipses, yearly sky climate, almanacs, tides, and game exports.",
     tools: [
       { href: "/instruments/world-almanac", label: "World Almanac" },
       { href: "/games", label: "Worlds stage" },
@@ -324,46 +324,46 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       {
         href: "/docs/synthetic",
         label: "Custom worlds",
-        line: "Define suns, moons, and planets with your own orbits and query their sky.",
+        line: "Define custom suns, moons, and planets with your own orbits and query their sky from the surface.",
       },
       {
         href: "/docs/game-integration",
         label: "Game integration",
-        line: "Drive a game scene from Caelus and export a world's climate for your own tools.",
+        line: "Drive a game scene from Caelus and export yearly sky climate data for external tools.",
       },
     ],
     capabilities: [
       {
         title: "World frames",
-        line: "Suns, moons, and planets on periodic or Keplerian orbits, seen from the ground of a world you define.",
+        line: "Define suns, moons, and planets on periodic or Keplerian orbits, viewed from the surface of any custom world.",
         guide: "/docs/synthetic",
       },
       {
         title: "World light and eclipses",
-        line: "Light levels, twilight, and eclipses from any site on the world, at any time.",
+        line: "Calculate lighting, twilight stages, and eclipses from any location on your custom world at any time.",
         guide: "/docs/synthetic",
       },
       {
         title: "Sky climate",
-        line: "A year of light at a site as a few summary numbers: day length, dark time, seasons, and eclipses.",
+        line: "Summarize a full year of sky conditions at a location: day length, dark hours, seasons, and eclipse frequency.",
         guide: "/docs/synthetic",
         instrument: "/instruments/world-almanac",
       },
       {
         title: "World almanac",
-        line: "Sunrise, sunset, and eclipse windows for each day of a world's year.",
+        line: "Generate daily sunrise, sunset, and eclipse schedules across a custom planet's year.",
         guide: "/docs/synthetic",
         instrument: "/instruments/world-almanac",
       },
       {
         title: "Tides",
-        line: "Equilibrium tide curves from every moon and sun in the system.",
+        line: "Compute equilibrium tide curves driven by every moon and sun in your system.",
         guide: "/docs/synthetic",
         instrument: "/instruments/world-almanac",
       },
       {
         title: "Exports for game tools",
-        line: "Climate tables for spreadsheets and engines, and an adapter for a running scene.",
+        line: "Export climate tables for spreadsheets and game engines, plus a drop-in adapter for live 3D scenes.",
         guide: "/docs/game-integration",
       },
     ],
@@ -371,67 +371,67 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
   {
     id: "output",
     title: "Output",
-    question: "How do I use the answer?",
+    question: "How do you draw, explain, or verify a chart?",
     summary:
-      "Wheels, maps, graphs, chart facts, cited readings, a corpus, and canonical JSON with digests.",
+      "SVG wheels, maps, graphs, structured chart facts, cited readings, a delineation corpus, and canonical JSON with digests.",
     tools: [],
     instruments: [],
     guides: [
       {
         href: "/docs/visualizations",
         label: "Visualizations",
-        line: "Render wheels, spheres, kundlis, maps, graphic ephemerides, and sky views as SVG.",
+        line: "Render chart wheels, celestial spheres, kundlis, astrocartography maps, graphic ephemerides, and sky views as SVG.",
       },
       {
         href: "/docs/interpretation",
         label: "Interpretation layer",
-        line: "Turn a chart into ranked facts and check that a written reading cites only those facts.",
+        line: "Convert a chart into ranked facts with stable IDs and verify that written readings cite only those facts.",
       },
       {
         href: "/docs/corpus",
         label: "Building a corpus",
-        line: "Write interpretive passages, match them to chart facts, and validate the set.",
+        line: "Author interpretive passages, match them to chart facts, and validate the whole collection.",
       },
       {
         href: "/docs/provenance",
         label: "Chart origin",
-        line: "Record whether a chart is observed, forecast, mythic, or invented, and where it is set.",
+        line: "Tag whether a chart is observed, forecast, mythic, or synthetic, along with its time and location source.",
       },
       {
         href: "/docs/canonical",
         label: "Canonical mode",
-        line: "Emit the same bytes on every machine and identify a chart by its SHA-256 digest.",
+        line: "Produce identical JSON output across machines and identify each chart by its SHA-256 digest.",
       },
     ],
     capabilities: [
       {
         title: "Wheels, maps, and graphs",
-        line: "Chart wheel, bi-wheel, celestial sphere, kundlis, astrocartography map, and graphic ephemeris as server-safe SVG.",
+        line: "Render chart wheels, bi-wheels, celestial spheres, kundlis, astrocartography maps, and graphic ephemerides as server-safe SVG.",
         guide: "/docs/visualizations",
       },
       {
         title: "Chart facts",
-        line: "A chart as ranked facts, each with an id that a reading can cite.",
+        line: "Extract a chart as ranked structured facts, each with an ID that downstream text can cite.",
         guide: "/docs/interpretation",
       },
       {
         title: "Cited readings",
-        line: "An audit that finds any statement citing a placement the engine did not compute.",
+        line: "Run an automated audit that flags any statement referencing a placement the engine did not compute.",
         guide: "/docs/interpretation",
       },
       {
         title: "Corpus and public-domain delineations",
-        line: "Passage records, rule extractors, validation checks, and an optional package of public-domain texts.",
+        line: "Manage passage records, rule extractors, validation checks, and an optional package of public-domain texts.",
         guide: "/docs/corpus",
       },
       {
         title: "Chart origin",
-        line: "Labels that say whether a chart is observed, forecast, mythic, or synthetic.",
+        line: "Attach structured metadata labeling whether a chart is observed, forecast, mythic, or synthetic.",
         guide: "/docs/provenance",
       },
       {
         title: "Canonical JSON and digests",
-        line: "Integer-quantized output with a SHA-256 digest and a warning near a sign or house boundary.",
+        line: "Quantize chart values to a fixed integer grid with a SHA-256 digest and boundary warnings near sign or house cusps.",
         guide: "/docs/canonical",
       },
     ],
@@ -440,11 +440,11 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
 
 /** Ways to run Caelus. These are not capabilities; Developers owns them. */
 export const RUNTIMES: Array<{ title: string; href: string; line: string }> = [
-  { title: "TypeScript", href: "/docs/quickstart", line: "The caelus package in browsers, edge workers, and Node.js, with no runtime dependencies." },
-  { title: "Python", href: "/developers", line: "The caelus-engine reference implementation, written with the standard library alone." },
-  { title: "MCP", href: "/docs/mcp", line: `${FACTS.mcpTools} tools for AI clients over stdio or Streamable HTTP.` },
-  { title: "REST", href: "/api/chart?lat=27.94&lon=-82.46", line: "One endpoint that returns a chart as JSON." },
-  { title: "Data tiers", href: "/docs/data-tiers", line: "Embedded data for modern dates, with loadable packs for longer spans." },
+  { title: "TypeScript", href: "/docs/quickstart", line: "Run the caelus package in browsers, edge workers, and Node.js with zero runtime dependencies." },
+  { title: "Python", href: "/developers", line: "Use caelus-engine, the Python reference implementation built with the standard library." },
+  { title: "MCP", href: "/docs/mcp", line: `Connect ${FACTS.mcpTools} astronomical and astrological tools to AI clients over stdio or Streamable HTTP.` },
+  { title: "REST", href: "/api/chart?lat=27.94&lon=-82.46", line: "Query a single HTTP endpoint that returns a chart as JSON." },
+  { title: "Data tiers", href: "/docs/data-tiers", line: "Use embedded data for modern dates, or load optional binary packs for multi-millennium spans." },
 ];
 
 export type DocsNavGroup = {
@@ -459,13 +459,13 @@ const START: DocsNavGroup = {
   id: "start",
   title: "Start",
   items: [
-    { href: "/docs", label: "Overview", line: "Find the guide for a task." },
-    { href: "/docs/quickstart", label: "Quickstart", line: "Install Caelus and compute your first chart." },
-    { href: "/docs/charts", label: "Computing charts", line: "Read the Chart object: bodies, angles, cusps, and aspects, and how times are handled." },
-    { href: "/docs/cookbook", label: "Common tasks", line: "Short listings for placements, dignities, ingresses, phases, and local times." },
-    { href: "/docs/recipes", label: "Worked examples", line: "Longer programs that combine transits, time queries, similarity search, and drawing." },
-    { href: "/docs/mcp", label: "MCP setup", line: "Connect the local tools to Claude, Cursor, and other clients." },
-    { href: "/docs/api", label: "API reference", line: "Every exported function, class, and type." },
+    { href: "/docs", label: "Overview", line: "Browse all guides and find the right starting point for your task." },
+    { href: "/docs/quickstart", label: "Quickstart", line: "Install Caelus and compute your first chart in a couple of minutes." },
+    { href: "/docs/charts", label: "Computing charts", line: "Understand the Chart object (bodies, angles, cusps, and aspects) and how dates and locations are parsed." },
+    { href: "/docs/cookbook", label: "Common tasks", line: "Copy-and-paste recipes for placements, dignities, ingresses, Moon phases, and local times." },
+    { href: "/docs/recipes", label: "Worked examples", line: "End-to-end programs combining transits, time queries, similarity search, and SVG drawing." },
+    { href: "/docs/mcp", label: "MCP setup", line: "Connect Caelus tools to Claude, Cursor, and other MCP clients." },
+    { href: "/docs/api", label: "API reference", line: "Look up every exported function, class, and TypeScript type." },
   ],
 };
 
@@ -473,11 +473,11 @@ const REFERENCE: DocsNavGroup = {
   id: "reference",
   title: "Reference",
   items: [
-    { href: "/docs/architecture", label: "Architecture", line: "How the packages and the Python reference fit together." },
-    { href: "/docs/data-tiers", label: "Data tiers", line: "Embedded and loadable data, their sizes, and the dates each one covers." },
-    { href: "/docs/deep-time", label: "Deep time", line: "Work before AD 1000 with deep data packs, Julian dates, and clock uncertainty." },
-    { href: "/docs/edge-cases", label: "Edge cases and stability", line: "Date ranges, polar fallbacks, civil-time edge cases, and the versioning policy." },
-    { href: "/changelog", label: "Changelog", line: "Changes by release." },
+    { href: "/docs/architecture", label: "Architecture", line: "See how the TypeScript packages and Python reference engine fit together." },
+    { href: "/docs/data-tiers", label: "Data tiers", line: "Compare embedded and loadable data packs, their bundle sizes, and the date ranges each covers." },
+    { href: "/docs/deep-time", label: "Deep time", line: "Work with dates before AD 1000 using deep data packs, Julian calendar dates, and clock uncertainty." },
+    { href: "/docs/edge-cases", label: "Edge cases and stability", line: "Review date-range boundaries, polar house fallbacks, civil-time edge cases, and versioning." },
+    { href: "/changelog", label: "Changelog", line: "Read release notes and changes for every version." },
   ],
 };
 
@@ -485,11 +485,11 @@ const EVIDENCE: DocsNavGroup = {
   id: "evidence",
   title: "Evidence",
   items: [
-    { href: "/features", label: "Features", line: "Everything Caelus does, by group, and a comparison of libraries." },
-    { href: "/validation", label: "Accuracy", line: "The measured errors and how they were measured." },
-    { href: "/provenance", label: "Sources and licensing", line: "Where the numbers come from and what you may do with them." },
-    { href: "/how-it-was-built", label: "How it was built", line: "The build story, including the bugs." },
-    { href: "/lab", label: "Lab", line: "The experiments, including the failures." },
+    { href: "/features", label: "Features", line: "Browse everything Caelus computes, grouped by task, alongside a library comparison." },
+    { href: "/validation", label: "Accuracy", line: "Review measured errors for every body and how they are verified." },
+    { href: "/provenance", label: "Sources and licensing", line: "Check where the astronomical data comes from and what the MIT license allows." },
+    { href: "/how-it-was-built", label: "How it was built", line: "Read how Caelus was built with AI agents under human review, including bugs caught in testing." },
+    { href: "/lab", label: "Lab", line: "Browse empirical experiments and ablations, including approaches that lost to the baseline." },
   ],
 };
 

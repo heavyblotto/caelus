@@ -42,7 +42,7 @@ function Readings({ rows, label }: { label: string; rows: Array<[name: string, v
 function SitePanel() {
   const s = useWorld(gamesWorld, (x) => x);
   const { preset, now } = s;
-  if (!preset || !now) return <p className="help">Computing this world&apos;s sky.</p>;
+  if (!preset || !now) return <p className="help">Calculating this world&apos;s sky...</p>;
   const day = dayFraction(now, preset.lat);
   return (
     <div className="world-site">
@@ -50,7 +50,7 @@ function SitePanel() {
         <span className="field__label">Latitude</span>
         <div className="chips" role="group" aria-label="Latitude">
           <button type="button" className="chip" aria-pressed={s.lat === null} onClick={() => gamesWorld.set({ lat: null })}>
-            This world&apos;s own site
+            Default site
           </button>
           {[0, 35, 70].map((lat) => (
             <button
@@ -65,17 +65,18 @@ function SitePanel() {
           ))}
         </div>
         <p className="help">
-          Now at {latitudeOf(preset.lat)}. A new latitude has a different year of light, so different species grow.
+          Currently at {latitudeOf(preset.lat)}. Changing the latitude alters the annual sunlight cycle, so different
+          plant species thrive here.
         </p>
       </div>
       {day === null ? (
         <div className="field">
-          <span className="field__label">Time of day</span>
-          <p className="help">This world keeps one face to its star, so the time of day here never changes.</p>
+          <span className="field__label">Local time</span>
+          <p className="help">This world is tidally locked to its star, so the sun stays in roughly the same part of the sky.</p>
         </div>
       ) : (
         <label className="field">
-          <span className="field__label">Time of day, {clockOf(day)}</span>
+          <span className="field__label">Local time: {clockOf(day)}</span>
           <GraduatedRange
             moment
             divisions={24}
@@ -94,7 +95,7 @@ function SitePanel() {
       )}
       <label className="field">
         <span className="field__label">
-          Time of year, day {Math.floor(yearFraction(s.jd, preset.yearDays) * preset.yearDays) + 1} of{" "}
+          Time of year: day {Math.floor(yearFraction(s.jd, preset.yearDays) * preset.yearDays) + 1} of{" "}
           {Math.round(preset.yearDays)} Earth days
         </span>
         <GraduatedRange
@@ -119,7 +120,7 @@ function SitePanel() {
           disabled={!s.live}
           onClick={() => gamesWorld.set({ reseed: s.reseed + 1 })}
         >
-          Grow different plants
+          Regenerate plants
         </button>
         <button
           type="button"
@@ -135,10 +136,10 @@ function SitePanel() {
           disabled={!s.live}
           onClick={() => drive((d) => d.resetView())}
         >
-          Return to the opening view
+          Reset camera
         </button>
       </div>
-      {s.live ? null : <p className="help">These buttons work once the world is running live.</p>}
+      {s.live ? null : <p className="help">Start the live simulation above to use these controls.</p>}
     </div>
   );
 }
@@ -149,15 +150,15 @@ function ComparePanel() {
   const live = useWorld(gamesWorld, (s) => s.live);
   const choice = sky === "caelus" ? "caelus" : night ? "night" : "day";
   const options = [
-    { id: "caelus", label: "Sky from Caelus" },
-    { id: "day", label: "Fixed day" },
-    { id: "night", label: "Fixed night" },
+    { id: "caelus", label: "Caelus live sky" },
+    { id: "day", label: "Static day" },
+    { id: "night", label: "Static night" },
   ] as const;
   return (
     <>
       <p>
-        AstrobotanyJS comes with one fixed sky that switches between day and night. Caelus replaces it with a sky
-        that moves, so shadows turn, twilight fades, and eclipses arrive on time.
+        AstrobotanyJS includes a static sky that toggles between day and night. Caelus replaces it with a live orbital
+        sky, so shadows move, twilight transitions gradually, and eclipses happen on schedule.
       </p>
       <div className="chips" role="group" aria-label="Sky">
         {options.map((o) => (
@@ -173,81 +174,81 @@ function ComparePanel() {
           </button>
         ))}
       </div>
-      {live ? null : <p className="help">Run the world live to compare the two.</p>}
+      {live ? null : <p className="help">Start the live simulation above to compare skies.</p>}
     </>
   );
 }
 
 function SkyPanel() {
   const { now, preset, jd, diagnosis, eclipse } = useWorld(gamesWorld, (s) => s);
-  if (!now || !preset) return <p className="help">Computing this world&apos;s sky.</p>;
+  if (!now || !preset) return <p className="help">Calculating this world&apos;s sky...</p>;
   const away = eclipse && eclipse.startJd > jd ? eclipse.startJd - jd : null;
   return (
     <>
       <div className="table-scroll">
-        <table aria-label="Suns and moons in the sky now">
+        <table aria-label="Suns and moons currently in the sky">
           <thead>
             <tr>
               <th scope="col">Body</th>
-              <th scope="col">Height</th>
-              <th scope="col">Direction</th>
-              <th scope="col">Width</th>
-              <th scope="col">Light</th>
+              <th scope="col">Altitude</th>
+              <th scope="col">Azimuth</th>
+              <th scope="col">Apparent width</th>
+              <th scope="col">Lighting</th>
             </tr>
           </thead>
           <tbody>
             {now.suns.map((b) => (
               <tr key={b.id}>
-                <th scope="row">{`${words(b.id)}, a sun at ${b.effectiveTempK.toLocaleString("en-US")} K`}</th>
+                <th scope="row">{`${words(b.id)} (sun, ${b.effectiveTempK.toLocaleString("en-US")} K)`}</th>
                 <td>{degrees(b.altitudeApparentDeg)}</td>
                 <td>{degrees(b.azimuthDeg)}</td>
                 <td>{degrees(b.angularDiameterDeg, 2)}</td>
                 <td>
                   {b.eclipseFraction > 0.01
-                    ? `${percent(b.eclipseFraction)} covered`
+                    ? `${percent(b.eclipseFraction)} eclipsed`
                     : b.aboveHorizon
-                      ? `Strength ${b.fluxWeight.toFixed(2)}`
-                      : "Below the horizon"}
+                      ? `Flux weight ${b.fluxWeight.toFixed(2)}`
+                      : "Below horizon"}
                 </td>
               </tr>
             ))}
             {now.moons.map((b) => (
               <tr key={b.id}>
-                <th scope="row">{`${words(b.id)}, a moon`}</th>
+                <th scope="row">{`${words(b.id)} (moon)`}</th>
                 <td>{degrees(b.altitudeApparentDeg)}</td>
                 <td>{degrees(b.azimuthDeg)}</td>
                 <td>{degrees(b.angularDiameterDeg, 2)}</td>
-                <td>{b.aboveHorizon ? `${percent(b.illum)} lit` : "Below the horizon"}</td>
+                <td>{b.aboveHorizon ? `${percent(b.illum)} illuminated` : "Below horizon"}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <Readings
-        label="Sky readings now"
+        label="Current sky readings"
         rows={[
-          ["Light in the sky", words(now.stage), "multiBody.stage"],
-          ["Kind of day", words(now.horizonRegime), "horizonRegime"],
-          ["How dark it is", `Like a sun ${degrees(Math.abs(now.effectiveDepressionDeg))} ${now.effectiveDepressionDeg < 0 ? "above" : "below"} the horizon`, "effectiveDepressionDeg"],
-          ["Sun covered", percent(now.eclipseFraction), "worldTopocentricSeparationDeg()"],
+          ["Lighting stage", words(now.stage), "multiBody.stage"],
+          ["Daylight regime", words(now.horizonRegime), "horizonRegime"],
+          ["Sky brightness", `Equivalent to a sun ${degrees(Math.abs(now.effectiveDepressionDeg))} ${now.effectiveDepressionDeg < 0 ? "above" : "below"} the horizon`, "effectiveDepressionDeg"],
+          ["Eclipse coverage", percent(now.eclipseFraction), "worldTopocentricSeparationDeg()"],
           [
             "Next eclipse",
             eclipse && jd > eclipse.endJd
-              ? "Choose a slower speed to search for it"
+              ? "Switch to a slower speed to look up the next eclipse"
               : eclipse
-              ? `${away === null ? "Now" : `In ${away < 1 ? `${(away * 24).toFixed(1)} hours` : `${away.toFixed(1)} days`}`}, lasting ${Math.round(eclipse.durationMinutes)} minutes`
+              ? `${away === null ? "In progress" : `In ${away < 1 ? `${(away * 24).toFixed(1)} hours` : `${away.toFixed(1)} days`}`}, lasting ${Math.round(eclipse.durationMinutes)} minutes`
               : preset.eclipsePair
                 ? "None in the next 18 days"
-                : "This world's moons do not cross its sun",
+                : "No eclipses (this world's moons do not cross its sun)",
             "when(inEclipse())",
           ],
           [
-            "World definition",
-            diagnosis?.valid ? "Valid, with no problems found" : `${diagnosis?.issues.length ?? 0} problems found`,
+            "Physics validation",
+            diagnosis?.valid ? "Passed (no orbital issues)" : `${diagnosis?.issues.length ?? 0} issues found`,
             "validateWorldFrame()",
           ],
-          ["Season sent to the plants", `${now.seasonName}, ${now.season.toFixed(2)} of 4`, "setSeason()"],
-          ["Glow sent to the plants", now.glowValue.toFixed(2), "world.glow.value"],
+          ["Plant season", `${now.seasonName} (${now.season.toFixed(2)} of 4)`, "setSeason()"],
+          ["Plant bioluminescence", now.glowValue.toFixed(2), "world.glow.value"],
         ]}
       />
     </>
@@ -257,17 +258,17 @@ function SkyPanel() {
 function YearPanel() {
   const climate = useWorld(gamesWorld, (s) => s.climate);
   const siteLat = useWorld(gamesWorld, (s) => s.preset?.lat ?? 0);
-  if (!climate) return <p className="help">Adding up a year of light.</p>;
+  if (!climate) return <p className="help">Calculating a full year of sky climate...</p>;
   const tide = climate.tide.totalMean;
   return (
     <Readings
-      label="A year of sky at this site"
+      label="Yearly sky climate at this site"
       rows={[
         ["Latitude", latitudeOf(siteLat), "lat"],
-        ["Light on the ground", `${climate.insolation.mean.toFixed(2)} of a sun overhead`, "insolation.mean"],
-        ["Change through the year", percent(climate.insolation.seasonality), "insolation.seasonality"],
+        ["Average ground light", `${climate.insolation.mean.toFixed(2)} of an overhead sun`, "insolation.mean"],
+        ["Seasonal swing", percent(climate.insolation.seasonality), "insolation.seasonality"],
         [
-          "Part of the day that is lit",
+          "Daylight share",
           climate.photoperiod.min === climate.photoperiod.max
             ? percent(climate.photoperiod.min)
             : `${percent(climate.photoperiod.min)} to ${percent(climate.photoperiod.max)}`,
@@ -275,7 +276,7 @@ function YearPanel() {
         ],
         ["Light lost to eclipses", `${(climate.eclipse.lossFraction * 100).toFixed(1)}%`, "eclipse.lossFraction"],
         [
-          "Tide, with that of Earth's Moon as 1",
+          "Tidal strength (Earth's Moon = 1)",
           tide >= 100 ? Math.round(tide).toLocaleString("en-US") : tide.toFixed(1),
           "tide.totalMean",
         ],
@@ -289,22 +290,22 @@ function SpeciesPanel() {
   return (
     <>
       <p>
-        AstrobotanyJS supplies the plants, how they grow, and how well each suits the planet. This page adds a score
-        for the sky, so dark nights favor glowing plants and strong seasons favor plants that drop their leaves. The
-        two scores count equally.
+        AstrobotanyJS defines the plant species, their growth behavior, and how well each adapts to the planet. Caelus
+        adds a sky fitness score, so dark nights favor bioluminescent flora and strong seasons favor deciduous plants.
+        Both scores carry equal weight.
       </p>
       {grown ? (
         <>
           <div className="table-scroll">
-            <table aria-label="Species growing on this world">
+            <table aria-label="Plant species growing on this world">
               <thead>
                 <tr>
                   <th scope="col">Plant</th>
                   <th scope="col">Latin name</th>
                   <th scope="col">Family</th>
-                  <th scope="col">Suits the planet</th>
-                  <th scope="col">Suits the sky</th>
-                  <th scope="col">Growing here</th>
+                  <th scope="col">Planet fit</th>
+                  <th scope="col">Sky fit</th>
+                  <th scope="col">Count</th>
                 </tr>
               </thead>
               <tbody>
@@ -325,24 +326,24 @@ function SpeciesPanel() {
           </div>
           {grown.selection ? (
             <p className="help">
-              These species average {grown.selection.selected.sky.toFixed(2)} for the sky, against{" "}
-              {grown.selection.baseline.sky.toFixed(2)} for the same number picked without it.
+              These species average {grown.selection.selected.sky.toFixed(2)} for sky fit, compared with{" "}
+              {grown.selection.baseline.sky.toFixed(2)} for the same number of species chosen without sky scoring.
             </p>
           ) : null}
         </>
       ) : (
-        <p className="help">Run the world live to list what grows here.</p>
+        <p className="help">Start the live simulation above to see which plant species grow here.</p>
       )}
     </>
   );
 }
 
 const PANELS: Array<{ id: string; title: string; line: string; Body: () => ReactNode }> = [
-  { id: "site", title: "Change the site or the time", line: "Latitude, time of day, time of year", Body: SitePanel },
-  { id: "compare", title: "Compare with a fixed sky", line: "What the scene looks like without Caelus", Body: ComparePanel },
-  { id: "readings", title: "The sky now", line: "Suns, moons, light, and the next eclipse", Body: SkyPanel },
-  { id: "year", title: "A year at this site", line: "Light, seasons, day length, and tides", Body: YearPanel },
-  { id: "species", title: "What grows here", line: "Species chosen for this planet and this sky", Body: SpeciesPanel },
+  { id: "site", title: "Location and time", line: "Adjust latitude, time of day, and time of year", Body: SitePanel },
+  { id: "compare", title: "Compare against a static sky", line: "See how the scene looks with and without Caelus", Body: ComparePanel },
+  { id: "readings", title: "Live sky readings", line: "Current suns, moons, lighting, and next eclipse", Body: SkyPanel },
+  { id: "year", title: "Yearly sky climate", line: "Annual sunlight, seasons, day length, and tides", Body: YearPanel },
+  { id: "species", title: "Local plant species", line: "Flora selected for this planet and its sky", Body: SpeciesPanel },
 ];
 
 /** The world in the stage above, opened up: each part closed until asked for. */

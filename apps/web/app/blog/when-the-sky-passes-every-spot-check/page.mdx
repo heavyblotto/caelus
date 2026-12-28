@@ -3,93 +3,93 @@ import { pageMetadata } from "../../../lib/seo";
 export const metadata = pageMetadata({
   title: "When the sky passes every spot check",
   description:
-    "How four independent validation oracles and cross-language golden suites caught seven subtle ephemeris bugs that individual chart spot checks missed, from Pallas's missing aberration term to a silent npm tarball omission.",
+    "How four independent validation references and cross-language golden suites caught seven subtle ephemeris bugs that individual chart checks missed, from Pallas's missing aberration term to an npm packaging miss.",
   path: "/blog/when-the-sky-passes-every-spot-check",
   type: "article",
 });
 
-Cast a handful of natal charts in Caelus, compare them against your favorite desktop software, and everything looks fine. The Sun sits in the right degree, Venus turns retrograde on the right day, and the Moon crosses the Ascendant within a minute of what you expect. Early in the project, that felt reassuring. It turned out to be the exact environment where the nastiest astronomical bugs stay invisible for months.
+If you cast a handful of natal charts in Caelus and compare them with your favorite desktop ephemeris, everything lines up: the Sun lands on the right degree, Venus turns retrograde on the right day, and the Moon crosses the Ascendant within a minute of expectations. Early on, those spot checks gave us false confidence, because several subtle astronomy and packaging bugs can pass dozens of modern chart comparisons without leaving a trace.
 
-Our [build notes](/how-it-was-built#bug-cases) already walk through the first four bugs that automated sweeps caught: post-2016 ΔT extrapolation drift, a 500″ lunar node shift from mixing J2000 with the ecliptic of date, a double-counted light-time offset in the Chiron fit, and an aspect search wrapper that dropped negative quadrants. I am not going to rehash those four here. This essay is about the second wave of failures that showed up when we widened the validated range to `1000–3000`, packed binary data tables, and checked the engine against three separate oracle families instead of one.
+Our [build notes](/how-it-was-built#bug-cases) already cover the first four bugs caught by automated sweeps: post-2016 ΔT extrapolation drift, a 500″ lunar node shift from mixing J2000 with the ecliptic of date, a double-counted light-time offset in the Chiron fit, and an aspect search wrapper that dropped negative quadrants. Below are seven newer failures that surfaced once we widened the validated range to `1000–3000`, packed binary data tables, and checked the engine against three independent oracle families.
 
-## Why one oracle is never enough
+## Why checking against a single reference misses bugs
 
-Most open-source astrology libraries compare themselves against Swiss Ephemeris and call the job done. We calibrate against Swiss Ephemeris 2.10 too (in `python/validate_swiss.py`), because it shares our apparent-place convention: geocentric ecliptic longitude at the true equinox of date. Relying on Swiss Ephemeris in Moshier mode alone creates two blind spots, however. First, Moshier drifts from JPL DE441 over long spans (roughly 10″ for Neptune and 30″ for Pluto across `1000–3000`), and its built-in lunar theory shifts the true node by up to `1′` (`50″` max measured over 300 epochs). Second, if your code and your reference share a textbook formula or a frame convention, they can agree on the same wrong answer.
+Most open-source astrology libraries compare themselves against Swiss Ephemeris and stop there. We validate against Swiss Ephemeris 2.10 too (in `python/validate_swiss.py`), because it shares our apparent-place convention: geocentric ecliptic longitude at the true equinox of date. Relying on Swiss Ephemeris in Moshier mode alone leaves two blind spots. First, Moshier drifts from JPL DE441 over long spans (roughly 10″ for Neptune and 30″ for Pluto across `1000–3000`), and its built-in lunar theory shifts the true node by up to `1′` (`50″` max measured over 300 epochs). Second, when your code and your reference share a textbook formula or frame convention, both sides can agree on the same mistake.
 
-That is why Caelus runs four distinct verification harnesses against the Python reference code before anything ships to TypeScript:
+To catch bugs across different frames and conventions, Caelus runs four separate verification harnesses against the Python reference code before porting changes to TypeScript:
 
 1. **Swiss Ephemeris 2.10 (`python/validate_swiss.py`)** checks modern apparent ecliptic coordinates, all 12 house systems (polar latitudes included), rise/set, crossings, and eclipse classifications.
-2. **JPL Horizons DE441 (`python/validate_horizons.py`)** supplies an independent numerical integration in equatorial right ascension and declination across `1000–3000`, measured both on an of-date apparent basis and on a frame-free ICRF astrometric basis.
-3. **Named Vedic authorities (`python/validate_jyotish.py`)** replay 25 deterministic convention checks (`25/25` passing) cited directly to *Brihat Parashara Hora Shastra* (BPHS) and P.V.R. Narasimha Rao's JHora rules, pinning contested choices like Ashtottari dasha groups and unequal D30 trimsamsa bands without importing Swiss Ephemeris.
+2. **JPL Horizons DE441 (`python/validate_horizons.py`)** provides an independent numerical integration in equatorial right ascension and declination across `1000–3000`, measured both on an of-date apparent basis and on a frame-free ICRF astrometric basis.
+3. **Named Vedic authorities (`python/validate_jyotish.py`)** replay 25 deterministic convention checks (`25/25` passing) cited directly to *Brihat Parashara Hora Shastra* (BPHS) and P.V.R. Narasimha Rao's JHora rules, pinning contested choices like Ashtottari dasha groups and unequal D30 trimsamsa bands without depending on Swiss Ephemeris.
 4. **Heliacal visibility (`python/validate_heliacal.py`)** benchmarks 374 first- and last-visibility events across five sites and four epochs from 600 BCE to 2020 against `swe_heliacal_ut` (39 of 40 lunar crescents on the same evening, 40 of 40 Venus events within a day, and 372 of 374 falling inside our reported `earliest` to `latest` extinction window).
 
-Splitting the Horizons check into apparent and frame-free ICRF modes turned out to be essential. Over `1000–3000`, Horizons expresses apparent coordinates using IAU 1976/1980 precession and nutation, whereas Caelus uses Vondrák 2011. That difference in where the equinox of date sits produces a uniform `~3.3″` apparent-basis residual at the century edges even when both sides agree on where the planet actually is in space. On the frame-free ICRF astrometric basis (`packages/caelus/horizons-astrometric-accuracy.json`), the planets collapse to hundredths of an arcsecond across the entire two-millennium span: Sun `0.027″`, Jupiter `0.027″`, Saturn `0.018″`, Uranus `0.017″`, Neptune `0.015″`, Pluto `0.015″`, and Mars `0.088″`.
+Splitting the Horizons check into apparent and frame-free ICRF modes paid off immediately. Across `1000–3000`, Horizons expresses apparent coordinates using IAU 1976/1980 precession and nutation, whereas Caelus uses Vondrák 2011. That difference in where the equinox of date sits creates a uniform `~3.3″` apparent-basis residual near the century edges even when both sides agree on where a planet is in space. On the frame-free ICRF astrometric basis (`packages/caelus/horizons-astrometric-accuracy.json`), planetary errors drop to hundredths of an arcsecond across the full two-millennium span: Sun `0.027″`, Jupiter `0.027″`, Saturn `0.018″`, Uranus `0.017″`, Neptune `0.015″`, Pluto `0.015″`, and Mars `0.088″`.
 
-One honest caveat belongs right beside that table: the Moon reads `21.091″` on our frame-free astrometric pass (`19.372″` across `1850–2150`, `20.511″` across `1900–2099`), even though it matches apparent positions to `~2″`. The gap comes from the comparison geometry rather than the lunar pack. Horizons' `VEC_CORR=LT` astrometric RA/Dec includes the *observer's* orbital displacement during the Moon's 1.35-second light-time (Earth moves `40.25 km` in that interval, producing a `20.7″` shift), whereas our astrometric comparison path applied only the Moon's own travel. Leaving that figure unhidden in `horizons-astrometric-accuracy.json` keeps us from pretending the astrometric Moon metric measures something it does not.
+There is one important caveat beside those numbers: the Moon reads `21.091″` on our frame-free astrometric pass (`19.372″` across `1850–2150`, `20.511″` across `1900–2099`), even though it matches apparent positions to `~2″`. That gap comes from the comparison geometry rather than the lunar pack itself. Horizons' `VEC_CORR=LT` astrometric RA/Dec includes the *observer's* orbital displacement during the Moon's 1.35-second light-time (Earth moves `40.25 km` in that interval, producing a `20.7″` shift), whereas our astrometric comparison path applied only the Moon's own travel. We leave that `21.091″` figure in `horizons-astrometric-accuracy.json` alongside a note explaining the observer light-time difference.
 
 <BlogToy
   id="harmonic-drawer"
   figure={1}
-  caption="The Moon's distance from its mean longitude as a sum of waves, compared with the sum of the 12 largest."
+  caption="The Moon's distance from its mean longitude built up one periodic wave at a time, compared against the full 12-wave sum."
   instrumentHref="/validation"
   instrumentLabel="Open validation tables"
 />
 
 ## Bug 1: Pallas and the missing latitude term (`0e72861`)
 
-When we started measuring our wide-span Chebyshev packs against JPL Horizons, Pallas jumped out immediately with a `13.34″` error in the core `1850–2150` band. Its ecliptic longitude was fine, under `1″`. All of the error sat in latitude.
+When we started measuring our wide-span Chebyshev packs against JPL Horizons, Pallas stood out right away with a `13.34″` error in the core `1850–2150` band. Its ecliptic longitude stayed under `1″`, while all of the error sat in latitude.
 
-For days we suspected the pack fit or the downloaded Horizons samples. Neither was guilty. The pack reproduced Horizons' raw state vectors to `27 km` (`0.02″`) at the worst epoch, and re-fetching fresh vectors returned byte-identical files. The error lived downstream, inside the apparent-place reduction for small bodies and Pluto.
+At first we suspected the polynomial fit or the downloaded Horizons samples, yet the pack reproduced Horizons' raw state vectors to `27 km` (`0.02″`) at the worst epoch and re-fetching fresh vectors returned byte-identical files. The bug turned out to be downstream, inside the apparent-place reduction for small bodies and Pluto.
 
-Both paths applied Meeus equation 23.3 for annual aberration in longitude (`Δλ`) and silently dropped the matching latitude term:
+Both paths applied Meeus equation 23.3 for annual aberration in longitude (`Δλ`) while leaving out the matching latitude term:
 
 ```text
 dBeta = -k * sin(beta) * [sin(sunLon - lambda) - e * sin(pi - lambda)]
 ```
 
-Because that term scales with `sin(beta)`, it equals zero on the ecliptic. The Sun, the Moon, and the major planets stay close enough to the ecliptic plane that spot checks almost never expose a missing `dBeta`. Pallas has an orbital inclination of `34.8°`, so near `|beta| ≈ 32°` the missing term became a first-order error. Once we added `dBeta` at all four call sites (Pluto and small bodies, Python and TypeScript), Pallas dropped from `13.34″` to `0.97″`, Pholus from `8.02″` to `0.96″`, Pluto from `5.67″` to `1.03″`, and Juno from `4.92″` to `0.85″`.
+Because that term scales with `sin(beta)`, it equals zero on the ecliptic. The Sun, Moon, and major planets stay close enough to the ecliptic plane that spot checks almost never show a missing `dBeta`. Pallas has an orbital inclination of `34.8°`, so near `|beta| ≈ 32°` the missing term became a first-order error. Adding `dBeta` at all four call sites (Pluto and small bodies, in both Python and TypeScript) dropped Pallas from `13.34″` to `0.97″`, Pholus from `8.02″` to `0.96″`, Pluto from `5.67″` to `1.03″`, and Juno from `4.92″` to `0.85″`.
 
-Even our first attempt at a regression test tripped on a classic timescale trap. We pinned Pallas on `1900-03-15` near `+32°` latitude because a pin near `beta = 0` would have been vacuous. The first hardcoded oracle value came back `395″` wrong because we had accidentally pulled the Horizons reference at a UT-adjusted epoch instead of the exact TT Julian Day inside the test.
+Even writing the regression test tripped on a classic timescale mistake. We pinned Pallas on `1900-03-15` near `+32°` latitude so the latitude term actually mattered, and our first hardcoded oracle value came back `395″` off because we had pulled the Horizons reference at a UT-adjusted epoch instead of the exact TT Julian Day used in the test.
 
 ## Bug 2: Applying annual aberration in the wrong century (`ec92bb8`)
 
-The Pallas fix cleared the core band, yet the `1000–3000` wide band still showed `6.91″` on Pluto and `2.6″–3.6″` on the asteroids, oscillating with a suspicious antisymmetric curve every ~160 years.
+Fixing Pallas cleaned up the core band, yet the `1000–3000` wide band still showed `6.91″` on Pluto and `2.6″–3.6″` on the asteroids, oscillating with an antisymmetric curve every ~160 years.
 
-The cause was a single ordering bug. The small-body and Pluto pipelines evaluated annual aberration (an of-date formula fed the of-date solar longitude) against the J2000 direction *before* precessing to the target epoch. The `sunLon - lon` phase angle was off by the accumulated general precession, about `1.4°` per century, which rotated the `20.5″` aberration ellipse out of phase by up to `~5″` at the edges of `1000–3000`. The fixed-star pipeline had always precessed first and aberrated second. Moving Pluto and the small bodies to that same order cut Pluto from `1.03″` to `0.35″` in `1850–2150` and from `6.91″` to `3.39″` across `1000–3000`, right down to the predicted IAU 1976 vs. Vondrák 2011 precession gap (`3.59″` predicted vs. `3.39″` measured at year 2965).
+The culprit was a simple ordering mistake. The small-body and Pluto pipelines evaluated annual aberration (an of-date formula fed the of-date solar longitude) against the J2000 direction *before* precessing to the target epoch. That put the `sunLon - lon` phase angle off by the accumulated general precession, about `1.4°` per century, rotating the `20.5″` aberration ellipse out of phase by up to `~5″` near the edges of `1000–3000`. Our fixed-star pipeline had always precessed first and aberrated second. Moving Pluto and the small bodies to that same order cut Pluto from `1.03″` to `0.35″` in `1850–2150` and from `6.91″` to `3.39″` across `1000–3000`, right down to the expected IAU 1976 vs. Vondrák 2011 precession gap (`3.59″` predicted vs. `3.39″` measured at year 2965).
 
-That investigation also refuted our own earlier theory. In `docs/range-expansion.md`, we had blamed the `15″–20″` wide-band error on Mars, Uranus, and Neptune on "VSOP87D truncation." When we checked the full series against the high tier across `1000–3000`, the spread was at most `0.13″`. The series had already converged, and adding more terms would never have closed a `15″` gap. What remained was source drift between VSOP87 (fit to DE200 in 1988, before Voyager's Neptune flyby) and modern DE441.
+That check also overturned an earlier assumption in our own docs. In `docs/range-expansion.md`, we had blamed the `15″–20″` wide-band error on Mars, Uranus, and Neptune on "VSOP87D truncation." Comparing the full series against the high tier across `1000–3000` showed a spread of at most `0.13″`. The series had already converged, so adding more terms would not have closed a `15″` gap. The remaining difference was source drift between VSOP87 (fit to DE200 in 1988, before Voyager's Neptune flyby) and modern DE441.
 
 ## Bug 3: Earth was the floor under Mars (`d56634c`)
 
-Once we accepted that source drift meant minting DE441 Chebyshev packs for the major planets, we ran straight into a humbling geocentric lesson. Packing Mars, Saturn, Uranus, and Neptune left Mars still showing `6.75″` of error against JPL Horizons.
+Once we started minting DE441 Chebyshev packs for the major planets to eliminate that source drift, we hit a surprising geocentric catch. Packing Mars, Saturn, Uranus, and Neptune still left Mars showing `6.75″` of error against JPL Horizons.
 
-The reason was our own seat. Every geocentric planet position subtracts Earth's heliocentric vector, and Earth was still running on VSOP87D. Until we minted `earth_cheb` alongside the other planets (`d56634c`), Earth's DE200 residual sat underneath every single body in the sky. Once Earth moved onto its DE441 pack, Mars dropped from `6.75″` to `0.088″` on the frame-free baseline.
+The error came from Earth's own orbit. Every geocentric planet position subtracts Earth's heliocentric vector, and Earth was still running on VSOP87D. Until we minted `earth_cheb` alongside the other planets (`d56634c`), Earth's DE200 residual sat underneath every body in the sky. Once Earth moved onto its DE441 pack, Mars dropped from `6.75″` to `0.088″` on the frame-free baseline.
 
 ## Bug 4: The silent `v0.24.0` npm tarball miss (`65eb8ac`)
 
-Not every bug lives in the math. When `d56634c` minted `mercury_cheb.json`, `venus_cheb.json`, `jupiter_cheb.json`, and `earth_cheb.json`, nobody added those four filenames to `packages/caelus/package.json`'s `files` array or to `scripts/check-tarball.mjs`'s `REQUIRED` list.
+Some of the trickiest bugs happen in packaging rather than math. When `d56634c` minted `mercury_cheb.json`, `venus_cheb.json`, `jupiter_cheb.json`, and `earth_cheb.json`, we forgot to add those four filenames to `packages/caelus/package.json`'s `files` array and to `scripts/check-tarball.mjs`'s `REQUIRED` list.
 
-Normally a missing data file throws loudly on startup. Because `node-loader.ts` wrapped each pack read in `existsSync` and silently fell back to VSOP87D, `caelus@0.24.0` passed every local repo test and `ci.yml` while shipping to npm without its four new wide-span packs. Anyone installing from npm silently received VSOP87D accuracy instead of the advertised `1000–3000` DE441 precision. We caught the omission right after publish, deprecated `0.24.0`, shipped `0.24.1` with all 25 advertised packs, and wired `check-tarball.mjs` directly into both `release.yml` and `npm run preflight` so a publish inspects the packed tarball first.
+Normally a missing data file would fail loudly at startup. Because `node-loader.ts` checked each pack with `existsSync` and quietly fell back to VSOP87D, `caelus@0.24.0` passed every local repo test and `ci.yml` while shipping to npm without its four new wide-span packs. Anyone installing from npm silently got VSOP87D accuracy instead of the `1000–3000` DE441 precision we advertised. We caught the omission right after publish, deprecated `0.24.0`, shipped `0.24.1` with all 25 advertised packs, and wired `check-tarball.mjs` into both `release.yml` and `npm run preflight` so every release inspects the packed tarball before publishing.
 
 ## Bug 5: The 4-hour light-time cliff at 1000 CE (`c7ea780`)
 
-Chaining classical era packs (`3000 BCE–1000 CE`) onto modern packs (`1000–3000 CE`) created a subtle boundary seam. Apparent positions are evaluated from a body's position one light-time earlier. Right after `1000 CE`, a planet's retarded epoch falls back across the boundary into the classical slab.
+Chaining classical era packs (`3000 BCE–1000 CE`) onto modern packs (`1000–3000 CE`) created a subtle boundary seam. Apparent positions are evaluated from a body's position one light-time earlier, so right after `1000 CE` a planet's retarded epoch falls back across the boundary into the classical slab.
 
-In the first pass, `heliocentric` and `pheno` looked only at the slab covering the requested timestamp instead of the retarded timestamp, so asking for a position just after `1000 CE` requested a pre-1000 time from the modern pack and threw an error. That gap was `6` minutes wide for Mars and more than `4` hours wide for Neptune. Routing every retarded lookup to the slab covering *its own* timestamp closed the seam across the entire 6,000-year span.
+In our first pass, `heliocentric` and `pheno` picked the slab covering the requested timestamp instead of the retarded timestamp, so asking for a position just after `1000 CE` requested a pre-1000 time from the modern pack and threw an error. That gap was `6` minutes wide for Mars and more than `4` hours wide for Neptune. Routing every retarded lookup to the slab covering *its own* timestamp closed the seam across the entire 6,000-year span.
 
-## Bug 6: ΔT whiplash and honest uncertainty (`81d5519`, `8e2bdb6`)
+## Bug 6: Fixing ΔT jumps and underreported clock uncertainty (`81d5519`, `8e2bdb6`)
 
-Before v0.26.0, Caelus used Espenak–Meeus polynomials back to 1800 and switched to a single parabola (`-20 + 32u²`) for every earlier year. Those two branches disagreed by `32.4 s` at 1800, and at 1000 CE the parabola sat `481 s` away from the modern historical reconstruction. At the Moon's rate of `0.55″` per second of ΔT, `481 s` is `4.4′` of lunar longitude error on any UT-tagged chart.
+Before v0.26.0, Caelus used Espenak–Meeus polynomials back to 1800 and switched to a single parabola (`-20 + 32u²`) for every earlier year. Those two branches disagreed by `32.4 s` at 1800, and at 1000 CE the parabola sat `481 s` away from modern historical reconstructions. At the Moon's rate of `0.55″` per second of ΔT, `481 s` adds `4.4′` of lunar longitude error on any UT-tagged chart.
 
-Commit `81d5519` replaced that pre-1948 path with Table S15 (v. 2020) from Morrison, Stephenson, Hohenkerk, and Zawilski (2021), joining the Espenak–Meeus curve at 1948 where the two agree to `3 ms`. Then `8e2bdb6` forced an uncomfortable update to `deltaTSigma`. At 1000 CE, the 2020 revision had moved ΔT by `180 s` even though the 2016 table listed a standard error of only `15 s`. Taking the larger of the published standard error and the 2020 revision shift raised `deltaTSigma` at 1000 CE from `55 s` to `180 s`, and at 3000 BCE from a flat `640 s` to `3,600 s` (which translates to `15°` on the Ascendant and Midheaven). An ancient chart computed to sub-arcsecond precision in TT still carries a clock uncertainty measured in minutes or degrees in UT, and `chart.warnings` reports that uncertainty directly.
+Commit `81d5519` replaced that pre-1948 path with Table S15 (v. 2020) from Morrison, Stephenson, Hohenkerk, and Zawilski (2021), joining the Espenak–Meeus curve at 1948 where the two agree to `3 ms`. Commit `8e2bdb6` then widened `deltaTSigma`. At 1000 CE, the 2020 revision had shifted ΔT by `180 s` even though the 2016 table listed a standard error of only `15 s`. Taking the larger of the published standard error and the 2020 revision shift raised `deltaTSigma` at 1000 CE from `55 s` to `180 s`, and at 3000 BCE from a flat `640 s` to `3,600 s` (which translates to `15°` on the Ascendant and Midheaven). An ancient chart computed to sub-arcsecond precision in TT still carries a clock uncertainty measured in minutes or degrees in UT, and `chart.warnings` reports that uncertainty directly.
 
 ## Bug 7: Double-shifting FK5 on Horizons `earthPack` (`0d7dcf2`)
 
-Issue #20 caught a tiny frame bias worth calling out precisely because no spot check on Earth would ever spot it visually. Meeus equation 32.3 applies a `-0.09033″` FK5 equinox adjustment when converting VSOP87D positions. When Earth came from our Horizons DE441 `earthPack`, the vector was already in ICRF / ecliptic J2000, so applying `fk5Correction` shifted the Sun twice. Restricting `fk5Correction` strictly to the VSOP87D branch improved Sun accuracy against Horizons in every band (`0.246″` to `0.227″` across `1900–2099`, `0.420″` to `0.346″` across `1850–2150`) and cut the mean Sun longitude difference against Swiss Ephemeris over `1900–2099` from `0.0975″` down to `0.0249″`.
+Issue #20 turned up a tiny frame bias that visual chart comparisons never catch. Meeus equation 32.3 applies a `-0.09033″` FK5 equinox adjustment when converting VSOP87D positions. When Earth came from our Horizons DE441 `earthPack`, the vector was already in ICRF / ecliptic J2000, so applying `fk5Correction` shifted the Sun twice. Restricting `fk5Correction` to the VSOP87D branch improved Sun accuracy against Horizons in every band (`0.246″` to `0.227″` across `1900–2099`, `0.420″` to `0.346″` across `1850–2150`) and cut the mean Sun longitude difference against Swiss Ephemeris over `1900–2099` from `0.0975″` down to `0.0249″`.
 
 ## Three tiers of Python and TypeScript parity
 
-Once a formula passes the external oracles in Python, CI pins the zero-dependency TypeScript port to Python using 43 `*-golden.json` suites under `packages/caelus/test/`. Not every suite uses the same notion of equality, because different layers have different numerical guarantees:
+Once a formula passes the external oracles in Python, CI pins the zero-dependency TypeScript port to Python using 43 `*-golden.json` suites under `packages/caelus/test/`. Each layer uses the equality bar that matches its numerical guarantee:
 
 | Parity level | Representative suites | Measured bar |
 |---|---|---|
@@ -97,11 +97,11 @@ Once a formula passes the external oracles in Python, CI pins the zero-dependenc
 | Byte-identical SHA-256 | `canonical-golden.json` (`4,922` checks) | Integer rounding on a declared grid re-derives signs, houses, and aspects before hashing, matching Python digests byte for byte |
 | Sub-nano-arcsecond IEEE parity | `golden.json` (`3,462` checks), `world-golden.json` (`13,517` checks), `sky-climate-golden.json` (`1,224` checks) | Worst angular delta `0.41` nano-arcseconds on both core (`0.409 nas`) and v0.27 world frames (`0.4106 nas`); `3.33e-16` relative on `skyClimate` |
 
-That layered guarantee also explains why we stopped chasing literal floating-point bit-identity for raw trigonometric outputs across JS engines and Python. CPK1 avoids transcendental calls completely during pack decode, `canonicalChart()` guarantees exact cross-platform agreement after integer rounding, and the golden suites catch any accidental sign flip, unit error, or dropped term within fractions of a nano-arcsecond.
+Those three tiers explain why we do not chase floating-point bit-identity for raw trigonometric calls across JS engines and Python. CPK1 avoids transcendental calls completely during pack decode, `canonicalChart()` guarantees exact cross-platform agreement after integer rounding, and the golden suites catch any accidental sign flip, unit error, or dropped term within fractions of a nano-arcsecond.
 
-## Run the checks yourself
+## Try the checks locally
 
-Clone the repository and run the full verification suites locally without needing an API key or a Swiss Ephemeris installation:
+Clone the repository and run the verification suites locally without needing an API key or a Swiss Ephemeris installation:
 
 ```bash
 npm run test -w caelus
@@ -110,4 +110,4 @@ node packages/caelus/dist/test/packbin-golden.test.js
 node packages/caelus/dist/test/canonical-golden.test.js
 ```
 
-To inspect every per-body accuracy figure and the underlying reference integrations, visit [Accuracy](/validation), and for the earlier four postmortems see [How it was built](/how-it-was-built#bug-cases).
+You can inspect every per-body accuracy figure and reference integration on [Accuracy](/validation), and read the earlier four postmortems in [How it was built](/how-it-was-built#bug-cases).

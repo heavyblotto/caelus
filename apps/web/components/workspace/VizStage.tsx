@@ -27,7 +27,7 @@ import {
 import LocationalMap from "./LocationalMap";
 
 function Loading() {
-  return <p className="help">Drawing the figure.</p>;
+  return <p className="help">Rendering chart...</p>;
 }
 
 const HouseComparatorSlot = dynamic(() => import("./widgets/HouseComparatorSlot"), { ssr: false, loading: Loading });
@@ -500,17 +500,17 @@ export default function VizStage({
             <>
               <strong>{bodyName(bodyTelemetry.body)}</strong> is at {fmtLon(bodyTelemetry.pos.lon).trim()} in house{" "}
               {bodyTelemetry.pos.house} ({angularity(bodyTelemetry.pos.house)}),{" "}
-              {bodyTelemetry.regime === "stationary" ? "stationary" : `${bodyTelemetry.regime} at ${Math.abs(bodyTelemetry.pos.speed).toFixed(2)}° a day`},
+              {bodyTelemetry.regime === "stationary" ? "stationary" : `${bodyTelemetry.regime} at ${Math.abs(bodyTelemetry.pos.speed).toFixed(2)}°/day`},
               {bodyTelemetry.digLabel ? ` ${bodyTelemetry.digLabel} (dignity ${bodyTelemetry.digScore! >= 0 ? "+" : ""}${bodyTelemetry.digScore}),` : ""}{" "}
-              with {bodyTelemetry.aspectCount} aspect{bodyTelemetry.aspectCount === 1 ? "" : "s"}.
+              forming {bodyTelemetry.aspectCount} aspect{bodyTelemetry.aspectCount === 1 ? "" : "s"}.
             </>
           ) : (
-            "Select a body in the figure or the table to see its aspects."
+            "Click any body in the chart or table to inspect its position and highlight its aspects."
           )}
         </p>}
         <p className="caption">{caption}</p>
         {TROPICAL_ONLY.includes(figure) && zodiac !== "tropical" ? (
-          <p className="help">This view is drawn in the tropical zodiac.</p>
+          <p className="help">Note: this view always uses the tropical zodiac.</p>
         ) : null}
         {note ? <p className="note">{note}</p> : null}
     </div>

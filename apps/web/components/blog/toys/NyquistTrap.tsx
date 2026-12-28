@@ -288,7 +288,7 @@ export default function NyquistTrap({
       />
       <label className="check">
         <input type="checkbox" checked={showWhen} onChange={(e) => setShowWhen(e.target.checked)} />
-        Show the interval when() finds
+        Show the interval found by when()
       </label>
     </Toy>
   );

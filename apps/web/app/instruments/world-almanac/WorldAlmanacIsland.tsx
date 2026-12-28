@@ -36,7 +36,7 @@ function engineFor(preset: WorldAlmanacPreset) {
 
 const signed = (v: number, digits = 1): string => `${v > 0 ? "+" : ""}${v.toFixed(digits)}`.replace("-", "−");
 const percent = (v: number, digits = 0): string => `${(v * 100).toFixed(digits)}%`;
-const height = (deg: number): string => `${Math.abs(deg).toFixed(1)}° ${deg < 0 ? "below the horizon" : "high"}`;
+const height = (deg: number): string => `${Math.abs(deg).toFixed(1)}° ${deg < 0 ? "below horizon" : "above horizon"}`;
 /** Moments a hundredth of a second apart are the same one. */
 const same = (a: number, b: number): boolean => Math.abs(a - b) < 1e-7;
 
@@ -66,7 +66,7 @@ function TideFigure({ tides, preset, at, onPick, narrow }: {
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`} role="img" className="tide-figure" onClick={click}
-      aria-label={`Height of the tide over ${days.length} days, from ${signed(tides.minRelative * perUnit, 0)} to ${signed(tides.maxRelative * perUnit, 0)}${unit}`}
+      aria-label={`Tide height over ${days.length} days, ranging from ${signed(tides.minRelative * perUnit, 0)} to ${signed(tides.maxRelative * perUnit, 0)}${unit}`}
     >
       <rect className="ins-frame" x={left} y={top} width={right - left} height={bottom - top} />
       {[lo, 0, hi].map((v) => (
@@ -110,8 +110,8 @@ function CalendarFile({ pack }: { pack: ReturnType<typeof buildWorldAlmanacSeaso
   };
   const { summary } = pack;
   return (
-    <Panel title="Calendar for Foundry VTT">
-      <p>The year, days, and moons of this world as a calendar for the Seasons &amp; Stars module.</p>
+    <Panel title="Export calendar for Foundry VTT">
+      <p>Export this world&apos;s year length, solar days, and moon cycles as a JSON calendar for the Foundry VTT Seasons &amp; Stars module.</p>
       <dl className="tool-facts">
         <div><dt>Year</dt><dd>{summary.wholeYearDays} days of {summary.solarDayHours} hours</dd></div>
         <div><dt>Leap years</dt><dd>{summary.leapSummary}</dd></div>
@@ -200,7 +200,7 @@ export default function WorldAlmanacIsland() {
   const { tides, climate } = snapshot;
   const next = eclipses.find((e) => e.peakT > jd + 1e-4) ?? eclipses[0];
   const label = `${when(jd)}, ${at.eclipseFraction >= 0.01
-    ? `${percent(at.eclipseFraction)} of the Sun covered` : at.sunAboveHorizon ? "daylight" : at.sunAltitudeDeg > -18 ? "twilight" : "night"}`;
+    ? `${percent(at.eclipseFraction)} of the Sun eclipsed` : at.sunAboveHorizon ? "daylight" : at.sunAltitudeDeg > -18 ? "twilight" : "night"}`;
   const sites = getWorldAlmanacPreset(query.world).quickSites;
   const site = sites.find((s) => s.lat === query.lat && s.lonEast === query.lonEast);
   const timeButton = (t: number | null | undefined, name: string) => (t == null ? "None" : (
@@ -232,7 +232,7 @@ export default function WorldAlmanacIsland() {
             onAlignment={setAlignment} onLive={setGlobeLive}
           />
           <div className="globe-time">
-            <label htmlFor={scaleId}>World clock, {when(jd)}</label>
+            <label htmlFor={scaleId}>World clock ({when(jd)})</label>
             <GraduatedRange
               id={scaleId} moment min={0} max={preset.spanDays} step={0.002} value={jd - preset.startJd}
               divisions={20} major={4}
@@ -246,18 +246,18 @@ export default function WorldAlmanacIsland() {
             <button type="button" className="btn btn-secondary btn-sm globe-play" onClick={toggle}>{playing ? "Pause" : "Play"}</button>
             <Choice label="Speed" value={speed} options={SPEEDS} onChange={setSpeed} />
             {next && (
-              <button type="button" className="btn btn-secondary btn-sm" onClick={() => go(next.peakT)}>Go to next eclipse</button>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => go(next.peakT)}>Jump to next eclipse</button>
             )}
             <button
               type="button" className="btn btn-secondary btn-sm" disabled={!globeLive}
               onClick={() => globe.current?.aim(lat, lonEast, at.pose)}
             >
-              Turn to the pin
+              Center on pin
             </button>
           </div>
           <FigCaption>
-            The pin marks the place; Planetory 0.2.0 draws {preset.planetName} from seed {preset.planetory.seed}, and Caelus
-            calculates the Sun, moons, and tides.
+            The pin marks your chosen coordinates. Planetory 0.2.0 renders {preset.planetName} from seed {preset.planetory.seed}, while Caelus
+            computes the Sun, moons, eclipses, and tides.
           </FigCaption>
           <p className="help">{preset.summary}</p>
         </>
@@ -281,10 +281,10 @@ export default function WorldAlmanacIsland() {
                   />
                 ) : (
                   <>
-                    <p>No eclipse reaches this place in these {preset.spanDays} days. The shadows of the moons fall at other latitudes.</p>
+                    <p>No eclipses are visible from these coordinates during this {preset.spanDays}-day window because the moons&apos; shadows pass over other latitudes.</p>
                     {preset.id !== "eclipse-triad" && (
                       <button type="button" className="btn btn-secondary btn-sm tool-showmore" onClick={() => state.open("eclipse-triad")}>
-                        Show the eclipses of Aurelia
+                        Switch to Aurelia to see eclipses
                       </button>
                     )}
                   </>
@@ -309,7 +309,7 @@ export default function WorldAlmanacIsland() {
                     ]}
                   />
                   <p className="help">
-                    The clock is the same all over the world, so sunrise comes at another hour at each longitude.
+                    All times use the world&apos;s shared universal clock, so local sunrise and sunset shift with longitude.
                   </p>
                   </>
                 ),
@@ -323,8 +323,8 @@ export default function WorldAlmanacIsland() {
                       narrow={<TideFigure tides={tides} preset={preset} at={at} onPick={(t) => go(t, false)} narrow />}
                     />
                     <FigCaption>
-                      The height an ocean would reach if it followed the pull of the Sun and moons at once; filled
-                      squares are high tides and open ones low.
+                      Equilibrium ocean height driven by the combined gravitational pull of the Sun and moons. Filled
+                      squares mark high tides and open squares mark low tides.
                     </FigCaption>
                     <PickTable
                       label="High and low tides" rows={tides.extrema} rowId={(m) => String(m.t)} limit={5}
@@ -333,7 +333,7 @@ export default function WorldAlmanacIsland() {
                         { head: "Time", cell: (m) => when(m.t) },
                         { head: "Tide", cell: (m) => (m.kind === "high" ? "High" : "Low") },
                         { head: "Height", number: true, cell: (m) => (m.heightM === null ? "Unknown" : `${signed(m.heightM)} m`) },
-                        { head: "Pull, times the Moon's on Earth", number: true, cell: (m) => signed(m.relative) },
+                        { head: "Relative pull (Earth Moon = 1)", number: true, cell: (m) => signed(m.relative) },
                       ]}
                     />
                   </>
@@ -343,13 +343,13 @@ export default function WorldAlmanacIsland() {
                 id: "moment", title: "This moment",
                 content: (
                   <dl className="tool-facts">
-                    <div><dt>Sun</dt><dd>Direction {at.sunAzimuthDeg.toFixed(0)}°, {height(at.sunAltitudeDeg)}</dd></div>
-                    <div><dt>Sun covered</dt><dd>{at.eclipseFraction >= 0.001 ? percent(at.eclipseFraction, 1) : "None"}</dd></div>
+                    <div><dt>Sun</dt><dd>Azimuth {at.sunAzimuthDeg.toFixed(0)}°, {height(at.sunAltitudeDeg)}</dd></div>
+                    <div><dt>Solar eclipse</dt><dd>{at.eclipseFraction >= 0.001 ? `${percent(at.eclipseFraction, 1)} covered` : "None"}</dd></div>
                     <div>
                       <dt>Tide</dt>
                       <dd>
-                        {at.tide.heightM !== null ? `${signed(at.tide.heightM)} m, ` : ""}
-                        {signed(at.tide.relative)} times the Moon&apos;s pull on Earth
+                        {at.tide.heightM !== null ? `${signed(at.tide.heightM)} m (` : ""}
+                        {signed(at.tide.relative)}× Earth&apos;s lunar pull{at.tide.heightM !== null ? ")" : ""}
                       </dd>
                     </div>
                     {at.moons.map((m) => (
@@ -359,31 +359,31 @@ export default function WorldAlmanacIsland() {
                 ),
               },
               {
-                id: "year", title: "The whole year",
+                id: "year", title: "Annual summary",
                 content: (
                   <dl className="tool-facts">
                     <div>
                       <dt>Sunlight</dt>
                       <dd>
-                        {climate.insolation.mean.toFixed(3)} of the light of an overhead Sun, averaged over day and night, with a
+                        {climate.insolation.mean.toFixed(3)} of an overhead Sun&apos;s flux (averaged over day and night), with a
                         seasonal swing of {climate.insolation.seasonality.toFixed(2)}
                       </dd>
                     </div>
                     <div>
                       <dt>Daylight</dt>
-                      <dd>{percent(climate.photoperiod.min)} to {percent(climate.photoperiod.max)} of the day</dd>
+                      <dd>{percent(climate.photoperiod.min)} to {percent(climate.photoperiod.max)} of each day</dd>
                     </div>
                     <div>
                       <dt>Eclipses</dt>
                       <dd>
-                        {percent(climate.eclipse.lossFraction, 2)} of the sunlight lost, at most {percent(climate.eclipse.maxFraction)} covered
+                        {percent(climate.eclipse.lossFraction, 2)} of annual sunlight blocked, up to {percent(climate.eclipse.maxFraction)} peak coverage
                       </dd>
                     </div>
                     <div>
                       <dt>Tides</dt>
                       <dd>
-                        {climate.tide.dominantId ? `${moonName(climate.tide.dominantId)} pulls hardest, and all together` : "All together"}{" "}
-                        {climate.tide.totalMean.toFixed(1)} times the Moon&apos;s pull on Earth
+                        {climate.tide.dominantId ? `${moonName(climate.tide.dominantId)} is the strongest driver, with a combined mean pull of` : "Combined mean pull is"}{" "}
+                        {climate.tide.totalMean.toFixed(1)}× Earth&apos;s lunar pull
                       </dd>
                     </div>
                   </dl>
@@ -399,9 +399,9 @@ export default function WorldAlmanacIsland() {
           title: "How it works",
           body: (
             <p>
-              The orbits of the moons are recovered from the seed that draws the globe, so both show
-              the same sky. Caelus then finds every sunrise, sunset, eclipse, and turn of the tide at
-              the place you choose.
+              The moons&apos; orbits are derived directly from the Planetory seed that renders the 3D globe, so
+              the visualization and calculations share the exact same sky. From those orbits, Caelus computes every
+              sunrise, sunset, eclipse, and tidal peak for your selected coordinates.
             </p>
           ),
         },
@@ -410,10 +410,10 @@ export default function WorldAlmanacIsland() {
           body: (
             <p>
               {snapshot.diagnosis.valid
-                ? "The orbits pass the checks for the Roche limit, the Hill radius, and Kepler's laws."
-                : `The orbits have a fault: ${snapshot.diagnosis.issues.join("; ")}.`}{" "}
-              The globe and the calculation agree on the middle of an eclipse to better than 0.01°.
-              {alignment !== null && ` The moons on this globe are within ${Math.max(alignment, 0.000001).toFixed(6)}° of the calculated ones.`}
+                ? "All moon orbits pass stability checks for the Roche limit, Hill radius, and Kepler's laws."
+                : `Orbit validation flagged an issue: ${snapshot.diagnosis.issues.join("; ")}.`}{" "}
+              The 3D globe and Caelus agree on eclipse midpoints to within 0.01°.
+              {alignment !== null && ` Currently, the rendered moons match the computed positions within ${Math.max(alignment, 0.000001).toFixed(6)}°.`}
             </p>
           ),
         },
@@ -421,15 +421,16 @@ export default function WorldAlmanacIsland() {
           title: "Limits",
           body: (
             <p>
-              The globe draws every shadow with the same soft edge, so the partial phases only look
-              roughly right. The tide is the pull alone, without coasts or the depth of the sea.
+              The 3D renderer draws moon shadows with a uniform soft penumbra, so partial eclipse edges are
+              approximate. Tidal heights reflect the equilibrium gravitational pull without modeling coastlines
+              or ocean depth.
             </p>
           ),
         },
       ]}
       next={[
-        { href: "/docs/synthetic", title: "Custom worlds", line: "Define a star, a planet, and its moons." },
-        { href: "/games", title: "Games", line: "Worlds with live skies in a game." },
+        { href: "/docs/synthetic", title: "Custom worlds", line: "Define a custom star, planet, and moon system." },
+        { href: "/games", title: "Games", line: "See how live astronomical skies work in games." },
         { href: "/instruments/eclipses", title: "Eclipses", line: "Which eclipses can I see from here?" },
       ]}
     />

@@ -32,23 +32,23 @@ export default function LabRecord({ slug, figure, children, rerun }: LabRecordPr
       </p>
       {children}
       <h2 id="reproduce">Reproduce this experiment</h2>
-      <p>The first command checks the committed results offline. The second repeats the experiment.</p>
+      <p>Run the first command to verify the saved results offline, or run the second to re-execute the experiment from scratch.</p>
       <CodeBlock
         lang="bash"
         code={`node lab/scripts/lab.mjs run ${exp.id}\n\n# ${rerun.label}\n${rerun.command}`}
       />
       <EntryList
         entries={[
-          { href: `${files}/README.md`, title: "Write-up", line: "Method, controls, results, and limits." },
-          { href: `${files}/results.json`, title: "Results", line: "Every measured value, as JSON." },
-          { href: `${files}/chart.svg`, title: "Original chart", line: "Every arm and interval in one drawing." },
+          { href: `${files}/README.md`, title: "Full write-up", line: "Detailed methodology, controls, results, and limitations." },
+          { href: `${files}/results.json`, title: "Raw results (JSON)", line: "Complete machine-readable metrics and per-episode logs." },
+          { href: `${files}/chart.svg`, title: "Original chart (SVG)", line: "All test arms and confidence intervals in a single chart." },
         ]}
       />
       <h2 id="more-experiments">More experiments</h2>
       <EntryList
         entries={[
           ...others.map((e) => ({ href: `/lab/${e.slug}`, title: e.title, line: e.question })),
-          { href: "/lab", title: "All experiments", line: "Every result beside the simpler method it was run against." },
+          { href: "/lab", title: "All Lab experiments", line: "Compare every experiment alongside its baseline on the Lab overview page." },
         ]}
       />
     </>

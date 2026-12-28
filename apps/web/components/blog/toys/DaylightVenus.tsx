@@ -203,14 +203,14 @@ export default function DaylightVenus({
           ? `The Sun is down at ${time}, so this is not a daylight sighting.`
           : !above
             ? `Venus is below the horizon at ${time}.`
-            : `At ${time} by the Sun, Venus is ${visible ? "bright enough to see in daylight" : "too faint to see in daylight"}.`
+            : `At ${time} local solar time, Venus is ${visible ? "bright enough to see in daylight" : "too faint to see in daylight"}.`
       }
       detail={
         <>
           {record.recordTitle}, {record.dateLabel}
           {record.calendar === "julian" ? " in the Julian calendar" : ""}, {record.site} ({record.source}). The
           computed sky {record.expectedVerdict === "consistent" ? "supports" : "does not support"} the record.
-          {peak ? ` At its best that day, ${formatHour(peak.h)}, Venus is ${margin(peak.margin)}.` : ""}
+          {peak ? ` At its peak visibility that day (${formatHour(peak.h)}), Venus is ${margin(peak.margin)}.` : ""}
         </>
       }
     >
@@ -283,7 +283,7 @@ export default function DaylightVenus({
       <dl className="toy__facts toy__facts--row">
         <div><dt>Venus</dt><dd>{degrees(vis.altitude)} altitude, magnitude {signed(vis.magnitude, 2)}</dd></div>
         <div><dt>Sun</dt><dd>{degrees(vis.sunAltitude)} altitude</dd></div>
-        <div><dt>Margin now</dt><dd>{vis.margin === null ? "None, Venus is down" : `${signed(vis.margin, 2)} magnitudes`}</dd></div>
+        <div><dt>Margin now</dt><dd>{vis.margin === null ? "Not visible (below the horizon)" : `${signed(vis.margin, 2)} magnitudes`}</dd></div>
       </dl>
       <ToyRange
         label={`Local solar time: ${time}`}

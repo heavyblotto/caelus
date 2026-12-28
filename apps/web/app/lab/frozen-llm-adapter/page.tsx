@@ -7,8 +7,9 @@ import { pageMetadata } from "../../../lib/seo";
 import { SITE } from "../../../lib/site";
 
 export const metadata = pageMetadata({
-  title: "A Physical-Clock Adapter for a Frozen Language Model",
-  description: "A test of whether a trained physical clock transfers to a frozen pretrained model better than plain text does (EXP-012).",
+  title: "Testing a Physical-Clock Adapter on a Frozen Language Model",
+  description:
+    "Testing whether a trained physical-clock soft-token adapter beats plain-text sky summaries on a frozen pretrained language model (EXP-012).",
   path: "/lab/frozen-llm-adapter",
   type: "article",
 });
@@ -25,10 +26,10 @@ export default function Page() {
         <Figure
           first
           number={1}
-          caption="Accuracy on held-out solstice and travel prompts (960 of the 1,720 held-out prompts) on frozen Qwen/Qwen2.5-0.5B-Instruct (Apple M5 Pro MPS), with 95% Wilson confidence intervals. Arm3 beats location-aware Arm2b by 49.8 points on Oslo solstices but loses to plain-text Arm1b, which triggered KILL-007."
+          caption="Accuracy on held-out solstice and travel prompts (960 of the 1,720 held-out prompts) using frozen Qwen/Qwen2.5-0.5B-Instruct on Apple M5 Pro MPS, with 95% Wilson confidence intervals. Arm3 beats location-aware Arm2b by 49.8 percentage points on Oslo solstices, but plain-text Arm1b still comes out ahead, triggering KILL-007."
         >
           <ArmsFigure
-            label="Accuracy of six arms. Trained plain text is highest, 6.8 points above the Caelus adapter."
+            label="Accuracy of six arms on a frozen language model. Fine-tuned plain-text sky facts score highest, 6.8 points above the Caelus adapter."
             keys={[
               { tone: "caelus", text: "Caelus adapter" },
               { tone: "other", text: "Other arms" },
@@ -51,27 +52,30 @@ export default function Page() {
     >
       <H2 id="record">Method and results</H2>
       <P>
-        In{" "}
+        After <Code>EXP-007</Code> showed that astronomical position encodings
+        help a small transformer trained from scratch,{" "}
         <A
           href={`${SITE.repo}/blob/main/lab/experiments/EXP-012-pretrained-georope-adapter/README.md`}
         >
           EXP-012
-        </A>
-        , we tested whether <Code>EXP-007</Code>&apos;s physical slow-clock
-        generalization transfers into a frozen pretrained LLM (
-        <Code>Qwen/Qwen2.5-0.5B-Instruct</Code>, 494,032,768 strictly frozen{" "}
-        <Code>bfloat16</Code> weights) via a 2-layer MLP adapter projecting 32-D
-        physical features into 2 continuous soft tokens per event (exact
-        1,552,641-parameter parity across <Code>Arm2</Code>, <Code>Arm2b</Code>,
-        and <Code>Arm3</Code>: 1,081,344 rank-8 LoRA plus 471,297 adapter
-        parameters). We evaluated all six arms across 1,720 held-out prompts (580 ID
-        control and 1,140 OOD across Oslo solstices, NYC-to-Tokyo travel, and
-        OOD compaction; zero overlapping city-days verified by SHA-256).
+        </A>{" "}
+        tested whether that same physical slow-clock signal can be injected into
+        a frozen pretrained LLM. We used{" "}
+        <Code>Qwen/Qwen2.5-0.5B-Instruct</Code> with all 494,032,768{" "}
+        <Code>bfloat16</Code> base weights strictly frozen, and attached a
+        2-layer MLP adapter that projects 32-D physical features into 2
+        continuous soft tokens per event. To keep parameter budgets matched,{" "}
+        <Code>Arm2</Code>, <Code>Arm2b</Code>, and <Code>Arm3</Code> each train
+        exactly 1,552,641 parameters (1,081,344 rank-8 LoRA weights plus 471,297
+        adapter weights). We evaluated all six arms across 1,720 held-out
+        prompts: 580 in-distribution controls and 1,140 out-of-distribution
+        prompts spanning Oslo solstices, NYC-to-Tokyo travel, and OOD
+        compaction, with zero overlapping city-days verified by SHA-256.
       </P>
 
       <div className="table-scroll ev-table" tabIndex={0} role="region" aria-label="Accuracy by arm and split">
         <table className="data-table">
-          <caption className="caption">Table 1. Accuracy by arm and split.</caption>
+          <caption className="caption">Table 1. Held-out accuracy, trainable parameters, and prefill latency by arm.</caption>
           <thead>
             <tr>
               <th scope="col">Arm (Qwen2.5-0.5B frozen base)</th>
@@ -159,22 +163,26 @@ export default function Page() {
       </div>
 
       <P>
-        Continuous physical slow-clock injection does transfer through frozen
-        494M weights: <Code>Arm3-LoRA-Caelus-GeoAdapter</Code> reaches{" "}
-        <strong>90.1%</strong> on OOD Solstice+Travel, beating{" "}
-        <Code>Arm2</Code> (24.8%) by +65.3 pp and beating location-aware{" "}
-        <Code>Arm2b-LoRA-UnixFourier+LatLon</Code> (51.8% composite; 38.1% Oslo
-        Solstices) by <strong>+49.8 pp</strong> on Oslo Solstices while cutting
-        per-event clock tokens by <strong>95.35%</strong> (2 soft tokens vs. 43
-        text tokens) and accelerating Apple MPS prefill by{" "}
-        <strong>2.55x</strong> (9.13 ms vs. 23.25 ms per example). Even so,
-        plain-text <Code>Arm1b-LoRA-TextPrompt</Code> reaches{" "}
-        <strong>96.9%</strong> on OOD Solstice+Travel, <strong>100.0%</strong>{" "}
-        on OOD Compaction (CE 0.000 vs. 0.708 for <Code>Arm3</Code> at 81.1%),
-        and <strong>97.3%</strong> on OOD All (CE 0.153 vs. 0.575) with 471,297
-        fewer trainable parameters. Because <Code>Arm3</Code> trails{" "}
-        <Code>Arm1b</Code> by -6.8 pp on OOD Solstice+Travel and -8.5 pp on OOD
-        All, it triggers the pre-registered -3.0 pp kill gate (
+        Continuous physical slow-clock injection does transfer through 494M
+        frozen weights: <Code>Arm3-LoRA-Caelus-GeoAdapter</Code> reaches{" "}
+        <strong>90.1%</strong> on OOD Solstice+Travel, beating <Code>Arm2</Code>{" "}
+        (24.8%) by +65.3 pp and beating location-aware{" "}
+        <Code>Arm2b-LoRA-UnixFourier+LatLon</Code> (51.8% composite; 38.1% on
+        Oslo Solstices) by <strong>+49.8 pp</strong> on Oslo Solstices. It also
+        cuts per-event clock tokens by <strong>95.35%</strong> (2 soft tokens
+        compared to 43 text tokens) and speeds up Apple MPS prefill by{" "}
+        <strong>2.55x</strong> (9.13 ms compared to 23.25 ms per example).
+      </P>
+      <P>
+        Even with those efficiency gains, plain-text{" "}
+        <Code>Arm1b-LoRA-TextPrompt</Code> wins on accuracy across every split:
+        it reaches <strong>96.9%</strong> on OOD Solstice+Travel,{" "}
+        <strong>100.0%</strong> on OOD Compaction (CE 0.000 vs. 0.708 for{" "}
+        <Code>Arm3</Code> at 81.1%), and <strong>97.3%</strong> on OOD All (CE
+        0.153 vs. 0.575), while training 471,297 fewer parameters. Because{" "}
+        <Code>Arm3</Code> trails <Code>Arm1b</Code> by -6.8 pp on OOD
+        Solstice+Travel and -8.5 pp on OOD All, it tripped our pre-registered
+        -3.0 pp kill gate (
         <A
           href={`${SITE.repo}/blob/main/lab/graveyard/KILL-007-pretrained-georope-adapter.md`}
         >
@@ -182,8 +190,8 @@ export default function Page() {
         </A>
         ). On frozen pretrained backbones, explicit <Code>FACT-002</Code> text
         headers beat continuous soft-token adapters on accuracy, calibration,
-        and deployment simplicity; continuous adapters remain relevant only
-        under extreme edge token budgets or native from-scratch pretraining.
+        and deployment simplicity; continuous adapters only make sense under
+        extreme edge token budgets or native from-scratch pretraining.
       </P>
     </LabRecord>
   );

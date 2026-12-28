@@ -129,7 +129,7 @@ export default function SkyLimbLab({
 
   return (
     <Toy
-      answer={`The lit side points to ${computed.limbClock}, straight at the Sun.`}
+      answer={`The lit side of the Moon points toward ${computed.limbClock}, straight toward the Sun.`}
       detail={`Day ${day}: ${computed.phaseName}, ${Math.round(computed.illum * 100)}% lit, ${computed.elong.toFixed(0)}° from the Sun.`}
     >
       <div className="toy__split">
@@ -164,11 +164,11 @@ export default function SkyLimbLab({
       <ToyKey
         items={[
           [<line key="s" x1="1" y1="5" x2="23" y2="5" stroke="var(--accent)" strokeWidth="2.25" />, "Toward the Sun"],
-          [<line key="w" x1="1" y1="5" x2="23" y2="5" stroke="var(--faint)" strokeWidth="1.5" strokeDasharray="4 4" />, "A common drawing error, 90° off"],
+          [<line key="w" x1="1" y1="5" x2="23" y2="5" stroke="var(--faint)" strokeWidth="1.5" strokeDasharray="4 4" />, "Common drawing error (90° off)"],
         ]}
       />
       <ToyRange
-        label={`Day ${day} after the new moon of June 2026, New York at 21:20`}
+        label={`Days after the June 2026 New Moon: day ${day} (New York, 21:20 EDT)`}
         name="Days after the new moon of June 2026"
         moment
         min={1}

@@ -179,12 +179,12 @@ export function Globe({ handle, engine, preset, lat, lonEast, pose, label, onAli
   }, [active]);
 
   const line = status === "error"
-    ? "The 3D globe could not start"
+    ? "Could not initialize the 3D globe"
     : status === "loading"
-      ? "Loading the globe"
+      ? "Loading 3D globe..."
       : status === "still"
-        ? "Still picture"
-        : active ? "Drag to turn, scroll to zoom, Esc to let go" : label;
+        ? "Static preview"
+        : active ? "Drag to rotate, scroll to zoom, or press Esc to release" : label;
 
   return (
     <div
@@ -194,18 +194,18 @@ export function Globe({ handle, engine, preset, lat, lonEast, pose, label, onAli
       <div ref={canvas} className="globe__canvas" aria-hidden="true" />
       <img
         className="globe__still" src={`/demos/posters/almanac-${preset.id}.webp`} width={1690} height={880}
-        alt={`${preset.planetName} seen from space, over the chosen place`} draggable={false}
+        alt={`${preset.planetName} viewed from space above the selected coordinates`} draggable={false}
       />
       {status === "live" && (
         <button
           type="button" className="globe__grab" onClick={() => setActive(true)}
-          aria-label="Turn the globe with the pointer. Escape lets go."
+          aria-label="Click to interact with the 3D globe. Press Escape to release."
         />
       )}
       <p className="globe__label">{line}</p>
       {status === "still" && canRun && (
         <button type="button" className="btn btn-secondary btn-sm globe__run" onClick={() => setWanted(true)}>
-          Run it live
+          Start 3D globe
         </button>
       )}
     </div>

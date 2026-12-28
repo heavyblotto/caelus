@@ -80,7 +80,7 @@ export function jdToUtc(jd: number): string {
 /** The gap between a date and the chart, in words: "26.3 years after the chart". */
 export function describeOffset(deltaDays: number): string {
   const min = Math.round(Math.abs(deltaDays) * 1440);
-  if (min < 1) return "The date of the chart";
+  if (min < 1) return "Chart date";
   const amount = (n: number, unit: string) => `${n} ${unit}${n === 1 ? "" : "s"}`;
   const days = Math.floor(min / 1440);
   const hours = Math.floor((min % 1440) / 60);
@@ -88,7 +88,7 @@ export function describeOffset(deltaDays: number): string {
     days >= 365 ? [`${(min / (365.25 * 1440)).toFixed(1)} years`]
     : days ? [amount(days, "day"), hours ? amount(hours, "hour") : ""]
     : [hours ? amount(hours, "hour") : "", min % 60 ? amount(min % 60, "minute") : ""];
-  return `${parts.filter(Boolean).join(" ")} ${deltaDays > 0 ? "after" : "before"} the chart`;
+  return `${parts.filter(Boolean).join(" ")} ${deltaDays > 0 ? "after" : "before"} chart date`;
 }
 
 /** Twilight regime label from topocentric solar altitude in degrees. */

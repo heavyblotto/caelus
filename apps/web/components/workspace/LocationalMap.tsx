@@ -100,7 +100,7 @@ export default function LocationalMap({
     onRelocate(c.lat, c.lon, `${c.name}, ${c.country}`);
   }
 
-  if (!lines) return <p className="help">Could not draw this map.</p>;
+  if (!lines) return <p className="help">Could not generate the astrocartography map for this chart.</p>;
 
   return (
     <div className="chart-parts">
@@ -115,8 +115,8 @@ export default function LocationalMap({
           ))}
         </fieldset>
         <div className="field">
-          <span className="field__label">Move the chart to</span>
-          <CityPicker onSelect={onCity} label="Move the chart to a city" />
+          <span className="field__label">Relocate chart to</span>
+          <CityPicker onSelect={onCity} label="Relocate chart to a city" />
         </div>
       </div>
       <div className="locational-map__canvas" onClick={onClick} role="presentation">
@@ -169,12 +169,12 @@ export default function LocationalMap({
         ))}
       </div>
       <p className="help">
-        Solid lines mark where a body rises or culminates, dashed ones where it sets or crosses the lower meridian.
-        Dots are cities. Select a point on the map, or a city, to compute the houses and angles there.
+        Solid lines show where a body rises (ASC) or culminates (MC), and dashed lines show where it sets (DSC) or crosses the lower meridian (IC).
+        Dots represent cities. Click anywhere on the map or pick a city above to recalculate houses and angles for that location.
         {relocated && (
           <>
-            {" "}At this place the Ascendant is {fmtLon(relocated.asc).trim()} and the Midheaven {fmtLon(relocated.mc).trim()}
-            {relocated.angular.length ? `, with ${relocated.angular.map(bodyName).join(", ")} in angular houses` : ""}.
+            {" "}At the current location, the Ascendant is {fmtLon(relocated.asc).trim()} and the Midheaven is {fmtLon(relocated.mc).trim()}
+            {relocated.angular.length ? `, placing ${relocated.angular.map(bodyName).join(", ")} in angular houses` : ""}.
           </>
         )}
       </p>

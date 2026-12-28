@@ -21,15 +21,19 @@ const CITIES = [
 ];
 
 const LIGHT: Record<string, string> = {
-  day: "It is daylight",
-  civil: "It is early twilight",
-  nautical: "It is twilight",
-  astronomical: "It is late twilight",
-  night: "It is night",
+  day: "It's daylight",
+  civil: "It's early twilight",
+  nautical: "It's twilight",
+  astronomical: "It's late twilight",
+  night: "It's night",
 };
 
 const list = (items: string[]) =>
-  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+  items.length < 2
+    ? items.join("")
+    : items.length === 2
+      ? `${items[0]} and ${items[1]}`
+      : `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
 const theName = (id: string) => (id === "sun" || id === "moon" ? `the ${nameOf(id)}` : nameOf(id));
 
 /** The sky over a city, now or up to half a day either way, and the same sky folded into a chart wheel. */
@@ -78,9 +82,14 @@ export default function HomeLive() {
   const aim = useMemo(() => scenicAim(scene), [scene]);
   const plate = city.id === "new-york" ? pickPlate(height("sun"), height("moon"), moonLit, aim.az) : undefined;
 
-  const above = up.length ? `${list(up.map(theName))} ${up.length > 1 ? "are" : "is"} up` : "none of the seven is up";
-  const below = down.length ? ` ${list(down.map(theName)).replace(/^t/, "T")} ${down.length > 1 ? "are" : "is"} below the horizon.` : "";
-  const answer = `${LIGHT[twilightStage(height("sun"))]} in ${city.label}, and ${above}.${below} The Moon is ${Math.round(moonLit * 100)}% lit.`;
+  const above = up.length
+    ? `with ${list(up.map(theName))} above the horizon`
+    : "with all seven tracked bodies below the horizon";
+  const below =
+    up.length && down.length
+      ? ` ${list(down.map(theName)).replace(/^t/, "T")} ${down.length > 1 ? "are" : "is"} below the horizon.`
+      : "";
+  const answer = `${LIGHT[twilightStage(height("sun"))]} in ${city.label}, ${above}.${below} The Moon is ${Math.round(moonLit * 100)}% lit.`;
 
   return (
     <div className="home-sky-now">
@@ -97,7 +106,7 @@ export default function HomeLive() {
       <div className="home-sky-now__under">
         <p className="home-sky-now__answer" aria-live="polite">{answer}</p>
         <div className="field home-sky-now__time">
-          <label htmlFor="sky-now-time">Local time, {stamp}</label>
+          <label htmlFor="sky-now-time">Local time: {stamp}</label>
           <GraduatedRange
             id="sky-now-time"
             moment
@@ -115,15 +124,15 @@ export default function HomeLive() {
       <ul className="key">
         <li>
           <svg width="28" height="8" aria-hidden="true"><path className="sky-panorama__sunpath" d="M0 4H28" /></svg>
-          Path of the Sun over this day
+          Sun&rsquo;s path across the day
         </li>
         <li>
           <svg width="28" height="8" aria-hidden="true"><path className="sky-panorama__ecliptic" d="M0 4H28" /></svg>
-          The ecliptic, which the planets keep close to
+          The ecliptic (the plane the planets travel along)
         </li>
       </ul>
       <details className="home-fold" onToggle={(e) => setFolding(e.currentTarget.open)}>
-        <summary>See this sky fold into a chart wheel</summary>
+        <summary>See how this sky maps onto a chart wheel</summary>
         {folding ? (
           <HomeSkyStage scene={scene} openingAim={aim} plate={plate} t={t} onScrub={setT} theme={WHEEL_THEME} />
         ) : null}

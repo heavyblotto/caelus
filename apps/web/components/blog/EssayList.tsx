@@ -37,7 +37,7 @@ export default function EssayList({ essays }: { essays: EssayRow[] }) {
 
   return (
     <div className="essay-list">
-      <div className="chips" role="group" aria-label="Show essays about">
+      <div className="chips" role="group" aria-label="Filter essays by topic">
         {[["", "All"] as [string, string], ...tracks].map(([id, label]) => (
           <button key={label} type="button" className="chip" aria-pressed={track === id} onClick={() => choose(id)}>
             {label}

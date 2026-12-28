@@ -41,13 +41,13 @@ import { loadDeepStars, loadExtraPacks } from "../../lib/loadExtraData";
 
 const ReadingTab = dynamic(() => import("../ReadingTab"), {
   ssr: false,
-  loading: () => <p className="help">Loading the reading.</p>,
+  loading: () => <p className="help">Loading chart reading...</p>,
 });
 
 const DETAIL_LABEL: Record<RailId, string> = {
   reading: "Reading", placements: "Placements", aspects: "Aspects", sky: "Sky",
   vedic: "Vedic", rectify: "Birth time", compare: "Compare charts", timing: "Timing",
-  compose: "Compose a chart", electional: "Find a good time", synthetic: "Add a custom body",
+  compose: "Compose chart", electional: "Find a good time", synthetic: "Custom body",
 };
 const DETAILS = Object.keys(DETAIL_LABEL) as RailId[];
 const FORM_DETAILS: RailId[] = ["compose"];
@@ -322,9 +322,9 @@ export default function Workspace() {
     const la = Number(lat);
     const lo = Number(lon);
     const at = parseIso(iso);
-    if (!at) return { ...none, error: "Enter the date and time like this: 2000-08-22 12:00." };
-    if (!lat.trim() || !Number.isFinite(la) || Math.abs(la) > 90) return { ...none, error: "Latitude is a number from -90 to 90." };
-    if (!lon.trim() || !Number.isFinite(lo) || Math.abs(lo) > 180) return { ...none, error: "Longitude is a number from -180 to 180, east positive." };
+    if (!at) return { ...none, error: "Enter the date and time in YYYY-MM-DD HH:MM format (for example, 2000-08-22 12:00)." };
+    if (!lat.trim() || !Number.isFinite(la) || Math.abs(la) > 90) return { ...none, error: "Latitude must be a number between -90 and 90." };
+    if (!lon.trim() || !Number.isFinite(lo) || Math.abs(lo) > 180) return { ...none, error: "Longitude must be a number between -180 and 180 (east positive)." };
 
     let { y, mo, d, h, mi } = at;
     if (timeUnknown) { h = 12; mi = 0; }
@@ -335,7 +335,7 @@ export default function Workspace() {
         ({ year: y, month: mo, day: d, hour: h, minute: mi } = t.utc);
         status = t.status;
       } catch {
-        return { ...none, error: "No time zone was found for this place. Choose UT instead." };
+        return { ...none, error: "Could not determine a time zone for these coordinates. Switch the time zone to UT instead." };
       }
     }
     try {
@@ -355,7 +355,7 @@ export default function Workspace() {
       });
       return { chart: c as Chart, error: null, utIso: fmtIso(y, mo, d, h, mi), tzStatus: status, natalJd: jd, la, lo };
     } catch {
-      return { ...none, error: "This date is outside the range the engine can compute." };
+      return { ...none, error: "This date falls outside the engine's supported calculation range." };
     }
     // engineTick: a rebuilt engine has more bodies.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -598,7 +598,7 @@ export default function Workspace() {
       window.history.replaceState(window.history.state, "", url);
     }
     navigator.clipboard?.writeText(url).then(() => flash(what)).catch(() => {
-      setStatusMessage("The browser did not allow copying. The link is in the address bar.");
+      setStatusMessage("Could not copy automatically. You can copy the shareable link directly from the address bar.");
     });
   };
 
@@ -617,32 +617,32 @@ export default function Workspace() {
 
   const caption = (() => {
     if (docKind === "form") {
-      return <>The closest sky to the listed placements, with no date and no houses, from <code>compileForm</code>.</>;
+      return <>Closest planetary longitudes matching your constraint list (no date or houses), computed with <code>compileForm</code>.</>;
     }
     const base = `${when}, ${where}`;
     switch (figure) {
       case "transits":
-        return <>The chart for {base} inside, and the sky of {against} outside.</>;
+        return <>Inner wheel: {base}. Outer wheel: transiting sky for {against}.</>;
       case "compare":
-        return <>The chart for {base} inside, and {otherName} outside, with the aspects between them from <code>synastryAspects</code>.</>;
+        return <>Inner wheel: {base}. Outer wheel: {otherName}, with inter-chart aspects from <code>synastryAspects</code>.</>;
       case "tri":
-        return <>From the center: the chart for {base}, its progressions, and the sky of {against}.</>;
+        return <>Inner to outer: natal chart ({base}), progressions, and transits for {against}.</>;
       case "map":
-        return <>Where each body rises, sets, or culminates at {when}, from <code>astrocartography</code>.</>;
+        return <>Astrocartography lines showing where each body rises, sets, or culminates at {when}, via <code>astrocartography</code>.</>;
       case "ephemeris":
-        return <>Longitude of seven bodies for 45 days either side of {against}, from <code>ephemeris</code>.</>;
+        return <>Ecliptic longitudes of seven bodies spanning 45 days before and after {against}, via <code>ephemeris</code>.</>;
       case "strip":
-        return <>Ten bodies by ecliptic longitude at {when}, from <code>engine.chart</code>.</>;
+        return <>Ecliptic longitudes of ten bodies at {when}, via <code>engine.chart</code>.</>;
       case "harmonic":
-        return <>Every longitude for {when} multiplied by {harmonicN}, from <code>harmonicChart</code>.</>;
+        return <>Harmonic {harmonicN} chart for {when} (all longitudes multiplied by {harmonicN}), via <code>harmonicChart</code>.</>;
       case "antiscia":
-        return <>Every body for {when} mirrored across the solstice axis, from <code>antiscion</code>.</>;
+        return <>Antiscia positions for {when}, mirrored across the solstice axis via <code>antiscion</code>.</>;
       case "heliocentric":
-        return <>The planets seen from the Sun at {when}, from <code>engine.heliocentric</code>.</>;
+        return <>Heliocentric planetary positions viewed from the Sun at {when}, via <code>engine.heliocentric</code>.</>;
       default:
         return (
           <>
-            {zodiac === "tropical" ? "Tropical" : "Sidereal"} chart for {base}, with {houseSystemName(chart?.houseSystem ?? sys)} houses, from{" "}
+            {zodiac === "tropical" ? "Tropical" : "Sidereal"} chart for {base} using {houseSystemName(chart?.houseSystem ?? sys)} houses, computed with{" "}
             <code>engine.chart</code>.
           </>
         );
@@ -653,20 +653,20 @@ export default function Workspace() {
     if (!chart || docKind === "form") return null;
     const out: string[] = [];
     if (chart.houseSystem !== sys) {
-      out.push(`${houseSystemName(sys)} houses are undefined at this latitude, so the chart uses ${houseSystemName(chart.houseSystem)} houses.`);
+      out.push(`${houseSystemName(sys)} houses are undefined at this latitude, so the chart falls back to ${houseSystemName(chart.houseSystem)} houses.`);
     }
     if (timeUnknown && previewJd == null) {
-      out.push("The time is unknown, so the chart is drawn for noon UT. The Ascendant, the houses, and the Moon are not reliable.");
+      out.push("Because the birth time is unknown, this chart is cast for noon UT. The Ascendant, house cusps, and exact Moon degree are approximate.");
     }
     const range = chart.warnings.flatMap((w) => (w.kind === "outside_validated_range" ? [w] : []));
     if (range.length > 2) {
-      out.push(`This date is outside the years checked against JPL Horizons, ${range[0].validated.from} to ${range[0].validated.to}. The positions are computed but not checked.`);
+      out.push(`This date falls outside the span validated against JPL Horizons (${range[0].validated.from} to ${range[0].validated.to}). Positions are still computed, though unverified against reference ephemerides.`);
     } else if (range.length) {
-      out.push(`${range.map((w) => bodyName(w.body)).join(" and ")} ${range.length > 1 ? "are" : "is"} outside the years checked for ${range.length > 1 ? "them" : "it"}, ${range[0].validated.from} to ${range[0].validated.to}.`);
+      out.push(`${range.map((w) => bodyName(w.body)).join(" and ")} ${range.length > 1 ? "fall" : "falls"} outside ${range.length > 1 ? "their" : "its"} validated span (${range[0].validated.from} to ${range[0].validated.to}).`);
     }
     for (const w of chart.warnings) {
       if (w.kind === "delta_t_uncertain") {
-        out.push(`Clock time this far from the present is uncertain by about ${Math.round(w.sigmaSeconds)} seconds, which moves the Ascendant by about ${w.angleSmearDeg}°.`);
+        out.push(`Historical clock offset (ΔT) this far from the present is uncertain by about ${Math.round(w.sigmaSeconds)} seconds, shifting the Ascendant by roughly ${w.angleSmearDeg}°.`);
       }
     }
     return out.length ? out.join(" ") : null;
@@ -781,9 +781,9 @@ export default function Workspace() {
           error={error}
           clockNote={
             tzStatus === "ambiguous"
-              ? "The clocks went back that day, so this time happened twice. The chart uses the first."
+              ? "Daylight saving ended on this date, so this local time occurred twice. Using the first occurrence."
               : tzStatus === "nonexistent"
-                ? "The clocks went forward that day and skipped this time. The chart uses the time after the change."
+                ? "Daylight saving began on this date and skipped this local time. Using the time immediately after the shift."
                 : null
           }
           set={set}
@@ -793,7 +793,7 @@ export default function Workspace() {
           onAddToSet={() => {
             setSet((prev) => [...prev, payload()]);
             setSaved(true);
-            setStatusMessage("Chart saved in this page and its address.");
+            setStatusMessage("Chart added to your saved list and encoded in the URL.");
             window.setTimeout(() => setSaved(false), 2000);
           }}
           onShareSet={() => copyLink("set", `s=${b64urlEncode({ v: 1, c: set })}`)}
@@ -898,7 +898,7 @@ export default function Workspace() {
           {DEEP_DETAILS.includes(tab) && !(tab === "compare" && !birthCount) ? (
             <label className="chart-check">
               <input type="checkbox" checked={deep} onChange={(e) => setDeep(e.target.checked)} />
-              Show everything
+              Show advanced details
             </label>
           ) : null}
 
@@ -938,16 +938,16 @@ export default function Workspace() {
                   <ul className="chart-list">
                     <li>
                       The Moon is at {fmtLon(today.moon).trim()}
-                      {today.voc.isVoid ? ", void of course" : ""}.
+                      {today.voc.isVoid ? " (void of course)" : ""}.
                     </li>
-                    {today.hour ? <li>The planetary hour belongs to {bodyName(today.hour.ruler)}.</li> : null}
+                    {today.hour ? <li>Current planetary hour: {bodyName(today.hour.ruler)}.</li> : null}
                     {today.hits.map((h, i) => (
-                      <li key={i}>{bodyName(h.transit)} {h.aspect} {bodyName(h.natal)} in this chart, orb {h.orb}°.</li>
+                      <li key={i}>{bodyName(h.transit)} {h.aspect} natal {bodyName(h.natal)} (orb {h.orb}°).</li>
                     ))}
                     {today.st.map((s, i) => (
                       <li key={`st${i}`}>{bodyName(s.body)} stations {s.dir} on {readableIso(isoFromJd(s.jd))} UT.</li>
                     ))}
-                    {today.patterns.map((p, i) => <li key={`p${i}`}>{PATTERN_LABEL[p.kind] ?? p.kind} in the sky.</li>)}
+                    {today.patterns.map((p, i) => <li key={`p${i}`}>Active sky configuration: {PATTERN_LABEL[p.kind] ?? p.kind}.</li>)}
                   </ul>
                 </section>
               ) : null}

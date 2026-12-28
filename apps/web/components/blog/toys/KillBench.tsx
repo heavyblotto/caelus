@@ -28,9 +28,9 @@ const RECEIPTS: readonly Receipt[] = [
   {
     id: "KILL-005",
     label: "Scheduling by chart stability",
-    answer: "Asking for the next twilight caught every change. Chart stability caught 43.2%.",
-    note: "Counting every change, chart stability raised 23.8 false alarms a day. Counting only the change between day and night charts, it caught 40.5% overall and 2.6% of civil twilights, and used 21.3 times the processor time: 238.2 against 11.2 ms for each 24 hours.",
-    metric: "Share of twilight changes caught",
+    answer: "Querying the next twilight directly caught 100% of transitions, while chartStability caught 43.2%.",
+    note: "Counting every boundary change, chartStability raised 23.8 false alarms a day. Filtering down to day/night (sect) changes caught 40.5% overall and 2.6% of civil twilights, while using 21.3 times more CPU time (238.2 ms vs. 11.2 ms per 24 hours).",
+    metric: "Share of twilight transitions caught",
     max: 100,
     bars: [
       ["Next twilight from sceneGeometry", 100, "100.0%"],
@@ -42,9 +42,9 @@ const RECEIPTS: readonly Receipt[] = [
   {
     id: "KILL-006",
     label: "Deadlines as orbits",
-    answer: "Sunrise and sunset times found every clash. An orbit seen from Earth scored 0.0255.",
-    note: "The orbit method put a task that repeats every six hours 0.397 AU from the Sun, inside Earth's orbit, so it never passed behind the Sun. Without parallax, when() scored 0.9987 and took 3.07 times as long: 2,587 against 842 ms.",
-    metric: "F1 score, out of 1, for tasks that fall at night, over 787 events",
+    answer: "Direct sunrise and sunset math caught every overlap, while Earth-based synthetic orbits scored 0.0255 F1.",
+    note: "Placing a 6-hour task orbit at 0.397 AU put it inside Earth's orbit, so it stayed trapped near the Sun. Even without parallax, when() scored 0.9987 F1 and took 3.07 times longer (2,587 ms vs. 842 ms).",
+    metric: "F1 score (out of 1) for tasks overlapping night across 787 events",
     max: 1,
     bars: [
       ["Times from riseSet", 1, "1.0000"],
@@ -56,9 +56,9 @@ const RECEIPTS: readonly Receipt[] = [
   {
     id: "KILL-007",
     label: "A trained clock adapter",
-    answer: "Plain text beat the trained adapter, 97.3% to 88.8%.",
-    note: "The limit set in advance was 3 points behind plain text. The adapter finished 8.5 points behind, with 471,297 extra parameters. It did beat the calendar and position encoding by 49.8 points on the solstices in Oslo.",
-    metric: "Correct answers to 1,140 prompts unlike the training set",
+    answer: "Plain-text sky headers beat our trained clock adapter, 97.3% to 88.8%.",
+    note: "Our pre-registered floor was 3 points behind plain text, and the adapter finished 8.5 points behind while adding 471,297 parameters. It still beat calendar-and-location encoding by 49.8 points on Oslo solstices.",
+    metric: "Accuracy across 1,140 out-of-distribution prompts",
     max: 100,
     bars: [
       ["Plain text with LoRA", 97.3, "97.3%"],
@@ -71,9 +71,9 @@ const RECEIPTS: readonly Receipt[] = [
   {
     id: "EXP-013",
     label: "Labeled empty answers",
-    answer: "Labeling each claim and each empty answer raised the score to 100%.",
-    note: "That is 27.1 points above a general instruction to abstain and 16.7 above written rules alone, for 68.5 more tokens at the median. The 9B and 12B models kept the same weights and tools.",
-    metric: "Average score over 24 tasks on each of two models",
+    answer: "Tagging each claim and empty result lifted accuracy to 100%.",
+    note: "That beat a generic instruction to abstain by 27.1 points and written rules alone by 16.7 points, adding a median of 68.5 tokens while keeping the 9B and 12B models' weights and tools unchanged.",
+    metric: "Average score across 24 tasks on two local models",
     max: 100,
     bars: [
       ["Written rules and labeled answers", 100, "100.0%"],
@@ -98,7 +98,7 @@ export default function KillBench({ spec, resetSignal, onDirtyChange }: BlogToyI
     <Toy answer={item.answer}>
       <ToyChoice legend="Experiment" options={RECEIPTS.map((r) => [r.id, r.label] as const)} value={id} onChange={setId} />
       <table className="toy__bars">
-        <caption>{item.metric}. The method being tested is in indigo.</caption>
+        <caption>{item.metric}. The method under test is highlighted in indigo.</caption>
         <tbody>
           {item.bars.map(([name, value, text]) => (
             <tr key={name}>

@@ -113,7 +113,7 @@ export default function FloatingPointHairline({
   const digits = raw ? computed.hex : computed.digest;
   const reference = raw ? computed.baseHex : computed.baseDigest;
   const changed = raw ? computed.hexChanged : computed.digestChanged;
-  const thing = raw ? "raw number" : "digest of the rounded chart";
+  const thing = raw ? "raw float" : "rounded chart digest";
   const when =
     Math.abs(offsetSec) < 0.001
       ? "At the equinox"
@@ -129,12 +129,12 @@ export default function FloatingPointHairline({
       detail={
         raw
           ? `The Sun is at ${computed.rawLon.toFixed(9)}°, stored as the 16 hexadecimal digits below.`
-          : `Rounded to the arcsecond, the Sun is at ${computed.canonSigned}″ from 0° Aries, with ${computed.sunRemText.replace("-", "−")} milliarcseconds left over${computed.sunFlag ? ". nearBoundary() reports that it is close to a rounding edge" : ""}.`
+          : `Rounded to the arcsecond, the Sun sits at ${computed.canonSigned}″ from 0° Aries, with ${computed.sunRemText.replace("-", "−")} milliarcseconds left over${computed.sunFlag ? ". nearBoundary() flags it as close to a rounding boundary" : ""}.`
       }
     >
       <ToyChoice
         legend="Compare"
-        options={[["raw", "The raw number"], ["canonical", "The rounded chart"]]}
+        options={[["raw", "Raw float"], ["canonical", "Rounded chart"]]}
         value={mode}
         onChange={setMode}
       />

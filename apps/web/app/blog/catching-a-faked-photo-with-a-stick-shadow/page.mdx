@@ -3,20 +3,20 @@ import { pageMetadata } from "../../../lib/seo";
 export const metadata = pageMetadata({
   title: "Catching a faked photo with a stick shadow and a crescent moon",
   description:
-    "How verifyObservation(), chronolocate(), and geolocate() turn shadows and lunar bright-limb tilt into 1.3 ms forensic checks, measured across EXP-003 and EXP-006.",
+    "How verifyObservation(), chronolocate(), and geolocate() turn shadows and lunar bright-limb tilt into 1.3 ms offline checks, measured across EXP-003 and EXP-006.",
   path: "/blog/catching-a-faked-photo-with-a-stick-shadow",
   type: "article",
 });
 
-Ask a vision-language model to verify whether a photograph's shadow matches its claimed timestamp and coordinates using prose reasoning alone, and a surprising failure appears. In our live `EXP-006` benchmark (`lab/experiments/EXP-006-live-vlm-observation-eval/results.json`), both `gemma4:12b` and `qwen3.5:9b` rejected every single authentic verification photo as a spoof (`4/4` false positives per model, `100%` false-positive rate). They lacked a spherical trigonometry engine, so cautious reasoning collapsed into crying wolf whenever a prompt sounded forensic.
+When we asked vision-language models to check whether a photo's shadows matched its claimed timestamp and coordinates using prose reasoning alone, both models flagged every single authentic photo as a fake. In our live `EXP-006` benchmark (`lab/experiments/EXP-006-live-vlm-observation-eval/results.json`), `gemma4:12b` and `qwen3.5:9b` both had a `100%` false-positive rate (`4/4` real photos rejected per model). Without a spherical trigonometry engine, cautious prompting made both models call almost everything suspicious whenever a prompt sounded like a forensic check.
 
-Equipping those exact same models with Caelus MCP tools (`verify_observation`, `chronolocate`, and `geolocate`, backed by `packages/caelus/src/observe.ts`) flipped the outcome immediately. Across 120 live episodes at `temperature = 0`, combined 30-task accuracy jumped from **`33.3%` to `93.3%`**, authentic false positives dropped from **`4/4` to `0/4`** on both models, chronolocation median error fell by more than **400x**, and geolocation median error fell by nearly **90x**.
+Giving those same models access to Caelus MCP tools (`verify_observation`, `chronolocate`, and `geolocate`, backed by `packages/caelus/src/observe.ts`) changed the outcome right away. Across 120 live episodes at `temperature = 0`, combined 30-task accuracy rose from **`33.3%` to `93.3%`**, authentic false positives dropped from **`4/4` to `0/4`** on both models, chronolocation median error fell by more than **400x**, and geolocation median error fell by nearly **90x**.
 
-## What `EXP-003` and `EXP-006` actually measured
+## What we measured in `EXP-003` and `EXP-006`
 
-We built `EXP-003` (`lab/experiments/EXP-003-vlm-observation-bench/results.json`) first as a deterministic engine benchmark spanning **200 global spacetime scenarios**: 20 cities (from Longyearbyen midnight sun and December polar noon to Chamonix and Cusco alpine slopes and antimeridian Fiji/Chatham sites), 100 authentic scenes with realistic measurement noise (`±3°` shadow bearing, `±6%` length ratio, `±8°` lunar bright-limb angle), and 100 adversarial spoofs across seven attack classes (`tz_shift_4h`, `tz_shift_half_hour`, `hemisphere_flip`, `opposite_season`, `night_shadow_impossible`, `moon_spoof`, and `reversed_video_sweep`).
+We built `EXP-003` (`lab/experiments/EXP-003-vlm-observation-bench/results.json`) first as a deterministic engine benchmark spanning **200 global spacetime scenarios**: 20 cities (including Longyearbyen midnight sun and December polar noon, Chamonix and Cusco alpine slopes, and antimeridian Fiji/Chatham sites), 100 authentic scenes with realistic measurement noise (`±3°` shadow bearing, `±6%` length ratio, `±8°` lunar bright-limb angle), and 100 adversarial spoofs across seven attack classes (`tz_shift_4h`, `tz_shift_half_hour`, `hemisphere_flip`, `opposite_season`, `night_shadow_impossible`, `moon_spoof`, and `reversed_video_sweep`).
 
-Against a metadata-only local mean time baseline (`Naive-LMT-Clock`, `F1 = 0.2857`), `verifyObservation()` reached **`F1 = 1.0000`** (`100` TP, `0` FP, `100` TN, `0` FN), recovered **60/60** single-axis counterfactual causes (`time_shift`, `hemisphere_flip`, `date_shift`), pruned **`82.67%`** of days in 60-day `chronolocate()` windows, and solved analytical Path A `geolocate()` fixes in `0.10 ms` mean time.
+Against a metadata-only local mean time baseline (`Naive-LMT-Clock`, `F1 = 0.2857`), `verifyObservation()` scored **`F1 = 1.0000`** (`100` TP, `0` FP, `100` TN, `0` FN), recovered **60/60** single-axis counterfactual causes (`time_shift`, `hemisphere_flip`, `date_shift`), pruned **`82.67%`** of days in 60-day `chronolocate()` windows, and solved analytical Path A `geolocate()` fixes in `0.10 ms` mean time.
 
 | Attack class (`EXP-003`) | Spoofs | `Naive-LMT-Clock` caught | `verifyObservation()` caught | Why metadata fails |
 | --- | ---: | ---: | ---: | --- |
@@ -28,7 +28,7 @@ Against a metadata-only local mean time baseline (`Naive-LMT-Clock`, `F1 = 0.285
 | `moon_spoof` | 13 | 0 / 13 (`0.0%`) | 13 / 13 (`100.0%`) | Local clocks omit Moon horizon, waxing state, and limb tilt |
 | `reversed_video_sweep` | 13 | 0 / 13 (`0.0%`) | 13 / 13 (`100.0%`) | Clocks ignore clockwise vs counterclockwise sweep handedness |
 
-Those two false positives on `Naive-LMT-Clock` tell their own story: both happened on authentic High-Arctic scenes at Longyearbyen, where the midnight sun casts a real shadow at `00:00` local time in June and polar noon stays dark at `12:00` in December. Under `EXP-003`'s noise-stress sweep on 88 authentic shadow scenes, `verifyObservation()` kept **`0` false positives** all the way up to `4×` VLM jitter (`±12°` bearing, `±24%` length ratio), rising only to `2/88` (`2.27%`) at `5×` noise (`±15°` bearing, `±30%` ratio).
+Both false positives on `Naive-LMT-Clock` happened on authentic High-Arctic scenes at Longyearbyen, where the midnight sun casts a real shadow at `00:00` local time in June and polar noon stays dark at `12:00` in December. Under `EXP-003`'s noise-stress sweep on 88 authentic shadow scenes, `verifyObservation()` kept **`0` false positives** all the way up to `4×` VLM jitter (`±12°` bearing, `±24%` length ratio), rising only to `2/88` (`2.27%`) at `5×` noise (`±15°` bearing, `±30%` ratio).
 
 From that suite, `EXP-003` exported `vlm_eval_pack.jsonl` (30 multimodal MCP tasks: 14 verification, 8 chronolocation, 8 geolocation). `EXP-006` ran two independent local models (`ollama/gemma4:12b` and `ollama/qwen3.5:9b`) twice on every task: once with chain-of-thought only (`Arm1-CoT-NoTools`) and once with local in-process Caelus MCP tools (`Arm2-Caelus-MCP-Tools`).
 
@@ -41,33 +41,33 @@ From that suite, `EXP-003` exported `vlm_eval_pack.jsonl` (30 multimodal MCP tas
 | Chronolocation pass (`<= 20 min`, `8`/model) | 12.5% | **87.5%** | Median error `857.1 / 1,987.2 min` to `3.28 min` |
 | Geolocation pass (`<= 350 km`, `8`/model) | 12.5% | **100.0%** | Median error `3,580.8 / 8,717.9 km` to `69.7 km` |
 
-Two sample-size caveats belong right next to that table. First, `EXP-006` includes only **`n = 4` authentic verification scenes per model**, so a `0/4` false-positive rate carries a wide 95% Wilson confidence interval of **`[0.0%, 49.0%]`** (pooled `n = 8`: `[0.0%, 32.4%]`). For a tighter bound on the underlying math, rely on `EXP-003` (`0/100` authentic scenes, `95%` Wilson CI `[0.0%, 3.7%]`). Second, `qwen3.5:9b` had two strict `is_spoof` false negatives on timezone-shift tasks even though it called `verify_observation` accurately, returned `verdict: "inconsistent"`, and identified `diagnostic_kind: "time_shift"`; its prose simply argued that a clock offset looked like an error rather than deliberate spoofing.
+Keep two caveats in mind when reading that table. First, `EXP-006` includes only **`n = 4` authentic verification scenes per model**, so a `0/4` false-positive rate carries a wide 95% Wilson confidence interval of **`[0.0%, 49.0%]`** (pooled `n = 8`: `[0.0%, 32.4%]`). For a tighter bound on the underlying math, look at `EXP-003` (`0/100` authentic scenes, `95%` Wilson CI `[0.0%, 3.7%]`). Second, `qwen3.5:9b` had two strict `is_spoof` false negatives on timezone-shift tasks even though it called `verify_observation` accurately, got back `verdict: "inconsistent"`, and identified `diagnostic_kind: "time_shift"`; in its prose reply, it simply argued that a clock offset looked like an honest mistake rather than deliberate spoofing.
 
-Tool latency stays negligible relative to model inference. In `EXP-006/results.json`, isolated warm authentic `verifyObservation()` calls run at **`1.31 ms` median** (`3.50 ms` all-tools median; `14.33 ms` under concurrent GPU load), while `EXP-003` reports `1.034 ms` mean for `sceneGeometry()` and `1.064 ms` mean for `verifyObservation()`. In CI, `packages/caelus/test/observe.test.ts` gates forward latency at `LATENCY_GATE_MS = 4.0` against a `2 ms` target so shared runner jitter does not flake green builds.
+Tool latency stays tiny compared with model inference. In `EXP-006/results.json`, isolated warm authentic `verifyObservation()` calls run at **`1.31 ms` median** (`3.50 ms` all-tools median; `14.33 ms` under concurrent GPU load), while `EXP-003` reports `1.034 ms` mean for `sceneGeometry()` and `1.064 ms` mean for `verifyObservation()`. In CI, `packages/caelus/test/observe.test.ts` gates forward latency at `LATENCY_GATE_MS = 4.0` against a `2 ms` target so shared runner jitter does not flake builds.
 
 ## Why a 20-line NOAA solar formula solves only half the suite
 
-A fair engineering challenge is whether a tiny Spencer (1971) or NOAA solar-declination snippet could replace Caelus's ephemeris here. In `EXP-006/results.json`, the programmatic `noaa20_capability_audit` counted **15 of 30 tasks (`50.0%`)** that strictly require physical terms absent from a flat-ground 20-line solar formula:
+A natural question is whether a compact Spencer (1971) or NOAA solar-declination snippet could replace Caelus's ephemeris here. In `EXP-006/results.json`, the programmatic `noaa20_capability_audit` found **15 of 30 tasks (`50.0%`)** that require physical terms missing from a flat-ground 20-line solar formula:
 
-1. **Lunar ephemeris and bright-limb tilt (`13/30` tasks).** All 8 chronolocation tasks require Moon illumination and waxing state because solar shadows repeat almost identically across a six-day search window. Two verification tasks (`VLM-012`, `VLM-013`) and three geolocation tasks (`VLM-027`, `VLM-028`, `VLM-029`) require lunar altitude or bright-limb zenith orientation (`VLM-013`, `VLM-029`).
+1. **Lunar ephemeris and bright-limb tilt (`13/30` tasks).** All 8 chronolocation tasks rely on Moon illumination and waxing state because solar shadows repeat almost identically across a six-day search window. Two verification tasks (`VLM-012`, `VLM-013`) and three geolocation tasks (`VLM-027`, `VLM-028`, `VLM-029`) require lunar altitude or bright-limb zenith orientation (`VLM-013`, `VLM-029`).
 2. **Sloped-ground 3D shadow projection (`3/30` tasks).** Flat-ground `L/H = cot(alt)` breaks whenever a pole stands on a tilted hillside (`VLM-003`, `VLM-022`, `VLM-030`).
-3. **Atmospheric refraction and counterfactual inversion.** Near the horizon, `~0.5°` of unrefracted altitude error produces a large error in shadow length ratio, and a forward-only solar formula supplies no `time_shift`, `hemisphere_flip`, or `date_shift` diagnostics.
+3. **Atmospheric refraction and counterfactual inversion.** Near the horizon, `~0.5°` of unrefracted altitude error shifts the shadow length ratio noticeably, and a forward-only solar formula gives no `time_shift`, `hemisphere_flip`, or `date_shift` diagnostics.
 
-Spinning up a Python `astropy` or `pvlib` sandbox inside an agent loop typically costs `500–2,000 ms` of cold subprocess startup and carries `>150 MB` of scientific dependencies, whereas `caelus` runs in-process with zero runtime dependencies identically in Node, browsers, and Cloudflare Workers.
+Spinning up a Python `astropy` or `pvlib` sandbox inside an agent loop typically costs `500–2,000 ms` of cold subprocess startup and pulls in `>150 MB` of scientific dependencies, whereas `caelus` runs in-process with zero runtime dependencies identically in Node, browsers, and Cloudflare Workers.
 
-## The hillside slope trap and checking `verifyObservation()` directly
+## How a tilted hillside skews shadow length
 
-Sloped ground changes shadows asymmetrically depending on which direction the hillside faces relative to the Sun. Consider Chamonix (`45.9237°N, 6.8694°E`, elevation `2,400 m`) at `2026-06-25T13:50:12Z`. In `VLM-003` (`slopeDeg: 18`, downhill toward `165°`), the afternoon shadow points toward `61.89°`, nearly perpendicular to the slope, so `lengthRatio` shifts only modestly from `0.708` (flat) to `0.675` (sloped), leaving a flat-ground check inside default tolerances. Rotate that exact same `18°` hillside to face downhill along the shadow (`slopeAzimuthDeg: 62°`), and the shadow stretches from **`0.708` to `0.967`** (`+36.6%`), pushing a naive flat-ground check down to `marginal` (`consistencyScore: 0.598`).
+Sloped ground changes shadows differently depending on which way the hillside faces relative to the Sun. Look at Chamonix (`45.9237°N, 6.8694°E`, elevation `2,400 m`) at `2026-06-25T13:50:12Z`. In `VLM-003` (`slopeDeg: 18`, downhill toward `165°`), the afternoon shadow points toward `61.89°`, nearly perpendicular to the slope, so `lengthRatio` shifts only slightly from `0.708` (flat) to `0.675` (sloped), keeping a flat-ground check inside default tolerances. Rotate that same `18°` hillside to face downhill along the shadow (`slopeAzimuthDeg: 62°`), and the shadow stretches from **`0.708` to `0.967`** (`+36.6%`), dropping a flat-ground check to `marginal` (`consistencyScore: 0.598`).
 
 <BlogToy
   id="shadow-compass"
   figure={1}
-  caption="A stick's shadow on a hillside, from above and from the side, against the shadow it would cast on flat ground."
+  caption="A stick's shadow on a tilted hillside, shown from above and from the side, compared with the shadow it would cast on flat ground."
   instrumentHref="/instruments/field-verifier"
   instrumentLabel="Open Field Verifier"
 />
 
-You can reproduce that exact comparison in Node against `caelus`:
+You can run that exact comparison in Node with `caelus`:
 
 ```ts
 import {
@@ -122,22 +122,22 @@ console.log(
 // 0.967 marginal 0.598 consistent 1.000
 ```
 
-## The honest miss: `VLM-017` and physical New Moon ambiguity
+## Where the geometry stays ambiguous: `VLM-017` and the New Moon
 
-Even the deterministic Caelus top-1 oracle scored **`29/30` (`96.7%`)** rather than `30/30`, and both live models hit the exact same task: `VLM-017` (`2026-05-16T04:52:50Z`, Mumbai, `moon_illum = 0.008` waning). Near New Moon, the lunar illumination cue barely moves from one day to the next across a six-day window, leaving four daily shadow-matching windows where the wrong day (`2026-05-17`) edges out `2026-05-16` by `0.0029` fit score under `3°` shadow noise. Top-2 window recall stays `30/30` (`100%`). When physical geometry is genuinely ambiguous, returning ranked candidate windows is safer than pretending a single timestamp is unique.
+Even the deterministic Caelus top-1 oracle scored **`29/30` (`96.7%`)** instead of `30/30`, and both live models missed the exact same task: `VLM-017` (`2026-05-16T04:52:50Z`, Mumbai, `moon_illum = 0.008` waning). Near New Moon, the lunar illumination cue barely changes from one day to the next across a six-day window, leaving four daily shadow-matching windows where the wrong day (`2026-05-17`) edges out `2026-05-16` by `0.0029` fit score under `3°` shadow noise. Top-2 window recall stays `30/30` (`100%`). When the physical geometry is genuinely ambiguous, returning ranked candidate windows gives callers an accurate picture of the uncertainty.
 
-## Clear boundaries on what shadow verification can prove
+## What shadow verification can and cannot prove
 
 Two operational limits apply to every production caller of `observe.ts`:
 
-- **Earth-only in `v0.27.0`.** `verifyObservation()`, `chronolocate()`, and `geolocate()` throw `RangeError` on non-Earth `WorldFrame`s. On Mars or synthetic worlds, call `sceneGeometry()` or `when()` with world predicates instead.
-- **Sky consistency does not guarantee photo authenticity.** A matching shadow proves the claimed date, time, and coordinates are physically compatible with the measured lighting. It cannot prove whether an unrelated foreground object was pasted into a correctly lit scene, nor can it catch an edited timestamp that still happens to fall on a matching daily solar geometry.
+- **Earth-only in `v0.27.0`.** `verifyObservation()`, `chronolocate()`, and `geolocate()` throw `RangeError` on non-Earth `WorldFrame`s. On Mars or custom worlds, call `sceneGeometry()` or `when()` with world predicates instead.
+- **Sky consistency does not guarantee photo authenticity.** A matching shadow shows that the claimed date, time, and coordinates are physically compatible with the measured lighting. It cannot tell whether an unrelated foreground object was pasted into a correctly lit scene, and it will not catch an edited timestamp that still happens to land on a matching daily solar geometry.
 
-## Run the checks yourself
+## Try the checks locally
 
-Try [Field Verifier](/instruments/field-verifier), or inspect the full experiment receipts in `lab/experiments/EXP-003-vlm-observation-bench/` and `lab/experiments/EXP-006-live-vlm-observation-eval/`.
+Open [Field Verifier](/instruments/field-verifier) to test a scene in the browser, or inspect the full experiment receipts in `lab/experiments/EXP-003-vlm-observation-bench/` and `lab/experiments/EXP-006-live-vlm-observation-eval/`.
 
-To re-run the offline verification, oracle checks, and confidence-interval calculations with zero network calls:
+To re-run the offline verification, oracle checks, and confidence-interval calculations with no network calls:
 
 ```bash
 git clone https://github.com/heavyblotto/caelus && cd caelus
@@ -146,4 +146,4 @@ node lab/scripts/lab.mjs run EXP-003
 node lab/scripts/lab.mjs run EXP-006
 ```
 
-To expose the same `verify_observation`, `chronolocate`, and `geolocate` tools directly to an agent client, connect `https://www.ephemengine.com/api/mcp` or run `claude mcp add caelus -- npx caelus-mcp`.
+To expose `verify_observation`, `chronolocate`, and `geolocate` directly to an agent client, connect `https://www.ephemengine.com/api/mcp` or run `claude mcp add caelus -- npx caelus-mcp`.

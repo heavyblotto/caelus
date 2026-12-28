@@ -139,14 +139,14 @@ export function AccuracyFigure() {
   const scale = (v: number) => (Math.log10(v) + 1) / 3;
   return (
     <DotPlot
-      label={`Largest and typical error for ${rows.length} bodies on a logarithmic scale. Every body is below 10 arcseconds, and 60 arcseconds is marked for comparison.`}
+      label={`Maximum and RMS position error for ${rows.length} bodies on a logarithmic scale. Every body stays below 10 arcseconds, with 60 arcseconds marked for reference.`}
       groups={[{ rows }]}
       scale={scale}
       ticks={[0.1, 1, 10].map((value) => ({ value, text: `${value}″` }))}
       rule={{ value: 60, text: "60″" }}
       join
       keys={[
-        { tone: "caelus", text: "Largest error" },
+        { tone: "caelus", text: "Maximum error" },
         { tone: "other", text: "RMS error" },
       ]}
     />
@@ -172,10 +172,10 @@ export function LabFigure() {
   const behind = rows.filter((r) => r.caelus <= r.other).reverse();
   return (
     <DotPlot
-      label={`Caelus against a simpler method on ${rows.length} measurements. Caelus scored higher on ${ahead.length} and lower on ${behind.length}.`}
+      label={`Caelus compared against a simpler baseline across ${rows.length} measurements. Caelus scored higher on ${ahead.length} and lower on ${behind.length}.`}
       groups={[
-        { title: "The simpler method won", rows: behind.map(plot) },
-        { title: "Caelus won", rows: ahead.map(plot) },
+        { title: "Simpler method scored higher", rows: behind.map(plot) },
+        { title: "Caelus scored higher", rows: ahead.map(plot) },
       ]}
       scale={(v) => v / 100}
       ticks={PERCENT_TICKS}
@@ -194,8 +194,8 @@ export function ArmsFigure({
   rows,
   join,
   keys = [
-    { tone: "caelus", text: "Uses Caelus" },
-    { tone: "other", text: "Does not" },
+    { tone: "caelus", text: "With Caelus" },
+    { tone: "other", text: "Without Caelus" },
   ],
 }: {
   label: string;
@@ -258,7 +258,7 @@ export function SourceSpansFigure() {
       <div
         className="ev-plot__rows"
         role="img"
-        aria-label="Years covered by the source of each body, with the full data above and the embedded data below. The Sun, Moon, and planets run from about 3000 BCE to AD 3000 in the full data and from AD 1000 in the embedded data. Chiron and the asteroids run from 1600 to 2484, and the Uranian points from 1800 to 2149."
+        aria-label="Year ranges covered by each body's data source, showing full disk data above and embedded browser data below. The Sun, Moon, and planets span about 3000 BCE to AD 3000 in the full data and start at AD 1000 in the embedded data. Chiron and the asteroids span 1600 to 2484, and the Uranian points span 1800 to 2149."
       >
         <div className="ev-plot__group">
           {SOURCE_SPANS.map((row) => (
@@ -312,7 +312,7 @@ export function DeltaTFigure() {
       <ul className="key">
         <li>
           <span className="ev-line ev-line--new" aria-hidden="true" />
-          Caelus now
+          Caelus (current)
         </li>
         <li>
           <span className="ev-line ev-line--old" aria-hidden="true" />
@@ -320,13 +320,13 @@ export function DeltaTFigure() {
         </li>
         <li>
           <span className="ev-mark ev-mark--caelus" aria-hidden="true" />
-          Measured
+          Measured (IERS)
         </li>
       </ul>
       <div
         className="ev-graph"
         role="img"
-        aria-label={`Delta T in seconds from ${DT.x0} to ${DT.x1}. The two curves agree until about 2005. By ${DT.x1} the 2006 polynomials reach ${oldEnd.toFixed(0)} seconds and Caelus ${newEnd.toFixed(0)} seconds.`}
+        aria-label={`Delta T in seconds from ${DT.x0} to ${DT.x1}. Both curves match until about 2005; by ${DT.x1}, the 2006 polynomials reach ${oldEnd.toFixed(0)} seconds while Caelus reaches ${newEnd.toFixed(0)} seconds.`}
       >
         <div className="ev-graph__plot">
           <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">

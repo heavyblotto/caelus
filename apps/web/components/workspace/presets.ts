@@ -29,7 +29,7 @@ export const PLAYGROUND_PRESETS: PlaygroundPreset[] = [
   {
     id: "royal-stars",
     label: "Royal stars, 2000",
-    summary: "Sun and Mercury on Regulus, Moon on Algol, Pluto on Antares.",
+    summary: "Sun and Mercury conjunct Regulus, Moon on Algol, and Pluto on Antares.",
     iso: "2000-08-22T12:00",
     lat: "51.51",
     lon: "-0.13",
@@ -43,7 +43,7 @@ export const PLAYGROUND_PRESETS: PlaygroundPreset[] = [
   {
     id: "eclipse-2024",
     label: "Total solar eclipse, 2024",
-    summary: "Sun, Moon, and Chiron together in Aries over Mazatlan.",
+    summary: "Sun, Moon, and Chiron aligned in Aries over Mazatlan.",
     iso: "2024-04-08T18:17",
     lat: "23.24",
     lon: "-106.41",
@@ -58,7 +58,7 @@ export const PLAYGROUND_PRESETS: PlaygroundPreset[] = [
   {
     id: "stellium-1962",
     label: "Aquarius stellium, 1962",
-    summary: "Five bodies in Aquarius during a total solar eclipse, with Uranus on Regulus.",
+    summary: "Five planets gathered in Aquarius during a total solar eclipse, with Uranus conjunct Regulus.",
     iso: "1962-02-05T00:00",
     lat: "27.95",
     lon: "-82.46",
@@ -72,8 +72,8 @@ export const PLAYGROUND_PRESETS: PlaygroundPreset[] = [
   },
   {
     id: "uncertain-time",
-    label: "Birth time unknown",
-    summary: "The rising signs a birth on 11 June 1990 could have, hour by hour.",
+    label: "Unknown birth time",
+    summary: "Explore every possible rising sign across 11 June 1990, hour by hour.",
     iso: "1990-06-11T12:00",
     lat: "27.95",
     lon: "-82.46",
@@ -87,8 +87,8 @@ export const PLAYGROUND_PRESETS: PlaygroundPreset[] = [
   },
   {
     id: "synastry-pair",
-    label: "Two births compared",
-    summary: "The aspects between two charts, with house overlays and a composite.",
+    label: "Synastry comparison",
+    summary: "Compare aspects, house overlays, and a midpoint composite between two natal charts.",
     iso: "1990-06-10T18:30",
     lat: "27.95",
     lon: "-82.46",
@@ -113,8 +113,8 @@ export const PLAYGROUND_PRESETS: PlaygroundPreset[] = [
   },
   {
     id: "vedic-dashas",
-    label: "Vedic chart with dashas",
-    summary: "A sidereal kundli with nakshatras, the Navamsa, and the running dasha.",
+    label: "Vedic chart and dashas",
+    summary: "Sidereal Lahiri kundli with nakshatras, the Navamsa (D9), and active dasha periods.",
     iso: "1990-06-10T18:30",
     lat: "28.61",
     lon: "77.21",
@@ -128,8 +128,8 @@ export const PLAYGROUND_PRESETS: PlaygroundPreset[] = [
   },
   {
     id: "field-sky",
-    label: "Evening sky at Flagstaff",
-    summary: "What stands in the west at dusk on 20 June 2026.",
+    label: "Evening sky over Flagstaff",
+    summary: "Western horizon view at dusk on 20 June 2026, with visible planets and stars.",
     iso: "2026-06-21T02:45",
     lat: "35.20",
     lon: "-111.65",
@@ -143,8 +143,8 @@ export const PLAYGROUND_PRESETS: PlaygroundPreset[] = [
   },
   {
     id: "jupiter-sirius",
-    label: "Jupiter on Sirius, 1990",
-    summary: "Jupiter beside the brightest fixed star.",
+    label: "Jupiter conjunct Sirius, 1990",
+    summary: "Jupiter aligned with Sirius, the brightest fixed star in the night sky.",
     iso: "1990-06-10T18:30",
     lat: "27.95",
     lon: "-82.46",
@@ -157,8 +157,8 @@ export const PLAYGROUND_PRESETS: PlaygroundPreset[] = [
   },
   {
     id: "star-wars",
-    label: "Star Wars opening, 1977",
-    summary: "The Moon on Regulus and the lunar node on Spica over Los Angeles.",
+    label: "Star Wars premiere, 1977",
+    summary: "Moon conjunct Regulus and the lunar node on Spica over Los Angeles.",
     iso: "1977-05-25T19:00",
     lat: "34.05",
     lon: "-118.24",

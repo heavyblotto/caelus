@@ -58,17 +58,17 @@ export default function InsightsTab({
           ))}
         </dl>
         <p>
-          {signature.modalities.cardinal} cardinal, {signature.modalities.fixed} fixed, {signature.modalities.mutable} mutable.
-          Mostly {signature.dominant.element} and {signature.dominant.modality}
-          {signature.dominant.sign ? `, above all ${signature.dominant.sign}` : ""}
-          {signature.ruler ? `. ${bodyName(signature.ruler)} rules the chart` : ""}.
+          Modalities: {signature.modalities.cardinal} cardinal, {signature.modalities.fixed} fixed, and {signature.modalities.mutable} mutable.
+          The chart leans {signature.dominant.element} and {signature.dominant.modality}
+          {signature.dominant.sign ? `, with ${signature.dominant.sign} most prominent` : ""}
+          {signature.ruler ? `, and ${bodyName(signature.ruler)} as chart ruler` : ""}.
         </p>
       </section>
 
       <section className="chart-part">
         <h3>Configurations</h3>
         {patterns.length === 0 ? (
-          <p>No major configurations.</p>
+          <p>No major aspect patterns found in this chart.</p>
         ) : (
           <>
             <ul className="chart-list chart-list--buttons">
@@ -85,7 +85,7 @@ export default function InsightsTab({
                 </li>
               ))}
             </ul>
-            <p className="help">Select one to show only its bodies on the wheel.</p>
+            <p className="help">Click any configuration to isolate its bodies on the wheel.</p>
           </>
         )}
       </section>
@@ -131,8 +131,8 @@ export default function InsightsTab({
       <section className="chart-part">
         <h3>Profection today</h3>
         <p>
-          At age {profection.age_years}, the year belongs to {bodyName(profection.annual.lord)} ({profection.annual.sign}, house{" "}
-          {profection.annual.house}) and month {profection.month} to {bodyName(profection.monthly.lord)} ({profection.monthly.sign}).
+          At age {profection.age_years}, the annual profection is ruled by {bodyName(profection.annual.lord)} ({profection.annual.sign}, house{" "}
+          {profection.annual.house}), and month {profection.month} is ruled by {bodyName(profection.monthly.lord)} ({profection.monthly.sign}).
         </p>
       </section>
     </div>

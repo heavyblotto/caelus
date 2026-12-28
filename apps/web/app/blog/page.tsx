@@ -11,7 +11,7 @@ import { SHADOW_START, shadowOnSlope } from "../../lib/slope-shadow";
 export const metadata = pageMetadata({
   title: "Blog",
   description:
-    "Essays on computing the sky, simulating worlds, reading historical sky records, and building software with AI agents, with figures you can operate.",
+    "Engineering stories about orbital math, custom worlds, historical sky records, and ideas we tested in the lab, each with an interactive figure.",
   path: "/blog",
 });
 
@@ -24,19 +24,19 @@ export default function BlogIndexPage() {
         <Opener
           layout="split"
           title="Blog"
-          lead="Essays on computing the sky and building software with AI agents. In this one, a stick's shadow shows whether a photo was taken when and where it claims."
+          lead="Engineering stories from building Caelus: orbital math, custom worlds, historical sky records, and ideas we tested and shelved. Start with how a simple stick shadow checks whether a photo's time and location add up."
           actions={
             <>
               <Link href={`/blog/${FEATURED.slug}`} className="btn btn-primary">
                 Read the shadow essay
               </Link>
-              <a href="/blog/rss.xml">Follow by RSS</a>
+              <a href="/blog/rss.xml">Subscribe via RSS</a>
             </>
           }
           figure={
             <BlogToy
               id="shadow-compass"
-              caption="An upright stick in Chamonix at 15:00 UT on 21 June 2026, from above and from the side. Tilt the ground to see its shadow change length."
+              caption="An upright stick in Chamonix at 15:00 UT on 21 June 2026, shown from above and from the side. Tilt the hillside to see how the shadow length shifts."
               spec={{ initial: shadowOnSlope(sampleEngine, SHADOW_START.slopeDeg, SHADOW_START.aspectDeg) }}
               instrumentHref="/instruments/field-verifier"
               instrumentLabel="Check a photo in Field Verifier"

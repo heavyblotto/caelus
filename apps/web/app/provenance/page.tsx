@@ -8,7 +8,7 @@ import { pageMetadata } from "../../lib/seo";
 export const metadata = pageMetadata({
   title: "Sources and licensing",
   description:
-    "Where every Caelus coefficient comes from, which years each source covers, and why the MIT license carries no Swiss Ephemeris AGPL obligations.",
+    "See where every Caelus data table comes from, which years each source covers, and how the MIT license avoids Swiss Ephemeris AGPL obligations.",
   path: "/provenance",
 });
 
@@ -31,15 +31,17 @@ export default function Sources() {
     <>
       <h1>Sources and licensing</h1>
       <Lead>
-        Caelus is MIT licensed and built from published astronomy and public-domain NASA/JPL data.
+        Caelus is released under the MIT license and built from published astronomical models and
+        public-domain NASA/JPL data.
       </Lead>
       <Figure
         first
         number={1}
         caption={
           <>
-            Years covered by each source, as <Code>engineCapabilities</Code> reports them: the thick
-            bar is the full data loaded from disk, and the thin bar is the data embedded for browsers.
+            Date ranges covered by each data source as reported by <Code>engineCapabilities</Code>.
+            The thicker bars show full datasets loaded from disk, and the thinner bars show the
+            compact data embedded for browsers.
           </>
         }
       >
@@ -48,12 +50,12 @@ export default function Sources() {
 
       <H2 id="astronomical-sources">Astronomical sources</H2>
       <P>
-        Every coefficient table and reduction formula traces to published literature or to
-        public-domain NASA/JPL data.
+        Every coefficient table and reduction formula in Caelus comes from published astronomical
+        literature or public-domain NASA/JPL ephemeris data.
       </P>
       <div className="table-scroll ev-stack" tabIndex={0} role="region" aria-label="Astronomical sources">
         <table className="data-table">
-          <caption className="caption">Table 1. The model and reference behind each component.</caption>
+          <caption className="caption">Table 1. Astronomical models and references behind each component.</caption>
           <thead>
             <tr>
               <th scope="col">Component</th>
@@ -73,47 +75,46 @@ export default function Sources() {
         </table>
       </div>
 
-      <H2 id="license">What the license allows</H2>
+      <H2 id="license">What the MIT license allows</H2>
       <P>
-        You can ship Caelus in commercial SaaS, mobile, browser, and edge applications without AGPL
-        obligations or external ephemeris files. The engine and its embedded data measure ~162 KB
-        gzipped, which is enough for charts in the browser, the edge API, and the{" "}
+        You can ship Caelus inside commercial SaaS, mobile, browser, and edge applications without
+        AGPL requirements or external ephemeris files. The engine and its embedded data weigh ~162 KB
+        gzipped, covering browser charts, the hosted edge API, and the{" "}
         <A href="https://www.npmjs.com/package/caelus-mcp">MCP server</A>.
       </P>
       <P>
-        Because the whole library runs in the browser, an application can compute charts on the
-        user&apos;s device without sending birth times or coordinates to a server. The{" "}
-        <A href={SITE.starter}>caelus-starter</A> template is built this way, which reduces backend
-        storage and the scope of GDPR compliance.
+        Because the library runs directly in the browser, your app can compute charts on the
+        user&apos;s device without sending birth dates, times, or coordinates to a backend server.
+        The <A href={SITE.starter}>caelus-starter</A> template follows this client-side pattern,
+        reducing backend data storage and simplifying privacy compliance.
       </P>
 
       <H2 id="why-independent-sources-matter">Why independent sources matter</H2>
       <P>
-        Most astrology software computes positions with{" "}
+        Most astrology software relies on{" "}
         <A href="https://www.astro.com/swisseph/swephinfo_e.htm">Swiss Ephemeris</A>. Since v2.10.1
-        (June 2021) it is AGPL-3.0, dual-licensed at{" "}
-        <A href="https://www.astro.com/swisseph/swephprice_e.htm">700 CHF</A> for closed source.{" "}
+        (June 2021), it has been dual-licensed under AGPL-3.0 or a{" "}
+        <A href="https://www.astro.com/swisseph/swephprice_e.htm">700 CHF</A> commercial license.{" "}
         <A href="https://groups.io/g/swisseph/topic/change_of_license_from_gpl_to/82255295">
           Astrodienst&apos;s stated position
         </A>{" "}
-        is that an application serving its results over a network must open-source the complete stack
-        or buy the license. Open-source astrology libraries such as kerykeion, immanuel, and flatlib
-        have been built on it and take on those terms when they use it. Most commercial astrology
-        APIs do not say what engine they run. Stacks built on it also rely on large ephemeris files
-        on disk for full precision.
+        is that any network service serving its output must either open-source the full stack or buy
+        a commercial license. Open-source libraries such as kerykeion, immanuel, and flatlib inherit
+        those terms when backed by Swiss Ephemeris, and full-precision deployments also depend on
+        large ephemeris files on disk.
       </P>
       <P>
-        <A href="/features#compare">Features</A> compares Caelus with Swiss Ephemeris and other
-        libraries by license, accuracy, coverage, and size.
+        See <A href="/features#compare">Features</A> for a side-by-side comparison of Caelus, Swiss
+        Ephemeris, and eight other libraries by license, accuracy, coverage, and bundle size.
       </P>
 
-      <H2 id="swiss-ephemeris-as-a-benchmark">Swiss Ephemeris as a test benchmark</H2>
+      <H2 id="swiss-ephemeris-as-a-benchmark">Using Swiss Ephemeris as a test benchmark</H2>
       <P>
-        Swiss Ephemeris 2.10 is used in development and CI to check longitudes across 1001–2999. None
-        of its code or coefficients are in the distributed packages. An early prototype sampled Chiron
-        from the Swiss asteroid file, but the released fit comes directly from JPL Horizons. The two
-        integrations agree within 0.85″ in the worst case across 1900–2099.{" "}
-        <A href="/validation">Accuracy</A> lists the measured errors.
+        We use Swiss Ephemeris 2.10 during development and in CI to verify planetary longitudes
+        across 1001–2999. None of its code or data tables are included in any Caelus package. An
+        early prototype sampled Chiron from the Swiss asteroid file, and the released fit was rebuilt
+        directly from JPL Horizons. Across 1900–2099, the two agree within 0.85″ at worst. Full
+        measured errors are published on the <A href="/validation">Accuracy</A> page.
       </P>
     </>
   );

@@ -21,7 +21,7 @@ export default function Aspectarian({
   return (
     <div className="chart-aspects">
       <div className="chart-part">
-        <div className="table-scroll" tabIndex={0} role="region" aria-label="Grid of aspects">
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Aspect grid">
           <table className="chart-grid">
             <tbody>
               {present.map((b, i) => (
@@ -63,7 +63,7 @@ export default function Aspectarian({
             );
           })}
         </ul>
-        <p className="help">Select an aspect to show only its two bodies on the wheel.</p>
+        <p className="help">Click any aspect to isolate its two bodies on the chart wheel.</p>
       </div>
     </div>
   );

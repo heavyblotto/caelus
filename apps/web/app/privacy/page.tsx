@@ -5,7 +5,7 @@ import { pageMetadata } from "../../lib/seo";
 export const metadata = pageMetadata({
   title: "Privacy",
   description:
-    "Caelus collects no personal data. The Ephemeris Engine page computes charts in your browser; birth data never leaves your device.",
+    "Caelus collects no personal data. The Ephemeris Engine calculates charts locally in your browser, so birth data never leaves your device.",
   path: "/privacy",
 });
 
@@ -14,30 +14,30 @@ export default function Privacy() {
     <main className="container page">
       <h1>Privacy</h1>
       <Lead>
-        Caelus is an open-source library and its documentation site. It collects no personal data,
-        runs no analytics, and sets no advertising or tracking cookies.
+        Caelus is an open-source library with a static documentation site. We don&rsquo;t collect
+        personal data, run analytics, or set advertising or tracking cookies.
       </Lead>
 
       <H2 id="on-your-device">What stays on your device</H2>
       <P>
-        The <A href="/ephemeris-engine#playground">Ephemeris Engine</A> page computes charts entirely in your
-        browser. Birth dates, times, and coordinates never leave your device. A share link stores its
-        inputs in the part of the address after <Code>#</Code>, which browsers do not send to
-        servers, so other people see them only if you share the link.
+        The <A href="/ephemeris-engine#playground">Ephemeris Engine</A> page calculates charts
+        directly in your browser, so birth dates, times, and coordinates never leave your device.
+        When you create a share link, the inputs live in the URL fragment after <Code>#</Code>,
+        which browsers never send to a server. Only the people you share that link with can see
+        those inputs. This site also doesn&rsquo;t save settings or preferences in browser storage.
       </P>
-      <P>The site saves no settings in your browser.</P>
 
       <H2 id="hosted-api">The hosted API</H2>
       <P>
-        The optional REST and <A href="/docs/mcp">MCP</A> endpoints are stateless: they process the
-        request parameters (date, latitude, longitude), return the computed JSON, and do not log or
-        persist birth data between requests.
+        The optional REST and <A href="/docs/mcp">MCP</A> endpoints are completely stateless. They
+        read the request parameters (date, latitude, and longitude), return the calculated JSON, and
+        never log or store birth data between requests.
       </P>
 
       <H2 id="questions">Questions</H2>
       <P>
-        The code is MIT licensed and can be read in full on <A href={SITE.repo}>GitHub</A>. If
-        something here is unclear, open an issue there.
+        All of the code is MIT-licensed and open to inspect on <A href={SITE.repo}>GitHub</A>. If
+        you have questions or spot anything unclear, feel free to open an issue.
       </P>
     </main>
   );

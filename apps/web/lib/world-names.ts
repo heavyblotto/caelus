@@ -22,27 +22,27 @@ export const WORLD_NAMES: readonly WorldName[] = [
     label: "Blue star meadow",
     shortLabel: "Blue star",
     highlight:
-      "A world tilted 65 degrees under a hot blue star, at midsummer, when its sun never sets.",
+      "A world tilted 65 degrees under a hot blue star during midsummer, when the sun never sets.",
   },
   {
     id: "red-dwarf-eclipse",
     label: "Red dwarf jungle",
     shortLabel: "Red dwarf",
     highlight:
-      "A jungle under a dim red star, where a close moon covers the whole sun for minutes at a time.",
+      "A jungle planet orbiting a dim red star, where a nearby moon completely eclipses the sun for minutes at a time.",
   },
   {
     id: "ice-moon-binary",
     label: "Twin-sun ice moon",
     shortLabel: "Twin suns",
     highlight:
-      "A frozen moon of a gas giant, lit by a gold sun and an amber one.",
+      "A frozen moon orbiting a gas giant, lit by a pair of gold and amber suns.",
   },
   {
     id: "copper-terminator",
     label: "Copper desert",
     shortLabel: "Tidal lock",
     highlight:
-      "A desert that always turns the same face to its star, so the sun hangs low and never sets.",
+      "A tidally locked desert world that always faces its star, keeping the sun hanging low on the horizon.",
   },
 ];

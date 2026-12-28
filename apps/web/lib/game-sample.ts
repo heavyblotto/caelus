@@ -10,7 +10,7 @@ export const GAME_SAMPLE = `import {
 } from "caelus";
 import { embeddedData } from "caelus/data-embedded";
 
-// One definition: a red dwarf, a planet, and a fast moon.
+// Define a red dwarf star, a jungle planet, and a fast-orbiting moon.
 const STAR_GM = 3.3e10, PLANET_GM = 520_000;
 const system = {
   id: "red-dwarf-jungle",
@@ -45,8 +45,8 @@ const world = {
 const worldEngine = new Engine(embeddedData).withWorld(world, system);
 const t = J2000 + 14.3, lat = 1.5, lon = 0;
 
-const sky = sceneGeometry(worldEngine, t, lat, lon);   // this frame
-const climate = skyClimate(worldEngine, lat, lon);     // this site, all year
+const sky = sceneGeometry(worldEngine, t, lat, lon);   // current frame
+const climate = skyClimate(worldEngine, lat, lon);     // full year at this location
 const eclipses = when(worldEngine, inEclipse("red_dwarf", "crimson_moon", lat, lon), t, t + 30);
 
 ({

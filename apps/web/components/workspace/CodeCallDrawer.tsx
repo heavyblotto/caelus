@@ -10,7 +10,7 @@ const LANG_TABS: Array<{ id: CodeLang; label: string }> = [
   { id: "ts", label: "TypeScript" },
   { id: "python", label: "Python" },
   { id: "mcp", label: "MCP" },
-  { id: "json", label: "Result as JSON" },
+  { id: "json", label: "JSON output" },
 ];
 
 /** The result is about a thousand lines, so it opens on the first of them. */
@@ -68,7 +68,7 @@ export default function CodeCallDrawer({
       setStatusMsg("Copied");
       setTimeout(() => setStatusMsg(""), 2200);
     } catch {
-      setStatusMsg("The browser did not allow copying.");
+      setStatusMsg("Could not copy to clipboard.");
     }
   }
 
@@ -85,7 +85,7 @@ export default function CodeCallDrawer({
       setStatusMsg("Downloaded");
       setTimeout(() => setStatusMsg(""), 2200);
     } catch {
-      setStatusMsg("The browser did not allow the download.");
+      setStatusMsg("Could not start the JSON download.");
     }
   }
 
@@ -94,7 +94,7 @@ export default function CodeCallDrawer({
   return (
     <section className="tool__code chart-code" aria-labelledby={`${tabBaseId}-h`}>
       <div className="chart-code__head">
-        <h2 className="tool__title" id={`${tabBaseId}-h`}>The call that made it</h2>
+        <h2 className="tool__title" id={`${tabBaseId}-h`}>Code for this chart</h2>
         <div className="btn-row">
           <span className="help" role="status">{statusMsg}</span>
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => void copyActive()}>
@@ -126,7 +126,7 @@ export default function CodeCallDrawer({
       <div role="tabpanel" id={`${tabBaseId}-panel`} aria-labelledby={`${tabBaseId}-${lang}`} tabIndex={0} className="chart-code__panel">
         <pre><code>{cut ? lines.slice(0, JSON_LINES).join("\n") : activeText}</code></pre>
       </div>
-      {digest ? <p className="help chart-code__digest">Digest of the canonical form: <code>{digest}</code></p> : null}
+      {digest ? <p className="help chart-code__digest">Canonical digest: <code>{digest}</code></p> : null}
       {cut ? (
         <button type="button" className="btn btn-secondary btn-sm" onClick={() => setWholeResult(true)}>
           Show all {lines.length} lines

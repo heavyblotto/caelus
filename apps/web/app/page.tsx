@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 export const metadata = pageMetadata({
   title: "A sky engine for games, apps, and astrology",
   description:
-    "Caelus computes planetary positions, eclipses, lighting, and astrological charts for Earth or custom star systems. It runs offline with deterministic output in TypeScript, Python, and MCP under the MIT license.",
+    "Caelus calculates planetary positions, eclipses, sky lighting, and astrological charts for Earth or custom star systems. It runs offline in TypeScript, Python, and MCP under the MIT license, giving identical results every time.",
   path: "/",
 });
 
@@ -39,7 +39,7 @@ const jsonLd = {
   "@type": "SoftwareSourceCode",
   name: "Caelus",
   description:
-    "Deterministic sky engine for games, applications, and astrology in TypeScript, Python, and MCP with zero runtime dependencies and MIT licensing.",
+    "Open-source sky engine for games, applications, and astrology in TypeScript, Python, and MCP, with deterministic output, zero runtime dependencies, and MIT licensing.",
   url: SITE.url,
   codeRepository: SITE.repo,
   programmingLanguage: ["TypeScript", "Python"],
@@ -67,7 +67,7 @@ export default function Home() {
           layout="split"
           className="home-opener"
           title="A sky engine for games, apps, and astrology"
-          lead="Caelus works out where every sun, moon, and planet stands, for Earth or for a world you invent. It runs offline and gives the same answer every time."
+          lead="Caelus calculates planetary positions, eclipses, sky lighting, and astrological charts for Earth or custom star systems. It runs offline and returns the same results every time."
           actions={
             <>
               <Link href="/games" className="btn btn-primary">
@@ -82,7 +82,7 @@ export default function Home() {
           figure={<WorldsMiniIsland />}
         />
 
-        <Section title="Three ways in">
+        <Section title="Three ways to use Caelus">
           <div className="ways">
             <article className="way">
               <div className="way__picture way__picture--world">
@@ -96,11 +96,11 @@ export default function Home() {
               </div>
               <h3>Game worlds</h3>
               <p>
-                Describe a star system once. Your game then asks for the light in this frame, the next eclipse, or a
-                whole year of seasons at any place.
+                Define a star system once, then query lighting for any frame, upcoming eclipses, or a full year of
+                seasons at any location in your world.
               </p>
               <p className="way__links">
-                <Link href="/games">See the worlds running</Link>
+                <Link href="/games">Explore the live worlds</Link>
                 <Link href="/docs/game-integration">Game integration guide</Link>
               </p>
             </article>
@@ -111,8 +111,8 @@ export default function Home() {
               </div>
               <h3>Applications</h3>
               <p>
-                Use one MIT-licensed library in TypeScript or Python, or give an AI agent the MCP server. Start with{" "}
-                <code>npm install caelus</code>.
+                Use the same MIT-licensed library in TypeScript or Python, or connect an AI agent through the MCP
+                server. Get started with <code>npm install caelus</code>.
               </p>
               <p className="way__links">
                 <Link href="/developers">Compare the packages</Link>
@@ -130,25 +130,25 @@ export default function Home() {
               </div>
               <h3>Astrology</h3>
               <p>
-                Cast a chart in your browser, with houses, aspects, transits, and eclipses. Birth details stay on your
-                device.
+                Cast charts right in your browser with houses, aspects, transits, and eclipses. Everything runs locally,
+                so birth details stay on your device.
               </p>
               <p className="way__links">
                 <Link href="/ephemeris-engine#playground">Cast a chart</Link>
-                <Link href="/instruments">Instruments</Link>
+                <Link href="/instruments">Explore instruments</Link>
               </p>
             </article>
           </div>
         </Section>
 
         <Section
-          title="The sky now"
-          lead="The Sun, the Moon, and the five planets you can see without a telescope, computed in your browser."
+          title="The sky right now"
+          lead="Track the Sun, Moon, and five naked-eye planets live in your browser. Pick a city or drag the time slider to see how the sky shifts."
         >
           <HomeLiveIsland />
         </Section>
 
-        <Section title="Six questions it answers" aside={<Link href="/features">All features</Link>}>
+        <Section title="What you can ask Caelus" aside={<Link href="/features">All features</Link>}>
           <ul className="questions">
             {CAPABILITY_GROUPS.map((g) => (
               <li key={g.id}>
@@ -166,23 +166,23 @@ export default function Home() {
           <div className="home-proof__body">
             <Rosette version={SITE.version} size={132} />
             <div className="home-proof__text">
-              <h2 id="home-proof-title">Checked on every change</h2>
+              <h2 id="home-proof-title">Verified on every change</h2>
               <ul className="numbers">
                 <li>
                   <b>{formatGoldenChecks()}</b>
-                  <span>checks of TypeScript against the Python reference, with none failing</span>
+                  <span>passing checks comparing TypeScript against the Python reference in CI</span>
                 </li>
                 <li>
                   <b>{formatWorstNano()}</b>
-                  <span>nano-arcseconds, the largest difference between the two</span>
+                  <span>nano-arcseconds maximum difference between TypeScript and Python</span>
                 </li>
                 <li>
                   <b>~162 KB</b>
-                  <span>for the engine and its data, compressed, with no other packages needed</span>
+                  <span>gzipped for the engine and embedded data, with zero runtime dependencies</span>
                 </li>
               </ul>
               <p className="home-proof__links">
-                <Link href="/validation">See how it is checked</Link>
+                <Link href="/validation">How accuracy is verified</Link>
                 <Link href="/provenance">Where the data comes from</Link>
               </p>
             </div>

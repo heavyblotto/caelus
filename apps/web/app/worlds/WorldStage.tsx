@@ -8,17 +8,17 @@ import { clockOf, dayFraction } from "./format";
 
 /** The one line over the scene: what is being shown right now. */
 function labelOf(s: WorldState, active: boolean): string | null {
-  if (s.status === "error") return "The 3D scene could not start";
-  if (s.status === "booting") return "Loading the 3D scene";
-  if (s.status === "growing") return "Growing the plants";
+  if (s.status === "error") return "Could not start the 3D scene";
+  if (s.status === "booting") return "Loading 3D scene...";
+  if (s.status === "growing") return "Generating plants...";
   if (!s.live || !s.now || !s.preset) return null;
-  if (active) return "Drag to turn, scroll to zoom, Esc to let go";
-  if (s.sky === "static") return "Fixed sky, for comparison";
+  if (active) return "Drag to orbit, scroll to zoom, press Esc to release";
+  if (s.sky === "static") return "Static sky (comparison mode)";
   const covered = Math.round(s.now.eclipseFraction * 100);
   const day = dayFraction(s.now, s.preset.lat);
   const time = day === null ? "" : `, ${clockOf(day)} local time`;
   if (covered >= 96) return `Total eclipse${time}`;
-  if (covered > 1) return `Eclipse, ${covered}% covered${time}`;
+  if (covered > 1) return `Eclipse (${covered}% covered)${time}`;
   const light = s.now.stage === "day" ? "Daylight" : s.now.stage === "night" ? "Night" : "Twilight";
   return `${light}${time}`;
 }
@@ -151,7 +151,7 @@ export default function WorldStage({
           <button
             type="button"
             className="world-stage__grab"
-            aria-label="Look around. Arrow keys turn the camera, plus and minus move it, Escape lets go."
+            aria-label="Explore the 3D view. Use arrow keys to orbit the camera, plus and minus to zoom, and Escape to release."
             onClick={() => setActive(true)}
             onKeyDown={steer}
           />

@@ -8,7 +8,8 @@ import { SITE } from "../../../lib/site";
 
 export const metadata = pageMetadata({
   title: "Training a Small Transformer on Physical Time",
-  description: "A three-seed training study of position encodings that follow the sky, with continual learning during sleep (EXP-007).",
+  description:
+    "A three-seed study testing astronomical position encodings (Geo-RoPE) and SLEEP continual learning on a 1.4M-parameter transformer (EXP-007).",
   path: "/lab/geo-rope-sleep",
   type: "article",
 });
@@ -33,10 +34,10 @@ export default function Page() {
         <Figure
           first
           number={1}
-          caption="Accuracy on held-out seasons and places (T3-OOD composite) for five parameter-matched encoders of 1,427,136 parameters, as the mean of 3 seeds with one standard deviation, on 4,840 held-out sequences per seed."
+          caption="Accuracy on held-out seasons and cities (T3-OOD composite) across five parameter-matched encoders of 1,427,136 parameters, averaged over 3 random seeds (mean plus or minus one standard deviation) on 4,840 held-out sequences per seed."
         >
           <ArmsFigure
-            label="Accuracy of five position encodings on held-out seasons and places. The Caelus encoding is highest, 3.6 points above a 20-line solar formula."
+            label="Accuracy of five position encodings on held-out seasons and cities. Caelus Geo-RoPE scores highest, 3.6 points above a 20-line solar formula."
             rows={[
               { label: "Geo-RoPE (Caelus)", caelus: enc("Hybrid-Dual-Geo-RoPE"), range: encSd("Hybrid-Dual-Geo-RoPE") },
               { label: "20-line solar formula", other: enc("Hybrid-NOAA20-RoPE"), range: encSd("Hybrid-NOAA20-RoPE") },
@@ -54,51 +55,55 @@ export default function Page() {
     >
       <H2 id="record">Method and results</H2>
       <P>
-        During a 2-second forward pass, Earth rotates by only 0.00836 degrees,
-        so astronomical phase alone collapses on intra-turn token ordering (
-        <Code>EXP-004</Code>). Standard token-index RoPE has the opposite flaw
-        because it resets to <Code>m = 0</Code> when a serialized context wakes
-        after an overnight sleep, erasing elapsed physical time. In{" "}
+        Astronomical phase changes slowly: during a 2-second forward pass, Earth
+        rotates by only 0.00836 degrees, so relying on astronomical angles alone
+        breaks intra-turn token ordering (<Code>EXP-004</Code>). Standard
+        token-index RoPE has the opposite problem: when a serialized context
+        wakes up after an overnight pause, its position counter resets to{" "}
+        <Code>m = 0</Code> and erases how much physical time has passed. In{" "}
         <A
           href={`${SITE.repo}/blob/main/lab/experiments/EXP-007-geo-rope-sleep-transformer/README.md`}
         >
           EXP-007
         </A>
-        , we split each 64-dimensional attention head into 32 fast token-step
-        RoPE dimensions and 32 slow physical dimensions rotated by Caelus&apos;s
-        geocentric torus (<Code>GAST</Code>, <Code>ASC</Code>, refracted solar
-        altitude and trend, photoperiod-warped planetary hour, lunar longitude,
-        Sun-Moon elongation, and solar longitude from{" "}
-        <Code>python/astroengine/</Code>). We then paired that backbone with
-        Google Research&apos;s{" "}
+        , we combined both by splitting each 64-dimensional attention head in
+        half: 32 fast dimensions use standard token-step RoPE, and 32 slow
+        dimensions rotate using Caelus&apos;s geocentric torus (<Code>GAST</Code>
+        , <Code>ASC</Code>, refracted solar altitude and trend,
+        photoperiod-warped planetary hour, lunar longitude, Sun-Moon elongation,
+        and solar longitude from <Code>python/astroengine/</Code>). We then
+        paired that architecture with Google Research&apos;s{" "}
         <A href="https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/">
           SLEEP continual learning method
         </A>{" "}
-        (frozen core weights plus offline rank-16 LoRA consolidation via replay).
+        (frozen core weights plus offline rank-16 LoRA consolidation through
+        replay).
       </P>
       <P>
         Across <strong>3 independent seeds</strong> (<Code>20261122</Code>,{" "}
         <Code>20261123</Code>, <Code>20261124</Code>) on Apple M5 Pro MPS, we
-        trained five parameter-matched causal transformers (identical{" "}
+        trained five causal transformers with identical parameter counts (
         <strong>1,427,136</strong> parameters, 4 layers,{" "}
         <Code>d_model = 192</Code>, 3 heads, 1,960 AdamW steps on 13,400
-        sequences; SHA-256 verified zero day overlap between Spring/Autumn
-        training and held-out Oslo winter solstice, Oslo summer solstice, and
-        NYC-to-Tokyo travel splits). Only the <Code>(T, 32)</Code> slow-clock
-        rotation tensor differed between encoders. Across both parts,{" "}
-        <Code>EXP-007</Code> clears <strong>10/12</strong> Razor bars: Part A
-        is <strong>PROVED (6/6)</strong>, while Part B is{" "}
+        sequences). We verified with SHA-256 hashes that zero calendar days
+        overlapped between the Spring/Autumn training set and the held-out Oslo
+        winter solstice, Oslo summer solstice, and NYC-to-Tokyo travel splits.
+        Only the <Code>(T, 32)</Code> slow-clock rotation tensor changed from
+        one encoder to the next. Overall, <Code>EXP-007</Code> cleared{" "}
+        <strong>10/12</strong> pre-registered Razor checks: Part A is{" "}
+        <strong>PROVED (6/6)</strong>, while Part B is{" "}
         <strong>PARTIAL / INCONCLUSIVE (4/6)</strong>.
       </P>
 
       <H2 id="part-a">Part A: five-encoder RoPE ablation</H2>
       <P>
-        Values are the mean of 3 seeds, plus or minus one standard deviation, for models of 1,427,136
-        parameters. Part A is PROVED (6/6).
+        Each cell reports the mean of 3 seeds, plus or minus one standard
+        deviation, across parameter-matched models (1,427,136 parameters). Part
+        A passed all 6 of its checks (PROVED, 6/6).
       </P>
       <div className="table-scroll ev-table" tabIndex={0} role="region" aria-label="Accuracy by task and encoder">
         <table className="data-table">
-          <caption className="caption">Table 1. Accuracy by task and encoder.</caption>
+          <caption className="caption">Table 1. Held-out accuracy by task and position encoding.</caption>
           <thead>
             <tr>
               <th scope="col">Held-out task (4,840 seq/seed x 3 seeds)</th>
@@ -209,44 +214,46 @@ export default function Page() {
       </div>
 
       <P>
-        Eliminating the location gap with <Code>Hybrid-Unix-Fourier+LatLon</Code>{" "}
-        (feeding exact <Code>(lat, lon)</Code> and local mean solar time{" "}
-        <Code>UTC + lon/15</Code>) rescues Tokyo travel from 8.8% to 89.0%, yet
-        still collapses to <strong>36.0 ± 2.6%</strong> on Oslo Winter and
-        Summer solstices, trailing <Code>Hybrid-Dual-Geo-RoPE</Code> (
-        <strong>83.2 ± 1.1%</strong>) by <strong>+47.2 pp</strong>. The
-        20-line solar baseline (<Code>Hybrid-NOAA20-RoPE</Code>) closes most of
-        the solar photoperiod gap (<Code>82.9 ± 1.4%</Code> vs.{" "}
-        <Code>86.5 ± 0.6%</Code> on <Code>T3-OOD</Code>), then aliases on{" "}
-        <Code>T4b</Code> 52-week annual wrap (<Code>80.0 ± 2.4%</Code> vs.{" "}
-        <strong>98.4 ± 1.3%</strong>, <strong>+18.4 pp</strong> from
-        Caelus&apos;s incommensurate 27.32d / 29.53d lunar torus).
+        Giving the baseline explicit coordinates in{" "}
+        <Code>Hybrid-Unix-Fourier+LatLon</Code> (exact <Code>(lat, lon)</Code>{" "}
+        plus local mean solar time <Code>UTC + lon/15</Code>) brings
+        NYC-to-Tokyo travel up from 8.8% to 89.0%, but it still drops to{" "}
+        <strong>36.0 ± 2.6%</strong> on Oslo winter and summer solstices,
+        trailing <Code>Hybrid-Dual-Geo-RoPE</Code> (<strong>83.2 ± 1.1%</strong>
+        ) by <strong>+47.2 pp</strong>. The 20-line solar formula (
+        <Code>Hybrid-NOAA20-RoPE</Code>) closes most of that solar photoperiod
+        gap (<Code>82.9 ± 1.4%</Code> vs. <Code>86.5 ± 0.6%</Code> on{" "}
+        <Code>T3-OOD</Code>), then aliases on the <Code>T4b</Code> 52-week
+        annual wrap (<Code>80.0 ± 2.4%</Code> vs. <strong>98.4 ± 1.3%</strong>,
+        a <strong>+18.4 pp</strong> edge from Caelus&apos;s incommensurate
+        27.32d / 29.53d lunar torus).
       </P>
 
       <H2 id="part-b">Part B: six-arm Google SLEEP continual replay</H2>
       <P>
-        Values are the mean of 3 seeds, plus or minus one standard deviation, with a replay buffer of
-        B = 250. Part B is PARTIAL (4/6).
-      </P>
-      <P>
         All five SLEEP arms freeze the 1,427,136 core weights and train matched
         rank-16 LoRA adapters (193,536 trainable parameters) across five
-        sequential Wake-to-Sleep regimes (Oslo Autumn Day, Dusk, Night, Oslo
-        Winter Shift, and Tokyo Travel). Retention is mean held-out accuracy
-        across Cycles C1–C5 in percent (<Code>%</Code>), whereas forgetting
-        delta measures accuracy loss in percentage points (<Code>pp</Code>):{" "}
+        sequential Wake-to-Sleep regimes: Oslo Autumn Day, Dusk, Night, Oslo
+        Winter Shift, and Tokyo Travel. Results are averaged over 3 seeds (mean
+        plus or minus one standard deviation) with a replay buffer of B = 250.
+        Part B passed 4 of 6 checks (PARTIAL, 4/6).
+      </P>
+      <P>
+        Retention measures mean held-out accuracy across Cycles C1–C5 in percent
+        (<Code>%</Code>), while forgetting delta tracks accuracy lost in
+        percentage points (<Code>pp</Code>):{" "}
         <Code>
           mean over c = 1..4 of max(0, pre_sleep_acc(c) - post_sleep_acc(c))
         </Code>{" "}
-        (defined as <Code>max_{"{t >= c}"} acc(t, c) - acc(5, c)</Code> clamped
+        (defined as <Code>max_{"{t >= c}"} acc(t, c) - acc(5, c)</Code>, clamped
         at zero).
       </P>
       <Figure
         number={2}
-        caption="Retention after five Wake-to-Sleep cycles for six consolidation arms, as the mean of 3 seeds with one standard deviation."
+        caption="Mean retention after five Wake-to-Sleep cycles across six consolidation arms (3-seed mean plus or minus one standard deviation)."
       >
         <ArmsFigure
-          label="Retention of six consolidation arms. The 20-line solar formula keeps the most, ahead of random replay and the Caelus arm."
+          label="Retention of six consolidation arms. The 20-line solar formula retains the most, ahead of random replay and the Caelus arm."
           rows={[
             { label: "Solar formula, sorted replay", other: kept("SLEEP-NOAA20-Stratified"), range: keptSd("SLEEP-NOAA20-Stratified") },
             { label: "Caelus, random replay", caelus: kept("SLEEP-Reservoir-Random"), range: keptSd("SLEEP-Reservoir-Random") },
@@ -260,7 +267,7 @@ export default function Page() {
 
       <div className="table-scroll ev-table" tabIndex={0} role="region" aria-label="Retention and forgetting by consolidation arm">
         <table className="data-table">
-          <caption className="caption">Table 2. Retention and forgetting by consolidation arm.</caption>
+          <caption className="caption">Table 2. Retention, forgetting, and nocturnal gating by consolidation arm.</caption>
           <thead>
             <tr>
               <th scope="col">Consolidation arm (B = 250 buffer)</th>
@@ -328,28 +335,31 @@ export default function Page() {
       </div>
 
       <P>
-        Three causal findings emerged from expanding Part B to 3 seeds and 6
-        arms. First, <Code>Diag-SLEEP-GeoRoPE-LRU</Code> (37.3% retention, 56.6
-        pp forgetting) performs no better than <Code>SLEEP-Fixed24h-LRU</Code>{" "}
-        (41.3%, 62.1 pp), confirming that the replay buffer policy drives
-        continual retention rather than the Geo-RoPE backbone weights. Second,{" "}
+        Expanding Part B to 3 seeds and 6 arms turned up three clear findings.
+        First, <Code>Diag-SLEEP-GeoRoPE-LRU</Code> (37.3% retention, 56.6 pp
+        forgetting) performs no better than <Code>SLEEP-Fixed24h-LRU</Code>{" "}
+        (41.3%, 62.1 pp), showing that the replay buffer policy drives continual
+        retention rather than the Geo-RoPE backbone weights. Second,{" "}
         <strong>
           <Code>SLEEP-NOAA20-Stratified</Code> (86.3 ± 7.9%, 9.0 ± 6.4 pp
           forgetting) outperformed <Code>SLEEP-Caelus-Circadian-Stratified</Code>{" "}
           (65.5 ± 13.1%, 11.1 ± 18.0 pp forgetting)
         </strong>{" "}
-        despite identical buffer counts because Caelus&apos;s six high-frequency
-        lunar rotary planes (rotating up to 104 deg/day) shift phase between
-        10-day wake windows and 11-day-later evaluation windows, raising
-        small-sample LoRA sleep loss (<Code>0.21–0.64</Code> vs.{" "}
+        despite identical buffer counts.
+      </P>
+      <P>
+        That gap comes from phase drift during small-sample consolidation:
+        Caelus&apos;s six high-frequency lunar rotary planes (rotating up to 104
+        deg/day) shift phase between 10-day wake windows and 11-day-later
+        evaluation windows, raising LoRA sleep loss (<Code>0.21–0.64</Code> vs.{" "}
         <Code>0.009–0.028</Code> for solar-only NOAA20). Lunar planes help
         multi-month annual disambiguation (<Code>T4b: +18.4 pp</Code>), whereas
         solar-only stratification fits cyclic diurnal LoRA consolidation more
         cleanly. Third, on equal-volume cycles (125 episodes per cycle),{" "}
         <Code>SLEEP-Reservoir-Random</Code> (68.4 ± 25.0%, 9.6 ± 14.3 pp
-        forgetting) matched Caelus&apos;s mean retention with nearly 2x the
-        seed-to-seed variance (<Code> ± 25.0 pp</Code> vs.{" "}
-        <Code> ± 13.1 pp</Code>) and without local-horizon nocturnal sleep-gate
+        forgetting) matched Caelus&apos;s mean retention, but with nearly twice
+        the seed-to-seed variance (<Code>± 25.0 pp</Code> vs.{" "}
+        <Code>± 13.1 pp</Code>) and without local-horizon nocturnal sleep-gate
         safety.
       </P>
     </LabRecord>

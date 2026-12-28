@@ -7,7 +7,7 @@ import { gamesWorld, useWorld, type WorldState } from "./world-store";
 const SPEEDS: Array<{ label: string; value: WorldState["speed"] }> = [
   { label: "Slow", value: 1 },
   { label: "Fast", value: 10 },
-  { label: "A year", value: "year" },
+  { label: "1 year", value: "year" },
 ];
 
 /** The picture that opens Games: a live world with every control a viewer needs in one row. */
@@ -46,11 +46,11 @@ export default function GamesStage() {
       }
     >
       <p className="caption">
-        {world.highlight} The plants are grown by{" "}
+        {world.highlight} The flora is rendered with{" "}
         <a href="https://github.com/AdamJSturrock/AstrobotanyJS" target="_blank" rel="noreferrer">
           AstrobotanyJS
-        </a>
-        , made by Adam Sturrock and used under the MIT license.
+        </a>{" "}
+        by Adam Sturrock (MIT license).
       </p>
     </WorldStage>
   );

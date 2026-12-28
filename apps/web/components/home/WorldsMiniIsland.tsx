@@ -16,11 +16,11 @@ export default function WorldsMiniIsland() {
   return (
     <WorldStage store={store} sizes="(max-width: 639px) 560px, (max-width: 1023px) 960px, 1040px">
       <p className="caption home-world__caption">
-        {world.highlight} Caelus computes its sky with <code>sceneGeometry</code>, and{" "}
+        {world.highlight} Caelus calculates the sky and lighting with <code>sceneGeometry</code>, while{" "}
         <a href="https://github.com/AdamJSturrock/AstrobotanyJS" target="_blank" rel="noreferrer">
           AstrobotanyJS
         </a>{" "}
-        by Adam Sturrock grows the plants.
+        by Adam Sturrock generates the plants.
       </p>
     </WorldStage>
   );

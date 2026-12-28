@@ -58,7 +58,7 @@ export function buildPlaygroundCode(p: CodeCallParams): GeneratedCode {
         `result = compile_form(${jsonConstraints})`,
         `print(result["longitudes"], result["residual"])`,
       ].join("\n"),
-      mcp: "The MCP server has no tool for archetypal forms. Use compileForm in TypeScript or compile_form in Python.",
+      mcp: "Archetypal forms are not exposed as an MCP tool. Call compileForm() in TypeScript or compile_form() in Python instead.",
     };
   }
 
@@ -92,7 +92,7 @@ export function buildPlaygroundCode(p: CodeCallParams): GeneratedCode {
   if (p.selectedBody) {
     tsTail.push(
       ``,
-      `// The selected body`,
+      `// Inspect the selected body`,
       `const body = chart.bodies.${p.selectedBody};`,
       `const bodyAspects = chart.aspects.filter((a) => a.a === "${p.selectedBody}" || a.b === "${p.selectedBody}");`,
     );

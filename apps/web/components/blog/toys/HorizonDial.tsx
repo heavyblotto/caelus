@@ -162,7 +162,7 @@ export default function HorizonDial({
             : `On ${date} the Sun is up for ${computed.daylightHours.toFixed(1)} hours at ${place}.`
       }
     >
-      <ToyChoice legend="Place" options={SITES.map((s) => [s.id, s.label] as const)} value={siteId} onChange={setSiteId} />
+      <ToyChoice legend="Location" options={SITES.map((s) => [s.id, s.label] as const)} value={siteId} onChange={setSiteId} />
       <div className="toy__split">
         <svg
           className="toy__drawing"

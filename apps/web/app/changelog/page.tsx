@@ -6,7 +6,7 @@ import { pageMetadata } from "../../lib/seo";
 
 export const metadata = pageMetadata({
   title: "Changelog",
-  description: "Release notes for caelus, caelus-mcp, caelus-birth, and caelus-wheel, versioned in lockstep.",
+  description: "Release history for caelus, caelus-mcp, caelus-birth, and caelus-wheel, which share a synchronized version number.",
   path: "/changelog",
 });
 
@@ -42,11 +42,11 @@ export default function Changelog() {
     <>
       <h1>Changelog</h1>
       <p>
-        <code>caelus</code>, <code>caelus-mcp</code>, <code>caelus-birth</code>, and <code>caelus-wheel</code> share one
-        version number; <code>caelus-delineations-pd</code> has its own. Figures here were measured at each release.
-        Current ones are on <Link href="/validation">Accuracy</Link>.
+        <code>caelus</code>, <code>caelus-mcp</code>, <code>caelus-birth</code>, and <code>caelus-wheel</code> share the
+        same version number, while <code>caelus-delineations-pd</code> is versioned separately. Measurements in each
+        release note reflect the build at that time; see <Link href="/validation">Accuracy</Link> for current figures.
       </p>
-      {releases.length === 0 ? <p>The changelog file was not found.</p> : null}
+      {releases.length === 0 ? <p>Could not find CHANGELOG.md.</p> : null}
       {releases.map((r, i) => (
         <details key={r.version + i} className="release" open={i === 0}>
           <summary>

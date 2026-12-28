@@ -180,7 +180,7 @@ function build(): Record<string, CardPicture> {
   return {
     "/ephemeris-engine#playground": {
       drawing: <ChartWheel chart={sampleChart} size={360} theme={WHEEL_THEME} labels="none" />,
-      result: "Enter a date and place to see the chart as a wheel, a sphere, a map, or a graph.",
+      result: "Enter any date and location to view the chart as a wheel, 3D sphere, astrocartography map, or ephemeris graph.",
     },
     "/instruments/sky-dating": { drawing: skyDatingDrawing(sky), result: skyAnswer(SKY_EXAMPLES[0].query, sky) },
     "/instruments/uncertain-time": {
@@ -204,7 +204,7 @@ function build(): Record<string, CardPicture> {
     },
     "/lab/guest-stars": {
       drawing: guestStarsDrawing(guestStars),
-      result: `${guestStars.total.toLocaleString("en-US")} old records of the sky, from 687 BCE to 1900, checked against where things stood that day`,
+      result: `${guestStars.total.toLocaleString("en-US")} historical sky records (687 BCE to 1900 CE) verified against computed planetary and lunar positions`,
     },
     "/games": {
       drawing: (
@@ -213,7 +213,7 @@ function build(): Record<string, CardPicture> {
           width={WORLD_STILL.width} height={WORLD_STILL.height} alt="" loading="lazy"
         />
       ),
-      result: "Invented star systems running live, with their light, eclipses, and seasons",
+      result: "Custom star systems running live with real-time lighting, eclipses, and seasonal cycles",
     },
   };
 }

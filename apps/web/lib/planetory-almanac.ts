@@ -622,7 +622,7 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
     planetName: "Aurelia",
     highlight: "16 total solar eclipses in 5 days across three prograde moons",
     summary:
-      "Aurelia turns almost upright, with a 2° tilt, under three close moons named Kestrel, Vesper, and Cinder. Total eclipses are frequent near the equator, and all three moons pull on its tides.",
+      "Aurelia spins nearly upright at a 2° axial tilt beneath three close moons: Kestrel, Vesper, and Cinder. Total solar eclipses occur frequently near the equator, while all three moons combine to drive the tides.",
     planetory: {
       kind: "continents",
       style: "wild",
@@ -648,7 +648,7 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
       label: "Equatorial ridge",
       lat: 0,
       lonEast: 15,
-      note: "On the path of total eclipses from all three moons.",
+      note: "Sits directly in the path of total eclipses from all three moons.",
     },
     quickSites: [
       {
@@ -656,28 +656,28 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
         label: "Equatorial ridge",
         lat: 0,
         lonEast: 15,
-        note: "On the path of total eclipses from all three moons.",
+        note: "Sits directly in the path of total eclipses from all three moons.",
       },
       {
         id: "tropics-west",
         label: "Western basin",
         lat: 8,
         lonEast: -45,
-        note: "Far enough from the equator that an eclipse is only partial.",
+        note: "Far enough from the equator that eclipses here are only partial.",
       },
       {
         id: "south-coast",
         label: "Southern shelf",
         lat: -10,
         lonEast: 110,
-        note: "South of the shadows of the moons.",
+        note: "Lies south of the moons' shadow paths, so no eclipses reach the ground here.",
       },
       {
         id: "high-north",
         label: "Boreal rim",
         lat: 62,
         lonEast: 15,
-        note: "The Sun and the moons stay low in the south.",
+        note: "At this latitude, the Sun and moons stay low along the southern horizon.",
       },
     ],
   }),
@@ -686,9 +686,9 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
     label: "Hyperborea (42° obliquity)",
     shortLabel: "42° extreme seasons",
     planetName: "Hyperborea",
-    highlight: "42° axial tilt, with midnight sun above 48° north and polar night below 48° south",
+    highlight: "42° axial tilt, creating midnight sun above 48° north and polar night below 48° south",
     summary:
-      "Hyperborea is tilted by 42° and is shown at its northern summer solstice. Moving from north to south goes from midnight sun, through long summer days, to a night that does not end.",
+      "Hyperborea has a 42° axial tilt and opens at its northern summer solstice. Traveling from north to south shifts from continuous midnight sun through long summer days into unbroken polar night.",
     planetory: {
       kind: "steppe",
       style: "khaki",
@@ -714,7 +714,7 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
       label: "Boreal cap",
       lat: 54,
       lonEast: 10,
-      note: "The Sun does not set around the northern solstice.",
+      note: "The Sun never sets here during the northern summer solstice.",
     },
     quickSites: [
       {
@@ -722,28 +722,28 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
         label: "Boreal cap",
         lat: 54,
         lonEast: 10,
-        note: "Inside the polar circle at 48°, where the Sun does not set.",
+        note: "Inside the 48° polar circle, where the Sun stays above the horizon all day.",
       },
       {
         id: "long-summer",
         label: "Steppe belt",
         lat: 34,
         lonEast: 10,
-        note: "Over 16 hours of daylight.",
+        note: "Experiences more than 16 hours of daylight during the solstice.",
       },
       {
         id: "equator",
         label: "Equatorial divide",
         lat: 0,
         lonEast: 10,
-        note: "12 hours of daylight, with the noon Sun 42° north of overhead.",
+        note: "Gets 12 hours of daylight, with the noon Sun sitting 42° north of zenith.",
       },
       {
         id: "polar-night",
         label: "Austral ice",
         lat: -54,
         lonEast: 10,
-        note: "The Sun stays below the horizon all day.",
+        note: "The Sun remains below the horizon for the entire day.",
       },
     ],
   }),
@@ -752,9 +752,9 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
     label: "Pelagis (2-moon tides)",
     shortLabel: "2-moon tidal beat",
     planetName: "Pelagis",
-    highlight: "The tides of two moons, Tethys and Nereid, add up and cancel",
+    highlight: "Tides from two moons, Tethys and Nereid, reinforce and cancel in strong spring-neap beats",
     summary:
-      "Pelagis is a world of islands with a 14° tilt and two massive close moons, Tethys and Nereid. Their tides add up when the moons line up and cancel when they pull at right angles.",
+      "Pelagis is an island world with a 14° axial tilt and two massive, close moons named Tethys and Nereid. Their gravitational pulls reinforce into large spring tides when they align and partially cancel when they sit at right angles.",
     planetory: {
       kind: "islands",
       style: "sunny",
@@ -780,7 +780,7 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
       label: "Tidal atoll",
       lat: 2,
       lonEast: -35,
-      note: "The largest tides, and eclipses by both moons.",
+      note: "Experiences the largest tidal swings on the planet, along with eclipses from both moons.",
     },
     quickSites: [
       {
@@ -788,28 +788,28 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
         label: "Tidal atoll",
         lat: 2,
         lonEast: -35,
-        note: "The largest tides, and eclipses by both moons.",
+        note: "Experiences the largest tidal swings on the planet, along with eclipses from both moons.",
       },
       {
         id: "north-reef",
         label: "Northern reef",
         lat: 28,
         lonEast: -35,
-        note: "The two high tides of a day differ in height.",
+        note: "The two daily high tides reach noticeably different heights at this latitude.",
       },
       {
         id: "antipode",
         label: "Eastern sea",
         lat: -4,
         lonEast: 145,
-        note: "On the far side of the world from the atoll.",
+        note: "Located on the opposite side of the planet from the tidal atoll.",
       },
       {
         id: "high-sea",
         label: "Subpolar strait",
         lat: 58,
         lonEast: -35,
-        note: "Smaller tides, near the pole.",
+        note: "High latitude produces much smaller tidal swings near the pole.",
       },
     ],
   }),
@@ -1030,9 +1030,9 @@ export interface AlmanacQuery {
 }
 
 const EXAMPLE_LABEL: Record<string, string> = {
-  "eclipse-triad": "Aurelia, three moons",
-  "extreme-seasons": "Hyperborea, tilted 42°",
-  "tidal-archipelago": "Pelagis, two-moon tides",
+  "eclipse-triad": "Aurelia (three moons)",
+  "extreme-seasons": "Hyperborea (42° tilt)",
+  "tidal-archipelago": "Pelagis (two-moon tides)",
 };
 
 export const ALMANAC_EXAMPLES: Array<ToolExample<AlmanacQuery>> = WORLD_ALMANAC_PRESETS.map((p) => ({
@@ -1070,16 +1070,16 @@ export function almanacAnswer(preset: WorldAlmanacPreset, snapshot: WorldAlmanac
   const { days, eclipses } = snapshot.almanac;
   const span = `in ${days.length} days`;
   const every = (regime: string): boolean => days.every((d) => d.suns[0]?.horizonRegime === regime);
-  if (every("circumpolar_day")) return `The Sun does not set here in these ${days.length} days`;
-  if (every("circumpolar_night")) return `The Sun does not rise here in these ${days.length} days`;
+  if (every("circumpolar_day")) return `Midnight sun: the Sun stays above the horizon for all ${days.length} days`;
+  if (every("circumpolar_night")) return `Polar night: the Sun stays below the horizon for all ${days.length} days`;
   const total = eclipses.filter((e) => e.maxFraction >= 0.99).length;
   const tide = preset.id === "tidal-archipelago" && snapshot.tides.rangeM !== null
-    ? `the tide swings by ${Math.round(snapshot.tides.rangeM)} m` : null;
+    ? `tides swing by ${Math.round(snapshot.tides.rangeM)} m` : null;
   const count = eclipses.length;
   const cover = total === count ? "total " : "";
   const sky = count > 0
     ? `${count} ${cover}solar ${count === 1 ? "eclipse" : "eclipses"} ${span}`
-    : `${((days.reduce((a, d) => a + d.daylightFraction, 0) / days.length) * 24).toFixed(1)} hours of daylight a day and no eclipse ${span}`;
+    : `${((days.reduce((a, d) => a + d.daylightFraction, 0) / days.length) * 24).toFixed(1)} hours of daily daylight with no eclipses ${span}`;
   return `${sky}${tide ? `, and ${tide}` : ""}`;
 }
 
@@ -1104,7 +1104,7 @@ export function almanacCodeBundle(
     `import { Engine, J2000, worldAlmanac, tideSeries, skyClimate } from "caelus";`,
     `import { embeddedData } from "caelus/data-embedded";`,
     ``,
-    `// ${preset.planetName}, with the orbits of the moons that the globe draws.`,
+    `// ${preset.planetName}, with moon orbits reverse-mapped from the 3D globe seed.`,
     `const system = ${JSON.stringify(preset.system, null, 2)};`,
     `const world = ${JSON.stringify(preset.world, null, 2)};`,
     ``,
@@ -1121,7 +1121,7 @@ export function almanacCodeBundle(
     `from astroengine.tide import tide_series`,
     `from astroengine.climate import sky_climate`,
     ``,
-    `# ${preset.planetName}, with the orbits of the moons that the globe draws.`,
+    `# ${preset.planetName}, with moon orbits reverse-mapped from the 3D globe seed.`,
     `system = ${pyText(preset.system)}`,
     `world = ${pyText(preset.world)}`,
     ``,

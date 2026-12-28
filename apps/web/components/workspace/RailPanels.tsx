@@ -203,7 +203,7 @@ export function PlacementsPanel({
           <table>
             <thead>
               <tr>
-                <th scope="col">Body</th><th scope="col">Longitude</th><th scope="col">Latitude</th><th scope="col">Distance, au</th>
+                <th scope="col">Body</th><th scope="col">Longitude</th><th scope="col">Latitude</th><th scope="col">Distance (AU)</th>
               </tr>
             </thead>
             <tbody>
@@ -266,14 +266,14 @@ export function VedicPanel({
       <dl className="chart-facts">
         <div>
           <dt>Moon&rsquo;s nakshatra</dt>
-          <dd>{moonNak.name}, pada {moonNak.pada}, ruled by {bodyName(moonNak.lord)}</dd>
+          <dd>{moonNak.name}, pada {moonNak.pada} (ruled by {bodyName(moonNak.lord)})</dd>
         </div>
         {([["Vimshottari", dasha], ["Yogini", yoginiNow], ["Ashtottari", ashtNow]] as const).map(([name, d]) =>
           d ? (
             <div key={name}>
               <dt>{name} dasha</dt>
               <dd>
-                {[d.maha, d.antar, "pratyantar" in d ? d.pratyantar : null].filter((x): x is string => !!x).map(bodyName).join(", then ")}
+                {[d.maha, d.antar, "pratyantar" in d ? d.pratyantar : null].filter((x): x is string => !!x).map(bodyName).join(" / ")}
               </dd>
             </div>
           ) : null,
@@ -292,7 +292,7 @@ export function VedicPanel({
       )}
 
       <div className="chart-part">
-        <p className="help">{yogas.length ? yogas.map((y) => y.yoga).join(", ") : "No listed yogas."}</p>
+        <p className="help">{yogas.length ? yogas.map((y) => y.yoga).join(", ") : "No listed yogas detected."}</p>
         <p className="help">
           Raja: {raja.length ? raja.map((y) => y.lords.map(bodyName).join(" with ")).join(", ") : "none"}.{" "}
           Dhana: {dhana.length ? dhana.map((y) => y.lords.map(bodyName).join(" with ")).join(", ") : "none"}.{" "}
@@ -495,7 +495,7 @@ export function TimingPanel({
 
   return (
     <div className="chart-parts">
-      <h3>Progressions in the tri-wheel</h3>
+      <h3>Tri-wheel progression method</h3>
       <div className="seg" role="group" aria-label="Progression method">
         {(["secondary", "solar-arc"] as const).map((m) => (
           <button key={m} type="button" className="seg__btn" aria-pressed={method === m} onClick={() => setMethod(m)}>
@@ -504,7 +504,7 @@ export function TimingPanel({
         ))}
       </div>
       <p className="help">
-        Secondary progressions follow the day-for-a-year key. Solar arc adds the progressed Sun&rsquo;s motion to every natal longitude.
+        Secondary progressions advance one day per year of life. Solar arc directions add the progressed Sun&rsquo;s travel to every natal longitude.
       </p>
 
       <div className="chart-part">
@@ -519,17 +519,17 @@ export function TimingPanel({
       <div className="chart-part">
         <div className="chart-fields">
           <label className="field">
-              <span className="field__label">Return of</span>
+              <span className="field__label">Return body</span>
             <select  value={retBody} onChange={(e) => setRetBody(e.target.value as BodyId)}>
               {BODIES.filter((b) => b !== "mean_node").map((b) => <option key={b} value={b}>{bodyName(b)}</option>)}
             </select>
             </label>
           <label className="field">
-              <span className="field__label">Latitude for the return</span>
+              <span className="field__label">Return latitude</span>
             <input  value={retLat} onChange={(e) => setRetLat(e.target.value)} />
             </label>
           <label className="field">
-              <span className="field__label">Longitude for the return</span>
+              <span className="field__label">Return longitude</span>
             <input  value={retLon} onChange={(e) => setRetLon(e.target.value)} />
             </label>
         </div>
@@ -563,9 +563,9 @@ export function TimingPanel({
             ))}
           </div>
           <p className="help">
-            Profection: {lords.prof.annual.sign} for the year, {lords.prof.monthly.sign} for the month. Firdaria:{" "}
-            {lords.fir.major ? bodyName(lords.fir.major) : "none running"}{lords.fir.sub ? `, then ${bodyName(lords.fir.sub)}` : ""}. Releasing from {bodyName(lords.zr.lot)}:{" "}
-            {[lords.zr.l1, lords.zr.l2, lords.zr.l3, lords.zr.l4].filter(Boolean).join(", then ")}.
+            Profection: {lords.prof.annual.sign} (annual), {lords.prof.monthly.sign} (monthly). Firdaria:{" "}
+            {lords.fir.major ? bodyName(lords.fir.major) : "none active"}{lords.fir.sub ? ` / ${bodyName(lords.fir.sub)}` : ""}. Zodiacal releasing from {bodyName(lords.zr.lot)}:{" "}
+            {[lords.zr.l1, lords.zr.l2, lords.zr.l3, lords.zr.l4].filter(Boolean).join(" / ")}.
           </p>
           {lords.timeline.length > 0 && (
             <ul className="chart-list">
@@ -610,7 +610,7 @@ export function TimingPanel({
 
       {advanced && (
         <div className="chart-part">
-          <h3>Find when something happens</h3>
+          <h3>Search for upcoming alignments</h3>
           <div className="chart-fields">
             <label className="field">
               <span className="field__label">Find</span>
@@ -653,10 +653,10 @@ export function TimingPanel({
             <label className="field">
               <span className="field__label">Combine</span>
               <select  value={combo} onChange={(e) => setCombo(e.target.value as typeof combo)}>
-                <option value="none">Only this</option>
+                <option value="none">None</option>
                 <option value="all">And not retrograde</option>
-                <option value="any">Or in the sign</option>
-                <option value="not">When it is not so</option>
+                <option value="any">Or in selected sign</option>
+                <option value="not">When condition is false</option>
               </select>
             </label>
           </div>
@@ -676,7 +676,7 @@ export function TimingPanel({
               </select>
             </label>
             <label className="field">
-              <span className="field__label">Body in this chart</span>
+              <span className="field__label">Natal body</span>
               <select  value={crossNatal} onChange={(e) => setCrossNatal(e.target.value as BodyId)}>
                 {BODIES.slice(0, 10).map((b) => <option key={b} value={b}>{bodyName(b)}</option>)}
               </select>
@@ -685,17 +685,17 @@ export function TimingPanel({
           {exact && (
             <ul className="chart-list">
               {exact.crosses.map((jd) => (
-                <li key={jd}><span>{bodyName(crossBody)} crosses {bodyName(crossNatal)} in this chart</span> <span>{moment(jd)}</span></li>
+                <li key={jd}><span>{bodyName(crossBody)} crosses natal {bodyName(crossNatal)}</span> <span>{moment(jd)}</span></li>
               ))}
               {exact.toBody.map(([a], i) => (
-                <li key={`w${i}`}><span>{bodyName(crossBody)} meets {bodyName(crossNatal)} in the sky</span> <span>{moment(a)}</span></li>
+                <li key={`w${i}`}><span>{bodyName(crossBody)} conjuncts {bodyName(crossNatal)} in the sky</span> <span>{moment(a)}</span></li>
               ))}
             </ul>
           )}
 
           {eph && (
             <div className="chart-part">
-              <h4>Longitudes for 60 days either side of the comparison date</h4>
+              <h4>Ecliptic longitudes (±60 days around comparison date)</h4>
               <Measured max={720}>
                 {(width) => (
                   <InteractiveEphemerisGraph
@@ -716,10 +716,10 @@ export function TimingPanel({
 
           {sky && (
             <div className="chart-part">
-              <h3>Rising and setting at the place</h3>
+              <h3>Local rise, transit, and set times</h3>
               <ul className="chart-list">
                 {sky.sunRise && <li><span>Sunrise</span> <span>{moment(sky.sunRise)}</span></li>}
-                {sky.sunMer && <li><span>Sun on the meridian</span> <span>{moment(sky.sunMer)}</span></li>}
+                {sky.sunMer && <li><span>Solar noon (meridian transit)</span> <span>{moment(sky.sunMer)}</span></li>}
                 {sky.sunSet && <li><span>Sunset</span> <span>{moment(sky.sunSet)}</span></li>}
                 {sky.moonRise && <li><span>Moonrise</span> <span>{moment(sky.moonRise)}</span></li>}
                 {sky.moonSet && <li><span>Moonset</span> <span>{moment(sky.moonSet)}</span></li>}
@@ -735,10 +735,10 @@ export function TimingPanel({
                 {sky.sol.map((row, i) => (
                   <li key={`so${i}`}>
                     <span>
-                      Solar eclipse, {row.e.type}
-                      {row.local.type !== "none" ? `, ${row.local.type} here with magnitude ${row.local.magnitude.toFixed(2)}` : ", not visible here"}
+                      Solar eclipse ({row.e.type})
+                      {row.local.type !== "none" ? `: ${row.local.type} locally (magnitude ${row.local.magnitude.toFixed(2)})` : ": not visible locally"}
                       {row.where ? `, greatest at ${row.where.lat.toFixed(1)}°, ${row.where.lonEast.toFixed(1)}°` : ""}
-                      {row.path?.widthKm != null ? `, path ${row.path.widthKm.toFixed(0)} km wide` : ""}
+                      {row.path?.widthKm != null ? `, path width ${row.path.widthKm.toFixed(0)} km` : ""}
                     </span>{" "}
                     <span>{moment(row.e.tMax)}</span>
                   </li>
@@ -746,8 +746,8 @@ export function TimingPanel({
                 {sky.lun.map((row, i) => (
                   <li key={`lu${i}`}>
                     <span>
-                      Lunar eclipse, {row.e.type}
-                      {row.local.visible ? `, Moon at ${row.local.altitude.toFixed(0)}° here` : ", Moon below the horizon here"}
+                      Lunar eclipse ({row.e.type})
+                      {row.local.visible ? `: Moon at ${row.local.altitude.toFixed(0)}° altitude` : ": Moon below local horizon"}
                     </span>{" "}
                     <span>{moment(row.e.tMax)}</span>
                   </li>
@@ -814,9 +814,9 @@ export function ComposePanel({
 
   return (
     <div className="chart-parts">
-      <h3>Placements to satisfy</h3>
+      <h3>Target placements</h3>
       <p className="help">
-        Caelus finds the longitudes that come closest to this list. The result has no date and no houses.
+        Define the planetary positions you want, and Caelus solves for the closest matching longitudes. Because it solves purely from constraints, the result has no date or house cusps.
       </p>
       <ul className="chart-list">
         {constraints.map((c, i) => (
@@ -841,13 +841,13 @@ export function ComposePanel({
         <button type="button" className="btn btn-secondary btn-sm" onClick={() => add({ kind: "separation3d", a: "sun", b: "moon", angle: 90 })}>Add a true separation</button>
       </div>
       <p className="help">
-        The result misses the list by {compiled.residual.toFixed(2)}° overall and {compiled.maxConstraintLoss.toFixed(2)}° at worst.
-        {compiled.impossible ? " No sky can satisfy all of it." : ""}
+        Total residual error is {compiled.residual.toFixed(2)}° (worst single constraint: {compiled.maxConstraintLoss.toFixed(2)}°).
+        {compiled.impossible ? " Some constraints conflict and cannot all be satisfied simultaneously." : ""}
       </p>
       {onDraw ? (
-        <div><button type="button" className="btn btn-secondary btn-sm" onClick={onDraw}>Draw this list as the chart</button></div>
+        <div><button type="button" className="btn btn-secondary btn-sm" onClick={onDraw}>Render these placements on the wheel</button></div>
       ) : null}
-      <div className="table-scroll" tabIndex={0} role="region" aria-label="Longitudes that fit the list">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Solved planetary longitudes">
         <table>
           <thead>
             <tr><th scope="col">Body</th><th scope="col">Longitude</th></tr>
@@ -862,7 +862,7 @@ export function ComposePanel({
 
       {similar && similar.length > 0 && (
         <div className="chart-part">
-          <h3>Similar skies in the two years that follow</h3>
+          <h3>Similar alignments in the next two years</h3>
           <ul className="chart-list">
             {similar.map((m) => (
               <li key={m.jd}><span>{moment(m.jd)}</span> <span>similarity {m.score.toFixed(3)}</span></li>
@@ -873,10 +873,10 @@ export function ComposePanel({
 
       {natal && natalJd != null && (
         <div className="chart-part">
-          <h3>What changes if the time, the place, or a body moves</h3>
+          <h3>What-if comparison (shift time, location, or a planet)</h3>
           <div className="chart-fields">
             <label className="field">
-              <span className="field__label">Hours later</span>
+              <span className="field__label">Shift time (hours)</span>
               <input  value={shiftH} onChange={(e) => setShiftH(e.target.value)} />
             </label>
             <label className="field">
@@ -888,13 +888,13 @@ export function ComposePanel({
               <input  value={cfLon} onChange={(e) => setCfLon(e.target.value)} />
             </label>
             <label className="field">
-              <span className="field__label">Body to move</span>
+              <span className="field__label">Move body</span>
               <select  value={moveBody} onChange={(e) => setMoveBody(e.target.value as BodyId)}>
                 {BODIES.slice(0, 10).map((b) => <option key={b} value={b}>{bodyName(b)}</option>)}
               </select>
             </label>
             <label className="field">
-              <span className="field__label">To longitude, degrees</span>
+              <span className="field__label">Target longitude (degrees)</span>
               <input  value={moveLon} onChange={(e) => setMoveLon(e.target.value)} />
             </label>
           </div>
@@ -902,7 +902,7 @@ export function ComposePanel({
             <ul className="chart-list">
               {diff.bodies.map((b) => (
                 <li key={b.body}>
-                  {bodyName(b.body)} goes from {b.signFrom}, house {b.houseFrom}, to {b.signTo}, house {b.houseTo}
+                  {bodyName(b.body)} moves from {b.signFrom} (house {b.houseFrom}) to {b.signTo} (house {b.houseTo})
                 </li>
               ))}
               {diff.aspectsGained.map((a, i) => (
@@ -912,7 +912,7 @@ export function ComposePanel({
                 <li key={`l${i}`}>Loses {bodyName(a.a)} {a.aspect} {bodyName(a.b)}</li>
               ))}
               {diff.angles.map((a, i) => (
-                <li key={`a${i}`}>{bodyName(a.angle)} goes from {a.from} to {a.to}</li>
+                <li key={`a${i}`}>{bodyName(a.angle)} shifts from {a.from} to {a.to}</li>
               ))}
               {diff.bodies.length + diff.aspectsGained.length + diff.aspectsLost.length + diff.angles.length === 0 && (
                 <li>No sign, house, or aspect changes.</li>
@@ -947,26 +947,26 @@ export function RectifyPanel({
   return (
     <div className="chart-parts">
       <p className="help">
-        Each button is a stretch of the day, in UT, with one rising sign at this place. Choose one to draw its chart.
+        Each window shows a span of the day (in UT) during which a given sign rises at this location. Select a window to preview its chart.
       </p>
       {advanced && (
         <div className="chart-fields">
           <label className="field">
-              <span className="field__label">Step, minutes</span>
+              <span className="field__label">Step (minutes)</span>
             <input  type="number" value={stepMin}
               onChange={(e) => setStepMin(Number(e.target.value) || 20)} />
             </label>
           <div className="field">
-            <span className="field__label">Hours to search, UT</span>
+            <span className="field__label">Search window (hours UT)</span>
             <div className="chart-inputs__pair">
-              <input  type="number" value={win0} onChange={(e) => setWin0(Number(e.target.value))} aria-label="First hour, UT" />
-              <input  type="number" value={win1} onChange={(e) => setWin1(Number(e.target.value))} aria-label="Last hour, UT" />
+              <input  type="number" value={win0} onChange={(e) => setWin0(Number(e.target.value))} aria-label="Start hour (UT)" />
+              <input  type="number" value={win1} onChange={(e) => setWin1(Number(e.target.value))} aria-label="End hour (UT)" />
             </div>
           </div>
         </div>
       )}
       <label className="field">
-              <span className="field__label">Rising sign, if known</span>
+              <span className="field__label">Known rising sign (optional)</span>
         <select  value={knownRising === "" ? "" : String(knownRising)}
           onChange={(e) => setKnownRising(e.target.value === "" ? "" : Number(e.target.value))}>
           <option value="">Any</option>
@@ -985,16 +985,16 @@ export function RectifyPanel({
       </div>
       {picked ? (
         <div className="btn-row">
-          <span>Ascendant {fmtLon(picked.ascMid).trim()}, Midheaven {fmtLon(picked.mcMid).trim()} in the middle of this stretch.</span>
+          <span>Midpoint of this window: Ascendant {fmtLon(picked.ascMid).trim()}, Midheaven {fmtLon(picked.mcMid).trim()}.</span>
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => onApply(picked)}>
-            Use {isoFromJd(picked.midJd).slice(-5)} UT as the birth time
+            Use {isoFromJd(picked.midJd).slice(-5)} UT as birth time
           </button>
         </div>
       ) : null}
       {advanced && (
         <div className="chart-part">
-          <h3>Test a rising sign against dated events</h3>
-          <p className="help">Add events from the life, then choose a stretch above to list the transits on each date.</p>
+          <h3>Check rising sign against life events</h3>
+          <p className="help">Add dated life events below, then pick a rising-sign window above to see active transits on those dates.</p>
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => setEvents([...events, { date: "2010-01-01", note: "" }])}>
             Add an event
           </button>
@@ -1077,8 +1077,8 @@ export function ComparePanel({
   if (!other) {
     return (
       <div className="chart-parts">
-        <p>To compare two charts, press Save chart, then enter the other date and place.</p>
-        <div><button type="button" className="btn btn-secondary btn-sm" onClick={loadExample}>Open an example of two charts</button></div>
+        <p>To compare two charts, click Save chart above, then enter a second date and location.</p>
+        <div><button type="button" className="btn btn-secondary btn-sm" onClick={loadExample}>Load a sample comparison</button></div>
       </div>
     );
   }
@@ -1091,7 +1091,7 @@ export function ComparePanel({
         </select>
             </label>
       <p className="help">
-        {inter.length ? "Bodies of this chart are named first." : "No aspects between the two charts within the default orbs."}
+        {inter.length ? "Aspects are listed with the active chart's body first." : "No aspects found between these two charts within the default orbs."}
       </p>
       {inter.length ? (
         <ul className="chart-list">
@@ -1104,21 +1104,21 @@ export function ComparePanel({
         <div className="chart-part">
           {overlays && (
             <div className="chart-part">
-              <h3>This chart&rsquo;s bodies in the other chart&rsquo;s houses</h3>
+              <h3>Active chart bodies in saved chart houses</h3>
               <p >{Object.entries(overlays.aInB).map(([b, h]) => `${bodyName(b)} ${h}`).join(", ")}</p>
-              <h3>The other chart&rsquo;s bodies in this chart&rsquo;s houses</h3>
+              <h3>Saved chart bodies in active chart houses</h3>
               <p >{Object.entries(overlays.bInA).map(([b, h]) => `${bodyName(b)} ${h}`).join(", ")}</p>
             </div>
           )}
           {composite && (
             <div className="chart-part">
-              <h3>Composite chart, from midpoints</h3>
+              <h3>Composite chart (midpoints)</h3>
               <div className="chart-fluid">
                 <Measured max={380}>
                   {(width) => <ChartWheel chart={composite.wheel} size={width} theme={wheelThemeAt(width)} labels={wheelLabelsAt(width)} />}
                 </Measured>
               </div>
-              <h3>Davison chart for {moment(composite.dJd)}</h3>
+              <h3>Davison chart ({moment(composite.dJd)})</h3>
               <div className="chart-fluid">
                 <Measured max={380}>
                   {(width) => <ChartWheel chart={composite.dav} size={width} theme={wheelThemeAt(width)} labels={wheelLabelsAt(width)} />}
@@ -1130,7 +1130,7 @@ export function ComparePanel({
       )}
       <div>
         <button type="button" className="btn btn-secondary btn-sm" onClick={() => loadShare(other)}>
-          Open the other chart
+          Switch to saved chart
         </button>
       </div>
     </div>
@@ -1192,7 +1192,7 @@ export function ElectionalPanel({
   return (
     <div className="chart-parts">
       <p className="help">
-        Ranks the week after the comparison date, every six hours, by how close the aspect is and where the Moon stands.
+        Scores the week following the comparison date in 6-hour steps based on how tight the chosen aspect is and whether the Moon is well placed.
       </p>
       <div className="chart-fields">
         <label className="field">
@@ -1215,13 +1215,13 @@ export function ElectionalPanel({
             </label>
         <label className="chart-check">
           <input type="checkbox" checked={vocPenalty} onChange={(e) => setVocPenalty(e.target.checked)} />
-          Mark down a void-of-course Moon
+          Penalize void-of-course Moon
         </label>
       </div>
       {prim && (
         <div className="chart-part">
           <p className="help">
-            On the comparison date{prim.hour ? `, the planetary hour belongs to ${bodyName(prim.hour.ruler)}` : ""}, the Moon is{" "}
+            On the comparison date{prim.hour ? `, the planetary hour is ruled by ${bodyName(prim.hour.ruler)}` : ""}, the Moon is{" "}
             {prim.voc.isVoid ? "void of course" : `in ${prim.voc.sign}`}
             {prim.phases.length ? `, and ${prim.phases.map((p) => `${bodyName(p.body)} is ${p.phase}`).join(", ")}` : ""}.
           </p>
@@ -1254,15 +1254,15 @@ export function SyntheticPanel({
   return (
     <div className="chart-parts">
       <p className="help">
-        Adds a body that circles the ecliptic at a steady rate. It then appears in the Sky tab.
+        Register a custom body that orbits the ecliptic at a fixed period. Once added, it appears in the Sky tab.
       </p>
       <div className="chart-fields">
         <label className="field">
-              <span className="field__label">Name</span>
+              <span className="field__label">Body name</span>
           <input  value={id} onChange={(e) => setId(e.target.value)} />
             </label>
         <label className="field">
-              <span className="field__label">Period, days</span>
+              <span className="field__label">Orbital period (days)</span>
           <input  value={period} onChange={(e) => setPeriod(e.target.value)} />
             </label>
         <button type="button" className="btn btn-secondary btn-sm" onClick={() => {
@@ -1272,7 +1272,7 @@ export function SyntheticPanel({
               bodies: [{ id, mode: "periodic", periodDays: Number(period) || 365.25, phaseDeg: 0, epoch: natalJd }],
             });
             onRegistered(id);
-            setMsg(`${id} is in the Sky tab.`);
+            setMsg(`Added "${id}". You can now view it in the Sky tab.`);
           } catch (e) {
             setMsg((e as Error).message);
           }

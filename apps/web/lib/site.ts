@@ -27,7 +27,7 @@ export const SITE = {
   repo: "https://github.com/heavyblotto/caelus",
   starter: "https://github.com/heavyblotto/caelus-starter",
   description:
-    "Caelus is an MIT-licensed TypeScript ephemeris and astrology library verified against JPL Horizons and Swiss Ephemeris. Compute planetary positions, house cusps, events, Hellenistic timing techniques, Vedic calculations, and structured chart facts in the browser, on the edge, in Node.js, or through MCP without external ephemeris files.",
+    "Caelus is an MIT-licensed ephemeris and sky library verified against JPL Horizons and Swiss Ephemeris. Calculate planetary positions, house cusps, eclipses, Hellenistic and Vedic timing techniques, and custom star systems in TypeScript, Python, or MCP with no external data files.",
 } as const;
 
 export const NPM = {
@@ -97,7 +97,7 @@ function docsLinks(hrefs: string[]): NavItem[] {
 
 export const FOOTER: FooterColumn[] = [
   {
-    title: "Use it",
+    title: "Explore",
     links: [
       { href: "/games", label: "Games" },
       { href: "/developers", label: "Developers" },

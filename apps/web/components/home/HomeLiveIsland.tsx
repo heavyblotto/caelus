@@ -7,7 +7,7 @@ import dynamic from "next/dynamic";
 function HomeSkyWaiting() {
   return (
     <div className="home-sky-now home-sky-now--waiting" aria-busy="true">
-      <p className="help">Computing the sky over New York.</p>
+      <p className="help">Loading the live sky view for New York.</p>
     </div>
   );
 }

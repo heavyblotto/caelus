@@ -107,12 +107,14 @@ function describe(state: RunState): { label: string; text: string } | null {
     case "timeout":
       return {
         label: "Stopped",
-        text: `Stopped after ${state.seconds} seconds. The example did not finish in the time this page allows.`,
+        text: `Timed out after ${state.seconds} seconds. This example took longer than the page's execution limit.`,
       };
     case "error":
       return { label: "Error", text: [...state.logs, state.error].join("\n") };
     case "done": {
-      const value = state.result ?? "No value: the block ends in a declaration, not an expression.";
+      const value =
+        state.result ??
+        "Finished with no return value. Add an expression at the end of the block to display a result.";
       return { label: `Result, ${state.ms} ms`, text: [...state.logs, value].join("\n") };
     }
   }

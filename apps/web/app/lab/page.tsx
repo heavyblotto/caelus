@@ -10,7 +10,7 @@ import { SITE } from "../../lib/site";
 export const metadata = pageMetadata({
   title: "Lab",
   description:
-    "Thirteen experiments that test Caelus against simpler methods, with the losses included: time for language models, shadow verification, position encodings, tool responses, and historical sky records.",
+    "Thirteen experiments testing Caelus against simpler baselines across language model timing, shadow verification, transformer position encodings, MCP tool responses, and historical sky records, including the ideas that failed.",
   path: "/lab",
   type: "article",
   keywords: [
@@ -34,17 +34,19 @@ export default function LabPage() {
     <>
       <h1>Lab</h1>
       <Lead>
-        Each experiment tests Caelus outside astrology against a simpler method. Losses are published
-        too.
+        Caelus Lab is where we test astronomical and sky-geometry ideas outside traditional
+        astrology. Every experiment compares Caelus against a simpler baseline, and we publish the
+        results whether Caelus wins or loses.
       </Lead>
       <Figure
         first
         number={1}
         caption={
           <>
-            Score of Caelus and of the strongest simpler method it was run against, from 0 to 100%, read
-            from each experiment&apos;s <Code>results.json</Code>. Two experiments have two rows,
-            because one part won and one lost.
+            Accuracy of Caelus compared against the strongest simpler baseline in each experiment
+            (0 to 100%, loaded directly from each experiment&apos;s <Code>results.json</Code>). Two
+            experiments appear twice because one part of the test passed while another part came up
+            short.
           </>
         }
       >
@@ -54,7 +56,7 @@ export default function LabPage() {
       <H2 id="experiments">Experiments</H2>
       <div className="table-scroll ev-stack" tabIndex={0} role="region" aria-label="Experiments">
         <table className="data-table">
-          <caption className="caption">Table 1. Every experiment, its first measurement in Fig. 1, and its verdict.</caption>
+          <caption className="caption">Table 1. All thirteen Lab experiments, their primary scores from Figure 1, and their final verdicts.</caption>
           <thead>
             <tr>
               <th scope="col">Question</th>
@@ -81,33 +83,35 @@ export default function LabPage() {
         </table>
       </div>
 
-      <H2 id="how-an-experiment-is-judged">How an experiment is judged</H2>
+      <H2 id="how-an-experiment-is-judged">How we judge an experiment</H2>
       <P>
-        The rule is called <strong>Caelus&apos;s Razor</strong>, and it is set out in{" "}
-        <A href={`${SITE.repo}/blob/main/lab/CHARTER.md`}>lab/CHARTER.md</A>. Before any code is
-        written, an experiment declares a hypothesis that can fail, the simplest baseline that does
-        not use an ephemeris (including a 20-line NOAA solar formula wherever solar geometry is
-        tested), a numeric success bar, and the result that would end it. When the baseline ties or
-        wins, the idea moves to <Code>lab/graveyard/</Code> with its numbers.
+        Every experiment follows a pre-registration rule called <strong>Caelus&apos;s Razor</strong>,
+        documented in <A href={`${SITE.repo}/blob/main/lab/CHARTER.md`}>lab/CHARTER.md</A>. Before
+        writing any experiment code, we define a falsifiable hypothesis, the simplest non-ephemeris
+        baseline we can build (including a 20-line NOAA solar formula whenever solar geometry is
+        involved), a numeric pass threshold, and a clear stop condition. If the simpler baseline ties
+        or wins, we retire the idea and archive its full numbers in <Code>lab/graveyard/</Code>.
       </P>
       <P>
-        Physical sky facts (the Sun&apos;s altitude, twilight depth, day length, lunar elongation, and cast
-        shadows) and traditional zodiac notation are tested as separate arms, because they
-        are different questions. The first twelve experiments were designed, run, and written up by
-        Gemini 4 Neon as an isolated group of agents, audited by read-only verifier agents, and
-        reviewed by the repository owner. None of them changed the core engine.
+        We also test physical sky measurements (solar altitude, twilight stage, day length, lunar
+        elongation, and cast shadows) separately from traditional zodiac notation, because they ask
+        different questions. An isolated group of Gemini 4 Neon agents designed, ran, and wrote up
+        the first twelve experiments, read-only verifier agents audited the results, and the
+        repository owner reviewed every write-up. None of these experiments modified the core
+        ephemeris engine.
       </P>
 
       <H2 id="rejected-hypotheses">Seven rejected hypotheses</H2>
       <P>
-        Each is archived in <A href={`${SITE.repo}/tree/main/lab/graveyard`}>lab/graveyard/</A> with
-        the narrow conditions for trying it again.
+        Here are the seven ideas that did not beat their baselines. Each one is archived in{" "}
+        <A href={`${SITE.repo}/tree/main/lab/graveyard`}>lab/graveyard/</A> along with the narrow
+        conditions under which it might be worth revisiting.
       </P>
       <details className="ev-details">
-        <summary>Show what failed and by how much</summary>
+        <summary>View all seven rejected ideas and their results</summary>
         <div className="table-scroll ev-stack" tabIndex={0} role="region" aria-label="Rejected hypotheses">
           <table className="data-table">
-            <caption className="caption">Table 2. Rejected ideas and the measured failure of each.</caption>
+            <caption className="caption">Table 2. Rejected ideas and why each one missed its target.</caption>
             <thead>
               <tr>
                 <th scope="col">Record</th>
@@ -120,36 +124,36 @@ export default function LabPage() {
               <th scope="row">KILL-001</th>
               <td>Secret-asteroid spacetime TOTP</td>
               <td>
-                Strictly dominated by <Code>HMAC-SHA256</Code> (256-bit security
-                versus ~89 bits with zero pack files or quantization boundary
-                desync).
+                Outperformed by <Code>HMAC-SHA256</Code>, which gives 256-bit
+                security versus ~89 bits and avoids pack files or quantization
+                boundary drift.
               </td>
             </tr>
             <tr>
               <th scope="row">KILL-002</th>
               <td>Synastry swarm role routing</td>
               <td>
-                Broken by the 1-week cohort trap (<Code>r = 0.911</Code> shared
-                outer-planet similarity); <Code>sha256(agentId || taskId)</Code>{" "}
-                is uniform.
+                Fails on the 1-week cohort trap (<Code>r = 0.911</Code> shared
+                outer-planet similarity across nearby timestamps), whereas{" "}
+                <Code>sha256(agentId || taskId)</Code> distributes uniformly.
               </td>
             </tr>
             <tr>
               <th scope="row">KILL-003</th>
               <td>Retrograde and ZR daemon maintenance</td>
               <td>
-                Wrong timescales (21-day planetary retrogrades) and wrong
-                trigger signal; maintenance belongs on drift or local human
-                night.
+                Uses the wrong timescales (21-day planetary retrogrades) and the
+                wrong trigger signal; maintenance schedules belong on measured
+                drift or local nighttime windows.
               </td>
             </tr>
             <tr>
               <th scope="row">KILL-004</th>
               <td>Void-of-course freezes and parans sharding</td>
               <td>
-                14-hour operational lockouts harm reliability, and distributed
-                systems shard by longitude latency rather than co-latitude
-                bands.
+                14-hour operational lockouts hurt reliability, and distributed
+                systems need sharding by longitude latency rather than
+                co-latitude bands.
               </td>
             </tr>
             <tr>
@@ -158,10 +162,12 @@ export default function LabPage() {
                 Adaptive step-size via <Code>chartStability</Code> (EXP-010)
               </td>
               <td>
-                Unfiltered flips fired 23.8 phantom zodiac alarms per day;
-                sect-only caught 40.5% of cliffs in 183.4 ms/day, beaten 21x by
-                direct <Code>sceneGeometry.diurnal.minutesToNextTwilight</Code>{" "}
-                (100.0% catch, 0.00 min error, 8.7 ms/day).
+                Unfiltered flips fired 23.8 false zodiac alarms per day.
+                Filtering to sect changes alone caught 40.5% of cliffs in 183.4
+                ms/day, while querying{" "}
+                <Code>sceneGeometry.diurnal.minutesToNextTwilight</Code>{" "}
+                directly caught 100.0% with 0.00 min error in 8.7 ms/day (21x
+                faster).
               </td>
             </tr>
             <tr>
@@ -169,10 +175,10 @@ export default function LabPage() {
               <td>Synthetic orbital task-space deadlines (EXP-011)</td>
               <td>
                 <Code>registerSyntheticSystem</Code> places periodic bodies
-                heliocentrically at Kepler <Code>a = P^(2/3)</Code> AU,
-                collapsing event F1 to 0.0255 from Earth parallax; direct{" "}
-                <Code>riseSet(&quot;sun&quot;)</Code> plus modulo hits F1 =
-                1.0000 and runs 3.0x faster than parallax-free{" "}
+                heliocentrically at Kepler distance <Code>a = P^(2/3)</Code> AU,
+                so Earth parallax drops event F1 to 0.0255. Combining direct{" "}
+                <Code>riseSet(&quot;sun&quot;)</Code> calls with modulo math
+                hits F1 = 1.0000 and runs 3.0x faster than parallax-free{" "}
                 <Code>when()</Code>.
               </td>
             </tr>
@@ -182,13 +188,13 @@ export default function LabPage() {
                 Pretrained frozen Geo-RoPE soft-token adapter (EXP-012)
               </td>
               <td>
-                <Code>Arm3-LoRA-Caelus-GeoAdapter</Code> reached 90.1% OOD
+                <Code>Arm3-LoRA-Caelus-GeoAdapter</Code> reached 90.1% on OOD
                 Solstice+Travel (+49.8 pp over location-aware{" "}
-                <Code>Arm2b</Code> on Oslo Solstices, -95.35% clock tokens,
-                2.55x faster MPS prefill), yet plain-text{" "}
-                <Code>Arm1b-LoRA-TextPrompt</Code> scored 96.9% OOD
-                Solstice+Travel and 97.3% OOD All with 471,297 fewer trainable
-                parameters, breaching the -3.0 pp kill gate.
+                <Code>Arm2b</Code> on Oslo Solstices, cutting clock tokens by
+                95.35% and speeding up MPS prefill by 2.55x), yet plain-text{" "}
+                <Code>Arm1b-LoRA-TextPrompt</Code> scored 96.9% on OOD
+                Solstice+Travel and 97.3% on OOD All with 471,297 fewer
+                trainable parameters, crossing the -3.0 pp kill gate.
               </td>
             </tr>
             </tbody>
@@ -198,8 +204,9 @@ export default function LabPage() {
 
       <H2 id="reproduce">Reproduce the experiments</H2>
       <P>
-        All receipts, transcripts, and training logs are in <Code>lab/</Code> in the repository. The
-        first twelve experiments verify offline, with no network calls or API keys.
+        Every experiment&apos;s receipts, model transcripts, and training logs live under{" "}
+        <Code>lab/</Code> in the repository. You can verify the first twelve experiments completely
+        offline, with no network calls or API keys.
       </P>
       <CodeBlock
         lang="bash"
@@ -209,9 +216,9 @@ node lab/scripts/lab.mjs check`}
       />
       <EntryList
         entries={[
-          { href: `${SITE.repo}/blob/main/lab/LEDGER.md`, title: "Lab ledger", line: "Every experiment and feature track with its status." },
-          { href: "/lab/guest-stars", title: "Guest Stars demo", line: "Pick a historical record and see its sky, from 687 BCE to 1900." },
-          { href: "/instruments/field-verifier", title: "Field Verifier", line: "Check a shadow against a claimed time and place." },
+          { href: `${SITE.repo}/blob/main/lab/LEDGER.md`, title: "Lab ledger", line: "Status and history of every Lab experiment and feature track." },
+          { href: "/lab/guest-stars", title: "Guest Stars demo", line: "Browse historical sky records from 687 BCE to 1900 and inspect the computed sky for each one." },
+          { href: "/instruments/field-verifier", title: "Field Verifier", line: "Test an outdoor photo's shadow geometry against its claimed time and location." },
         ]}
       />
     </>

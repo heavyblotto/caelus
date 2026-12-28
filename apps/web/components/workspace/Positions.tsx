@@ -102,9 +102,9 @@ export default function Positions({
         {all ? "Show fewer positions" : `Show all ${ids.filter((b) => chart.bodies[b]).length + angles.length} positions`}
       </button>
       <p className="help">
-        A minus sign marks retrograde motion.
+        A minus sign indicates retrograde motion.
         {chart.unavailable.length
-          ? ` Left out, because this date is beyond their data: ${chart.unavailable.map(bodyName).join(", ")}.`
+          ? ` Excluded because this date falls outside their ephemeris range: ${chart.unavailable.map(bodyName).join(", ")}.`
           : ""}
       </p>
     </div>

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { FACTS, formatGoldenChecks, formatWorstNano } from "../lib/facts";
 import { SITE } from "../lib/site";
 
-export const alt = "Caelus: deterministic ephemeris and astrology engine for TypeScript, Python, and MCP";
+export const alt = "Caelus: sky, ephemeris, and astrology engine for TypeScript, Python, and MCP";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,7 +21,7 @@ const DEGREE_TICKS = Array.from({ length: 36 }, (_, i) => {
 });
 
 export default function OpengraphImage() {
-  const subtitle = `Sub-millisecond planetary positions, ${FACTS.houseSystems} house systems, eclipses, physical shadow verification, and ${FACTS.mcpTools} MCP tools verified against JPL Horizons and Swiss Ephemeris.`;
+  const subtitle = `Offline planetary positions, ${FACTS.houseSystems} house systems, eclipses, shadow verification, and ${FACTS.mcpTools} MCP tools verified against JPL Horizons and Swiss Ephemeris.`;
   const checksBadge = `${formatGoldenChecks()} CHECKS`;
   const versionText = `v${SITE.version}`;
   const hostText = SITE.url.replace("https://www.", "");
@@ -66,7 +66,7 @@ export default function OpengraphImage() {
             <div style={{ display: "flex", width: 10, height: 10, background: "#f283b3" }} />
             <span style={{ fontWeight: 700, color: "#e7e9ec" }}>CAELUS</span>
             <span style={{ color: "#6d7480" }}>|</span>
-            <span style={{ color: "#a0a7b1" }}>PRECISION EPHEMERIS WORKBENCH</span>
+            <span style={{ color: "#a0a7b1" }}>SKY &amp; EPHEMERIS ENGINE</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 22, color: "#a0a7b1" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#8fd694" }}>
@@ -128,8 +128,8 @@ export default function OpengraphImage() {
                   color: "#e7e9ec",
                 }}
               >
-                <span>Deterministic ephemeris</span>
-                <span>&amp; astrology engine.</span>
+                <span>Sky, ephemeris, and</span>
+                <span>astrology engine</span>
               </div>
 
               <div

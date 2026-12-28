@@ -13,22 +13,22 @@ export default function StarsTab({ stars }: { stars: StarsData }) {
   return (
     <div className="chart-summary">
       <section className="chart-part">
-        <h3>Bright stars within 1° of a body</h3>
+        <h3>Fixed star conjunctions (within 1°)</h3>
         {stars.conjunctions.length === 0 ? (
-          <p>None.</p>
+          <p>No bright fixed stars within 1° of any body.</p>
         ) : (
           <ul className="chart-list">
             {stars.conjunctions.map((h, i) => (
-              <li key={i}><span>{bodyName(h.body)} on {h.star}</span> <span>orb {h.orb}°</span></li>
+              <li key={i}><span>{bodyName(h.body)} conjunct {h.star}</span> <span>orb {h.orb}°</span></li>
             ))}
           </ul>
         )}
-        <p className="help">Measured in longitude, for stars of magnitude 2.5 and brighter from the 319-star catalog.</p>
+        <p className="help">Measured in ecliptic longitude across stars of magnitude 2.5 or brighter from the 319-star catalog.</p>
       </section>
       <section className="chart-part">
         <h3>Parans</h3>
         {stars.parans.length === 0 ? (
-          <p>None within 12 minutes.</p>
+          <p>No parans within 12 minutes.</p>
         ) : (
           <ul className="chart-list">
             {stars.parans.map((p, i) => (
@@ -39,7 +39,7 @@ export default function StarsTab({ stars }: { stars: StarsData }) {
             ))}
           </ul>
         )}
-        <p className="help">A star and a body on the horizon or the meridian together, that day at that latitude.</p>
+        <p className="help">Parans occur when a fixed star and a planet cross the horizon or meridian at the same time on that day and latitude.</p>
       </section>
     </div>
   );

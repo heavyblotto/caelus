@@ -62,10 +62,10 @@ const TOY_LABELS: Record<BlogToyId, string> = {
   "kill-bench": "Experiment receipt comparison",
   "nyquist-trap": "Polling step versus eclipse root finder",
   "daylight-venus": "Historical daylight Venus sky check",
-  "floating-point-hairline": "Sign boundary float versus canonical quantum",
+  "floating-point-hairline": "Raw float versus rounded chart at a sign boundary",
   "horizon-dial": "The Sun's path by latitude and world",
   "sky-limb-lab": "Lunar bright-limb orientation and dusk brightness",
-  "shadow-compass": "Sloped ground gnomon shadow comparator",
+  "shadow-compass": "Sloped ground stick shadow comparison",
 };
 
 /**
@@ -209,10 +209,10 @@ export function BlogToy({
           </button>
           {snippet ? (
             <button type="button" className="btn btn-secondary btn-sm" onClick={handleCopy}>
-              {copied ? "Copied" : "Copy the call"}
+              {copied ? "Copied" : "Copy code"}
             </button>
           ) : null}
-          {instrumentHref ? <a href={instrumentHref}>{instrumentLabel ?? "Open the instrument"}</a> : null}
+          {instrumentHref ? <a href={instrumentHref}>{instrumentLabel ?? "Open tool"}</a> : null}
         </div>
       </figcaption>
     </figure>

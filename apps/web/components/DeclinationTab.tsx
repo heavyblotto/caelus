@@ -22,12 +22,12 @@ export default function DeclinationTab({ decl }: { decl: DeclData }) {
             </li>
           ))}
         </ul>
-        <p className="help">Out of bounds means farther from the equator than the Sun ever goes, about 23.4°.</p>
+        <p className="help">A body is out of bounds when its declination exceeds the Sun&apos;s maximum reach of about 23.4° north or south of the celestial equator.</p>
       </section>
       <section className="chart-part">
         <h3>Parallels and contraparallels within 1°</h3>
         {decl.pairs.length === 0 ? (
-          <p>None.</p>
+          <p>No parallels or contraparallels found within 1°.</p>
         ) : (
           <ul className="chart-list">
             {decl.pairs.map((p, i) => (

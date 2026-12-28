@@ -4,7 +4,7 @@ import { pageMetadata } from "../../../lib/seo";
 export const metadata = pageMetadata({
   title: "World Almanac",
   description:
-    "See the sky of a world with several moons: a 3D globe with sunrise and sunset times, eclipses, tides, and the seasons of the place you choose.",
+    "Explore the sky of a multi-moon world on an interactive 3D globe, with local sunrise and sunset times, eclipses, tides, and seasonal sunlight for any coordinates.",
   path: "/instruments/world-almanac",
 });
 

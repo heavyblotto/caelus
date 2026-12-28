@@ -19,8 +19,8 @@ export default function NotFound() {
       </div>
       <h1>Page not found</h1>
       <Lead>
-        We could not find a page at this address. It may have moved, or the link
-        might be outdated.
+        We couldn&rsquo;t find a page at this address. It may have moved, or the link
+        might be out of date.
       </Lead>
       <ul className="link-row">
         <li><A href="/">Home</A></li>

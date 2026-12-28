@@ -131,7 +131,7 @@ export default function ShadowCompass({ spec, resetSignal, onDirtyChange }: Blog
     <div className="slope-shadow">
       <p className="slope-shadow__answer" aria-live="polite">
         {shadow.selfShadowed
-          ? "The hillside is in its own shade."
+          ? "The hillside faces away from the Sun and sits in its own shadow."
           : `The shadow is ${shadow.length.toFixed(2)} times the stick's height, ${compared}.`}
       </p>
       <div className="slope-shadow__drawings">
@@ -157,7 +157,7 @@ export default function ShadowCompass({ spec, resetSignal, onDirtyChange }: Blog
           />
         </label>
         <fieldset className="field">
-          <legend>Falls toward the</legend>
+          <legend>Slope faces</legend>
           <div className="chips">
             {ASPECTS.map((a) => (
               <button key={a.deg} type="button" className="chip" aria-pressed={aspectDeg === a.deg} onClick={() => setAspectDeg(a.deg)}>

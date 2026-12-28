@@ -55,7 +55,7 @@ export default function SiteHeader() {
           <span className="led led--ok" aria-hidden="true" />
           {formatGoldenChecks()} checks
         </Link>
-        <span className="bar__cell bar__ver" aria-label="Current version and licence">
+        <span className="bar__cell bar__ver" aria-label="Current version and license">
           <span>v{SITE.version}</span> <span>MIT</span>
         </span>
         <a href={SITE.repo} className="btn btn-secondary bar__github" target="_blank" rel="noreferrer">

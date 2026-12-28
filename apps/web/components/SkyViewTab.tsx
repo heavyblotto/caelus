@@ -115,12 +115,12 @@ export default function SkyViewTab({
 
       <div className="chart-fields">
         <label className="field">
-          <span className="field__label">Aim, compass point or degrees</span>
+          <span className="field__label">Azimuth (compass or degrees)</span>
           <input value={azimuth}
             onChange={(e) => setAzimuth(e.target.value)} />
         </label>
         <label className="field">
-          <span className="field__label">Altitude, degrees</span>
+          <span className="field__label">Altitude (degrees)</span>
           <input value={altitude} type="number"
             onChange={(e) => setAltitude(e.target.value)} />
         </label>
@@ -131,17 +131,17 @@ export default function SkyViewTab({
           </select>
         </label>
         <label className="field">
-          <span className="field__label">Image width, pixels</span>
+          <span className="field__label">Image width (px)</span>
           <input value={w} type="number"
             onChange={(e) => setW(e.target.value)} />
         </label>
         <label className="field">
-          <span className="field__label">Image height, pixels</span>
+          <span className="field__label">Image height (px)</span>
           <input value={h} type="number"
             onChange={(e) => setH(e.target.value)} />
         </label>
         <label className="field">
-          <span className="field__label">Darkness of the sky</span>
+          <span className="field__label">Sky darkness (Bortle scale)</span>
           <select value={bortle} onChange={(e) => setBortle(e.target.value)}>
             <option value="">Default</option>
             <option value="1">Bortle 1 (pristine)</option>
@@ -175,7 +175,7 @@ export default function SkyViewTab({
       </div>
 
       <fieldset className="chart-checks">
-        <legend>Draw over the sky</legend>
+        <legend>Sky overlays</legend>
         {(["ecliptic", "signs", "houses", "constellations"] as const).map((k) => (
           <label key={k} className="chart-check">
             <input type="checkbox" checked={ov[k]} onChange={(e) => setOv((s) => ({ ...s, [k]: e.target.checked }))} />
@@ -327,19 +327,19 @@ function SkyViewBody({
           })}
           {/* Direct aim readout in upper-left corner */}
           <text x={W * 0.018} y={H * 0.048} fill="var(--dim)" fontSize={H * 0.032} fontFamily="var(--sans, sans-serif)">
-            {`Facing ${aim.compass}, ${aim.altitudeDeg}° up, ${lens.hfovDeg}° by ${lens.vfovDeg}°`}
+            {`Facing ${aim.compass}, ${aim.altitudeDeg}° alt, ${lens.hfovDeg}° × ${lens.vfovDeg}°`}
           </text>
         </svg>
       </div>
 
       <p>
-        {sky.twilight.charAt(0).toUpperCase() + sky.twilight.slice(1)}, with the Sun at {sky.sunAltitudeDeg}° altitude. Stars to
+        Sky conditions: {sky.twilight}, with the Sun at {sky.sunAltitudeDeg}° altitude. Stars down to
         magnitude {sky.limitingMag} are visible
-        {result.starfield.count > 0 ? `, ${result.starfield.count} of them in this frame` : ""}.
+        {result.starfield.count > 0 ? ` (${result.starfield.count} inside this frame)` : ""}.
         {sky.moonIllum !== null
-          ? ` The Moon is ${Math.round(sky.moonIllum * 100)}% lit${sky.moonAltitudeDeg !== null ? ` at ${sky.moonAltitudeDeg}° altitude` : ""}.`
+          ? ` The Moon is ${Math.round(sky.moonIllum * 100)}% illuminated${sky.moonAltitudeDeg !== null ? ` at ${sky.moonAltitudeDeg}° altitude` : ""}.`
           : ""}{" "}
-        {offFrame.length > 0 ? `Just outside: ${offFrame.map((o) => `${o.name} (${o.side}, ${o.deltaDeg}°)`).join(", ")}. ` : ""}
+        {offFrame.length > 0 ? `Just outside the frame: ${offFrame.map((o) => `${o.name} (${o.side}, ${o.deltaDeg}°)`).join(", ")}. ` : ""}
         Milky Way: {milkyWay.note}.
       </p>
 
@@ -350,7 +350,7 @@ function SkyViewBody({
               <tr>
                 <th scope="col">Body</th>
                 <th scope="col">Pixel</th>
-                <th scope="col">Size, pixels</th>
+                <th scope="col">Size (px)</th>
                 <th scope="col">Magnitude</th>
                 <th scope="col">Phase</th>
               </tr>
@@ -384,14 +384,14 @@ function SkyViewBody({
         </div>
       )}
       {bodies.length === 0 && (
-        <p className="help">No bodies in this frame. Try a wider lens or a different aim.</p>
+        <p className="help">No major bodies fall within this frame. Try switching to a wider lens or adjusting the aim.</p>
       )}
 
       <div className="chart-part">
-        <h3>Prompt for an image model</h3>
+        <h3>Image generation prompt</h3>
         <p className="help">
-          Caelus computes where everything stands and does not draw a photograph. The render plan holds the same frame as
-          data: a background with no bodies, and the computed layers to place over it.
+          Use this structured prompt with an image model to generate a matching sky backdrop, or copy the JSON
+          render plan to composite the computed planets, stars, and overlays in your own pipeline.
         </p>
         <pre>{prompt}</pre>
         <div className="btn-row">

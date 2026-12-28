@@ -173,7 +173,7 @@ export default function GuestStarsIsland({ first, retrieved }: GuestStarsIslandP
       <SkyFrame engine={engine} row={selected} />
 
       <div className="ev-guest__pick">
-        <div className="preset-bar" role="group" aria-label="Kind of record">
+        <div className="preset-bar" role="group" aria-label="Record category">
           {TESTS.map((t) => (
             <button key={t.id} type="button" className="chip" aria-pressed={test === t.id}
               onClick={() => { setTest(t.id); setSelectedId(null); }}>
@@ -190,7 +190,7 @@ export default function GuestStarsIsland({ first, retrieved }: GuestStarsIslandP
         </label>
         <label className="field">
           <span className="field__label">Search</span>
-          <input className="control" value={query} placeholder="Year, place, or words"
+          <input className="control" value={query} placeholder="Year, city, or keyword"
             onChange={(e) => setQuery(e.target.value)} />
         </label>
       </div>
@@ -224,9 +224,9 @@ export default function GuestStarsIsland({ first, retrieved }: GuestStarsIslandP
             ))}
           </tbody>
         </table>
-        {error ? <p role="alert">The records did not load ({error}). Reload the page to try again.</p> : null}
-        {!data && !error ? <p role="status">Loading the records.</p> : null}
-        {data && filtered.length === 0 ? <p role="status">No records match.</p> : null}
+        {error ? <p role="alert">Could not load the records ({error}). Reload the page to try again.</p> : null}
+        {!data && !error ? <p role="status">Loading historical records...</p> : null}
+        {data && filtered.length === 0 ? <p role="status">No records match your current filters.</p> : null}
       </div>
       {filtered.length > shown ? (
         <button type="button" className="btn btn-sm btn-ghost ev-guest__more" onClick={() => setShown((n) => n + PAGE)}>
@@ -235,7 +235,7 @@ export default function GuestStarsIsland({ first, retrieved }: GuestStarsIslandP
       ) : null}
       <p className="caption">
         Records from <a href={GUEST_STARS}>Guest Stars</a> by <a href={AUTHOR_X}>@spallingerrer</a>, retrieved{" "}
-        {data?.source.retrieved ?? retrieved}. Read each record&apos;s full text and sources there.
+        {data?.source.retrieved ?? retrieved}. Visit Guest Stars to read each record&apos;s full text and historical sources.
       </p>
     </div>
   );
@@ -297,7 +297,7 @@ function SkyFrame({ engine, row }: { engine: Engine; row: GuestStarRow }) {
     return { ...p, alt, top: Math.max(24, ys.length ? Math.min(...ys) : p.y) };
   }, [engine, region, view, scene, row]);
 
-  if ("error" in view) return <p role="alert">This sky could not be drawn: {view.error}</p>;
+  if ("error" in view) return <p role="alert">Could not render this sky view: {view.error}</p>;
   const { result, outline } = view;
   const { sky, bodies, overlays } = result;
   const dotR = H * 0.012;

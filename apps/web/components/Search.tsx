@@ -175,7 +175,7 @@ export default function Search() {
       >
         <div className="search-head">
           <span className="search-head__title" id={titleId}>
-            Search the docs
+            Search docs
           </span>
           <button
             type="button"
@@ -191,7 +191,7 @@ export default function Search() {
           ref={inputRef}
           className="search-input"
           type="search"
-          placeholder="A function, a guide, or a term"
+          placeholder="Search functions, guides, or terms..."
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -211,7 +211,7 @@ export default function Search() {
 
         {query.trim() && results.length === 0 ? (
           <p className="search-empty" role="status">
-            {index === null ? "Loading the index" : "No page matches. Try a shorter word."}
+            {index === null ? "Loading search index..." : "No matching pages found. Try a different or shorter search term."}
           </p>
         ) : (
           <ul

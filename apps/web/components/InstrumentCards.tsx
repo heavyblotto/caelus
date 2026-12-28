@@ -27,12 +27,12 @@ const CHART_TOOL: InstrumentCard = {
 const DEMOS: InstrumentCard[] = [
   {
     href: "/lab/guest-stars",
-    question: "Could they have seen it?",
+    question: "Could ancient observers have seen that guest star?",
     name: "Guest Stars demo",
   },
   {
     href: "/games",
-    question: "What does another sky look like?",
+    question: "What does another world's sky look like?",
     name: "Worlds stage",
   },
 ];

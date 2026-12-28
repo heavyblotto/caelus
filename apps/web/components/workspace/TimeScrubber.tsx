@@ -6,10 +6,10 @@ import { bodyName, describeOffset, isoFromJd, speedRegime, twilightRegime } from
 import GraduatedRange from "../motifs/GraduatedRange";
 
 const SPEEDS: Array<{ id: string; label: string; daysPerTick: number }> = [
-  { id: "1h", label: "1 hour a second", daysPerTick: 1 / 24 / 4 },
-  { id: "1d", label: "1 day a second", daysPerTick: 1 / 4 },
-  { id: "7d", label: "1 week a second", daysPerTick: 7 / 4 },
-  { id: "30d", label: "30 days a second", daysPerTick: 30 / 4 },
+  { id: "1h", label: "1 hour / sec", daysPerTick: 1 / 24 / 4 },
+  { id: "1d", label: "1 day / sec", daysPerTick: 1 / 4 },
+  { id: "7d", label: "1 week / sec", daysPerTick: 7 / 4 },
+  { id: "30d", label: "30 days / sec", daysPerTick: 30 / 4 },
 ];
 
 const STEPS: Array<{ label: string; name: string; days: number }> = [
@@ -187,10 +187,10 @@ export default function TimeScrubber({
   return (
     <section className="chart-time" aria-labelledby={`${id}-h`} onKeyDown={onKeyDown}>
       <div className="chart-time__head">
-        <h2 className="tool__title" id={`${id}-h`}>Compare with another date</h2>
+        <h2 className="tool__title" id={`${id}-h`}>Compare another date</h2>
         <div className="chart-inputs__pair">
           <div className="field">
-            <label htmlFor={`${id}-date`}>Date, UT</label>
+            <label htmlFor={`${id}-date`}>Date (UT)</label>
             <input
               id={`${id}-date`}
               type="date"
@@ -201,7 +201,7 @@ export default function TimeScrubber({
             />
           </div>
           <div className="field">
-            <label htmlFor={`${id}-time`}>Time, UT</label>
+            <label htmlFor={`${id}-time`}>Time (UT)</label>
             <input
               id={`${id}-time`}
               type="time"
@@ -234,7 +234,7 @@ export default function TimeScrubber({
             {s.label}
           </button>
         ))}
-        <button type="button" className="btn btn-secondary btn-sm" onClick={resetToNatal}>Date of the chart</button>
+        <button type="button" className="btn btn-secondary btn-sm" onClick={resetToNatal}>Reset to chart date</button>
         <button
           type="button"
           className="btn btn-secondary btn-sm"
@@ -264,15 +264,15 @@ export default function TimeScrubber({
         <p className="chart-readout">
           {describeOffset(deltaDays)}
           {telemetry.sunAlt != null
-            ? `: ${twilightRegime(telemetry.sunAlt)} at the place, with the Sun at ${telemetry.sunAlt.toFixed(1)}°`
+            ? `: local ${twilightRegime(telemetry.sunAlt)} with the Sun at ${telemetry.sunAlt.toFixed(1)}° altitude`
             : ""}
-          . The Moon is at {fmtLon(telemetry.moonLon).trim()}{telemetry.voc.isVoid ? ", void of course" : ""}. {tracked} moves{" "}
-          {Math.abs(telemetry.dailySpeed).toFixed(2)}° a day, {telemetry.regime}.
+          . The Moon is at {fmtLon(telemetry.moonLon).trim()}{telemetry.voc.isVoid ? " (void of course)" : ""}. {tracked} is moving{" "}
+          {Math.abs(telemetry.dailySpeed).toFixed(2)}° per day ({telemetry.regime}).
         </p>
       ) : null}
       <p className="help">
-        With the focus in this panel, <kbd>[</kbd> and <kbd>]</kbd> move one day, with Shift one hour, <kbd>Space</kbd>{" "}
-        plays, and <kbd>0</kbd> returns to the chart.
+        Keyboard shortcuts (when focused here): <kbd>[</kbd> and <kbd>]</kbd> step by one day (hold Shift for one hour),{" "}
+        <kbd>Space</kbd> toggles playback, and <kbd>0</kbd> resets to the chart date.
       </p>
     </section>
   );

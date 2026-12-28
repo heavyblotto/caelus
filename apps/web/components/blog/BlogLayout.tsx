@@ -78,8 +78,8 @@ export default function BlogLayout({
           </nav>
 
           <p className="blog-footer__rss">
-            Follow new essays by <a href="/blog/rss.xml">RSS</a>. The bug records behind them are in{" "}
-            <Link href="/how-it-was-built">How it was built</Link>, and the experiments in <Link href="/lab">Lab notes</Link>.
+            You can follow new posts via <a href="/blog/rss.xml">RSS</a>. Full bug write-ups live in{" "}
+            <Link href="/how-it-was-built">How it was built</Link>, and experiment records live in <Link href="/lab">Lab notes</Link>.
           </p>
         </footer>
       </article>
