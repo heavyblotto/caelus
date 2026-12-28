@@ -18,7 +18,7 @@ import { DOCS_GROUPS } from "./capabilities";
 
 export const SITE = {
   name: "Caelus",
-  version: "0.27.0",
+  version: "0.28.0",
   url: "https://www.ephemengine.com",
   title: "Caelus · A sky engine for games, apps, and astrology",
   tagline: "A deterministic sky engine for games, apps, and astrology.",

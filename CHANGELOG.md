@@ -7,7 +7,9 @@ semver (currently 0.1.x). Numbers quoted here are as measured at release time;
 current figures live in `packages/caelus/accuracy.json` and on
 [ephemengine.com/validation](https://www.ephemengine.com/validation).
 
-## Unreleased
+## v0.28.0 - Aspect search, tides, and a world almanac
+
+*2026-12-28*
 
 ### Engine (`caelus`)
 
@@ -22,6 +24,30 @@ current figures live in `packages/caelus/accuracy.json` and on
   with optional weighting by rarity. `aspectStats` and `aspectCooccurrence`
   summarise a collection. The Python reference is `astroengine.aspect_sets`,
   pinned by `aspect-sets-golden`.
+
+- **`equilibriumTide` and `tideSeries`.** The equilibrium tide at a site,
+  summed over every sun and moon of the world, at one instant or as a series
+  with refined high and low tides. This is a gravitational equilibrium height,
+  not a prediction of coastal water levels.
+- **`worldAlmanac`.** Lists each day at a site on any world: sun rises and
+  sets, moon phases with their rises and sets, solar eclipse windows, and
+  optional tide extremes.
+- **`skyClimate` counts eclipses between suns.** A nearer sun that crosses
+  another now dims it, where only moons did before. This lowers insolation and
+  raises the eclipse shares for binary systems whose suns occult each other.
+
+### Chart wheel (`caelus-wheel`)
+
+- **Text control.** The theme option `labelScale` applies to every chart
+  component, and `labelScaleFor` returns the scale that keeps small text
+  legible at a given width. `ChartWheel` and `MultiWheel` take `labels`
+  (`full`, `active`, or `none`), and `AstroMap` takes `lineLabels`.
+- **Theme options.** `signGlyphs` replaces the twelve sign glyphs, and
+  `aspectDashes` now applies to `MultiWheel` and `ChartSphere` as well.
+
+### Interpretation corpus (`caelus-delineations-pd`)
+
+- 0.1.9 accepts `caelus` 0.28. Its content is unchanged.
 
 ### MCP server (`caelus-mcp`)
 
