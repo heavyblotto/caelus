@@ -61,6 +61,11 @@ await build({
   outExtension: { ".js": ".mjs" },
 });
 
+// instrument-defaults.test.ts reads this generated, untracked file, so a clean
+// checkout has to build it first.
+const demo = spawnSync(process.execPath, [join(root, "scripts", "build-guest-stars-demo.mjs")], { stdio: "inherit" });
+if (demo.status !== 0) process.exit(demo.status ?? 1);
+
 let failures = 0;
 for (const t of tests) {
   const rel = relative(libDir, t).replace(/\.tsx?$/, ".mjs");
