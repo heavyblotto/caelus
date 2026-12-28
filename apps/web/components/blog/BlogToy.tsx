@@ -4,7 +4,15 @@ import { useCallback, useEffect, useRef, useState, type ComponentType } from "re
 import { VERSION } from "caelus";
 import { readLiveGate } from "../home/worldsMiniGate";
 
-export type BlogToyId = "harmonic-drawer" | "kill-bench" | "nyquist-trap" | "daylight-venus";
+export type BlogToyId =
+  | "harmonic-drawer"
+  | "kill-bench"
+  | "nyquist-trap"
+  | "daylight-venus"
+  | "floating-point-hairline"
+  | "horizon-dial"
+  | "sky-limb-lab"
+  | "shadow-compass";
 
 export interface BlogToyInnerProps {
   spec?: Record<string, unknown>;
@@ -30,6 +38,11 @@ const TOY_LOADERS: Record<BlogToyId, ToyLoader> = {
   "kill-bench": () => import("./toys/KillBench").then((m) => m.default),
   "nyquist-trap": () => import("./toys/NyquistTrap").then((m) => m.default),
   "daylight-venus": () => import("./toys/DaylightVenus").then((m) => m.default),
+  "floating-point-hairline": () =>
+    import("./toys/FloatingPointHairline").then((m) => m.default),
+  "horizon-dial": () => import("./toys/HorizonDial").then((m) => m.default),
+  "sky-limb-lab": () => import("./toys/SkyLimbLab").then((m) => m.default),
+  "shadow-compass": () => import("./toys/ShadowCompass").then((m) => m.default),
 };
 
 const RESERVED_HEIGHT: Record<BlogToyId, number> = {
@@ -37,6 +50,10 @@ const RESERVED_HEIGHT: Record<BlogToyId, number> = {
   "kill-bench": 320,
   "nyquist-trap": 280,
   "daylight-venus": 360,
+  "floating-point-hairline": 310,
+  "horizon-dial": 360,
+  "sky-limb-lab": 330,
+  "shadow-compass": 340,
 };
 
 const TOY_LABELS: Record<BlogToyId, string> = {
@@ -44,6 +61,10 @@ const TOY_LABELS: Record<BlogToyId, string> = {
   "kill-bench": "Experiment receipt comparison",
   "nyquist-trap": "Polling step versus eclipse root finder",
   "daylight-venus": "Historical daylight Venus sky check",
+  "floating-point-hairline": "Sign boundary float versus canonical quantum",
+  "horizon-dial": "Latitude and world horizon solar dome",
+  "sky-limb-lab": "Lunar bright-limb orientation and dusk brightness",
+  "shadow-compass": "Sloped ground gnomon shadow comparator",
 };
 
 /**

@@ -13,7 +13,11 @@ export type BlogToyId =
   | "harmonic-drawer"
   | "kill-bench"
   | "nyquist-trap"
-  | "daylight-venus";
+  | "daylight-venus"
+  | "floating-point-hairline"
+  | "horizon-dial"
+  | "sky-limb-lab"
+  | "shadow-compass";
 
 export type BlogRelatedLink = {
   href: string;
@@ -36,6 +40,75 @@ export type BlogPost = {
 
 export const BLOG_POSTS: readonly BlogPost[] = [
   {
+    slug: "the-remainder-set-trick",
+    title: "The remainder-set trick: float-free proofs without hiding drift",
+    description:
+      "How Caelus keeps chart digests stable across runtimes and platforms using integer quantization, IEEE-754 bit inspection, and explicit boundary flags instead of masking floating-point drift.",
+    track: "Under the hood",
+    publishedAt: "2026-12-22",
+    author: "Caelus",
+    readingMinutes: 8,
+    toy: "floating-point-hairline",
+    featured: true,
+    related: [
+      { href: "/docs/canonical", label: "Canonical Mode" },
+      { href: "/docs/edge-cases", label: "Edge Cases & Stability" },
+      { href: "/methods", label: "Methods" },
+      { href: "/validation", label: "Validation" },
+    ],
+  },
+  {
+    slug: "plain-text-beat-our-neural-clock-adapter",
+    title: "Plain text beat our custom neural clock adapter",
+    description:
+      "Why a continuous Geo-RoPE soft-token adapter cut 95% of clock tokens on a frozen Qwen2.5-0.5B model yet still lost to a plain-text physical-horizon header, earning KILL-007.",
+    track: "Workshop",
+    publishedAt: "2026-12-22",
+    author: "Caelus",
+    readingMinutes: 8,
+    toy: "horizon-dial",
+    related: [
+      { href: "/lab", label: "Lab Notes" },
+      { href: "/docs/chronosense", label: "Chronosense Middleware" },
+      { href: `${SITE.repo}/blob/main/lab/graveyard/KILL-007-pretrained-georope-adapter.md`, label: "KILL-007 postmortem" },
+      { href: "/blog/seven-ideas-we-killed", label: "Seven ideas we killed" },
+    ],
+  },
+  {
+    slug: "full-moon-next-to-the-setting-sun",
+    title: "The prompt layer that keeps full moons off the setting sun",
+    description:
+      "How skyView() computes lunar bright-limb angles, elongation, and twilight surface brightness so image prompts and 3D renderers stop placing impossible moons beside a setting Sun.",
+    track: "Field guide",
+    publishedAt: "2026-12-22",
+    author: "Caelus",
+    readingMinutes: 7,
+    toy: "sky-limb-lab",
+    related: [
+      { href: "/docs/observation", label: "Physical Observation" },
+      { href: "/docs/visualizations", label: "Visualizations" },
+      { href: "/docs/mcp", label: "MCP Setup" },
+      { href: "/docs/heliacal", label: "First & Last Visibility" },
+    ],
+  },
+  {
+    slug: "catching-a-faked-photo-with-a-stick-shadow",
+    title: "Catching a faked photo with a stick shadow and a crescent moon",
+    description:
+      "How sloped-ground shadow geometry, refraction, and lunar zenith angles turn a photograph into a falsifiable spherical-astronomy check that runs offline in milliseconds.",
+    track: "Strange skies",
+    publishedAt: "2026-12-22",
+    author: "Caelus",
+    readingMinutes: 8,
+    toy: "shadow-compass",
+    related: [
+      { href: "/instruments/field-verifier", label: "Field Verifier (I-05)" },
+      { href: "/docs/observation", label: "Physical Observation" },
+      { href: "/lab", label: "Lab Notes" },
+      { href: "/docs/mcp", label: "MCP Setup" },
+    ],
+  },
+  {
     slug: "when-the-sky-passes-every-spot-check",
     title: "When the sky passes every spot check",
     description:
@@ -45,7 +118,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     author: "Caelus",
     readingMinutes: 8,
     toy: "harmonic-drawer",
-    featured: true,
     related: [
       { href: "/notes", label: "Build Notes" },
       { href: "/validation", label: "Validation" },

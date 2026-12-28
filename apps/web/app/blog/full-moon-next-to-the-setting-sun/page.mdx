@@ -1,0 +1,137 @@
+import { pageMetadata } from "../../../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "The prompt layer that keeps full moons off the setting sun",
+  description:
+    "How skyView() replaces guesswork in generative sky prompts with gnomonic and fisheye projections, Patat/Krisciunas brightness, skyline masks, and a body-free renderPlan.",
+  path: "/blog/full-moon-next-to-the-setting-sun",
+  type: "article",
+});
+
+Ask a general-purpose image model for a photograph from a third-floor window facing west at sunset with a moon above the ridge, and the result looks convincing until you check the sky. The moon is often drawn ten times too large, a full moon sits beside the setting sun, the crescent points away from the horizon glow, and background stars drift between frames of an animation. Adding more adjectives to the prompt rarely fixes spherical geometry.
+
+`skyView()` (`packages/caelus/src/skyview.ts`) splits the job cleanly between math and aesthetics. Caelus computes pixel coordinates, apparent diameters, magnitudes, lunar bright-limb angles, sky surface brightness, skyline occlusion, and celestial-pole rotation. The image model or shader then focuses on color, clouds, and atmosphere using either an imperative prompt or a body-free background plate specified by `renderPlan`.
+
+## Why prose prompts miss physical sky geometry
+
+Three specific mistakes account for most impossible skies in generated images and hand-lit game scenes:
+
+- **Angular scale.** Both the Sun and Moon subtend roughly `0.5°` across. On a `50 mm` full-frame lens (`hfovDeg` near `40°`), `sizePx = diameterDeg * width / hfovDeg` puts the Moon at roughly `1%` of the frame width (`12 px` on a `1,024 px` still). Human memory and film tropes exaggerate the Moon far past real optics.
+- **Phase and orientation.** An illuminated fraction alone cannot specify a crescent. The bright limb faces along the great circle from the Moon toward the Sun. `skyView()` projects the tangent `t = normalize(S - (S . M) M)` into camera axes and returns both `brightLimbAngleDeg` (`0` right, `90` up) and a human-readable `brightLimbClock` hint such as `"4 o'clock"`. That vector remains valid even when the Sun sits below the horizon or behind the camera.
+- **Temporal drift.** In an animated sequence, asking a video or diffusion model to generate each frame freehand makes stars swim and shift constellations. Every `skyView()` result returns `pole` (the visible celestial pole and its pixel coordinates), and `skyViewSequence()` rotates the entire field about that pole at `15.0411°/hour` so one painted background plate can be reprojected consistently across frames.
+
+<BlogToy
+  id="sky-limb-lab"
+  figure={1}
+  caption="Drag across a lunar month at dusk to see the bright limb angle track the real Sun direction computed by skyView()."
+  instrumentHref="/docs/visualizations"
+  instrumentLabel="Read visualizations guide"
+/>
+
+## Calling `skyView()` and reading `renderPlan`
+
+The snippet below frames Seattle twenty minutes after sunset on June 17, 2026, looking west-northwest on a `24 mm` wide lens from a `9 m` window height, with ecliptic and constellation annotation overlays enabled:
+
+```ts
+import { Engine, julianDay, riseSet, skyView } from "caelus";
+import { embeddedData } from "caelus/data-embedded";
+
+const engine = new Engine(embeddedData);
+const lat = 47.6062;
+const lon = -122.3321;
+
+const sunset = riseSet(
+  engine,
+  "sun",
+  julianDay(2026, 6, 17, 0, 0, 0),
+  lat,
+  lon,
+  "set",
+);
+
+const frame = skyView(
+  engine,
+  sunset + 20 / 1440,
+  {
+    observer: { lat, lonEast: lon, altM: 9 },
+    aim: { azimuth: "WNW", altitude: 12 },
+    lens: "wide",
+    image: { width: 1024, height: 683 },
+  },
+  {
+    bortle: 5,
+    promptStyle: "photoreal",
+    overlays: ["ecliptic", "constellations"],
+  },
+);
+
+const moon = frame.bodies.find((b) => b.id === "moon");
+console.log(frame.sky.twilight, frame.sky.horizonY, frame.sky.zenithBrightness.toFixed(2));
+console.log(moon?.x, moon?.y, moon?.sizePx, moon?.phaseName, moon?.brightLimbClock);
+console.log(
+  frame.renderPlan.layers.map((layer) => layer.kind),
+  frame.renderPlan.animation.rotationDegPerHour.toFixed(4),
+);
+// civil 487 10.80
+// 466 294 8 waxing crescent 4 o'clock
+// [ 'bodies', 'stars', 'milkyWay', 'overlays' ] 15.0411
+```
+
+Each output field maps to a real physical step:
+
+1. **Lens projection.** Presets from `wide` (`24 mm`, `~74°` HFOV) through `supertele` (`200 mm`, `~10°`) use gnomonic (rectilinear) projection. `ultrawide` (`14 mm`, `~104°`) switches automatically to equidistant fisheye because gnomonic stretches frame corners badly past `100°`.
+2. **Surface brightness gradient.** `skyBrightness()` composes three sourced terms in linear flux space (magnitude to flux, sum, back to magnitude): moonless Bortle-class zenith darkness (`21.9` to `17.5` mag/arcsec²) with Kasten & Young airmass airglow brightening toward the horizon, Patat, Ugolnikov & Postylyakov (2006) twilight decay, and a Krisciunas & Schaefer (1991) moonlight scattering wing.
+3. **Framing honesty (`offFrame`).** Bright bodies sitting above the horizon outside the camera frustum land in `offFrame` with side and angular offset, giving prompt templates an explicit list of objects that must stay outside the rendered edges.
+4. **Prompt styles.** Setting `promptStyle` to `"default"`, `"photoreal"`, or `"illustration"` changes phrasing only. Computed pixel positions, magnitudes, and brightness values stay identical across styles.
+
+| Lens preset | 35 mm equivalent focal length | Horizontal FOV | Projection | Approximate Moon width on `1,024 px` |
+| --- | --- | ---: | --- | ---: |
+| `ultrawide` | `14 mm` | `~104°` | Equidistant fisheye | `~5 px` |
+| `wide` | `24 mm` | `~74°` | Rectilinear (gnomonic) | `~7 px` |
+| `standard` | `35 mm` | `~54°` | Rectilinear (gnomonic) | `~9 px` |
+| `normal` | `50 mm` | `~40°` | Rectilinear (gnomonic) | `~13 px` |
+| `portrait` | `85 mm` | `~24°` | Rectilinear (gnomonic) | `~21 px` |
+| `telephoto` | `135 mm` | `~15°` | Rectilinear (gnomonic) | `~34 px` |
+| `supertele` | `200 mm` | `~10°` | Rectilinear (gnomonic) | `~51 px` |
+
+*(Widths use the central plate scale `diameterDeg * width / hfovDeg` for a `0.5°` disc; exact angular diameter varies slightly with lunar distance, such as `0.5503°` on June 17, 2026 in the snippet above, giving `8 px` on the `24 mm` wide lens.)*
+
+The projection math stays compact enough to audit by hand. In local horizontal coordinates (`x` east, `y` north, `z` up), a camera facing unit vector `F` builds `right = normalize(F × worldUp)` and `up = right × F` so the horizon stays level with zero roll (near the zenith, the up reference falls back to north). For any body vector `V`, `f = V · F`, `r = V · right`, and `u = V · up`. Rectilinear lenses divide `(r / f, u / f)` by `(tan(hfov / 2), tan(vfov / 2))`, whereas the equidistant fisheye maps polar angle `theta = acos(f)` linearly onto image radius so wide nightscapes avoid stretched corners.
+
+Because `skyViewSequence()` evaluates that exact projection across `frames` separated by `stepMinutes`, animators get a clean workflow: render one background plate for the sky gradient and horizon, rotate the static star layer around `pole` by `rotationDegPerStep` (`15.0411°/hr` sidereal rate), and re-place moving bodies such as the Moon and planets at each frame's computed `(x, y)` coordinates. When a video model runs on top of that stack, restrict it to drifting clouds or atmospheric haze rather than letting it move the astronomical layer.
+
+## Skylines, deep star fields, and the hybrid pipeline
+
+Real observers rarely see a flat sea horizon. Passing `horizonProfile: [{ azDeg, altDeg }, ...]` interpolates buildings, trees, or ridgelines piecewise-linearly around `360°`. Bodies that clear the astronomical horizon yet sit below the local skyline move into `occluded` with their azimuth, altitude, and blocking skyline angle so nothing vanishes silently.
+
+Under dark skies (astronomical twilight or night, no bright Moon, Bortle class `<= 6`), `skyView()` also computes the `milkyWay` object by rotating the J2000 galactic plane, precessing to date, and reporting where the band enters and exits the frame along with the galactic center bulge when it sits above the horizon. Constellation lines come from the bundled `data/constellations.json` pack (89 figures and 89 labels precessed to date).
+
+For still renders that must survive side-by-side astronomical inspection, `renderPlan` provides the safest architecture:
+
+- **`renderPlan.background`** strips every star, planet, Milky Way line, and overlay directive out of the prompt and adds a strict no-bodies constraint, asking the image model only for an even, composite-ready sky plate matching `horizonY`.
+- **`renderPlan.layers`** lists the exact local vector and sprite passes (`bodies`, `stars`, `milkyWay`, `overlays`) to composite on top at computed pixel positions.
+- **`renderPlan.postprocess`** describes atmospheric extinction, horizon reddening, and bloom cues so composited objects match the painted plate.
+
+## Synthetic worlds and visual consistency
+
+Any custom body registered via `registerSyntheticSystem()` and `Engine.registerRender` (or `opts.render`) passes authored `sizeDeg`, `magnitude`, and `color` straight into `SkyBody` outputs and serialized prompts. Running `skyViewSequence()` over a fictional planet keeps twin suns and close-in moons visually consistent from frame to frame without hand-animating arcs.
+
+## Scope limits worth keeping in view
+
+Caelus ships two star catalogs for different bundle budgets. The default core catalog (~300 brightest named stars to magnitude 5) rides inside the browser bundle. The complete naked-eye deep pack (`packages/caelus/data/fixed_stars_deep.json`, **8,920 stars** to magnitude `6.5` derived from HYG v4.1) is Node-loaded so web bundles stay lean. When `deepField` runs on Node under dark skies, `starfield` reports `source: "deep"` and `complete: true`, pinning every naked-eye star at exact pixels so faint fields do not swim between animation frames.
+
+`skyView()` models clear-sky geometry and approximate V-band surface brightness. It omits clouds, smoke, haze plumes, terrain self-shadowing, and city light domes beyond the scalar `bortle` class. An optional `sceneNote` string lets you append weather, foreground subjects, or location mood straight into `directives` without altering computed coordinates.
+
+## Run the checks yourself
+
+Read the visualization guide on [/docs/visualizations](/docs/visualizations), or test sky geometry interactively on the playground at [/ephemeris-engine](/ephemeris-engine) and in the historical sky reconstruction tool at [/lab/guest-stars](/lab/guest-stars). To call the same frame layer through MCP, connect `https://www.ephemengine.com/api/mcp` or run `claude mcp add caelus -- npx caelus-mcp` and invoke `sky_view` or `sky_view_sequence` with `overlays: ["ecliptic", "constellations"]`.
+
+To inspect the Python reference parity locally:
+
+```bash
+git clone https://github.com/heavyblotto/caelus && cd caelus
+npm ci && npm run build -w caelus
+node -e 'import("caelus").then(c => console.log(Object.keys(c.PROMPT_STYLES)))'
+```
+
+The TypeScript module mirrors `python/astroengine/skyview.py`, and the skyview golden suite pins pixel coordinates, twilight brightness terms, and bright-limb angles across both languages.

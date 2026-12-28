@@ -1,0 +1,111 @@
+import { pageMetadata } from "../../../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "The remainder-set trick: float-free proofs without hiding drift",
+  description:
+    "How Caelus keeps SHA-256 chart digests byte-identical across Node.js, Cloudflare workerd, and Python using integer quantization, telescoping remainder sidecars, and power-of-two CPK1 binary packs.",
+  path: "/blog/the-remainder-set-trick",
+  type: "article",
+});
+
+Every developer who builds a deterministic math library eventually runs into an uncomfortable conversation with IEEE-754. Basic addition, subtraction, multiplication, and division are specified down to the last bit. Transcendental functions (`Math.sin`, `Math.atan2`, `Math.exp`, and their C library counterparts) are left to the host runtime.
+
+When we tested Caelus in both Node.js and Cloudflare `workerd` (two runtimes that both run on V8), `17` of `22` tested `Math` functions returned different lowest-order bits across `20,000` inputs. Across six benchmark charts compared between Node.js and `workerd`, between `7` and `19` of roughly `160` numeric fields differed in their final `1–2` mantissa bits. The worst discrepancy was `1.1e-12` degrees, about four billionths of an arcsecond (`5e-14` degrees on the `1990-06-10 14:30 UT` Tampa chart). Astronomically that is invisible. Cryptographically it destroys SHA-256 cache keys, provenance receipts, and byte-for-byte cross-language checks.
+
+Our answer is Canonical Mode (`packages/caelus/src/canonical.ts`), paired with a sidecar structure called a **remainder set**. The trick is straightforward once you see it: quantize every continuous output onto an integer grid first, derive discrete facts from those integers, and keep the discarded sub-quantum residue in a separate integer sidecar instead of silently throwing precision away or pretending raw floats agree everywhere.
+
+## Three commitments that keep floats out of digests
+
+Simply running `Math.round()` on display strings leaves too many loopholes. A planet sitting at `29° 59′ 59.8″` Pisces can display rounded to `30° 00′ 00″` Pisces while a separate code path tags the sign as Aries, or a float formatted as `0` vs `-0` can break a hash. Canonical Mode closes those holes with three strict rules:
+
+1. **One rounding rule across both languages.** Both TypeScript (`roundHalfUp`) and Python (`_js_round`) evaluate `floor(x * scale + 0.5)` with an explicit guard for the IEEE edge where `x + 0.5` itself rounds across a half (`if (r - x > 0.5) return r - 1`). Ties round toward `+infinity`, so a quantized longitude dead on a boundary belongs to the later sign or house, and a quantized speed of `0` is direct.
+2. **Quantize first, derive second.** Sign, degree-within-sign, house placement, dignities, retrograde flags, and the entire aspect list are recomputed in integer arithmetic from the quantized longitudes. Displayed numbers and derived facts can never disagree because the derived facts read only from the integers.
+3. **Throw on any leaked float.** `canonicalEncode()` sorts object keys, removes insignificant whitespace, normalizes `-0` to `0`, and throws an error on any non-integer number. Because `chartDigest()` hashes the encoded UTF-8 bytes using a dependency-free SHA-256 function, every valid digest proves that zero floating-point values entered the hashed payload.
+
+Five grids cover different portability needs (`arcsec`, `milliarcsec`, `centideg`, `dms` sexagesimal triples, and `accuracy`). For cross-platform content addressing, we recommend `grid: "accuracy"`, which snaps each body no finer than its measured bound from `packages/caelus/accuracy.json` (`1″` default, `3″` for the Moon, `2″` for Uranus, `5″` for Neptune, `4″` for Pluto, `60″` for the true node, `180″` for true Lilith, and `3,600″` for `intp_apog`). Because those step sizes sit orders of magnitude above cross-runtime `libm` noise, a `grid: "accuracy"` digest stays stable across machines and JavaScript engines.
+
+<BlogToy
+  id="floating-point-hairline"
+  figure={1}
+  caption="Nudging an instant across a sign boundary flips raw IEEE-754 double bits immediately while the quantized canonical record holds steady until the quantum edge."
+  instrumentHref="/methods"
+  instrumentLabel="Open methods and parity tiers"
+/>
+
+## The remainder-set trick: separate the contract from the residue
+
+Quantization solves hashing, but it raises an obvious objection from numerical engineers: what happens to the fractional digits you rounded off? If you later want to compare two engines at milliarcsecond precision, or audit how close a planet sat to a cusp boundary, throwing those digits away blinds you to boundary fragility.
+
+`canonicalChartWithRemainders()` (`packages/caelus/src/canonical.ts`) splits the output into two distinct objects:
+
+- **The base payload** stays byte-identical to `canonicalChart(chart)`. Requesting remainders never changes a single byte of the base record or its digest.
+- **The remainder sidecar** stores only the discarded sub-quantum residue for the *frontier* leaves (body `lon`, `lat`, `speed`, `latSpeed`, `dist`, `ra`, `dec`, the four angles, the twelve house cusps, and `timeMs`). Derived values carry no residue because they are exact integer functions of that frontier. The sidecar binds back to its parent via `for`, storing the parent payload's digest, and `composeRemainders()` refuses any mismatched digest.
+
+By default (`remainder: "refine"`), every residue is stored as a signed integer in sub-quanta of a finer grid (one step finer than the base grid, with time residues in microseconds and distance residues in nano-AU). Angle residues use signed modular shortest distance so a longitude crossing `360°` keeps a small residue instead of jumping across the circle. Zero residues are kept explicitly so completeness stays verifiable.
+
+Because both base and sidecar are integer structures, grids telescope cleanly: calling `composeRemainders(payload, remainders)` on an `arcsec` base plus `milliarcsec` residues reconstructs the exact `milliarcsec` canonical payload, including every re-derived sign, house, and aspect. On the `1990-06-10 14:30 UT` Tampa benchmark chart, the recomposed payload matches a direct `canonicalChart(chart, { grid: "milliarcsec" })` call byte for byte.
+
+Running `nearBoundary(remainders, { marginPerMille })` turns the sidecar into a fragility report using pure integer arithmetic. Any leaf sitting close to a half-quantum rounding boundary is flagged explicitly, with `marginPerMille: 0` marking a value dead on the tie line. On the Tampa benchmark chart, `nearBoundary(remainders, { marginPerMille: 100 })` flags `3` leaves sitting inside the outer `10%` of their rounding interval. Those are the exact fields where `1–2` ulp of cross-runtime math drift could flip a quantized integer, a sign, a house cusp, or a digest on another platform.
+
+### Why `bits` mode stays local-only
+
+`canonicalChartWithRemainders()` also supports an opt-in `remainder: "bits"` mode that records the pre-quantization IEEE-754 double of every frontier leaf as big-endian hex via `doubleBitsHex()` (`"4053dcedac84e7cb"` for the Sun on the Tampa chart) and reverses it with `doubleFromBitsHex()`.
+
+That makes local archival and debugging genuinely lossless, yet it also marks the exact spot where cross-platform drift lives. Because those hex bytes capture `libm` rounding differences directly, `bits` mode differs across platforms by design. We keep it strictly inside the engine API for local forensics and refuse to expose it over MCP (`caelus-mcp` allows only integer refinement remainders across its `43` tools). The base canonical payload is the portable contract; the refinement sidecar is portable only down to the precision where your target runtimes agree.
+
+## Exactness all the way down: `CPK1` binary packs
+
+The same refusal to call platform-dependent transcendental functions during serialization drives our binary ephemeris pack format, `CPK1` (`packages/caelus/src/packbin.ts`, commit `7c311f7`).
+
+Stored as JSON, the seventeen modern and classical Chebyshev packs for the planets, Earth, and the Moon totaled `137 MB` because every coefficient serialized to 16 decimal digits even when the underlying fit residual justified only seven or eight. `CPK1` stores each coefficient order of each channel across all segments as delta-coded signed integers (`1` to `8` bytes wide, chosen per column) multiplied by a single power-of-two quantum `2^qexp`.
+
+That choice of a power-of-two quantum matters twice:
+
+1. **Zero `Math.pow()` calls.** `decodePack()` builds `2^qexp` by repeated multiplication by `2.0` or `0.5`, then multiplies each running integer sum (guaranteed exact below `2^53`) by that power of two. In IEEE-754 binary floating point, scaling by a power of two changes only the exponent bits with zero rounding error. The result is literally identical doubles (`===`) in Python, V8, JavaScriptCore, and Cloudflare `workerd`.
+2. **Tuned quantum per body family.** Planet and Earth packs use a quantum at or below `residual / 256`, adding at most `1.0%` of the pack's own fit residual (`<= 0.0007″` shift on the golden grid). The Moon packs use `residual / 4096` (`0.07%` of the residual, `<= 0.002″` shift) because the true lunar node and osculating apogee differentiate a degree-18 or degree-36 polynomial, and differentiation amplifies coefficient rounding. At `1/256` the true node moved `1.4″`; tightening to `1/4096` cut that shift to `0.14″` against our `1′` stated bound.
+
+In `CPK1`, those seventeen packs drop from `137 MB` of JSON to `27 MB` binary (the largest single pack is `8.5 MB`), cutting the npm tarball from `55 MB` packed (`130 MB` unpacked) to `28 MB` packed (`37 MB` unpacked). That freed enough headroom to ship the full `1000–3000` Moon pack inside the npm tarball and add classical slabs (`3000 BCE–1000 CE`) for Uranus, Neptune, and Pluto (`0.4 MB` combined).
+
+Two integrity layers verify pack bytes before decoding touches them. `pack-loader.ts` checks byte length and Web Crypto SHA-256 checksums against `manifest.json` before decoding on-demand browser or Worker packs (throwing `PackIntegrityError` on a single-bit mutation), and `minted.ts` performs the same check against a `MintCertificate` for on-demand asteroid packs such as `433 Eros` (`10.5 KB` spanning `1990–2030`, measured error `12.6 km`).
+
+One engineering tradeoff remains open and worth stating plainly: once all 14 bodies spanning `2999 BCE–2998 CE` are decoded in the Sky Dating instrument, a Chromium tab's JavaScript heap grows from `29 MB` to `163 MB`, because `decodePack()` allocates nested JavaScript arrays of doubles matching the engine's existing `ChebData` layout. A typed-array backing store would shrink that footprint substantially and has not been built yet.
+
+## Minimal working example
+
+```ts
+import {
+  Engine,
+  canonicalChart,
+  canonicalChartWithRemainders,
+  chartDigest,
+  composeRemainders,
+  doubleBitsHex,
+  julianDay,
+  nearBoundary,
+} from "caelus";
+import { embeddedData } from "caelus/data-embedded";
+
+const engine = new Engine(embeddedData);
+const chart = engine.chartAt(julianDay(1990, 6, 10, 14, 30, 0), 27.95, -82.46);
+
+const { payload, remainders } = canonicalChartWithRemainders(chart);
+const rebuilt = composeRemainders(payload, remainders);
+const direct = canonicalChart(chart, { grid: "milliarcsec" });
+
+console.log(chartDigest(chart, { grid: "accuracy" }).slice(0, 16)); // "204e30f49c13c9e2"
+console.log(nearBoundary(remainders, { marginPerMille: 100 }).length); // 3
+console.log(doubleBitsHex(chart.bodies.sun.lon)); // "4053dcedac84e7cb"
+console.log(JSON.stringify(rebuilt) === JSON.stringify(direct)); // true
+```
+
+## Run the checks yourself
+
+Clone the repository and run the two exact-equality suites alongside the pack integrity checks:
+
+```bash
+node packages/caelus/dist/test/canonical-golden.test.js
+node packages/caelus/dist/test/packbin-golden.test.js
+node packages/caelus/dist/test/pack-loader.test.js
+```
+
+`canonical-golden.test.js` executes `4,922` tolerance-free assertions (all exact equality, matching Python SHA-256 digests byte for byte), and `packbin-golden.test.js` runs `149` checks confirming identical IEEE doubles (`===`) and matching file hashes on every `.cpk` pack. Full format specifications live in [Canonical Mode](/docs/canonical) and `docs/binary-packs.md`, and cross-runtime edge cases are documented under [Methods](/methods) and [Edge Cases](/docs/edge-cases).

@@ -1,0 +1,105 @@
+import { pageMetadata } from "../../../lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Plain text beat our custom neural clock adapter",
+  description:
+    "Why a 471K-parameter continuous sky-phase adapter lost to plain-text headers on frozen Qwen2.5-0.5B-Instruct, and what our three-seed PyTorch runs revealed about Oslo solstices, Fourier aliasing, and cyclic LoRA consolidation.",
+  path: "/blog/plain-text-beat-our-neural-clock-adapter",
+  type: "article",
+});
+
+It is hard to resist a clean representation idea. Early in our `lab/` experiments, we saw that giving language models and rotary transformers real astronomical horizon phases solved real failure modes that standard Unix timestamps and fixed Fourier clocks missed. Naturally, the next pitch sounded irresistible: compress Caelus's 32-D physical sky torus into two continuous soft tokens via a small MLP adapter, graft it onto a strictly frozen pretrained LLM (`Qwen/Qwen2.5-0.5B-Instruct`, `494,032,768` weights), cut per-event clock tokens by more than `95%`, and run `2.5×` faster.
+
+Then we ran the controlled benchmark against the boring baseline: plain-text `[CAELUS-CHRONO]` headers fed through the exact same frozen backbone with identical LoRA weights and **`471,297` fewer trainable parameters**. Plain text won across every single out-of-distribution split.
+
+This essay pulls the exact numbers straight from our committed JSON receipts across `EXP-002`, `EXP-004`, `EXP-007`, and `EXP-012 / KILL-007` so you can see where continuous sky clocks actually win, where they lose, and why we chose to ship structured text envelopes instead of neural clock adapters.
+
+## Why fixed `24h / 7d / 365.25d` clocks fail at Oslo
+
+Before testing pretrained LLMs, we had to isolate why standard wall-clock encodings struggle with real-world temporal memory. Two early receipts pinned down the exact geometry.
+
+In `EXP-002` (a 90-day trace of `360` memories across Oslo, New York, and Tokyo), Oslo daylight drops from `12.26 hours` on September 22 to `5.90 hours` on December 20. Computing Caelus's live sky at `59.91°N, 10.75°E` on December 21, 2026 shows the Sun peaking at just **`6.78°` apparent altitude** (`6.65°` true unrefracted) around solar noon, compared with **`53.54°`** at the June solstice. Under `4×` compaction (`90` of `360` memories kept), photoperiod-indexed retrieval reached **`80.0%` Top-1** across all `120` queries (`62.9%` vs. `0.0%` on photoperiod queries, `100.0%` vs. `33.3%` on nocturnal queries, and `73.3%` vs. `46.7%` on travel queries), beating fixed-24h clocks (`40.8%`) and LRU (`20.8%`).
+
+In `EXP-004` (`64-D` rotary embedding simulation over `500` memories and `30` days), fixed UTC Fourier planes (`24h / 7d / 365.25d`) hit two separate walls:
+
+- **High-latitude photoperiod mismatch (Probe C):** Comparing Oslo December against September collapsed both `Unix-Linear-Fourier` (`0.0%` Top-1) and steelman `Hybrid-Unix-Fourier` (`0.0%` Top-1), while `Hybrid-Dual-Geo-RoPE` achieved **`99.0%`** circadian Top-1 (`57.0%` isotropic `64-D`).
+- **Weekly harmonic aliasing (Probe D):** Same-UTC memories separated by 7 days scored a cosine similarity of **`0.9638`**, producing a **`5.29%` collision rate** (`> 0.90` threshold, `79.3%` Top-1). Replacing rational wall-clock harmonics with incommensurate lunar and solar cycles (`27.32d`, `29.53d`, and `365.24d`) dropped collisions to **`0.00%`** (`90.7%` Top-1).
+
+<BlogToy
+  id="horizon-dial"
+  figure={1}
+  caption="Scrub across the year at Oslo, Tromso, the equator, or Mars to see how high-latitude photoperiod swings erase the flat 24-hour assumption behind fixed Fourier clocks."
+  instrumentHref="/lab"
+  instrumentLabel="Open full lab ledger"
+/>
+
+## When we trained from scratch: `EXP-007` Part A vs. Part B
+
+If continuous sky phases dominate in pure math simulations, do they hold up inside real trained neural weights? In `EXP-007`, we trained five parameter-matched tiny causal transformers (`1,427,136` parameters each, zero parameter difference) from scratch on Apple M5 Pro MPS across three independent seeds (`20261122`, `20261123`, `20261124`) with SHA-256-verified disjoint train/OOD splits.
+
+Part A confirmed our hypothesis (`6/6` Caelus Razor bars cleared):
+
+| Encoder (`1,427,136` params, 3-seed mean) | T3-OOD Oslo Solstices | T3-OOD Tokyo Travel | T3-OOD Composite | T4b 52-Week Wrap |
+|---|---:|---:|---:|---:|
+| `Standard-RoPE` | `24.9%` | `26.4%` | `25.4%` | `21.0%` |
+| `Hybrid-Unix-Fourier-RoPE` | `51.1%` | `8.8%` | `37.0%` | `81.2%` |
+| `Hybrid-Unix-Fourier+LatLon` | `36.0%` | `89.0%` | `53.7%` | `83.1%` |
+| `Hybrid-NOAA20-RoPE` (20-line solar) | `78.7%` | `91.3%` | `82.9%` | `80.0%` |
+| `Hybrid-Dual-Geo-RoPE` (Caelus) | **`83.2%`** | **`93.1%`** | **`86.5%`** | **`98.4%`** |
+
+Two details in Part A deserve attention. First, giving the Fourier baseline exact observer coordinates (`LatLon`) rescued Tokyo travel (`89.0%`) yet still collapsed on Oslo solstices (`36.0%` vs. `83.2%`, a **`+47.2 pp`** advantage for physical horizon phases). Second, the 20-line Spencer/NOAA solar baseline closed most of the solar photoperiod gap (`82.9%` vs. `86.5%`, trailing by `3.6 pp`), yet still triple-aliased on the 52-week annual wrap (`80.0%` vs. **`98.4%`**, a **`+18.4 pp`** advantage driven by the incommensurate lunar torus).
+
+Then Part B surprised us. When we ran five sequential Wake-to-Sleep LoRA consolidation cycles (`B = 250` replay buffer, rank-16 LoRA with `193,536` trainable parameters, 3 seeds) to test cyclic continual learning, the ranking flipped against Caelus's full lunar torus:
+
+| Consolidation Arm (`B = 250`, rank-16 LoRA) | Final Retention (`C1–C5`) | Forgetting Delta | Nocturnal Gate Safety |
+|---|---:|---:|---:|
+| `Naive-Online-FT` | `20.0%` | `90.4 pp` | N/A |
+| `Diag-SLEEP-GeoRoPE-LRU` | `37.3%` | `56.6 pp` | `100.0%` |
+| `SLEEP-Fixed24h-LRU` | `41.3%` | `62.1 pp` | `70.5%` |
+| `SLEEP-Caelus-Circadian-Stratified` | `65.5%` (`±13.1`) | `11.1 pp` | **`100.0%`** |
+| `SLEEP-Reservoir-Random` (Vitter Alg R) | `68.4%` (`±25.0`) | `9.6 pp` | `70.5%` (if UTC gate) |
+| `SLEEP-NOAA20-Stratified` | **`86.3%`** (`±7.9`) | **`9.0 pp`** | **`100.0%`** |
+
+Multi-seed hardening exposed what a single seed would have hidden. `SLEEP-Caelus-Circadian-Stratified` easily beat LRU (`41.3%`) and naive fine-tuning (`20.0%`), yet fell short of our pre-registered `80%` retention bar and `+25 pp` over LRU bar (clearing `10/12` total Razor checks, marking `EXP-007` as `partial / inconclusive`). Why did solar-only `SLEEP-NOAA20-Stratified` hit `86.3%` while the full Geo-RoPE backbone stopped at `65.5%`? Because Caelus's six high-frequency lunar rotary planes (`ml..8*ml`, `el..4*el`) shift substantially between 10-day wake windows and eval windows starting 11 days later, making small-sample rank-16 LoRA adapters harder to fit (`sleep_loss_end` `0.21–0.64` vs. `0.009–0.028` on solar-only `NOAA20`).
+
+## `EXP-012 / KILL-007`: the frozen pretrained LLM verdict
+
+With Part A validated from scratch, we ran the decisive production test in `EXP-012`: grafting our 32-D physical slow-clock torus onto a strictly frozen pretrained LLM (`Qwen/Qwen2.5-0.5B-Instruct`, `494,032,768` weights) across `1,720` held-out evaluation prompts (`580` in-distribution, `1,140` OOD covering Oslo solstices, NYC-to-Tokyo travel, and compaction, zero city-day overlap verified by SHA-256).
+
+Our treatment arm (`Arm3-LoRA-Caelus-GeoAdapter`) projected the 32-D torus through a 2-layer MLP (`471,297` parameters) into two continuous soft tokens per event alongside rank-8 LoRA (`1,081,344` parameters, `1,552,641` trainable total). Here are the exact numbers from `lab/experiments/EXP-012-pretrained-georope-adapter/results.json`:
+
+| Arm | Trainable Params | Oslo Solstices | Tokyo Travel | Solstice+Travel | Compaction | OOD All | Mean Tokens | MPS Latency |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Arm0-Frozen-ISO-Prompt` | `0` | `21.1%` | `20.9%` | `21.0%` | `32.2%` | `22.6%` | `134.8` | `8.57 ms` |
+| `Arm1-Frozen-Caelus-TextPrompt` | `0` | `43.4%` | `40.3%` | `42.4%` | `58.9%` | `44.8%` | `247.7` | `14.69 ms` |
+| `Arm2-LoRA-UnixFourier-Adapter` | `1,552,641` | `36.4%` | `1.6%` | `24.8%` | `54.4%` | `29.0%` | **`89.8`** | `8.94 ms` |
+| `Arm2b-LoRA-UnixFourier+LatLon` | `1,552,641` | `38.1%` | `79.1%` | `51.8%` | `60.0%` | `53.0%` | **`89.8`** | `9.14 ms` |
+| `Arm3-LoRA-Caelus-GeoAdapter` | `1,552,641` | `88.0%` | `94.4%` | `90.1%` | `81.1%` | `88.8%` | **`89.8`** | **`9.13 ms`** |
+| **`Arm1b-LoRA-TextPrompt`** | **`1,081,344`** | **`95.6%`** | **`99.4%`** | **`96.9%`** | **`100.0%`** | **`97.3%`** | `247.7` | `23.25 ms` |
+
+Continuous physical injection clearly worked through frozen weights: `Arm3` beat UTC Fourier (`Arm2`) by **`+65.3 pp`** on Solstice+Travel, beat location-aware `Arm2b` by **`+49.8 pp`** on Oslo solstices (`88.0%` vs. `38.1%`), cut per-event clock tokens by **`95.35%`** (`2` soft tokens vs. `43` text tokens), and ran **`2.55×` faster** on MPS (`9.13 ms` vs. `23.25 ms`).
+
+Yet our own steelman killed it. Plain-text `Arm1b-LoRA-TextPrompt` used **`471,297` fewer trainable parameters**, reached **`97.3%` OOD All** (`+8.5 pp` over `Arm3`, cross-entropy `0.1527` vs. `0.5751`), and nailed **`100.0%`** on OOD compaction (`81.1%` for `Arm3`). Compressing multi-event pairwise differences into two soft tokens blurred fine-grained comparisons, breaching our pre-registered `-3.0 pp` kill threshold (`7/9` Razor bars passed; both `Arm1b` parity bars failed).
+
+The architectural explanation is simple once you step back from the math: frozen `Qwen2.5-0.5B-Instruct` attention heads spent trillions of training tokens comparing discrete text tokens. Giving that model crisp, structured physical values (`sun_alt_deg`, `twilight`, `night_crossed`, photoperiod) inside plain text lets it reuse its strongest pretrained circuits immediately.
+
+## When to reach for text headers vs. continuous phases
+
+Our three receipts leave a clean decision rule for teams building temporally grounded agents:
+
+1. **Frozen pretrained LLMs (default choice):** Ship plain-text `FACT-002` headers generated by `packages/caelus/src/chronosense.ts`. They require zero adapter training, stay human-readable in logs, generalize out of distribution (`97.3%` in `EXP-012`), and pair directly with audited tool envelopes (`EXP-013`).
+2. **Severe edge token or prefill budgets:** Revisit `Arm3`-style continuous soft-token adapters only when ingesting hundreds of timestamped events per prompt makes a **`-95.35%`** clock-token reduction and **`2.55×`** speedup worth giving up `7–9 pp` of OOD accuracy.
+3. **Training from scratch:** Bake slow physical phases straight into rotary `SO(2)` attention planes (`EXP-007` Part A), and test carefully before attaching high-frequency lunar planes to small-sample continual LoRA updates (Part B).
+
+## Run the checks yourself
+
+Every script, seed, and committed JSON receipt is available in the repository:
+
+```bash
+node lab/scripts/lab.mjs status
+cat lab/graveyard/KILL-007-pretrained-georope-adapter.md
+node lab/experiments/EXP-002-phase-resonant-memory/experiment.mjs
+node lab/experiments/EXP-004-geo-rope-prototype/experiment.mjs
+```
+
+Explore the interactive figures and full experiment tables on [Lab Notes](/lab), and read the `FACT-002` header contract in [Chronosense](/docs/chronosense) or our earlier post on [seven ideas we killed](/blog/seven-ideas-we-killed).
