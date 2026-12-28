@@ -2,7 +2,7 @@ import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
   title: "Worked examples",
-  description: "Querying time windows with when(), searching sky events, matching configurations, synthesizing geometric forms, and rendering chart wheels.",
+  description: "Querying time windows with when(), searching sky events, matching configurations and aspect patterns, synthesizing geometric forms, and rendering chart wheels.",
   path: "/docs/recipes",
 });
 
@@ -70,6 +70,106 @@ const matches = searchConfigurations(engine, target, {
   limit: 5,
 });`}
 />
+
+## Search the aspects within and between charts
+
+An aspect set lists the aspects among one or more named charts. Build one with
+`natalAspectSet`, `transitAspectSet`, or `synastryAspectSet`, and the same
+functions then work on all three. `filterAspects` returns the aspects that meet
+one condition, and `matchAspects` finds several aspects that hold together:
+
+```ts run
+import {
+  Engine, julianDay, skyLayer, transitAspectSet, filterAspects, matchAspects,
+} from "caelus";
+import { embeddedData } from "caelus/data-embedded";
+
+const engine = new Engine(embeddedData);
+const natal = engine.chart(1990, 6, 10, 14, 30, 0, 27.95, -82.46);
+const now = julianDay(2026, 6, 1);
+const set = transitAspectSet(natal, skyLayer(engine, now));
+
+// applying transits to any natal planet, within a degree and a half
+const tight = filterAspects(set, {
+  a: "transit.*", b: "natal.*", phase: "applying", maxOrb: 1.5,
+});
+
+// a transiting body that squares both ends of a natal opposition
+const tSquares = matchAspects(set, [
+  { a: "natal.?a", b: "natal.?b", aspect: "opposition" },
+  { a: "transit.?t", b: "natal.?a", aspect: "square" },
+  { a: "transit.?t", b: "natal.?b", aspect: "square" },
+]);
+
+({
+  tight: tight.map((e) => `${e.a} ${e.aspect} ${e.b}`),
+  tSquares: tSquares.map((m) => m.bindings),
+});
+```
+
+A name such as `?t` is a variable. It stands for the same point in every
+clause, and different variables stand for different points. Set `absent: true` on
+a clause to require that no aspect fits it. In synastry the charts are named `a`
+and `b`, so `a.venus` and `b.mars` select one planet from each person.
+
+To find the dates when a pattern holds, pass the same clauses to `aspectPattern`
+and give the result to `when()`:
+
+```ts run
+import { when, aspectPattern } from "caelus";
+
+when(engine, aspectPattern([
+  { a: "transit.?x", b: "natal.?p", aspect: "conjunction" },
+  { a: "transit.?y", b: "natal.?p", aspect: ["square", "opposition"] },
+], {
+  fixed: { natal },
+  bodies: ["sun", "mars", "jupiter", "saturn", "uranus"],
+}), now, now + 730);
+```
+
+Name the bodies when you can, because a pattern that could involve the Moon has
+to be sampled much more finely. Use `movingBodies` to limit the transiting sky
+alone, such as when you search slow transits to the natal Moon.
+
+## Compare charts by their aspects
+
+`searchConfigurations` compares where the planets are. `aspectSimilarity`
+compares the aspects they form, so two charts can match even when every planet is
+in a different sign. The score runs from 0 to 1, and the result lists the aspects
+that both sets share. `rankAspectSets` orders a collection of charts, and
+`searchSimilarAspects` ranks dates:
+
+```ts run
+import { searchSimilarAspects, natalAspectSet, rankAspectSets, aspectStats } from "caelus";
+
+// when do the transits to this chart look most like they did on that date?
+const dates = searchSimilarAspects(engine, set, {
+  fixed: { natal }, start: now + 30, end: now + 760, step: 1, limit: 3, minGap: 30,
+});
+
+// which charts in a collection have aspects most like this one?
+const charts = Array.from({ length: 40 }, (_, i) =>
+  natalAspectSet(skyLayer(engine, julianDay(1980, 1, 1) + i * 200), { id: `chart ${i}` }));
+const stats = aspectStats(charts);
+const closest = rankAspectSets(natalAspectSet(natal), charts, { background: stats, limit: 3 });
+
+({
+  dates,
+  closest: closest.map((c) => ({ id: c.id, score: c.score, shared: c.shared })),
+  mostCommon: stats.rows.slice(0, 3),
+});
+```
+
+People born within a few years of each other share the aspects between slow
+planets, which can dominate a comparison. Passing the collection's own
+statistics as `background` gives those common aspects less weight. For synastry,
+set `eitherWay: true` so that the result does not depend on which person is
+listed first.
+
+`aspectStats` counts how often each aspect, pair, or point occurs across a
+collection, and `aspectCooccurrence` reports which aspects occur together. Both
+describe the collection you pass in, and neither one tests whether a pattern
+could be due to chance.
 
 ## Synthesize planetary positions from constraints
 

@@ -1,7 +1,7 @@
 # caelus-mcp
 
 MCP server for [Caelus](https://github.com/heavyblotto/caelus) astrology
-computation: forty-three chart tools over stdio. Computation only: positions, houses,
+computation: forty-eight chart tools over stdio. Computation only: positions, houses,
 aspects with orbs, event search, electional, returns, progressions, composite,
 dignities, Hermetic lots, the Hellenistic time-lords (profections, firdaria,
 zodiacal releasing), primary directions, the Vedic layer (nakshatras,
@@ -47,6 +47,11 @@ A hosted Streamable HTTP endpoint is also live at
 | `current_sky` | The sky at a moment and place (defaults to now), not tied to a person |
 | `transits` | Transiting planets vs a natal chart: aspects within orb, applying/separating, natal house per body |
 | `synastry` | Two charts compared: inter-chart aspects, house overlays both ways |
+| `search_aspects` | Aspects and multi-aspect patterns in natal, natal + transit, or synastry charts, one or many |
+| `aspect_pattern_dates` | When an aspect pattern holds, in the sky or between transits and a natal chart |
+| `similar_charts` | A collection ranked by how closely its aspects match a target chart's |
+| `similar_aspect_dates` | Dates whose aspects are most like a reference date's |
+| `aspect_statistics` | How often aspects occur across a collection, and which occur together |
 | `find_aspect_dates` | Exact dates a transiting body aspects a longitude or another body, retrograde re-hits included |
 | `rectification_grid` | ASC/MC sweep across a window of hours for birth-time rectification |
 | `sky_events` | Rise/set/meridian transits, lunar phases, stations, zodiac crossings in a date range (≤370 days) |

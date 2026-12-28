@@ -3,7 +3,7 @@
  * dependency on Node.
  *
  * Design (per 2026 MCP practice): one bounded context (chart computation),
- * a small curated tool surface (43 chart tools, not API wrappers),
+ * a small curated tool surface (48 chart tools, not API wrappers),
  * and token-frugal outputs (positions to 0.01 deg, terse keys, no prose --
  * the model does the interpreting, the server does the math).
  *
@@ -39,6 +39,9 @@ import {
   yogasAt, kemadrumaAt, rajaYogasAt, dhanaYogasAt,
   detectPatterns, detectPatternsIn, chartSignature, parans,
   chartFeatures, searchConfigurations,
+  aspectSet, skyLayer, matchAspects, aspectPattern, aspectSimilarity, rankAspectSets,
+  searchSimilarAspects, aspectStats, aspectCooccurrence, when,
+  NOT_ASPECTABLE, TRANSIT_ORB, SYNASTRY_ORB,
   dignityScore, aspectBetween,
   interpretationContext, chartBrief, realize, realmFraming, isoToJd, counterfactual,
   enrichContextOptions, enrichSynastryOptions,
@@ -55,6 +58,7 @@ import {
   type ObservedConstraints, type ObservationTolerances,
   type ObservationVerification, type ChronolocateResult, type GeolocateResult,
   type SceneGeometry, type ChronosenseEnvelope, type ChronosenseCursor,
+  type AspectClause, type AspectEdge, type AspectLayer, type AspectSet,
 } from "caelus";
 
 /** Ephemeral engine for synthetic registration (does not mutate the default). */
@@ -142,6 +146,131 @@ export type AccuracyTables = { swiss: unknown; jpl: unknown };
 type Lazy<T> = T | (() => T);
 function resolveLazy<T>(value: Lazy<T>): T {
   return typeof value === "function" ? (value as () => T)() : value;
+}
+
+// ------------------------------------------------------------- aspect sets
+// The five aspect tools share one input vocabulary: a chart entry (natal,
+// natal + transit, or synastry) and a clause.
+const ASPECT_POINTS = [...BODIES, "mean_lilith", "true_lilith", "asc", "mc"] as const;
+const FAST_BODIES = new Set(["moon", "mean_node", "true_node", "mean_lilith", "true_lilith"]);
+const MAX_CHARTS = 500;
+const aspectName = z.enum(["conjunction", "sextile", "square", "trine", "opposition"]);
+const pointsSchema = z.array(z.enum(ASPECT_POINTS as unknown as [string, ...string[]])).min(1).max(20);
+const personSchema = z.object({
+  date: z.string().describe("UTC ISO birth date-time (convert from local first)"),
+  lat: latSchema.optional().describe("Needed only when bodies includes asc or mc"),
+  lon: lonSchema.optional().describe("EAST positive. Needed only when bodies includes asc or mc"),
+});
+const chartEntrySchema = personSchema.extend({
+  id: z.string().max(80).optional().describe("Your label, echoed in results; defaults to the position in the list"),
+  transit_date: z.string().optional().describe("Makes this a natal + transit entry, with charts 'natal' and 'transit'"),
+  partner: personSchema.optional().describe("Makes this a synastry entry: this person is chart 'a', the partner is 'b'"),
+}).describe("One chart: natal alone (chart name 'natal'), natal + transit, or synastry");
+const chartListSchema = z.array(chartEntrySchema).min(1).max(MAX_CHARTS)
+  .describe("Charts to work on, all of the same kind (natal, natal + transit, or synastry)");
+const selectorSchema = z.union([z.string().max(60), z.array(z.string().max(60)).min(1).max(20)]);
+const clauseSchema = z.object({
+  a: selectorSchema.optional().describe("One end: 'sun' (any chart), 'natal.sun', 'natal.*', '*', a list of these, or a variable '?x' / 'natal.?x'"),
+  b: selectorSchema.optional().describe("The other end; a and b match either way round"),
+  aspect: z.union([aspectName, z.array(aspectName).min(1)]).optional().describe("Omit for any major aspect"),
+  max_orb: z.number().min(0).max(10).optional(),
+  phase: z.enum(["applying", "separating", "exact"]).optional(),
+  absent: z.boolean().optional().describe("true: no aspect may fit this clause"),
+});
+const clausesSchema = z.array(clauseSchema).min(1).max(6)
+  .describe("Conditions that must all hold. A variable is the same point in every clause; different variables are different points. T-square: ?a opposition ?b, ?c square ?a, ?c square ?b");
+const dateClausesSchema = z.array(clauseSchema.omit({ phase: true }).strict()).min(1).max(6)
+  .describe("Conditions that must all hold, with the same selectors and variables as search_aspects. Charts are 'transit' and, when natal is given, 'natal'. phase is not available here");
+const crossOrbSchema = z.number().min(0.1).max(10).optional()
+  .describe("Max orb between charts, degrees: default 3 for transits, 4 for synastry. Aspects within one chart use orbs of 8/4/7/7/8 (conjunction/sextile/square/trine/opposition)");
+const aspectBodies = pointsSchema.optional()
+  .describe("Points to use; default sun–pluto and chiron. Nodes, Lilith, asc, and mc only when named here");
+const scopeSchema = z.enum(["between", "all"]).default("between")
+  .describe("For two-chart entries: only aspects between the charts (default), or each chart's own as well");
+
+type PersonIn = z.infer<typeof personSchema>;
+type ChartEntryIn = z.infer<typeof chartEntrySchema>;
+type EntryKind = "natal" | "transit" | "synastry";
+
+/** One person's points as a layer. The location only matters for the angles. */
+function personLayer(engine: Engine, p: PersonIn, zodiac: ZodiacT, bodies?: string[]): AspectLayer {
+  const placed = p.lat !== undefined && p.lon !== undefined;
+  if (!placed && bodies?.some((b) => b === "asc" || b === "mc")) {
+    throw new Error("asc and mc need lat and lon on every chart");
+  }
+  const extra = bodies?.filter((b) => b.endsWith("_lilith"));
+  const c = engine.chartAt(jdFromIso(p.date), p.lat ?? 0, p.lon ?? 0, {
+    zodiac, ...(extra?.length ? { bodies: extra } : {}),
+  });
+  return { bodies: c.bodies, zodiac, ...(placed ? { angles: c.angles } : {}) };
+}
+
+function entryKind(entries: ChartEntryIn[]): EntryKind {
+  const kinds = new Set(entries.map((e): EntryKind => {
+    if (e.partner && e.transit_date) throw new Error("A chart takes transit_date or partner, not both");
+    return e.partner ? "synastry" : e.transit_date ? "transit" : "natal";
+  }));
+  if (kinds.size > 1) throw new Error("Charts must all be the same kind: natal, natal + transit, or synastry");
+  return [...kinds][0];
+}
+
+interface SetPolicy { bodies?: string[]; orb?: number; zodiac: ZodiacT; scope: "between" | "all" }
+
+function buildAspectSets(engine: Engine, entries: ChartEntryIn[], p: SetPolicy) {
+  const kind = entryKind(entries);
+  const sets = entries.map((e, i): AspectSet => {
+    const id = e.id ?? String(i);
+    const own = personLayer(engine, e, p.zodiac, p.bodies);
+    if (kind === "natal") return aspectSet({ natal: own }, { bodies: p.bodies, id });
+    const [x, y] = kind === "transit" ? ["natal", "transit"] : ["a", "b"];
+    // The transiting sky has no location here, so its angles never take part.
+    const other = kind === "transit"
+      ? personLayer(engine, { date: e.transit_date! }, p.zodiac, p.bodies?.filter((b) => b !== "asc" && b !== "mc"))
+      : personLayer(engine, e.partner!, p.zodiac, p.bodies);
+    return aspectSet({ [x]: own, [y]: other }, {
+      bodies: p.bodies, id,
+      crossOrb: p.orb ?? (kind === "transit" ? TRANSIT_ORB : SYNASTRY_ORB),
+      ...(kind === "transit" ? { moving: ["transit"] } : {}),
+      ...(p.scope === "between" ? { pairs: [[x, y]] } : {}),
+    });
+  });
+  return { kind, sets };
+}
+
+const toClause = ({ max_orb, ...c }: z.infer<typeof clauseSchema>): AspectClause =>
+  ({ ...c, ...(max_orb !== undefined ? { maxOrb: max_orb } : {}) });
+const edgeOut = (e: AspectEdge) => ({
+  a: `${e.chartA}.${e.a}`, b: `${e.chartB}.${e.b}`, aspect: e.aspect, orb: r2(e.orb),
+  ...(e.phase ? { phase: e.phase } : {}),
+});
+const r4 = (x: number) => Math.round(x * 1e4) / 1e4;
+
+/** The transiting bodies for a date search. A default body whose data does not
+ *  cover the range is left out and reported; one the caller named is an error. */
+function movingBodies(engine: Engine, named: string[] | undefined, jd0: number, jd1: number) {
+  const wanted = named ?? BODIES.filter((b) => !NOT_ASPECTABLE.has(b));
+  const unavailable: string[] = [];
+  const bodies = wanted.filter((b) => {
+    if (b === "asc" || b === "mc") return false;
+    try {
+      engine.longitude(b, jd0);
+      engine.longitude(b, jd1);
+      return true;
+    } catch (err) {
+      if (named) throw err;
+      unavailable.push(b);
+      return false;
+    }
+  });
+  if (!bodies.length) throw new Error("transit_bodies needs at least one body other than asc and mc");
+  return { bodies, unavailable };
+}
+
+function dateRange(start: string, end: string): [number, number] {
+  const jd0 = jdFromIso(start);
+  const jd1 = jdFromIso(end);
+  if (jd1 <= jd0) throw new Error("end must be after start");
+  return [jd0, jd1];
 }
 
 // The seven classical planets: all analytic, so always present in a chart.
@@ -353,7 +482,6 @@ const bodyOut = z.object({
   dignity: z.array(z.enum(["domicile", "exaltation", "detriment", "fall"])).optional(),
   solar: z.enum(["cazimi", "combust", "under_beams"]).optional(),
 });
-const aspectName = z.enum(["conjunction", "sextile", "square", "trine", "opposition"]);
 const aspectPhaseName = z.enum(["applying", "separating", "exact"]);
 const aspectOut = z.object({
   a: z.string(), b: z.string(), aspect: aspectName, orb: z.number(),
@@ -650,6 +778,60 @@ export const signatureOut = z.object({
 export const similarSkiesOut = z.object({
   reference_utc: z.string(),
   matches: z.array(z.object({ utc: z.string(), similarity: z.number() })),
+});
+const aspectEdgeOut = z.object({
+  a: z.string(), b: z.string(), aspect: aspectName, orb: z.number(),
+  phase: aspectPhaseName.optional(),
+});
+const entryKindOut = z.enum(["natal", "transit", "synastry"]);
+export const searchAspectsOut = z.object({
+  kind: entryKindOut,
+  searched: z.number().int(),
+  matched: z.number().int(),
+  results: z.array(z.object({
+    id: z.string(),
+    matches: z.array(z.object({
+      bindings: z.record(z.string(), z.string()).optional(),
+      aspects: z.array(aspectEdgeOut),
+    })),
+    more: z.boolean().optional(),
+  })),
+});
+export const aspectPatternDatesOut = z.object({
+  transit_bodies: z.array(z.string()),
+  unavailable: z.array(z.string()).optional(),
+  intervals: z.array(z.object({ start: z.string(), end: z.string() })),
+  more: z.boolean().optional(),
+});
+export const similarChartsOut = z.object({
+  kind: entryKindOut,
+  compared: z.number().int(),
+  target_aspects: z.number().int(),
+  results: z.array(z.object({
+    id: z.string(), score: z.number(), swapped: z.boolean().optional(),
+    shared: z.array(z.string()),
+    only_target: z.number().int(), only_chart: z.number().int(),
+  })),
+});
+export const similarAspectDatesOut = z.object({
+  reference_utc: z.string(),
+  transit_bodies: z.array(z.string()),
+  unavailable: z.array(z.string()).optional(),
+  matches: z.array(z.object({ utc: z.string(), score: z.number(), shared: z.array(z.string()) })),
+});
+export const aspectStatisticsOut = z.object({
+  kind: entryKindOut,
+  charts: z.number().int(),
+  group_by: z.enum(["aspect", "pair", "kind", "point"]),
+  distinct: z.number().int(),
+  rows: z.array(z.object({
+    key: z.string(), charts: z.number().int(), frequency: z.number(),
+    total: z.number().int(), mean_orb: z.number(),
+  })),
+  together: z.array(z.object({
+    a: z.string(), b: z.string(), charts: z.number().int(),
+    expected: z.number(), lift: z.number(),
+  })).optional(),
 });
 export const electionalOut = z.object({
   start: z.string(),
@@ -1538,6 +1720,11 @@ export const OUTPUT_SCHEMAS = {
   parans: paransOut,
   chart_signature: signatureOut,
   similar_skies: similarSkiesOut,
+  search_aspects: searchAspectsOut,
+  aspect_pattern_dates: aspectPatternDatesOut,
+  similar_charts: similarChartsOut,
+  similar_aspect_dates: similarAspectDatesOut,
+  aspect_statistics: aspectStatisticsOut,
   electional_search: electionalOut,
   cosmic_weather: cosmicWeatherOut,
   date_sky: dateSkyOut,
@@ -2791,6 +2978,176 @@ export function buildServer(
     return text({
       reference_utc: reference_date,
       matches: matches.map((m) => ({ utc: isoFromJd(m.jd), similarity: Math.round(m.score * 1e4) / 1e4 })),
+    });
+  });
+
+  server.registerTool("search_aspects", {
+    description:
+      "Find specific aspects, or patterns of several aspects, in one chart or a collection. Works on natal charts, natal + transit, and synastry pairs. One clause finds single aspects ({a:'transit.saturn', b:'natal.moon', aspect:'square'}); several clauses joined by variables find patterns, e.g. a transiting planet squaring both ends of a natal opposition. For dates when a pattern holds use aspect_pattern_dates; for named configurations in one chart use aspect_patterns.",
+    inputSchema: {
+      charts: chartListSchema, clauses: clausesSchema,
+      orb: crossOrbSchema, bodies: aspectBodies, zodiac: zodiacSchema,
+      limit: z.number().int().min(1).max(MAX_CHARTS).default(25).describe("Max charts to return, in input order; matched counts them all"),
+      limit_per_chart: z.number().int().min(1).max(100).default(10).describe("Max matches per chart; 'more' marks a chart that has others"),
+    },
+  }, async ({ charts, clauses, orb, bodies, zodiac, limit, limit_per_chart }) => {
+    const { kind, sets } = buildAspectSets(engine, charts, { bodies, orb, zodiac, scope: "all" });
+    const query = clauses.map(toClause);
+    // One budget for the whole call, shared across the charts.
+    const steps = Math.floor(20_000_000 / sets.length);
+    const results = sets.flatMap((s) => {
+      const found = matchAspects(s, query, limit_per_chart + 1, steps);
+      if (!found.length) return [];
+      return [{
+        id: s.id!,
+        matches: found.slice(0, limit_per_chart).map((m) => ({
+          ...(Object.keys(m.bindings).length ? { bindings: m.bindings } : {}),
+          aspects: m.aspects.map(edgeOut),
+        })),
+        ...(found.length > limit_per_chart ? { more: true } : {}),
+      }];
+    });
+    return text({ kind, searched: sets.length, matched: results.length, results: results.slice(0, limit) });
+  });
+
+  const natalInput = personSchema.optional()
+    .describe("Birth data for transits to a natal chart (chart name 'natal'); omit to search the sky alone");
+  const transitBodies = pointsSchema.optional()
+    .describe("Transiting bodies, when they differ from bodies. Leave out the moon and nodes to search a longer range");
+
+  server.registerTool("aspect_pattern_dates", {
+    description:
+      "Find when an aspect pattern holds, as UTC intervals: transits to a natal chart, aspects in the sky alone, or both joined by variables. Takes the same clauses as search_aspects, e.g. when is one planet conjunct a natal planet while another squares it. Ranges up to 3 years when the transiting moon or a node can take part, otherwise 30 years. For the exact moments of one aspect use find_aspect_dates.",
+    inputSchema: {
+      clauses: dateClausesSchema, natal: natalInput,
+      start: z.string().describe("UTC ISO start of the range"),
+      end: z.string().describe("UTC ISO end of the range"),
+      orb: crossOrbSchema, bodies: aspectBodies, transit_bodies: transitBodies, zodiac: zodiacSchema,
+      limit: z.number().int().min(1).max(200).default(50),
+    },
+  }, async ({ clauses, natal, start, end, orb, bodies, transit_bodies, zodiac, limit }) => {
+    const [jd0, jd1] = dateRange(start, end);
+    const sky = movingBodies(engine, transit_bodies ?? bodies, jd0, jd1);
+    const pattern = aspectPattern(clauses.map(toClause), {
+      ...(natal ? { fixed: { natal: personLayer(engine, natal, zodiac, bodies) } } : {}),
+      bodies, movingBodies: sky.bodies, crossOrb: orb ?? TRANSIT_ORB, zodiac,
+    });
+    const years = [...pattern.bodies].some((b) => FAST_BODIES.has(b)) ? 3 : 30;
+    if (jd1 - jd0 > years * 366) {
+      throw new Error(`Range too large (max ${years} years`
+        + (years === 3 ? " when the transiting moon or a node can take part; set transit_bodies to leave them out)" : ")"));
+    }
+    const found = when(engine, pattern, jd0, jd1, { maxIntervals: limit + 1 });
+    return text({
+      transit_bodies: [...pattern.bodies],
+      ...(sky.unavailable.length ? { unavailable: sky.unavailable } : {}),
+      intervals: found.slice(0, limit).map(([a, b]) => ({ start: isoFromJd(a), end: isoFromJd(b) })),
+      ...(found.length > limit ? { more: true } : {}),
+    });
+  });
+
+  server.registerTool("similar_charts", {
+    description:
+      "Rank a collection of charts by how closely their aspects match a target's. Score is 0–1 (cosine similarity of aspect strengths, tighter aspects counting more) and lists the shared aspects. Compares aspects, not sign positions; for sky positions use similar_skies. Works on natal charts, natal + transit, and synastry pairs. People born in the same years share slow-planet aspects: set discount_common with a varied collection to correct for that.",
+    inputSchema: {
+      target: chartEntrySchema, charts: chartListSchema,
+      orb: crossOrbSchema, bodies: aspectBodies, zodiac: zodiacSchema, scope: scopeSchema,
+      discount_common: z.boolean().default(false).describe("Weight each aspect by its rarity within charts; needs a collection of varied charts, not one or two"),
+      either_way: z.boolean().default(true).describe("Synastry only: also compare with the two people exchanged and keep the better score"),
+      limit: z.number().int().min(1).max(100).default(10),
+    },
+  }, async ({ target, charts, orb, bodies, zodiac, scope, discount_common, either_way, limit }) => {
+    const { kind, sets: [wanted, ...sets] } = buildAspectSets(
+      engine, [target, ...charts.map((c, i) => ({ ...c, id: c.id ?? String(i) }))],
+      { bodies, orb, zodiac, scope });
+    const ranked = rankAspectSets(wanted, sets, {
+      limit, eitherWay: kind === "synastry" && either_way,
+      ...(discount_common ? { background: aspectStats(sets) } : {}),
+    });
+    return text({
+      kind, compared: sets.length, target_aspects: wanted.aspects.length,
+      results: ranked.map((r) => ({
+        id: r.id!, score: r4(r.score), ...(r.swapped ? { swapped: true } : {}),
+        shared: r.shared, only_target: r.onlyA.length, only_chart: r.onlyB.length,
+      })),
+    });
+  });
+
+  server.registerTool("similar_aspect_dates", {
+    description:
+      "Find dates whose aspects are most like those on a reference date: transits to a natal chart plus the sky's own aspects, or the sky alone when natal is omitted. Score is 0–1 with the shared aspects listed. Compares aspects, not sign positions; for sky positions use similar_skies.",
+    inputSchema: {
+      reference_date: z.string().describe("UTC ISO date whose aspects are the target"),
+      natal: natalInput,
+      start: z.string().describe("UTC ISO start of the search range"),
+      end: z.string().describe("UTC ISO end of the search range"),
+      step_days: z.number().min(0.01).default(1).describe("Sampling step in days; at most 10,000 samples"),
+      min_gap_days: z.number().min(0).default(30).describe("Least days between results, so one long match does not fill the list"),
+      orb: crossOrbSchema, bodies: aspectBodies, transit_bodies: transitBodies, zodiac: zodiacSchema,
+      limit: z.number().int().min(1).max(50).default(5),
+    },
+  }, async ({
+    reference_date, natal, start, end, step_days, min_gap_days,
+    orb, bodies, transit_bodies, zodiac, limit,
+  }) => {
+    const [jd0, jd1] = dateRange(start, end);
+    if ((jd1 - jd0) / step_days > 10_000) throw new Error("Too many samples (max 10,000); shorten the range or raise step_days");
+    const ref = jdFromIso(reference_date);
+    const sky = movingBodies(engine, transit_bodies ?? bodies, Math.min(jd0, ref), Math.max(jd1, ref));
+    const crossOrb = orb ?? TRANSIT_ORB;
+    // Reduce the natal chart to its selected points first, so the sky can use others.
+    const full = natal && personLayer(engine, natal, zodiac, bodies);
+    const picked = full && Object.fromEntries(
+      (bodies ?? Object.keys(full.bodies).filter((b) => !NOT_ASPECTABLE.has(b))).flatMap((b) => {
+        const lon = b === "asc" || b === "mc" ? full.angles?.[b] : full.bodies[b]?.lon;
+        return lon === undefined ? [] : [[b, { lon }]];
+      }));
+    const every = [...new Set([...Object.keys(picked ?? {}), ...sky.bodies])];
+    const at = (jd: number) => aspectSet({
+      ...(picked ? { natal: { bodies: picked, zodiac } } : {}),
+      transit: skyLayer(engine, jd, { bodies: sky.bodies, zodiac }),
+    }, {
+      bodies: every, crossOrb,
+      pairs: picked ? [["natal", "transit"], ["transit", "transit"]] : [["transit", "transit"]],
+    });
+    const target = at(ref);
+    const found = searchSimilarAspects(engine, target, {
+      ...(picked ? { fixed: { natal: { bodies: picked, zodiac } } } : {}),
+      bodies: every, movingBodies: sky.bodies, crossOrb, zodiac,
+      start: jd0, end: jd1, step: step_days, limit, minGap: min_gap_days,
+    });
+    return text({
+      reference_utc: reference_date, transit_bodies: sky.bodies,
+      ...(sky.unavailable.length ? { unavailable: sky.unavailable } : {}),
+      matches: found.map((m) => ({
+        utc: isoFromJd(m.jd), score: r4(m.score), shared: aspectSimilarity(target, at(m.jd)).shared,
+      })),
+    });
+  });
+
+  server.registerTool("aspect_statistics", {
+    description:
+      "Count how often aspects occur across a collection of charts (natal, natal + transit, or synastry): how many charts have each, the share, and the mean orb. group_by: 'aspect' (two points and the aspect), 'pair', 'kind' (the aspect alone), or 'point'. together: true adds which aspects occur in the same charts, with lift over independence. Describes the charts supplied; it is not a significance test, and charts from the same years share slow-planet aspects.",
+    inputSchema: {
+      charts: chartListSchema,
+      group_by: z.enum(["aspect", "pair", "kind", "point"]).default("aspect"),
+      together: z.boolean().default(false).describe("Also report pairs of aspects found together in at least two charts"),
+      orb: crossOrbSchema, bodies: aspectBodies, zodiac: zodiacSchema, scope: scopeSchema,
+      limit: z.number().int().min(1).max(500).default(25).describe("Max rows in each table"),
+    },
+  }, async ({ charts, group_by, together, orb, bodies, zodiac, scope, limit }) => {
+    const { kind, sets } = buildAspectSets(engine, charts, { bodies, orb, zodiac, scope });
+    const stats = aspectStats(sets, group_by);
+    return text({
+      kind, charts: stats.count, group_by, distinct: stats.rows.length,
+      rows: stats.rows.slice(0, limit).map((r) => ({
+        key: r.key, charts: r.sets, frequency: r4(r.frequency), total: r.total, mean_orb: r2(r.meanOrb),
+      })),
+      ...(together ? {
+        together: aspectCooccurrence(sets).slice(0, limit).map((r) => ({
+          a: r.a, b: r.b, charts: r.sets, expected: r2(r.expected), lift: r2(r.lift),
+        })),
+      } : {}),
     });
   });
 

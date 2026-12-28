@@ -37,6 +37,7 @@ export * from "./yogas.js";
 export * from "./ashtottari.js";
 export * from "./rajayoga.js";
 export * from "./patterns.js";
+export * from "./aspect-sets.js";
 export * from "./signature.js";
 export * from "./interpretation.js";
 export * from "./interpretation-enrich.js";

@@ -2938,6 +2938,434 @@
       ]
     }
   },
+  "search-aspects-transit": {
+    "tool": "search_aspects",
+    "args": {
+      "charts": [
+        {
+          "id": "tampa",
+          "date": "1990-06-10T14:30:00Z",
+          "transit_date": "2026-06-01T00:00:00Z"
+        }
+      ],
+      "clauses": [
+        {
+          "a": "natal.?a",
+          "b": "natal.?b",
+          "aspect": "opposition"
+        },
+        {
+          "a": "transit.?t",
+          "b": "natal.?a",
+          "aspect": "square"
+        },
+        {
+          "a": "transit.?t",
+          "b": "natal.?b",
+          "aspect": "square"
+        }
+      ]
+    },
+    "payload": {
+      "kind": "transit",
+      "searched": 1,
+      "matched": 1,
+      "results": [
+        {
+          "id": "tampa",
+          "matches": [
+            {
+              "bindings": {
+                "a": "natal.moon",
+                "b": "natal.jupiter",
+                "t": "transit.saturn"
+              },
+              "aspects": [
+                {
+                  "a": "natal.moon",
+                  "b": "natal.jupiter",
+                  "aspect": "opposition",
+                  "orb": 1.55,
+                  "phase": "applying"
+                },
+                {
+                  "a": "natal.moon",
+                  "b": "transit.saturn",
+                  "aspect": "square",
+                  "orb": 1.04,
+                  "phase": "applying"
+                },
+                {
+                  "a": "natal.jupiter",
+                  "b": "transit.saturn",
+                  "aspect": "square",
+                  "orb": 2.59,
+                  "phase": "applying"
+                }
+              ]
+            },
+            {
+              "bindings": {
+                "a": "natal.jupiter",
+                "b": "natal.neptune",
+                "t": "transit.saturn"
+              },
+              "aspects": [
+                {
+                  "a": "natal.jupiter",
+                  "b": "natal.neptune",
+                  "aspect": "opposition",
+                  "orb": 1,
+                  "phase": "separating"
+                },
+                {
+                  "a": "natal.jupiter",
+                  "b": "transit.saturn",
+                  "aspect": "square",
+                  "orb": 2.59,
+                  "phase": "applying"
+                },
+                {
+                  "a": "natal.neptune",
+                  "b": "transit.saturn",
+                  "aspect": "square",
+                  "orb": 1.59,
+                  "phase": "applying"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "search-aspects-synastry-angles": {
+    "tool": "search_aspects",
+    "args": {
+      "charts": [
+        {
+          "date": "1990-06-10T14:30:00Z",
+          "lat": 27.95,
+          "lon": -82.46,
+          "partner": {
+            "date": "1988-02-03T06:15:00Z",
+            "lat": 51.5,
+            "lon": -0.12
+          }
+        }
+      ],
+      "clauses": [
+        {
+          "a": [
+            "a.asc",
+            "a.mc"
+          ],
+          "b": "b.*"
+        }
+      ],
+      "bodies": [
+        "sun",
+        "moon",
+        "venus",
+        "mars",
+        "asc",
+        "mc"
+      ]
+    },
+    "payload": {
+      "kind": "synastry",
+      "searched": 1,
+      "matched": 1,
+      "results": [
+        {
+          "id": "0",
+          "matches": [
+            {
+              "aspects": [
+                {
+                  "a": "a.asc",
+                  "b": "b.sun",
+                  "aspect": "opposition",
+                  "orb": 2.73
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "aspect-pattern-dates-2026": {
+    "tool": "aspect_pattern_dates",
+    "args": {
+      "natal": {
+        "date": "1990-06-10T14:30:00Z"
+      },
+      "transit_bodies": [
+        "jupiter",
+        "saturn",
+        "uranus"
+      ],
+      "clauses": [
+        {
+          "a": "transit.?x",
+          "b": "natal.moon"
+        }
+      ],
+      "start": "2026-01-01T00:00:00Z",
+      "end": "2028-01-01T00:00:00Z"
+    },
+    "payload": {
+      "transit_bodies": [
+        "jupiter",
+        "saturn",
+        "uranus"
+      ],
+      "intervals": [
+        {
+          "start": "2026-02-11T20:53:05Z",
+          "end": "2026-04-07T17:31:02Z"
+        },
+        {
+          "start": "2026-05-11T10:09:57Z",
+          "end": "2026-10-17T16:07:06Z"
+        },
+        {
+          "start": "2027-02-01T03:06:09Z",
+          "end": "2027-03-27T17:19:51Z"
+        },
+        {
+          "start": "2027-09-12T06:07:23Z",
+          "end": "2027-10-10T21:00:01Z"
+        }
+      ]
+    }
+  },
+  "similar-charts-synastry": {
+    "tool": "similar_charts",
+    "args": {
+      "target": {
+        "date": "1990-06-10T14:30:00Z",
+        "partner": {
+          "date": "1988-02-03T06:15:00Z"
+        }
+      },
+      "charts": [
+        {
+          "id": "reversed",
+          "date": "1988-02-03T06:15:00Z",
+          "partner": {
+            "date": "1990-06-10T14:30:00Z"
+          }
+        },
+        {
+          "id": "other",
+          "date": "1991-11-22T21:05:00Z",
+          "partner": {
+            "date": "1965-04-30T03:40:00Z"
+          }
+        }
+      ],
+      "discount_common": false
+    },
+    "payload": {
+      "kind": "synastry",
+      "compared": 2,
+      "target_aspects": 17,
+      "results": [
+        {
+          "id": "reversed",
+          "score": 1,
+          "swapped": true,
+          "shared": [
+            "a.chiron|b.pluto|trine",
+            "a.jupiter|b.pluto|trine",
+            "a.mars|b.neptune|square",
+            "a.mercury|b.mercury|square",
+            "a.moon|b.pluto|sextile",
+            "a.neptune|b.pluto|sextile",
+            "a.pluto|b.moon|square",
+            "a.pluto|b.pluto|conjunction",
+            "a.pluto|b.sun|square",
+            "a.saturn|b.jupiter|square",
+            "a.saturn|b.venus|sextile",
+            "a.sun|b.mars|opposition",
+            "a.sun|b.moon|sextile",
+            "a.sun|b.venus|square",
+            "a.uranus|b.neptune|conjunction",
+            "a.venus|b.pluto|opposition",
+            "a.venus|b.sun|square"
+          ],
+          "only_target": 0,
+          "only_chart": 0
+        },
+        {
+          "id": "other",
+          "score": 0.0524,
+          "swapped": true,
+          "shared": [
+            "a.chiron|b.pluto|trine",
+            "a.pluto|b.moon|square"
+          ],
+          "only_target": 15,
+          "only_chart": 28
+        }
+      ]
+    }
+  },
+  "similar-aspect-dates-2026": {
+    "tool": "similar_aspect_dates",
+    "args": {
+      "natal": {
+        "date": "1990-06-10T14:30:00Z"
+      },
+      "reference_date": "2026-06-01T00:00:00Z",
+      "transit_bodies": [
+        "sun",
+        "mars",
+        "jupiter",
+        "saturn"
+      ],
+      "start": "2026-07-01T00:00:00Z",
+      "end": "2028-07-01T00:00:00Z",
+      "limit": 3
+    },
+    "payload": {
+      "reference_utc": "2026-06-01T00:00:00Z",
+      "transit_bodies": [
+        "sun",
+        "mars",
+        "jupiter",
+        "saturn"
+      ],
+      "matches": [
+        {
+          "utc": "2027-01-30T00:00:00Z",
+          "score": 0.5006,
+          "shared": [
+            "natal.uranus|transit.mars|trine",
+            "transit.saturn|transit.sun|sextile"
+          ]
+        },
+        {
+          "utc": "2026-08-17T00:00:00Z",
+          "score": 0.4082,
+          "shared": [
+            "natal.jupiter|transit.saturn|square",
+            "natal.moon|transit.saturn|square",
+            "natal.neptune|transit.saturn|square"
+          ]
+        },
+        {
+          "utc": "2027-03-02T00:00:00Z",
+          "score": 0.3975,
+          "shared": [
+            "natal.jupiter|transit.saturn|square",
+            "natal.moon|transit.saturn|square",
+            "natal.neptune|transit.saturn|square"
+          ]
+        }
+      ]
+    }
+  },
+  "aspect-statistics-natal": {
+    "tool": "aspect_statistics",
+    "args": {
+      "charts": [
+        {
+          "date": "1990-06-10T14:30:00Z"
+        },
+        {
+          "date": "1988-02-03T06:15:00Z"
+        },
+        {
+          "date": "1991-11-22T21:05:00Z"
+        }
+      ],
+      "together": true,
+      "limit": 5
+    },
+    "payload": {
+      "kind": "natal",
+      "charts": 3,
+      "group_by": "aspect",
+      "distinct": 51,
+      "rows": [
+        {
+          "key": "natal.chiron|natal.saturn|opposition",
+          "charts": 2,
+          "frequency": 0.6667,
+          "total": 2,
+          "mean_orb": 6.5
+        },
+        {
+          "key": "natal.chiron|natal.uranus|opposition",
+          "charts": 2,
+          "frequency": 0.6667,
+          "total": 2,
+          "mean_orb": 6.59
+        },
+        {
+          "key": "natal.jupiter|natal.uranus|trine",
+          "charts": 2,
+          "frequency": 0.6667,
+          "total": 2,
+          "mean_orb": 3.32
+        },
+        {
+          "key": "natal.moon|natal.venus|trine",
+          "charts": 2,
+          "frequency": 0.6667,
+          "total": 2,
+          "mean_orb": 1.18
+        },
+        {
+          "key": "natal.neptune|natal.pluto|sextile",
+          "charts": 2,
+          "frequency": 0.6667,
+          "total": 2,
+          "mean_orb": 2.62
+        }
+      ],
+      "together": [
+        {
+          "a": "natal.chiron|natal.saturn|opposition",
+          "b": "natal.jupiter|natal.uranus|trine",
+          "charts": 2,
+          "expected": 1.33,
+          "lift": 1.5
+        },
+        {
+          "a": "natal.chiron|natal.saturn|opposition",
+          "b": "natal.uranus|natal.venus|square",
+          "charts": 2,
+          "expected": 1.33,
+          "lift": 1.5
+        },
+        {
+          "a": "natal.chiron|natal.uranus|opposition",
+          "b": "natal.neptune|natal.pluto|sextile",
+          "charts": 2,
+          "expected": 1.33,
+          "lift": 1.5
+        },
+        {
+          "a": "natal.jupiter|natal.uranus|trine",
+          "b": "natal.uranus|natal.venus|square",
+          "charts": 2,
+          "expected": 1.33,
+          "lift": 1.5
+        },
+        {
+          "a": "natal.moon|natal.venus|trine",
+          "b": "natal.neptune|natal.uranus|conjunction",
+          "charts": 2,
+          "expected": 1.33,
+          "lift": 1.5
+        }
+      ]
+    }
+  },
   "electional-moon-venus": {
     "tool": "electional_search",
     "args": {

@@ -7,6 +7,30 @@ semver (currently 0.1.x). Numbers quoted here are as measured at release time;
 current figures live in `packages/caelus/accuracy.json` and on
 [ephemengine.com/validation](https://www.ephemengine.com/validation).
 
+## Unreleased
+
+### Engine (`caelus`)
+
+- **Aspect sets.** `natalAspectSet`, `transitAspectSet`, and
+  `synastryAspectSet` (or `aspectSet` for any named charts) put the aspects
+  within and between charts in one form, so the same functions work on all of
+  them. `filterAspects` selects aspects, `matchAspects` and `searchAspectSets`
+  find patterns joined by variables such as `?x`, and `aspectPattern` turns the
+  same pattern into a `when()` predicate.
+- **Aspect similarity and statistics.** `aspectSimilarity`, `rankAspectSets`,
+  and `searchSimilarAspects` compare charts and dates by the aspects they form,
+  with optional weighting by rarity. `aspectStats` and `aspectCooccurrence`
+  summarise a collection. The Python reference is `astroengine.aspect_sets`,
+  pinned by `aspect-sets-golden`.
+
+### MCP server (`caelus-mcp`)
+
+- **Five aspect tools.** `search_aspects`, `aspect_pattern_dates`,
+  `similar_charts`, `similar_aspect_dates`, and `aspect_statistics` expose the
+  aspect sets above for natal, natal + transit, and synastry charts. A
+  birthplace is needed only for the chart angles. The server now has
+  48 tools.
+
 ## v0.27.0 - World frames, hierarchical systems, and sky climate
 
 *2026-12-21*

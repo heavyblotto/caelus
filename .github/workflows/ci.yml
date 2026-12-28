@@ -66,6 +66,8 @@ jobs:
       - run: node packages/caelus/dist/test/compiler-golden.test.js
       # aspect patterns (stellium, t-square, ...): TS port must match the reference
       - run: node packages/caelus/dist/test/patterns-golden.test.js
+      # aspect sets (matching, similarity, statistics): TS port must match the reference
+      - run: node packages/caelus/dist/test/aspect-sets-golden.test.js
       # chart signature (element/mode/hemisphere balance): must match the reference
       - run: node packages/caelus/dist/test/signature-golden.test.js
       # essential dignities + almuten: TS port must match the Python reference

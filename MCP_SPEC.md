@@ -510,3 +510,18 @@ explicit midnight crossing acknowledgment, deadline drift within
 `deadline_tolerance_min` (default `5`), and optional `cited_facts` provenance
 within `fact_tolerance` (default `0.5`). Returns `{ok, driftFlags,
 correctivePrompt}`. Refuses calls that omit both `envelope` and `(date, lat, lon)`.
+
+## Aspects within and between charts (unreleased)
+Five tools over the engine's aspect sets, sharing one chart entry (natal,
+natal + `transit_date`, or synastry through `partner`) and one clause format.
+`search_aspects` finds aspects and patterns joined by variables (`?x`) in up to
+500 charts. `aspect_pattern_dates` returns the intervals during which a pattern
+holds. `similar_charts` and `similar_aspect_dates` rank charts and dates by the
+aspects they share, and `aspect_statistics` counts aspects across a collection.
+`lat` and `lon` are optional because planetary aspects do not depend on the
+location; `asc` and `mc` require them. Date ranges are capped at 3 years when
+the transiting Moon or a node can take part and at 30 years otherwise, and a
+pattern with too many combinations returns an error. `verify_tools` checks the
+results against `findAspects`, `synastryAspects`, `detectPatterns`, and
+`query.aspect`, and six frozen `golden-mcp` payloads hold the format.
+Forty-eight tools total.

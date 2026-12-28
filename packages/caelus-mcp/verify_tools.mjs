@@ -26,7 +26,7 @@ import {
   varga, VARGA_DIVISIONS,
   yogasAt, kemadrumaAt, rajaYogasAt, dhanaYogasAt,
   detectPatterns, detectPatternsIn, chartSignature, parans,
-  chartFeatures, configurationFit,
+  chartFeatures, configurationFit, when, aspect,
   dignityScore, voidOfCourse,
   synastryAspects, dateSky, chartStability, heliacal, localDay, calendarDate,
   sceneGeometry, verifyObservation, chronolocate, geolocate,
@@ -645,6 +645,101 @@ const assertExactHits = (hits, body, targetLonAt, angle, label, tolDeg = 0.02) =
   const d = new Date(top.utc);
   const topJd = julianDay(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds());
   assert(Math.abs(configurationFit(eng, topJd, target) - top.similarity) < 1e-3, "similar_skies: similarity matches configurationFit");
+}
+
+// ---------------------------------------------------------------- aspect sets
+// Checked against older engine paths (findAspects, synastryAspects,
+// detectPatterns, query.aspect), not against the aspect-set functions the tools call.
+{
+  const ada = { date: "1990-06-10T14:30:00Z", lat: 27.95, lon: -82.46 };
+  const ben = { date: "1988-02-03T06:15:00Z", lat: 51.5, lon: -0.12 };
+  const a = eng.chartAt(jdFromIso(ada.date), ada.lat, ada.lon);
+  const b = eng.chartAt(jdFromIso(ben.date), ben.lat, ben.lon);
+  const tsq = [
+    { a: "?a", b: "?b", aspect: "opposition" },
+    { a: "?c", b: "?a", aspect: "square" }, { a: "?c", b: "?b", aspect: "square" },
+  ];
+  const row = (e) => `${e.a} ${e.aspect} ${e.b} ${e.orb}`;
+
+  const natal = await call("search_aspects", { charts: [ada], clauses: [{}], limit_per_chart: 100 });
+  assert(JSON.stringify(natal.results[0].matches.map((m) => row(m.aspects[0])))
+    === JSON.stringify(a.aspects.map((e) => row({ ...e, a: `natal.${e.a}`, b: `natal.${e.b}` }))),
+    "search_aspects: an open clause returns the natal chart's own aspects");
+  const { lat, lon, ...noPlace } = ada;
+  const same = await call("search_aspects", { charts: [noPlace], clauses: [{}], limit_per_chart: 100 });
+  assert(JSON.stringify(same) === JSON.stringify(natal), "search_aspects: the location does not affect planetary aspects");
+
+  const syn = await call("search_aspects", {
+    charts: [{ ...ada, partner: ben }], clauses: [{ a: "a.*", b: "b.*" }], limit_per_chart: 100,
+  });
+  assert(JSON.stringify(syn.results[0].matches.map((m) => row(m.aspects[0])))
+    === JSON.stringify(synastryAspects(a, b, 4).map((e) => row({ ...e, a: `a.${e.a}`, b: `b.${e.b}` }))),
+    "search_aspects: synastry matches engine synastryAspects");
+
+  const both = await call("search_aspects", { charts: [{ ...ada, id: "ada" }, { ...ben, id: "ben" }], clauses: tsq });
+  const named = [["ada", a], ["ben", b]].map(([id, c]) => [id, detectPatterns(c).filter((p) => p.kind === "t_square")]);
+  for (const [id, want] of named) {
+    const got = both.results.find((r) => r.id === id)?.matches ?? [];
+    for (const p of want) {
+      assert(got.some((m) => Object.values(m.bindings).map((x) => x.split(".")[1]).sort().join() === p.bodies.join()),
+        `search_aspects: finds ${id}'s ${p.bodies} t-square`);
+    }
+  }
+  assert(both.searched === 2 && named.some(([, w]) => w.length > 0), "search_aspects: collection searched, with a t-square to find");
+
+  const range = { start: "2026-01-01T00:00:00Z", end: "2028-01-01T00:00:00Z" };
+  const dates = await call("aspect_pattern_dates", {
+    natal: ada, clauses: [{ a: "transit.saturn", b: "natal.sun", aspect: "sextile", max_orb: 1 }], ...range,
+  });
+  const want = when(eng, aspect("saturn", "sextile", a.bodies.sun.lon, 1), jdFromIso(range.start), jdFromIso(range.end));
+  assert(want.length > 0 && dates.intervals.length === want.length
+    && dates.intervals.every((iv, i) => Math.abs(jdFromIso(iv.start) - want[i][0]) < 2 / 86400
+      && Math.abs(jdFromIso(iv.end) - want[i][1]) < 2 / 86400),
+    "aspect_pattern_dates: intervals match query.aspect");
+  assert(dates.transit_bodies.join() === "saturn", "aspect_pattern_dates: evaluates only the bodies involved");
+  const old = await call("aspect_pattern_dates", {
+    clauses: [{ a: "mars", b: "saturn", aspect: "conjunction" }],
+    start: "1500-01-01T00:00:00Z", end: "1502-01-01T00:00:00Z",
+  });
+  assert(old.unavailable.join() === "chiron" && old.intervals.length > 0,
+    "aspect_pattern_dates: reports a default body without data for the range");
+
+  const sim = await call("similar_charts", { target: ada, charts: [{ ...ben, id: "ben" }, { ...ada, id: "self" }] });
+  assert(sim.results[0].id === "self" && sim.results[0].score === 1 && sim.results[1].score < 1,
+    "similar_charts: the target itself ranks first");
+  const pair = { target: { ...ada, partner: ben }, charts: [{ ...ben, partner: ada }] };
+  const swapped = await call("similar_charts", pair);
+  assert(swapped.results[0].score === 1 && swapped.results[0].swapped === true,
+    "similar_charts: finds a synastry pair listed the other way round");
+  const oneWay = await call("similar_charts", { ...pair, either_way: false });
+  assert(oneWay.results[0].score < 1, "similar_charts: either_way false compares as listed");
+
+  const echo = await call("similar_aspect_dates", {
+    natal: ada, reference_date: "2026-06-01T00:00:00Z",
+    start: "2026-04-01T00:00:00Z", end: "2026-09-01T00:00:00Z", limit: 3,
+  });
+  assert(echo.matches[0].utc === "2026-06-01T00:00:00Z" && echo.matches[0].score === 1,
+    "similar_aspect_dates: recovers the reference date");
+  assert(echo.matches.every((m, i) => echo.matches.every((n, j) =>
+    i === j || Math.abs(jdFromIso(m.utc) - jdFromIso(n.utc)) >= 30)), "similar_aspect_dates: keeps matches apart");
+
+  const stats = await call("aspect_statistics", { charts: [ada, ben], group_by: "kind", together: true });
+  const total = stats.rows.reduce((n, r) => n + r.total, 0);
+  assert(total === a.aspects.length + b.aspects.length, "aspect_statistics: totals equal the charts' aspect counts");
+  assert(stats.together.every((r) => r.charts === 2 && r.lift === 1),
+    "aspect_statistics: pairs in every chart have lift 1");
+
+  const fails = async (name, args, pattern, msg) => {
+    const res = await client.callTool({ name, arguments: args });
+    assert(res.isError === true && pattern.test(res.content[0].text), msg);
+  };
+  await fails("search_aspects", { charts: [ada, { ...ada, partner: ben }], clauses: tsq }, /same kind/, "aspect tools: mixed kinds rejected");
+  await fails("search_aspects", { charts: [noPlace], clauses: [{}], bodies: ["sun", "asc"] }, /lat and lon/, "aspect tools: asc without a location rejected");
+  await fails("search_aspects", { charts: [ada], clauses: [{ a: "transit.sun" }] }, /unknown chart/, "aspect tools: unknown chart name rejected");
+  await fails("search_aspects", { charts: [ada], clauses: [{}, {}, {}, {}, {}, { a: "sun", b: "sun" }] },
+    /too many combinations/, "aspect tools: runaway pattern rejected");
+  await fails("aspect_pattern_dates", { clauses: tsq, start: "2020-01-01T00:00:00Z", end: "2030-01-01T00:00:00Z" },
+    /Range too large/, "aspect_pattern_dates: long range with the Moon rejected");
 }
 
 // ---------------------------------------------------------------- electional_search

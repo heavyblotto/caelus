@@ -2,7 +2,7 @@ import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
   title: "MCP setup",
-  description: "Connect Caelus's forty-three MCP chart tools to Claude Desktop, Claude Code, Cursor, VS Code, or any MCP client via Streamable HTTP or local stdio.",
+  description: "Connect Caelus's forty-eight MCP chart tools to Claude Desktop, Claude Code, Cursor, VS Code, or any MCP client via Streamable HTTP or local stdio.",
   path: "/docs/mcp",
 });
 
@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 Because AI assistants call deterministic ephemeris tools on every turn rather
 than estimating positions from memory, charts and timing windows remain exact.
 
-You can connect to the same **forty-three** tools via either transport:
+You can connect to the same **forty-eight** tools via either transport:
 
 - **Hosted (Streamable HTTP)**: point your MCP client at
   `https://www.ephemengine.com/api/mcp` with no local installation.
@@ -195,7 +195,7 @@ For any standard stdio MCP client:
 
 ## Available tools
 
-Once connected, your MCP client should display all **forty-three tools** in its
+Once connected, your MCP client should display all **forty-eight tools** in its
 tool panel:
 
 **Charts and readings**
@@ -222,6 +222,18 @@ tool panel:
 - `date_sky`: searches multi-year or multi-millennium spans for matching planetary positions (used for dating historical horoscopes).
 - `chart_stability`: reports which chart facts remain invariant across a time uncertainty window and when changing facts transition.
 - `heliacal`: computes first and last visibility dates from a location for planets, catalog stars, or the Moon (heliacal risings and settings, evening and morning apparitions of Mercury and Venus, and new and old crescents), including earliest and latest dates across clear and hazy atmospheric bounds.
+
+**Aspects within and between charts**
+
+These tools accept natal charts, natal charts with transits, and synastry pairs.
+Planetary aspects need only a date, so a birthplace is optional unless you
+include the Ascendant or Midheaven.
+
+- `search_aspects`: finds single aspects, or patterns of several aspects joined by variables such as `?x`, in up to 500 charts.
+- `aspect_pattern_dates`: returns the UTC intervals during which a pattern holds, in the sky alone or between transits and a natal chart.
+- `similar_charts`: ranks charts by how closely their aspects match a target's, with the shared aspects listed.
+- `similar_aspect_dates`: finds dates whose aspects are most like those on a reference date.
+- `aspect_statistics`: counts how often each aspect, pair, or point occurs across a collection, and which aspects occur together.
 
 **Hellenistic time-lords**
 
@@ -266,7 +278,7 @@ tool panel:
 `combust`, `under_beams`) and aspect phase (`applying`, `separating`,
 `exact`) with normalized strength.
 
-Alongside these forty-three tools, the server exposes three **resources**
+Alongside these forty-eight tools, the server exposes three **resources**
 (`caelus://glossary`, `caelus://accuracy`, and `ui://widget/chart.html`) and
 four **prompts** (`rectification_session`, `natal_reading`,
 `chronosense_agent_header`, and `forensic_observation_loop`).

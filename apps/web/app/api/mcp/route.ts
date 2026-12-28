@@ -49,6 +49,8 @@ const TOOLS = [
   "nakshatras", "dasha", "vargas", "yogas",
   "aspect_patterns", "parans", "chart_signature", "chart_facts",
   "counterfactual_chart", "similar_skies", "electional_search",
+  "search_aspects", "aspect_pattern_dates", "similar_charts",
+  "similar_aspect_dates", "aspect_statistics",
   "cosmic_weather", "date_sky", "chart_stability", "heliacal",
   "verify_observation", "chronolocate", "geolocate",
   "chronosense_tick", "audit_chronosense_cursor",

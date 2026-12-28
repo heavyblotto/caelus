@@ -34,6 +34,7 @@ const PROSE_COUNT = {
   41: "forty-one",
   42: "forty-two",
   43: "forty-three",
+  48: "forty-eight",
 };
 
 function formatGoldenChecks(n) {

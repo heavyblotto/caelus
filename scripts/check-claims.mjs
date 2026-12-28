@@ -181,6 +181,7 @@ for (const claim of registry.claims) {
     41: "forty-one",
     42: "forty-two",
     43: "forty-three",
+    48: "forty-eight",
   };
   const word = typeof value === "number" || /^\d+$/.test(String(value))
     ? NUMBER_WORDS[Number(value)]

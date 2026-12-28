@@ -1,0 +1,5213 @@
+{
+ "basis": "Python reference astroengine.aspect_sets (embedded VSOP, full moon)",
+ "charts": {
+  "ada": [
+   [
+    1990,
+    6,
+    10,
+    14,
+    30
+   ],
+   27.95,
+   -82.46
+  ],
+  "ben": [
+   [
+    1988,
+    2,
+    3,
+    6,
+    15
+   ],
+   51.5,
+   -0.12
+  ],
+  "cy": [
+   [
+    1991,
+    11,
+    22,
+    21,
+    5
+   ],
+   40.71,
+   -74.0
+  ],
+  "dee": [
+   [
+    1965,
+    4,
+    30,
+    3,
+    40
+   ],
+   -33.87,
+   151.2
+  ]
+ },
+ "cases": [
+  {
+   "id": "set-natal",
+   "spec": {
+    "id": "set-natal",
+    "type": "set",
+    "set": {
+     "kind": "natal",
+     "charts": [
+      "ada"
+     ]
+    }
+   },
+   "result": {
+    "id": "ada",
+    "charts": [
+     "natal"
+    ],
+    "aspects": [
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "venus",
+      "aspect": "trine",
+      "orb": 0.25197347042842466,
+      "phase": "separating",
+      "strength": 0.9640037899387964
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "mars",
+      "aspect": "square",
+      "orb": 5.774694931184854,
+      "phase": "separating",
+      "strength": 0.17504358125930664
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "jupiter",
+      "aspect": "opposition",
+      "orb": 1.5525222145419662,
+      "phase": "applying",
+      "strength": 0.8059347231822542
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "uranus",
+      "aspect": "conjunction",
+      "orb": 4.930792771446875,
+      "phase": "separating",
+      "strength": 0.38365090356914067
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "neptune",
+      "aspect": "conjunction",
+      "orb": 0.5535831266598734,
+      "phase": "applying",
+      "strength": 0.9308021091675158
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "pluto",
+      "aspect": "sextile",
+      "orb": 2.221283490963856,
+      "phase": "applying",
+      "strength": 0.444679127259036
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 2.287139229156594,
+      "phase": "applying",
+      "strength": 0.7141075963554258
+     },
+     {
+      "chartA": "natal",
+      "a": "mercury",
+      "chartB": "natal",
+      "b": "saturn",
+      "aspect": "trine",
+      "orb": 3.540669240642103,
+      "phase": "separating",
+      "strength": 0.4941901084796996
+     },
+     {
+      "chartA": "natal",
+      "a": "venus",
+      "chartB": "natal",
+      "b": "jupiter",
+      "aspect": "sextile",
+      "orb": 1.8044956849704192,
+      "phase": "applying",
+      "strength": 0.5488760787573952
+     },
+     {
+      "chartA": "natal",
+      "a": "venus",
+      "chartB": "natal",
+      "b": "uranus",
+      "aspect": "trine",
+      "orb": 4.67881930101845,
+      "phase": "separating",
+      "strength": 0.33159724271165003
+     },
+     {
+      "chartA": "natal",
+      "a": "venus",
+      "chartB": "natal",
+      "b": "neptune",
+      "aspect": "trine",
+      "orb": 0.8055565970882981,
+      "phase": "applying",
+      "strength": 0.8849204861302431
+     },
+     {
+      "chartA": "natal",
+      "a": "venus",
+      "chartB": "natal",
+      "b": "pluto",
+      "aspect": "opposition",
+      "orb": 2.4732569613922806,
+      "phase": "applying",
+      "strength": 0.6908428798259649
+     },
+     {
+      "chartA": "natal",
+      "a": "venus",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "sextile",
+      "orb": 2.539112699585047,
+      "phase": "applying",
+      "strength": 0.36522182510373824
+     },
+     {
+      "chartA": "natal",
+      "a": "mars",
+      "chartB": "natal",
+      "b": "uranus",
+      "aspect": "square",
+      "orb": 0.8439021597379792,
+      "phase": "applying",
+      "strength": 0.8794425486088601
+     },
+     {
+      "chartA": "natal",
+      "a": "mars",
+      "chartB": "natal",
+      "b": "neptune",
+      "aspect": "square",
+      "orb": 6.328278057844727,
+      "phase": "applying",
+      "strength": 0.0959602774507532
+     },
+     {
+      "chartA": "natal",
+      "a": "jupiter",
+      "chartB": "natal",
+      "b": "uranus",
+      "aspect": "opposition",
+      "orb": 6.483314985988841,
+      "phase": "separating",
+      "strength": 0.1895856267513949
+     },
+     {
+      "chartA": "natal",
+      "a": "jupiter",
+      "chartB": "natal",
+      "b": "neptune",
+      "aspect": "opposition",
+      "orb": 0.9989390878820927,
+      "phase": "separating",
+      "strength": 0.8751326140147384
+     },
+     {
+      "chartA": "natal",
+      "a": "jupiter",
+      "chartB": "natal",
+      "b": "pluto",
+      "aspect": "trine",
+      "orb": 0.6687612764218756,
+      "phase": "applying",
+      "strength": 0.9044626747968749
+     },
+     {
+      "chartA": "natal",
+      "a": "jupiter",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "conjunction",
+      "orb": 0.7346170146146278,
+      "phase": "applying",
+      "strength": 0.9081728731731715
+     },
+     {
+      "chartA": "natal",
+      "a": "uranus",
+      "chartB": "natal",
+      "b": "neptune",
+      "aspect": "conjunction",
+      "orb": 5.484375898106748,
+      "phase": "separating",
+      "strength": 0.3144530127366565
+     },
+     {
+      "chartA": "natal",
+      "a": "uranus",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 7.217932000603469,
+      "phase": "separating",
+      "strength": 0.09775849992456642
+     },
+     {
+      "chartA": "natal",
+      "a": "neptune",
+      "chartB": "natal",
+      "b": "pluto",
+      "aspect": "sextile",
+      "orb": 1.6677003643039825,
+      "phase": "separating",
+      "strength": 0.5830749089240044
+     },
+     {
+      "chartA": "natal",
+      "a": "neptune",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 1.7335561024967205,
+      "phase": "separating",
+      "strength": 0.7833054871879099
+     },
+     {
+      "chartA": "natal",
+      "a": "pluto",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "trine",
+      "orb": 0.06585573819273804,
+      "phase": "separating",
+      "strength": 0.9905920374010374
+     }
+    ]
+   }
+  },
+  {
+   "id": "set-natal-angles",
+   "spec": {
+    "id": "set-natal-angles",
+    "type": "set",
+    "set": {
+     "kind": "natal",
+     "charts": [
+      "ada"
+     ],
+     "opts": {
+      "bodies": [
+       "sun",
+       "moon",
+       "true_node",
+       "asc",
+       "mc"
+      ]
+     }
+    }
+   },
+   "result": {
+    "id": "ada",
+    "charts": [
+     "natal"
+    ],
+    "aspects": [
+     {
+      "chartA": "natal",
+      "a": "true_node",
+      "chartB": "natal",
+      "b": "asc",
+      "aspect": "opposition",
+      "orb": 2.7656932533864165,
+      "phase": null,
+      "strength": 0.6542883433266979
+     },
+     {
+      "chartA": "natal",
+      "a": "true_node",
+      "chartB": "natal",
+      "b": "mc",
+      "aspect": "square",
+      "orb": 2.094873627178856,
+      "phase": null,
+      "strength": 0.7007323389744491
+     },
+     {
+      "chartA": "natal",
+      "a": "asc",
+      "chartB": "natal",
+      "b": "mc",
+      "aspect": "square",
+      "orb": 4.860566880565273,
+      "phase": null,
+      "strength": 0.30563330277638967
+     }
+    ]
+   }
+  },
+  {
+   "id": "set-natal-custom",
+   "spec": {
+    "id": "set-natal-custom",
+    "type": "set",
+    "set": {
+     "kind": "natal",
+     "charts": [
+      "ada"
+     ],
+     "opts": {
+      "aspects": {
+       "conjunction": 0,
+       "quincunx": 150,
+       "opposition": 180
+      },
+      "orbs": {
+       "conjunction": 6,
+       "quincunx": 3,
+       "opposition": 6
+      }
+     }
+    }
+   },
+   "result": {
+    "id": "ada",
+    "charts": [
+     "natal"
+    ],
+    "aspects": [
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "jupiter",
+      "aspect": "opposition",
+      "orb": 1.5525222145419662,
+      "phase": "applying",
+      "strength": 0.741246297576339
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "uranus",
+      "aspect": "conjunction",
+      "orb": 4.930792771446875,
+      "phase": "separating",
+      "strength": 0.17820120475885426
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "neptune",
+      "aspect": "conjunction",
+      "orb": 0.5535831266598734,
+      "phase": "applying",
+      "strength": 0.9077361455566878
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 2.287139229156594,
+      "phase": "applying",
+      "strength": 0.6188101284739009
+     },
+     {
+      "chartA": "natal",
+      "a": "venus",
+      "chartB": "natal",
+      "b": "pluto",
+      "aspect": "opposition",
+      "orb": 2.4732569613922806,
+      "phase": "applying",
+      "strength": 0.5877905064346198
+     },
+     {
+      "chartA": "natal",
+      "a": "jupiter",
+      "chartB": "natal",
+      "b": "neptune",
+      "aspect": "opposition",
+      "orb": 0.9989390878820927,
+      "phase": "separating",
+      "strength": 0.8335101520196512
+     },
+     {
+      "chartA": "natal",
+      "a": "jupiter",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "conjunction",
+      "orb": 0.7346170146146278,
+      "phase": "applying",
+      "strength": 0.8775638308975621
+     },
+     {
+      "chartA": "natal",
+      "a": "uranus",
+      "chartB": "natal",
+      "b": "neptune",
+      "aspect": "conjunction",
+      "orb": 5.484375898106748,
+      "phase": "separating",
+      "strength": 0.08593735031554195
+     },
+     {
+      "chartA": "natal",
+      "a": "neptune",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 1.7335561024967205,
+      "phase": "separating",
+      "strength": 0.7110739829172132
+     }
+    ]
+   }
+  },
+  {
+   "id": "set-transit",
+   "spec": {
+    "id": "set-transit",
+    "type": "set",
+    "set": {
+     "kind": "transit",
+     "charts": [
+      "ada"
+     ],
+     "jd": [
+      2026,
+      6,
+      1
+     ]
+    }
+   },
+   "result": {
+    "id": "ada",
+    "charts": [
+     "natal",
+     "transit"
+    ],
+    "aspects": [
+     {
+      "chartA": "natal",
+      "a": "sun",
+      "chartB": "transit",
+      "b": "moon",
+      "aspect": "opposition",
+      "orb": 1.9734626558954176,
+      "phase": "applying",
+      "strength": 0.3421791147015275
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "venus",
+      "aspect": "trine",
+      "orb": 0.25197347042842466,
+      "phase": "separating",
+      "strength": 0.9640037899387964
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "mars",
+      "aspect": "square",
+      "orb": 5.774694931184854,
+      "phase": "separating",
+      "strength": 0.17504358125930664
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "jupiter",
+      "aspect": "opposition",
+      "orb": 1.5525222145419662,
+      "phase": "applying",
+      "strength": 0.8059347231822542
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "uranus",
+      "aspect": "conjunction",
+      "orb": 4.930792771446875,
+      "phase": "separating",
+      "strength": 0.38365090356914067
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "neptune",
+      "aspect": "conjunction",
+      "orb": 0.5535831266598734,
+      "phase": "applying",
+      "strength": 0.9308021091675158
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "pluto",
+      "aspect": "sextile",
+      "orb": 2.221283490963856,
+      "phase": "applying",
+      "strength": 0.444679127259036
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 2.287139229156594,
+      "phase": "applying",
+      "strength": 0.7141075963554258
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "transit",
+      "b": "venus",
+      "aspect": "opposition",
+      "orb": 2.1119562634912086,
+      "phase": "separating",
+      "strength": 0.2960145788362638
+     },
+     {
+      "chartA": "natal",
+      "a": "moon",
+      "chartB": "transit",
+      "b": "saturn",
+      "aspect": "square",
+      "orb": 1.038749144606527,
+      "phase": "applying",
+      "strength": 0.6537502851311576
+     },
+     {
+      "chartA": "natal",
+      "a": "mercury",
+      "chartB": "natal",
+      "b": "saturn",
+      "aspect": "trine",
+      "orb": 3.540669240642103,
+      "phase": "separating",
+      "strength": 0.4941901084796996
+     },
+     {
+      "chartA": "natal",
+      "a": "venus",
+      "chartB": "natal",
+      "b": "jupiter",
+      "aspect": "sextile",
+      "orb": 1.8044956849704192,
+      "phase": "applying",
+      "strength": 0.5488760787573952
+     },
+     {
+      "chartA": "natal",
+      "a": "venus",
+      "chartB": "natal",
+      "b": "uranus",
+      "aspect": "trine",
+      "orb": 4.67881930101845,
+      "phase": "separating",
+      "strength": 0.33159724271165003
+     },
+     {
+      "chartA": "natal",
+      "a": "venus",
+      "chartB": "natal",
+      "b": "neptune",
+      "aspect": "trine",
+      "orb": 0.8055565970882981,
+      "phase": "applying",
+      "strength": 0.8849204861302431
+     },
+     {
+      "chartA": "natal",
+      "a": "venus",
+      "chartB": "natal",
+      "b": "pluto",
+      "aspect": "opposition",
+      "orb": 2.4732569613922806,
+      "phase": "applying",
+      "strength": 0.6908428798259649
+     },
+     {
+      "chartA": "natal",
+      "a": "venus",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "sextile",
+      "orb": 2.539112699585047,
+      "phase": "applying",
+      "strength": 0.36522182510373824
+     },
+     {
+      "chartA": "natal",
+      "a": "venus",
+      "chartB": "transit",
+      "b": "venus",
+      "aspect": "sextile",
+      "orb": 2.3639297339196617,
+      "phase": "separating",
+      "strength": 0.21202342202677948
+     },
+     {
+      "chartA": "natal",
+      "a": "mars",
+      "chartB": "natal",
+      "b": "uranus",
+      "aspect": "square",
+      "orb": 0.8439021597379792,
+      "phase": "applying",
+      "strength": 0.8794425486088601
+     },
+     {
+      "chartA": "natal",
+      "a": "mars",
+      "chartB": "natal",
+      "b": "neptune",
+      "aspect": "square",
+      "orb": 6.328278057844727,
+      "phase": "applying",
+      "strength": 0.0959602774507532
+     },
+     {
+      "chartA": "natal",
+      "a": "mars",
+      "chartB": "transit",
+      "b": "pluto",
+      "aspect": "sextile",
+      "orb": 2.1442423115181555,
+      "phase": "separating",
+      "strength": 0.2852525628272815
+     },
+     {
+      "chartA": "natal",
+      "a": "jupiter",
+      "chartB": "natal",
+      "b": "uranus",
+      "aspect": "opposition",
+      "orb": 6.483314985988841,
+      "phase": "separating",
+      "strength": 0.1895856267513949
+     },
+     {
+      "chartA": "natal",
+      "a": "jupiter",
+      "chartB": "natal",
+      "b": "neptune",
+      "aspect": "opposition",
+      "orb": 0.9989390878820927,
+      "phase": "separating",
+      "strength": 0.8751326140147384
+     },
+     {
+      "chartA": "natal",
+      "a": "jupiter",
+      "chartB": "natal",
+      "b": "pluto",
+      "aspect": "trine",
+      "orb": 0.6687612764218756,
+      "phase": "applying",
+      "strength": 0.9044626747968749
+     },
+     {
+      "chartA": "natal",
+      "a": "jupiter",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "conjunction",
+      "orb": 0.7346170146146278,
+      "phase": "applying",
+      "strength": 0.9081728731731715
+     },
+     {
+      "chartA": "natal",
+      "a": "jupiter",
+      "chartB": "transit",
+      "b": "venus",
+      "aspect": "conjunction",
+      "orb": 0.5594340489492424,
+      "phase": "separating",
+      "strength": 0.8135219836835859
+     },
+     {
+      "chartA": "natal",
+      "a": "jupiter",
+      "chartB": "transit",
+      "b": "saturn",
+      "aspect": "square",
+      "orb": 2.59127135914855,
+      "phase": "applying",
+      "strength": 0.1362428802838167
+     },
+     {
+      "chartA": "natal",
+      "a": "saturn",
+      "chartB": "transit",
+      "b": "jupiter",
+      "aspect": "opposition",
+      "orb": 0.23864073817958342,
+      "phase": "applying",
+      "strength": 0.9204530872734722
+     },
+     {
+      "chartA": "natal",
+      "a": "uranus",
+      "chartB": "natal",
+      "b": "neptune",
+      "aspect": "conjunction",
+      "orb": 5.484375898106748,
+      "phase": "separating",
+      "strength": 0.3144530127366565
+     },
+     {
+      "chartA": "natal",
+      "a": "uranus",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 7.217932000603469,
+      "phase": "separating",
+      "strength": 0.09775849992456642
+     },
+     {
+      "chartA": "natal",
+      "a": "uranus",
+      "chartB": "transit",
+      "b": "mars",
+      "aspect": "trine",
+      "orb": 1.4072406233023003,
+      "phase": "separating",
+      "strength": 0.5309197922325666
+     },
+     {
+      "chartA": "natal",
+      "a": "neptune",
+      "chartB": "natal",
+      "b": "pluto",
+      "aspect": "sextile",
+      "orb": 1.6677003643039825,
+      "phase": "separating",
+      "strength": 0.5830749089240044
+     },
+     {
+      "chartA": "natal",
+      "a": "neptune",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 1.7335561024967205,
+      "phase": "separating",
+      "strength": 0.7833054871879099
+     },
+     {
+      "chartA": "natal",
+      "a": "neptune",
+      "chartB": "transit",
+      "b": "venus",
+      "aspect": "opposition",
+      "orb": 1.5583731368313352,
+      "phase": "separating",
+      "strength": 0.4805422877228883
+     },
+     {
+      "chartA": "natal",
+      "a": "neptune",
+      "chartB": "transit",
+      "b": "saturn",
+      "aspect": "square",
+      "orb": 1.5923322712664003,
+      "phase": "applying",
+      "strength": 0.46922257624453323
+     },
+     {
+      "chartA": "natal",
+      "a": "pluto",
+      "chartB": "natal",
+      "b": "chiron",
+      "aspect": "trine",
+      "orb": 0.06585573819273804,
+      "phase": "separating",
+      "strength": 0.9905920374010374
+     },
+     {
+      "chartA": "natal",
+      "a": "pluto",
+      "chartB": "transit",
+      "b": "venus",
+      "aspect": "trine",
+      "orb": 0.10932722747264734,
+      "phase": "applying",
+      "strength": 0.9635575908424509
+     },
+     {
+      "chartA": "natal",
+      "a": "chiron",
+      "chartB": "transit",
+      "b": "venus",
+      "aspect": "conjunction",
+      "orb": 0.17518296566538538,
+      "phase": "applying",
+      "strength": 0.9416056781115382
+     },
+     {
+      "chartA": "transit",
+      "a": "sun",
+      "chartB": "transit",
+      "b": "moon",
+      "aspect": "opposition",
+      "orb": 6.9402138761562355,
+      "phase": "separating",
+      "strength": 0.13247326548047056
+     },
+     {
+      "chartA": "transit",
+      "a": "sun",
+      "chartB": "transit",
+      "b": "saturn",
+      "aspect": "sextile",
+      "orb": 1.7062350237420958,
+      "phase": "applying",
+      "strength": 0.573441244064476
+     },
+     {
+      "chartA": "transit",
+      "a": "sun",
+      "chartB": "transit",
+      "b": "pluto",
+      "aspect": "trine",
+      "orb": 5.173953074354358,
+      "phase": "separating",
+      "strength": 0.26086384652080596
+     },
+     {
+      "chartA": "transit",
+      "a": "moon",
+      "chartB": "transit",
+      "b": "saturn",
+      "aspect": "trine",
+      "orb": 5.233978852414111,
+      "phase": "separating",
+      "strength": 0.25228873536941265
+     },
+     {
+      "chartA": "transit",
+      "a": "mercury",
+      "chartB": "transit",
+      "b": "neptune",
+      "aspect": "square",
+      "orb": 4.90918054882593,
+      "phase": "applying",
+      "strength": 0.2986884930248672
+     },
+     {
+      "chartA": "transit",
+      "a": "mercury",
+      "chartB": "transit",
+      "b": "chiron",
+      "aspect": "sextile",
+      "orb": 0.037840284966648596,
+      "phase": "applying",
+      "strength": 0.9905399287583379
+     },
+     {
+      "chartA": "transit",
+      "a": "venus",
+      "chartB": "transit",
+      "b": "saturn",
+      "aspect": "square",
+      "orb": 3.1507054080977923,
+      "phase": "separating",
+      "strength": 0.5498992274146011
+     },
+     {
+      "chartA": "transit",
+      "a": "mars",
+      "chartB": "transit",
+      "b": "pluto",
+      "aspect": "square",
+      "orb": 4.395385094558435,
+      "phase": "separating",
+      "strength": 0.3720878436345093
+     },
+     {
+      "chartA": "transit",
+      "a": "jupiter",
+      "chartB": "transit",
+      "b": "chiron",
+      "aspect": "square",
+      "orb": 5.121643299696871,
+      "phase": "applying",
+      "strength": 0.2683366714718757
+     },
+     {
+      "chartA": "transit",
+      "a": "uranus",
+      "chartB": "transit",
+      "b": "neptune",
+      "aspect": "sextile",
+      "orb": 1.9966144031433828,
+      "phase": "applying",
+      "strength": 0.5008463992141543
+     },
+     {
+      "chartA": "transit",
+      "a": "uranus",
+      "chartB": "transit",
+      "b": "pluto",
+      "aspect": "trine",
+      "orb": 3.3003967881331278,
+      "phase": "applying",
+      "strength": 0.5285147445524103
+     },
+     {
+      "chartA": "transit",
+      "a": "neptune",
+      "chartB": "transit",
+      "b": "pluto",
+      "aspect": "sextile",
+      "orb": 1.303782384989745,
+      "phase": "applying",
+      "strength": 0.6740544037525638
+     },
+     {
+      "chartA": "transit",
+      "a": "pluto",
+      "chartB": "transit",
+      "b": "chiron",
+      "aspect": "square",
+      "orb": 6.175122648849026,
+      "phase": "applying",
+      "strength": 0.11783962159299632
+     }
+    ]
+   }
+  },
+  {
+   "id": "set-synastry",
+   "spec": {
+    "id": "set-synastry",
+    "type": "set",
+    "set": {
+     "kind": "synastry",
+     "charts": [
+      "ada",
+      "ben"
+     ]
+    }
+   },
+   "result": {
+    "id": "ada+ben",
+    "charts": [
+     "a",
+     "b"
+    ],
+    "aspects": [
+     {
+      "chartA": "a",
+      "a": "sun",
+      "chartB": "b",
+      "b": "moon",
+      "aspect": "sextile",
+      "orb": 1.5904050357249844,
+      "phase": null,
+      "strength": 0.6023987410687539
+     },
+     {
+      "chartA": "a",
+      "a": "sun",
+      "chartB": "b",
+      "b": "venus",
+      "aspect": "square",
+      "orb": 3.052831280466762,
+      "phase": null,
+      "strength": 0.23679217988330947
+     },
+     {
+      "chartA": "a",
+      "a": "sun",
+      "chartB": "b",
+      "b": "mars",
+      "aspect": "opposition",
+      "orb": 2.3389728534972107,
+      "phase": null,
+      "strength": 0.4152567866256973
+     },
+     {
+      "chartA": "a",
+      "a": "moon",
+      "chartB": "b",
+      "b": "pluto",
+      "aspect": "sextile",
+      "orb": 0.7368905854069112,
+      "phase": null,
+      "strength": 0.8157773536482722
+     },
+     {
+      "chartA": "a",
+      "a": "mercury",
+      "chartB": "b",
+      "b": "mercury",
+      "aspect": "square",
+      "orb": 0.12627620701380238,
+      "phase": null,
+      "strength": 0.9684309482465494
+     },
+     {
+      "chartA": "a",
+      "a": "venus",
+      "chartB": "b",
+      "b": "sun",
+      "aspect": "square",
+      "orb": 0.5970936113445191,
+      "phase": null,
+      "strength": 0.8507265971638702
+     },
+     {
+      "chartA": "a",
+      "a": "venus",
+      "chartB": "b",
+      "b": "pluto",
+      "aspect": "opposition",
+      "orb": 0.48491711497848655,
+      "phase": null,
+      "strength": 0.8787707212553784
+     },
+     {
+      "chartA": "a",
+      "a": "mars",
+      "chartB": "b",
+      "b": "neptune",
+      "aspect": "square",
+      "orb": 1.4744863594390836,
+      "phase": null,
+      "strength": 0.6313784101402291
+     },
+     {
+      "chartA": "a",
+      "a": "jupiter",
+      "chartB": "b",
+      "b": "pluto",
+      "aspect": "trine",
+      "orb": 2.2894127999488916,
+      "phase": null,
+      "strength": 0.4276468000127771
+     },
+     {
+      "chartA": "a",
+      "a": "saturn",
+      "chartB": "b",
+      "b": "venus",
+      "aspect": "sextile",
+      "orb": 1.8014139027608849,
+      "phase": null,
+      "strength": 0.5496465243097788
+     },
+     {
+      "chartA": "a",
+      "a": "saturn",
+      "chartB": "b",
+      "b": "jupiter",
+      "aspect": "square",
+      "orb": 0.5579004810608694,
+      "phase": null,
+      "strength": 0.8605248797347826
+     },
+     {
+      "chartA": "a",
+      "a": "uranus",
+      "chartB": "b",
+      "b": "neptune",
+      "aspect": "conjunction",
+      "orb": 0.6305841997011044,
+      "phase": null,
+      "strength": 0.8423539500747239
+     },
+     {
+      "chartA": "a",
+      "a": "neptune",
+      "chartB": "b",
+      "b": "pluto",
+      "aspect": "sextile",
+      "orb": 1.2904737120667846,
+      "phase": null,
+      "strength": 0.6773815719833038
+     },
+     {
+      "chartA": "a",
+      "a": "pluto",
+      "chartB": "b",
+      "b": "sun",
+      "aspect": "square",
+      "orb": 1.8761633500477615,
+      "phase": null,
+      "strength": 0.5309591624880596
+     },
+     {
+      "chartA": "a",
+      "a": "pluto",
+      "chartB": "b",
+      "b": "moon",
+      "aspect": "square",
+      "orb": 2.35700383701419,
+      "phase": null,
+      "strength": 0.41074904074645247
+     },
+     {
+      "chartA": "a",
+      "a": "pluto",
+      "chartB": "b",
+      "b": "pluto",
+      "aspect": "conjunction",
+      "orb": 2.958174076370767,
+      "phase": null,
+      "strength": 0.2604564809073082
+     },
+     {
+      "chartA": "a",
+      "a": "chiron",
+      "chartB": "b",
+      "b": "pluto",
+      "aspect": "trine",
+      "orb": 3.0240298145635194,
+      "phase": null,
+      "strength": 0.24399254635912015
+     }
+    ]
+   }
+  },
+  {
+   "id": "set-synastry-all",
+   "spec": {
+    "id": "set-synastry-all",
+    "type": "set",
+    "set": {
+     "kind": "synastry",
+     "charts": [
+      "ada",
+      "ben"
+     ],
+     "opts": {
+      "pairs": [
+       [
+        "a",
+        "a"
+       ],
+       [
+        "a",
+        "b"
+       ],
+       [
+        "b",
+        "b"
+       ]
+      ],
+      "crossOrb": 2
+     }
+    }
+   },
+   "result": {
+    "id": "ada+ben",
+    "charts": [
+     "a",
+     "b"
+    ],
+    "aspects": [
+     {
+      "chartA": "a",
+      "a": "sun",
+      "chartB": "b",
+      "b": "moon",
+      "aspect": "sextile",
+      "orb": 1.5904050357249844,
+      "phase": null,
+      "strength": 0.2047974821375078
+     },
+     {
+      "chartA": "a",
+      "a": "moon",
+      "chartB": "a",
+      "b": "venus",
+      "aspect": "trine",
+      "orb": 0.25197347042842466,
+      "phase": "separating",
+      "strength": 0.9640037899387964
+     },
+     {
+      "chartA": "a",
+      "a": "moon",
+      "chartB": "a",
+      "b": "mars",
+      "aspect": "square",
+      "orb": 5.774694931184854,
+      "phase": "separating",
+      "strength": 0.17504358125930664
+     },
+     {
+      "chartA": "a",
+      "a": "moon",
+      "chartB": "a",
+      "b": "jupiter",
+      "aspect": "opposition",
+      "orb": 1.5525222145419662,
+      "phase": "applying",
+      "strength": 0.8059347231822542
+     },
+     {
+      "chartA": "a",
+      "a": "moon",
+      "chartB": "a",
+      "b": "uranus",
+      "aspect": "conjunction",
+      "orb": 4.930792771446875,
+      "phase": "separating",
+      "strength": 0.38365090356914067
+     },
+     {
+      "chartA": "a",
+      "a": "moon",
+      "chartB": "a",
+      "b": "neptune",
+      "aspect": "conjunction",
+      "orb": 0.5535831266598734,
+      "phase": "applying",
+      "strength": 0.9308021091675158
+     },
+     {
+      "chartA": "a",
+      "a": "moon",
+      "chartB": "a",
+      "b": "pluto",
+      "aspect": "sextile",
+      "orb": 2.221283490963856,
+      "phase": "applying",
+      "strength": 0.444679127259036
+     },
+     {
+      "chartA": "a",
+      "a": "moon",
+      "chartB": "a",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 2.287139229156594,
+      "phase": "applying",
+      "strength": 0.7141075963554258
+     },
+     {
+      "chartA": "a",
+      "a": "moon",
+      "chartB": "b",
+      "b": "pluto",
+      "aspect": "sextile",
+      "orb": 0.7368905854069112,
+      "phase": null,
+      "strength": 0.6315547072965444
+     },
+     {
+      "chartA": "a",
+      "a": "mercury",
+      "chartB": "a",
+      "b": "saturn",
+      "aspect": "trine",
+      "orb": 3.540669240642103,
+      "phase": "separating",
+      "strength": 0.4941901084796996
+     },
+     {
+      "chartA": "a",
+      "a": "mercury",
+      "chartB": "b",
+      "b": "mercury",
+      "aspect": "square",
+      "orb": 0.12627620701380238,
+      "phase": null,
+      "strength": 0.9368618964930988
+     },
+     {
+      "chartA": "a",
+      "a": "venus",
+      "chartB": "a",
+      "b": "jupiter",
+      "aspect": "sextile",
+      "orb": 1.8044956849704192,
+      "phase": "applying",
+      "strength": 0.5488760787573952
+     },
+     {
+      "chartA": "a",
+      "a": "venus",
+      "chartB": "a",
+      "b": "uranus",
+      "aspect": "trine",
+      "orb": 4.67881930101845,
+      "phase": "separating",
+      "strength": 0.33159724271165003
+     },
+     {
+      "chartA": "a",
+      "a": "venus",
+      "chartB": "a",
+      "b": "neptune",
+      "aspect": "trine",
+      "orb": 0.8055565970882981,
+      "phase": "applying",
+      "strength": 0.8849204861302431
+     },
+     {
+      "chartA": "a",
+      "a": "venus",
+      "chartB": "a",
+      "b": "pluto",
+      "aspect": "opposition",
+      "orb": 2.4732569613922806,
+      "phase": "applying",
+      "strength": 0.6908428798259649
+     },
+     {
+      "chartA": "a",
+      "a": "venus",
+      "chartB": "a",
+      "b": "chiron",
+      "aspect": "sextile",
+      "orb": 2.539112699585047,
+      "phase": "applying",
+      "strength": 0.36522182510373824
+     },
+     {
+      "chartA": "a",
+      "a": "venus",
+      "chartB": "b",
+      "b": "sun",
+      "aspect": "square",
+      "orb": 0.5970936113445191,
+      "phase": null,
+      "strength": 0.7014531943277404
+     },
+     {
+      "chartA": "a",
+      "a": "venus",
+      "chartB": "b",
+      "b": "pluto",
+      "aspect": "opposition",
+      "orb": 0.48491711497848655,
+      "phase": null,
+      "strength": 0.7575414425107567
+     },
+     {
+      "chartA": "a",
+      "a": "mars",
+      "chartB": "a",
+      "b": "uranus",
+      "aspect": "square",
+      "orb": 0.8439021597379792,
+      "phase": "applying",
+      "strength": 0.8794425486088601
+     },
+     {
+      "chartA": "a",
+      "a": "mars",
+      "chartB": "a",
+      "b": "neptune",
+      "aspect": "square",
+      "orb": 6.328278057844727,
+      "phase": "applying",
+      "strength": 0.0959602774507532
+     },
+     {
+      "chartA": "a",
+      "a": "mars",
+      "chartB": "b",
+      "b": "neptune",
+      "aspect": "square",
+      "orb": 1.4744863594390836,
+      "phase": null,
+      "strength": 0.2627568202804582
+     },
+     {
+      "chartA": "a",
+      "a": "jupiter",
+      "chartB": "a",
+      "b": "uranus",
+      "aspect": "opposition",
+      "orb": 6.483314985988841,
+      "phase": "separating",
+      "strength": 0.1895856267513949
+     },
+     {
+      "chartA": "a",
+      "a": "jupiter",
+      "chartB": "a",
+      "b": "neptune",
+      "aspect": "opposition",
+      "orb": 0.9989390878820927,
+      "phase": "separating",
+      "strength": 0.8751326140147384
+     },
+     {
+      "chartA": "a",
+      "a": "jupiter",
+      "chartB": "a",
+      "b": "pluto",
+      "aspect": "trine",
+      "orb": 0.6687612764218756,
+      "phase": "applying",
+      "strength": 0.9044626747968749
+     },
+     {
+      "chartA": "a",
+      "a": "jupiter",
+      "chartB": "a",
+      "b": "chiron",
+      "aspect": "conjunction",
+      "orb": 0.7346170146146278,
+      "phase": "applying",
+      "strength": 0.9081728731731715
+     },
+     {
+      "chartA": "a",
+      "a": "saturn",
+      "chartB": "b",
+      "b": "venus",
+      "aspect": "sextile",
+      "orb": 1.8014139027608849,
+      "phase": null,
+      "strength": 0.09929304861955757
+     },
+     {
+      "chartA": "a",
+      "a": "saturn",
+      "chartB": "b",
+      "b": "jupiter",
+      "aspect": "square",
+      "orb": 0.5579004810608694,
+      "phase": null,
+      "strength": 0.7210497594695653
+     },
+     {
+      "chartA": "a",
+      "a": "uranus",
+      "chartB": "a",
+      "b": "neptune",
+      "aspect": "conjunction",
+      "orb": 5.484375898106748,
+      "phase": "separating",
+      "strength": 0.3144530127366565
+     },
+     {
+      "chartA": "a",
+      "a": "uranus",
+      "chartB": "a",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 7.217932000603469,
+      "phase": "separating",
+      "strength": 0.09775849992456642
+     },
+     {
+      "chartA": "a",
+      "a": "uranus",
+      "chartB": "b",
+      "b": "neptune",
+      "aspect": "conjunction",
+      "orb": 0.6305841997011044,
+      "phase": null,
+      "strength": 0.6847079001494478
+     },
+     {
+      "chartA": "a",
+      "a": "neptune",
+      "chartB": "a",
+      "b": "pluto",
+      "aspect": "sextile",
+      "orb": 1.6677003643039825,
+      "phase": "separating",
+      "strength": 0.5830749089240044
+     },
+     {
+      "chartA": "a",
+      "a": "neptune",
+      "chartB": "a",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 1.7335561024967205,
+      "phase": "separating",
+      "strength": 0.7833054871879099
+     },
+     {
+      "chartA": "a",
+      "a": "neptune",
+      "chartB": "b",
+      "b": "pluto",
+      "aspect": "sextile",
+      "orb": 1.2904737120667846,
+      "phase": null,
+      "strength": 0.3547631439666077
+     },
+     {
+      "chartA": "a",
+      "a": "pluto",
+      "chartB": "a",
+      "b": "chiron",
+      "aspect": "trine",
+      "orb": 0.06585573819273804,
+      "phase": "separating",
+      "strength": 0.9905920374010374
+     },
+     {
+      "chartA": "a",
+      "a": "pluto",
+      "chartB": "b",
+      "b": "sun",
+      "aspect": "square",
+      "orb": 1.8761633500477615,
+      "phase": null,
+      "strength": 0.061918324976119266
+     },
+     {
+      "chartA": "b",
+      "a": "sun",
+      "chartB": "b",
+      "b": "moon",
+      "aspect": "opposition",
+      "orb": 4.233167187061895,
+      "phase": "separating",
+      "strength": 0.47085410161726315
+     },
+     {
+      "chartA": "b",
+      "a": "sun",
+      "chartB": "b",
+      "b": "mars",
+      "aspect": "sextile",
+      "orb": 3.484599369289697,
+      "phase": "applying",
+      "strength": 0.1288501576775758
+     },
+     {
+      "chartA": "b",
+      "a": "sun",
+      "chartB": "b",
+      "b": "pluto",
+      "aspect": "square",
+      "orb": 1.0820107263230057,
+      "phase": "separating",
+      "strength": 0.8454270390967135
+     },
+     {
+      "chartA": "b",
+      "a": "moon",
+      "chartB": "b",
+      "b": "mars",
+      "aspect": "trine",
+      "orb": 0.7485678177722264,
+      "phase": "separating",
+      "strength": 0.8930617403182534
+     },
+     {
+      "chartA": "b",
+      "a": "moon",
+      "chartB": "b",
+      "b": "jupiter",
+      "aspect": "trine",
+      "orb": 5.886749737891819,
+      "phase": "applying",
+      "strength": 0.15903575172974016
+     },
+     {
+      "chartA": "b",
+      "a": "moon",
+      "chartB": "b",
+      "b": "pluto",
+      "aspect": "square",
+      "orb": 5.315177913384929,
+      "phase": "separating",
+      "strength": 0.24068886951643875
+     },
+     {
+      "chartA": "b",
+      "a": "mercury",
+      "chartB": "b",
+      "b": "saturn",
+      "aspect": "sextile",
+      "orb": 1.06196429067694,
+      "phase": "separating",
+      "strength": 0.734508927330765
+     },
+     {
+      "chartA": "b",
+      "a": "mercury",
+      "chartB": "b",
+      "b": "uranus",
+      "aspect": "sextile",
+      "orb": 1.5088352332051613,
+      "phase": "separating",
+      "strength": 0.6227911916987097
+     },
+     {
+      "chartA": "b",
+      "a": "mercury",
+      "chartB": "b",
+      "b": "chiron",
+      "aspect": "trine",
+      "orb": 4.443488436002156,
+      "phase": "applying",
+      "strength": 0.36521593771397776
+     },
+     {
+      "chartA": "b",
+      "a": "venus",
+      "chartB": "b",
+      "b": "mars",
+      "aspect": "square",
+      "orb": 5.391804133964001,
+      "phase": "separating",
+      "strength": 0.22974226657657126
+     },
+     {
+      "chartA": "b",
+      "a": "venus",
+      "chartB": "b",
+      "b": "saturn",
+      "aspect": "square",
+      "orb": 6.53032364109373,
+      "phase": "applying",
+      "strength": 0.06709662270089567
+     },
+     {
+      "chartA": "b",
+      "a": "venus",
+      "chartB": "b",
+      "b": "uranus",
+      "aspect": "square",
+      "orb": 6.9771945836219516,
+      "phase": "applying",
+      "strength": 0.0032579166254355085
+     },
+     {
+      "chartA": "b",
+      "a": "venus",
+      "chartB": "b",
+      "b": "chiron",
+      "aspect": "square",
+      "orb": 1.0248709144146346,
+      "phase": "applying",
+      "strength": 0.8535898693693379
+     },
+     {
+      "chartA": "b",
+      "a": "mars",
+      "chartB": "b",
+      "b": "jupiter",
+      "aspect": "trine",
+      "orb": 6.6353175556640736,
+      "phase": "applying",
+      "strength": 0.052097492047989524
+     },
+     {
+      "chartA": "b",
+      "a": "mars",
+      "chartB": "b",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 6.416675048378636,
+      "phase": "applying",
+      "strength": 0.1979156189526705
+     },
+     {
+      "chartA": "b",
+      "a": "jupiter",
+      "chartB": "b",
+      "b": "saturn",
+      "aspect": "trine",
+      "orb": 5.286810219393715,
+      "phase": "applying",
+      "strength": 0.2447413972294693
+     },
+     {
+      "chartA": "b",
+      "a": "jupiter",
+      "chartB": "b",
+      "b": "uranus",
+      "aspect": "trine",
+      "orb": 5.733681161921936,
+      "phase": "applying",
+      "strength": 0.18090269115400914
+     },
+     {
+      "chartA": "b",
+      "a": "jupiter",
+      "chartB": "b",
+      "b": "chiron",
+      "aspect": "sextile",
+      "orb": 0.21864250728538082,
+      "phase": "separating",
+      "strength": 0.9453393731786548
+     },
+     {
+      "chartA": "b",
+      "a": "saturn",
+      "chartB": "b",
+      "b": "uranus",
+      "aspect": "conjunction",
+      "orb": 0.44687094252822135,
+      "phase": "applying",
+      "strength": 0.9441411321839723
+     },
+     {
+      "chartA": "b",
+      "a": "saturn",
+      "chartB": "b",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 5.505452726679096,
+      "phase": "separating",
+      "strength": 0.31181840916511305
+     },
+     {
+      "chartA": "b",
+      "a": "uranus",
+      "chartB": "b",
+      "b": "chiron",
+      "aspect": "opposition",
+      "orb": 5.952323669207317,
+      "phase": "separating",
+      "strength": 0.2559595413490854
+     },
+     {
+      "chartA": "b",
+      "a": "neptune",
+      "chartB": "b",
+      "b": "pluto",
+      "aspect": "sextile",
+      "orb": 3.563317986338859,
+      "phase": "applying",
+      "strength": 0.10917050341528522
+     }
+    ]
+   }
+  },
+  {
+   "id": "filter-chart",
+   "spec": {
+    "id": "filter-chart",
+    "type": "filter",
+    "set": {
+     "kind": "transit",
+     "charts": [
+      "ada"
+     ],
+     "jd": [
+      2026,
+      6,
+      1
+     ]
+    },
+    "clause": {
+     "a": "transit.*",
+     "b": "natal.*",
+     "maxOrb": 1.5,
+     "phase": "applying"
+    }
+   },
+   "result": [
+    {
+     "chartA": "natal",
+     "a": "moon",
+     "chartB": "transit",
+     "b": "saturn",
+     "aspect": "square",
+     "orb": 1.038749144606527,
+     "phase": "applying",
+     "strength": 0.6537502851311576
+    },
+    {
+     "chartA": "natal",
+     "a": "saturn",
+     "chartB": "transit",
+     "b": "jupiter",
+     "aspect": "opposition",
+     "orb": 0.23864073817958342,
+     "phase": "applying",
+     "strength": 0.9204530872734722
+    },
+    {
+     "chartA": "natal",
+     "a": "pluto",
+     "chartB": "transit",
+     "b": "venus",
+     "aspect": "trine",
+     "orb": 0.10932722747264734,
+     "phase": "applying",
+     "strength": 0.9635575908424509
+    },
+    {
+     "chartA": "natal",
+     "a": "chiron",
+     "chartB": "transit",
+     "b": "venus",
+     "aspect": "conjunction",
+     "orb": 0.17518296566538538,
+     "phase": "applying",
+     "strength": 0.9416056781115382
+    }
+   ]
+  },
+  {
+   "id": "filter-list",
+   "spec": {
+    "id": "filter-list",
+    "type": "filter",
+    "set": {
+     "kind": "synastry",
+     "charts": [
+      "ada",
+      "ben"
+     ]
+    },
+    "clause": {
+     "a": [
+      "a.sun",
+      "a.moon",
+      "venus"
+     ],
+     "aspect": [
+      "trine",
+      "square"
+     ]
+    }
+   },
+   "result": [
+    {
+     "chartA": "a",
+     "a": "sun",
+     "chartB": "b",
+     "b": "venus",
+     "aspect": "square",
+     "orb": 3.052831280466762,
+     "phase": null,
+     "strength": 0.23679217988330947
+    },
+    {
+     "chartA": "a",
+     "a": "venus",
+     "chartB": "b",
+     "b": "sun",
+     "aspect": "square",
+     "orb": 0.5970936113445191,
+     "phase": null,
+     "strength": 0.8507265971638702
+    }
+   ]
+  },
+  {
+   "id": "match-tsquare",
+   "spec": {
+    "id": "match-tsquare",
+    "type": "match",
+    "set": {
+     "kind": "natal",
+     "charts": [
+      "ben"
+     ]
+    },
+    "clauses": [
+     {
+      "a": "?a",
+      "b": "?b",
+      "aspect": "opposition"
+     },
+     {
+      "a": "?apex",
+      "b": "?a",
+      "aspect": "square"
+     },
+     {
+      "a": "?apex",
+      "b": "?b",
+      "aspect": "square"
+     }
+    ]
+   },
+   "result": [
+    {
+     "bindings": {
+      "a": "natal.sun",
+      "b": "natal.moon",
+      "apex": "natal.pluto"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "sun",
+       "chartB": "natal",
+       "b": "moon",
+       "aspect": "opposition",
+       "orb": 4.233167187061895,
+       "phase": "separating",
+       "strength": 0.47085410161726315
+      },
+      {
+       "chartA": "natal",
+       "a": "sun",
+       "chartB": "natal",
+       "b": "pluto",
+       "aspect": "square",
+       "orb": 1.0820107263230057,
+       "phase": "separating",
+       "strength": 0.8454270390967135
+      },
+      {
+       "chartA": "natal",
+       "a": "moon",
+       "chartB": "natal",
+       "b": "pluto",
+       "aspect": "square",
+       "orb": 5.315177913384929,
+       "phase": "separating",
+       "strength": 0.24068886951643875
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "a": "natal.mars",
+      "b": "natal.chiron",
+      "apex": "natal.venus"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "mars",
+       "chartB": "natal",
+       "b": "chiron",
+       "aspect": "opposition",
+       "orb": 6.416675048378636,
+       "phase": "applying",
+       "strength": 0.1979156189526705
+      },
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "natal",
+       "b": "mars",
+       "aspect": "square",
+       "orb": 5.391804133964001,
+       "phase": "separating",
+       "strength": 0.22974226657657126
+      },
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "natal",
+       "b": "chiron",
+       "aspect": "square",
+       "orb": 1.0248709144146346,
+       "phase": "applying",
+       "strength": 0.8535898693693379
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "a": "natal.saturn",
+      "b": "natal.chiron",
+      "apex": "natal.venus"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "saturn",
+       "chartB": "natal",
+       "b": "chiron",
+       "aspect": "opposition",
+       "orb": 5.505452726679096,
+       "phase": "separating",
+       "strength": 0.31181840916511305
+      },
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "natal",
+       "b": "saturn",
+       "aspect": "square",
+       "orb": 6.53032364109373,
+       "phase": "applying",
+       "strength": 0.06709662270089567
+      },
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "natal",
+       "b": "chiron",
+       "aspect": "square",
+       "orb": 1.0248709144146346,
+       "phase": "applying",
+       "strength": 0.8535898693693379
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "a": "natal.uranus",
+      "b": "natal.chiron",
+      "apex": "natal.venus"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "uranus",
+       "chartB": "natal",
+       "b": "chiron",
+       "aspect": "opposition",
+       "orb": 5.952323669207317,
+       "phase": "separating",
+       "strength": 0.2559595413490854
+      },
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "natal",
+       "b": "uranus",
+       "aspect": "square",
+       "orb": 6.9771945836219516,
+       "phase": "applying",
+       "strength": 0.0032579166254355085
+      },
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "natal",
+       "b": "chiron",
+       "aspect": "square",
+       "orb": 1.0248709144146346,
+       "phase": "applying",
+       "strength": 0.8535898693693379
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "match-transit",
+   "spec": {
+    "id": "match-transit",
+    "type": "match",
+    "set": {
+     "kind": "transit",
+     "charts": [
+      "ada"
+     ],
+     "jd": [
+      2026,
+      6,
+      1
+     ]
+    },
+    "clauses": [
+     {
+      "a": "transit.?t",
+      "b": "natal.?p"
+     },
+     {
+      "a": "natal.?p",
+      "b": "natal.?q",
+      "aspect": "trine"
+     }
+    ]
+   },
+   "result": [
+    {
+     "bindings": {
+      "t": "transit.venus",
+      "p": "natal.moon",
+      "q": "natal.venus"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "moon",
+       "chartB": "transit",
+       "b": "venus",
+       "aspect": "opposition",
+       "orb": 2.1119562634912086,
+       "phase": "separating",
+       "strength": 0.2960145788362638
+      },
+      {
+       "chartA": "natal",
+       "a": "moon",
+       "chartB": "natal",
+       "b": "venus",
+       "aspect": "trine",
+       "orb": 0.25197347042842466,
+       "phase": "separating",
+       "strength": 0.9640037899387964
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "t": "transit.saturn",
+      "p": "natal.moon",
+      "q": "natal.venus"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "moon",
+       "chartB": "transit",
+       "b": "saturn",
+       "aspect": "square",
+       "orb": 1.038749144606527,
+       "phase": "applying",
+       "strength": 0.6537502851311576
+      },
+      {
+       "chartA": "natal",
+       "a": "moon",
+       "chartB": "natal",
+       "b": "venus",
+       "aspect": "trine",
+       "orb": 0.25197347042842466,
+       "phase": "separating",
+       "strength": 0.9640037899387964
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "t": "transit.venus",
+      "p": "natal.venus",
+      "q": "natal.moon"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "transit",
+       "b": "venus",
+       "aspect": "sextile",
+       "orb": 2.3639297339196617,
+       "phase": "separating",
+       "strength": 0.21202342202677948
+      },
+      {
+       "chartA": "natal",
+       "a": "moon",
+       "chartB": "natal",
+       "b": "venus",
+       "aspect": "trine",
+       "orb": 0.25197347042842466,
+       "phase": "separating",
+       "strength": 0.9640037899387964
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "t": "transit.venus",
+      "p": "natal.venus",
+      "q": "natal.uranus"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "transit",
+       "b": "venus",
+       "aspect": "sextile",
+       "orb": 2.3639297339196617,
+       "phase": "separating",
+       "strength": 0.21202342202677948
+      },
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "natal",
+       "b": "uranus",
+       "aspect": "trine",
+       "orb": 4.67881930101845,
+       "phase": "separating",
+       "strength": 0.33159724271165003
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "t": "transit.venus",
+      "p": "natal.venus",
+      "q": "natal.neptune"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "transit",
+       "b": "venus",
+       "aspect": "sextile",
+       "orb": 2.3639297339196617,
+       "phase": "separating",
+       "strength": 0.21202342202677948
+      },
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "natal",
+       "b": "neptune",
+       "aspect": "trine",
+       "orb": 0.8055565970882981,
+       "phase": "applying",
+       "strength": 0.8849204861302431
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "t": "transit.venus",
+      "p": "natal.jupiter",
+      "q": "natal.pluto"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "jupiter",
+       "chartB": "transit",
+       "b": "venus",
+       "aspect": "conjunction",
+       "orb": 0.5594340489492424,
+       "phase": "separating",
+       "strength": 0.8135219836835859
+      },
+      {
+       "chartA": "natal",
+       "a": "jupiter",
+       "chartB": "natal",
+       "b": "pluto",
+       "aspect": "trine",
+       "orb": 0.6687612764218756,
+       "phase": "applying",
+       "strength": 0.9044626747968749
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "t": "transit.saturn",
+      "p": "natal.jupiter",
+      "q": "natal.pluto"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "jupiter",
+       "chartB": "transit",
+       "b": "saturn",
+       "aspect": "square",
+       "orb": 2.59127135914855,
+       "phase": "applying",
+       "strength": 0.1362428802838167
+      },
+      {
+       "chartA": "natal",
+       "a": "jupiter",
+       "chartB": "natal",
+       "b": "pluto",
+       "aspect": "trine",
+       "orb": 0.6687612764218756,
+       "phase": "applying",
+       "strength": 0.9044626747968749
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "t": "transit.jupiter",
+      "p": "natal.saturn",
+      "q": "natal.mercury"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "saturn",
+       "chartB": "transit",
+       "b": "jupiter",
+       "aspect": "opposition",
+       "orb": 0.23864073817958342,
+       "phase": "applying",
+       "strength": 0.9204530872734722
+      },
+      {
+       "chartA": "natal",
+       "a": "mercury",
+       "chartB": "natal",
+       "b": "saturn",
+       "aspect": "trine",
+       "orb": 3.540669240642103,
+       "phase": "separating",
+       "strength": 0.4941901084796996
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "t": "transit.mars",
+      "p": "natal.uranus",
+      "q": "natal.venus"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "uranus",
+       "chartB": "transit",
+       "b": "mars",
+       "aspect": "trine",
+       "orb": 1.4072406233023003,
+       "phase": "separating",
+       "strength": 0.5309197922325666
+      },
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "natal",
+       "b": "uranus",
+       "aspect": "trine",
+       "orb": 4.67881930101845,
+       "phase": "separating",
+       "strength": 0.33159724271165003
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "t": "transit.venus",
+      "p": "natal.neptune",
+      "q": "natal.venus"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "neptune",
+       "chartB": "transit",
+       "b": "venus",
+       "aspect": "opposition",
+       "orb": 1.5583731368313352,
+       "phase": "separating",
+       "strength": 0.4805422877228883
+      },
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "natal",
+       "b": "neptune",
+       "aspect": "trine",
+       "orb": 0.8055565970882981,
+       "phase": "applying",
+       "strength": 0.8849204861302431
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "t": "transit.saturn",
+      "p": "natal.neptune",
+      "q": "natal.venus"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "neptune",
+       "chartB": "transit",
+       "b": "saturn",
+       "aspect": "square",
+       "orb": 1.5923322712664003,
+       "phase": "applying",
+       "strength": 0.46922257624453323
+      },
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "natal",
+       "b": "neptune",
+       "aspect": "trine",
+       "orb": 0.8055565970882981,
+       "phase": "applying",
+       "strength": 0.8849204861302431
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "t": "transit.venus",
+      "p": "natal.pluto",
+      "q": "natal.jupiter"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "pluto",
+       "chartB": "transit",
+       "b": "venus",
+       "aspect": "trine",
+       "orb": 0.10932722747264734,
+       "phase": "applying",
+       "strength": 0.9635575908424509
+      },
+      {
+       "chartA": "natal",
+       "a": "jupiter",
+       "chartB": "natal",
+       "b": "pluto",
+       "aspect": "trine",
+       "orb": 0.6687612764218756,
+       "phase": "applying",
+       "strength": 0.9044626747968749
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "t": "transit.venus",
+      "p": "natal.pluto",
+      "q": "natal.chiron"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "pluto",
+       "chartB": "transit",
+       "b": "venus",
+       "aspect": "trine",
+       "orb": 0.10932722747264734,
+       "phase": "applying",
+       "strength": 0.9635575908424509
+      },
+      {
+       "chartA": "natal",
+       "a": "pluto",
+       "chartB": "natal",
+       "b": "chiron",
+       "aspect": "trine",
+       "orb": 0.06585573819273804,
+       "phase": "separating",
+       "strength": 0.9905920374010374
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "t": "transit.venus",
+      "p": "natal.chiron",
+      "q": "natal.pluto"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "chiron",
+       "chartB": "transit",
+       "b": "venus",
+       "aspect": "conjunction",
+       "orb": 0.17518296566538538,
+       "phase": "applying",
+       "strength": 0.9416056781115382
+      },
+      {
+       "chartA": "natal",
+       "a": "pluto",
+       "chartB": "natal",
+       "b": "chiron",
+       "aspect": "trine",
+       "orb": 0.06585573819273804,
+       "phase": "separating",
+       "strength": 0.9905920374010374
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "match-synastry",
+   "spec": {
+    "id": "match-synastry",
+    "type": "match",
+    "set": {
+     "kind": "synastry",
+     "charts": [
+      "ada",
+      "ben"
+     ]
+    },
+    "clauses": [
+     {
+      "a": "a.?x",
+      "b": "b.?y"
+     },
+     {
+      "a": "a.?x",
+      "b": "b.?z",
+      "aspect": "conjunction"
+     }
+    ],
+    "limit": 4
+   },
+   "result": [
+    {
+     "bindings": {
+      "x": "a.pluto",
+      "y": "b.sun",
+      "z": "b.pluto"
+     },
+     "aspects": [
+      {
+       "chartA": "a",
+       "a": "pluto",
+       "chartB": "b",
+       "b": "sun",
+       "aspect": "square",
+       "orb": 1.8761633500477615,
+       "phase": null,
+       "strength": 0.5309591624880596
+      },
+      {
+       "chartA": "a",
+       "a": "pluto",
+       "chartB": "b",
+       "b": "pluto",
+       "aspect": "conjunction",
+       "orb": 2.958174076370767,
+       "phase": null,
+       "strength": 0.2604564809073082
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "x": "a.pluto",
+      "y": "b.moon",
+      "z": "b.pluto"
+     },
+     "aspects": [
+      {
+       "chartA": "a",
+       "a": "pluto",
+       "chartB": "b",
+       "b": "moon",
+       "aspect": "square",
+       "orb": 2.35700383701419,
+       "phase": null,
+       "strength": 0.41074904074645247
+      },
+      {
+       "chartA": "a",
+       "a": "pluto",
+       "chartB": "b",
+       "b": "pluto",
+       "aspect": "conjunction",
+       "orb": 2.958174076370767,
+       "phase": null,
+       "strength": 0.2604564809073082
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "match-absent",
+   "spec": {
+    "id": "match-absent",
+    "type": "match",
+    "set": {
+     "kind": "natal",
+     "charts": [
+      "ada"
+     ]
+    },
+    "clauses": [
+     {
+      "a": "?x",
+      "b": "?y",
+      "aspect": "opposition"
+     },
+     {
+      "a": "?x",
+      "b": "sun",
+      "absent": true
+     }
+    ]
+   },
+   "result": [
+    {
+     "bindings": {
+      "x": "natal.moon",
+      "y": "natal.jupiter"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "moon",
+       "chartB": "natal",
+       "b": "jupiter",
+       "aspect": "opposition",
+       "orb": 1.5525222145419662,
+       "phase": "applying",
+       "strength": 0.8059347231822542
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "x": "natal.moon",
+      "y": "natal.chiron"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "moon",
+       "chartB": "natal",
+       "b": "chiron",
+       "aspect": "opposition",
+       "orb": 2.287139229156594,
+       "phase": "applying",
+       "strength": 0.7141075963554258
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "x": "natal.venus",
+      "y": "natal.pluto"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "venus",
+       "chartB": "natal",
+       "b": "pluto",
+       "aspect": "opposition",
+       "orb": 2.4732569613922806,
+       "phase": "applying",
+       "strength": 0.6908428798259649
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "x": "natal.jupiter",
+      "y": "natal.uranus"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "jupiter",
+       "chartB": "natal",
+       "b": "uranus",
+       "aspect": "opposition",
+       "orb": 6.483314985988841,
+       "phase": "separating",
+       "strength": 0.1895856267513949
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "x": "natal.jupiter",
+      "y": "natal.neptune"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "jupiter",
+       "chartB": "natal",
+       "b": "neptune",
+       "aspect": "opposition",
+       "orb": 0.9989390878820927,
+       "phase": "separating",
+       "strength": 0.8751326140147384
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "x": "natal.uranus",
+      "y": "natal.chiron"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "uranus",
+       "chartB": "natal",
+       "b": "chiron",
+       "aspect": "opposition",
+       "orb": 7.217932000603469,
+       "phase": "separating",
+       "strength": 0.09775849992456642
+      }
+     ]
+    },
+    {
+     "bindings": {
+      "x": "natal.neptune",
+      "y": "natal.chiron"
+     },
+     "aspects": [
+      {
+       "chartA": "natal",
+       "a": "neptune",
+       "chartB": "natal",
+       "b": "chiron",
+       "aspect": "opposition",
+       "orb": 1.7335561024967205,
+       "phase": "separating",
+       "strength": 0.7833054871879099
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "spec": {
+    "id": "search",
+    "type": "search",
+    "sets": [
+     {
+      "kind": "natal",
+      "charts": [
+       "ada"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "ben"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "cy"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "dee"
+      ]
+     }
+    ],
+    "clauses": [
+     {
+      "a": "?a",
+      "b": "?b",
+      "aspect": "opposition"
+     },
+     {
+      "a": "?apex",
+      "b": "?a",
+      "aspect": "square"
+     },
+     {
+      "a": "?apex",
+      "b": "?b",
+      "aspect": "square"
+     }
+    ]
+   },
+   "result": [
+    {
+     "index": 1,
+     "id": "ben",
+     "matches": [
+      {
+       "bindings": {
+        "a": "natal.sun",
+        "b": "natal.moon",
+        "apex": "natal.pluto"
+       },
+       "aspects": [
+        {
+         "chartA": "natal",
+         "a": "sun",
+         "chartB": "natal",
+         "b": "moon",
+         "aspect": "opposition",
+         "orb": 4.233167187061895,
+         "phase": "separating",
+         "strength": 0.47085410161726315
+        },
+        {
+         "chartA": "natal",
+         "a": "sun",
+         "chartB": "natal",
+         "b": "pluto",
+         "aspect": "square",
+         "orb": 1.0820107263230057,
+         "phase": "separating",
+         "strength": 0.8454270390967135
+        },
+        {
+         "chartA": "natal",
+         "a": "moon",
+         "chartB": "natal",
+         "b": "pluto",
+         "aspect": "square",
+         "orb": 5.315177913384929,
+         "phase": "separating",
+         "strength": 0.24068886951643875
+        }
+       ]
+      },
+      {
+       "bindings": {
+        "a": "natal.mars",
+        "b": "natal.chiron",
+        "apex": "natal.venus"
+       },
+       "aspects": [
+        {
+         "chartA": "natal",
+         "a": "mars",
+         "chartB": "natal",
+         "b": "chiron",
+         "aspect": "opposition",
+         "orb": 6.416675048378636,
+         "phase": "applying",
+         "strength": 0.1979156189526705
+        },
+        {
+         "chartA": "natal",
+         "a": "venus",
+         "chartB": "natal",
+         "b": "mars",
+         "aspect": "square",
+         "orb": 5.391804133964001,
+         "phase": "separating",
+         "strength": 0.22974226657657126
+        },
+        {
+         "chartA": "natal",
+         "a": "venus",
+         "chartB": "natal",
+         "b": "chiron",
+         "aspect": "square",
+         "orb": 1.0248709144146346,
+         "phase": "applying",
+         "strength": 0.8535898693693379
+        }
+       ]
+      },
+      {
+       "bindings": {
+        "a": "natal.saturn",
+        "b": "natal.chiron",
+        "apex": "natal.venus"
+       },
+       "aspects": [
+        {
+         "chartA": "natal",
+         "a": "saturn",
+         "chartB": "natal",
+         "b": "chiron",
+         "aspect": "opposition",
+         "orb": 5.505452726679096,
+         "phase": "separating",
+         "strength": 0.31181840916511305
+        },
+        {
+         "chartA": "natal",
+         "a": "venus",
+         "chartB": "natal",
+         "b": "saturn",
+         "aspect": "square",
+         "orb": 6.53032364109373,
+         "phase": "applying",
+         "strength": 0.06709662270089567
+        },
+        {
+         "chartA": "natal",
+         "a": "venus",
+         "chartB": "natal",
+         "b": "chiron",
+         "aspect": "square",
+         "orb": 1.0248709144146346,
+         "phase": "applying",
+         "strength": 0.8535898693693379
+        }
+       ]
+      },
+      {
+       "bindings": {
+        "a": "natal.uranus",
+        "b": "natal.chiron",
+        "apex": "natal.venus"
+       },
+       "aspects": [
+        {
+         "chartA": "natal",
+         "a": "uranus",
+         "chartB": "natal",
+         "b": "chiron",
+         "aspect": "opposition",
+         "orb": 5.952323669207317,
+         "phase": "separating",
+         "strength": 0.2559595413490854
+        },
+        {
+         "chartA": "natal",
+         "a": "venus",
+         "chartB": "natal",
+         "b": "uranus",
+         "aspect": "square",
+         "orb": 6.9771945836219516,
+         "phase": "applying",
+         "strength": 0.0032579166254355085
+        },
+        {
+         "chartA": "natal",
+         "a": "venus",
+         "chartB": "natal",
+         "b": "chiron",
+         "aspect": "square",
+         "orb": 1.0248709144146346,
+         "phase": "applying",
+         "strength": 0.8535898693693379
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "similar",
+   "spec": {
+    "id": "similar",
+    "type": "similar",
+    "a": {
+     "kind": "natal",
+     "charts": [
+      "ada"
+     ]
+    },
+    "b": {
+     "kind": "natal",
+     "charts": [
+      "cy"
+     ]
+    }
+   },
+   "result": {
+    "score": 0.11914718569945218,
+    "swapped": false,
+    "shared": [
+     "natal.moon|natal.venus|trine",
+     "natal.neptune|natal.uranus|conjunction"
+    ],
+    "onlyA": [
+     "natal.chiron|natal.jupiter|conjunction",
+     "natal.chiron|natal.moon|opposition",
+     "natal.chiron|natal.neptune|opposition",
+     "natal.chiron|natal.pluto|trine",
+     "natal.chiron|natal.uranus|opposition",
+     "natal.chiron|natal.venus|sextile",
+     "natal.jupiter|natal.moon|opposition",
+     "natal.jupiter|natal.neptune|opposition",
+     "natal.jupiter|natal.pluto|trine",
+     "natal.jupiter|natal.uranus|opposition",
+     "natal.jupiter|natal.venus|sextile",
+     "natal.mars|natal.moon|square",
+     "natal.mars|natal.neptune|square",
+     "natal.mars|natal.uranus|square",
+     "natal.mercury|natal.saturn|trine",
+     "natal.moon|natal.neptune|conjunction",
+     "natal.moon|natal.pluto|sextile",
+     "natal.moon|natal.uranus|conjunction",
+     "natal.neptune|natal.pluto|sextile",
+     "natal.neptune|natal.venus|trine",
+     "natal.pluto|natal.venus|opposition",
+     "natal.uranus|natal.venus|trine"
+    ],
+    "onlyB": [
+     "natal.chiron|natal.moon|sextile",
+     "natal.chiron|natal.saturn|opposition",
+     "natal.jupiter|natal.moon|square",
+     "natal.jupiter|natal.neptune|trine",
+     "natal.jupiter|natal.uranus|trine",
+     "natal.mars|natal.pluto|conjunction",
+     "natal.mars|natal.sun|conjunction",
+     "natal.neptune|natal.venus|square",
+     "natal.saturn|natal.sun|sextile",
+     "natal.uranus|natal.venus|square"
+    ]
+   }
+  },
+  {
+   "id": "similar-weighted",
+   "spec": {
+    "id": "similar-weighted",
+    "type": "similar",
+    "a": {
+     "kind": "natal",
+     "charts": [
+      "ada"
+     ]
+    },
+    "b": {
+     "kind": "natal",
+     "charts": [
+      "ben"
+     ]
+    },
+    "opts": {
+     "weights": {
+      "sun": 2,
+      "moon": 2,
+      "pluto": 0.25
+     }
+    }
+   },
+   "result": {
+    "score": 0.00455700007363634,
+    "swapped": false,
+    "shared": [
+     "natal.chiron|natal.uranus|opposition",
+     "natal.neptune|natal.pluto|sextile"
+    ],
+    "onlyA": [
+     "natal.chiron|natal.jupiter|conjunction",
+     "natal.chiron|natal.moon|opposition",
+     "natal.chiron|natal.neptune|opposition",
+     "natal.chiron|natal.pluto|trine",
+     "natal.chiron|natal.venus|sextile",
+     "natal.jupiter|natal.moon|opposition",
+     "natal.jupiter|natal.neptune|opposition",
+     "natal.jupiter|natal.pluto|trine",
+     "natal.jupiter|natal.uranus|opposition",
+     "natal.jupiter|natal.venus|sextile",
+     "natal.mars|natal.moon|square",
+     "natal.mars|natal.neptune|square",
+     "natal.mars|natal.uranus|square",
+     "natal.mercury|natal.saturn|trine",
+     "natal.moon|natal.neptune|conjunction",
+     "natal.moon|natal.pluto|sextile",
+     "natal.moon|natal.uranus|conjunction",
+     "natal.moon|natal.venus|trine",
+     "natal.neptune|natal.uranus|conjunction",
+     "natal.neptune|natal.venus|trine",
+     "natal.pluto|natal.venus|opposition",
+     "natal.uranus|natal.venus|trine"
+    ],
+    "onlyB": [
+     "natal.chiron|natal.jupiter|sextile",
+     "natal.chiron|natal.mars|opposition",
+     "natal.chiron|natal.mercury|trine",
+     "natal.chiron|natal.saturn|opposition",
+     "natal.chiron|natal.venus|square",
+     "natal.jupiter|natal.mars|trine",
+     "natal.jupiter|natal.moon|trine",
+     "natal.jupiter|natal.saturn|trine",
+     "natal.jupiter|natal.uranus|trine",
+     "natal.mars|natal.moon|trine",
+     "natal.mars|natal.sun|sextile",
+     "natal.mars|natal.venus|square",
+     "natal.mercury|natal.saturn|sextile",
+     "natal.mercury|natal.uranus|sextile",
+     "natal.moon|natal.pluto|square",
+     "natal.moon|natal.sun|opposition",
+     "natal.pluto|natal.sun|square",
+     "natal.saturn|natal.uranus|conjunction",
+     "natal.saturn|natal.venus|square",
+     "natal.uranus|natal.venus|square"
+    ]
+   }
+  },
+  {
+   "id": "similar-either-way",
+   "spec": {
+    "id": "similar-either-way",
+    "type": "similar",
+    "a": {
+     "kind": "synastry",
+     "charts": [
+      "ada",
+      "ben"
+     ]
+    },
+    "b": {
+     "kind": "synastry",
+     "charts": [
+      "ben",
+      "ada"
+     ]
+    },
+    "opts": {
+     "eitherWay": true
+    }
+   },
+   "result": {
+    "score": 1.0,
+    "swapped": true,
+    "shared": [
+     "a.chiron|b.pluto|trine",
+     "a.jupiter|b.pluto|trine",
+     "a.mars|b.neptune|square",
+     "a.mercury|b.mercury|square",
+     "a.moon|b.pluto|sextile",
+     "a.neptune|b.pluto|sextile",
+     "a.pluto|b.moon|square",
+     "a.pluto|b.pluto|conjunction",
+     "a.pluto|b.sun|square",
+     "a.saturn|b.jupiter|square",
+     "a.saturn|b.venus|sextile",
+     "a.sun|b.mars|opposition",
+     "a.sun|b.moon|sextile",
+     "a.sun|b.venus|square",
+     "a.uranus|b.neptune|conjunction",
+     "a.venus|b.pluto|opposition",
+     "a.venus|b.sun|square"
+    ],
+    "onlyA": [],
+    "onlyB": []
+   }
+  },
+  {
+   "id": "rank",
+   "spec": {
+    "id": "rank",
+    "type": "rank",
+    "target": {
+     "kind": "natal",
+     "charts": [
+      "ada"
+     ]
+    },
+    "sets": [
+     {
+      "kind": "natal",
+      "charts": [
+       "ada"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "ben"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "cy"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "dee"
+      ]
+     }
+    ],
+    "limit": 3
+   },
+   "result": [
+    {
+     "index": 0,
+     "id": "ada",
+     "score": 1.0,
+     "swapped": false,
+     "shared": [
+      "natal.chiron|natal.jupiter|conjunction",
+      "natal.chiron|natal.moon|opposition",
+      "natal.chiron|natal.neptune|opposition",
+      "natal.chiron|natal.pluto|trine",
+      "natal.chiron|natal.uranus|opposition",
+      "natal.chiron|natal.venus|sextile",
+      "natal.jupiter|natal.moon|opposition",
+      "natal.jupiter|natal.neptune|opposition",
+      "natal.jupiter|natal.pluto|trine",
+      "natal.jupiter|natal.uranus|opposition",
+      "natal.jupiter|natal.venus|sextile",
+      "natal.mars|natal.moon|square",
+      "natal.mars|natal.neptune|square",
+      "natal.mars|natal.uranus|square",
+      "natal.mercury|natal.saturn|trine",
+      "natal.moon|natal.neptune|conjunction",
+      "natal.moon|natal.pluto|sextile",
+      "natal.moon|natal.uranus|conjunction",
+      "natal.moon|natal.venus|trine",
+      "natal.neptune|natal.pluto|sextile",
+      "natal.neptune|natal.uranus|conjunction",
+      "natal.neptune|natal.venus|trine",
+      "natal.pluto|natal.venus|opposition",
+      "natal.uranus|natal.venus|trine"
+     ],
+     "onlyA": [],
+     "onlyB": []
+    },
+    {
+     "index": 2,
+     "id": "cy",
+     "score": 0.11914718569945218,
+     "swapped": false,
+     "shared": [
+      "natal.moon|natal.venus|trine",
+      "natal.neptune|natal.uranus|conjunction"
+     ],
+     "onlyA": [
+      "natal.chiron|natal.jupiter|conjunction",
+      "natal.chiron|natal.moon|opposition",
+      "natal.chiron|natal.neptune|opposition",
+      "natal.chiron|natal.pluto|trine",
+      "natal.chiron|natal.uranus|opposition",
+      "natal.chiron|natal.venus|sextile",
+      "natal.jupiter|natal.moon|opposition",
+      "natal.jupiter|natal.neptune|opposition",
+      "natal.jupiter|natal.pluto|trine",
+      "natal.jupiter|natal.uranus|opposition",
+      "natal.jupiter|natal.venus|sextile",
+      "natal.mars|natal.moon|square",
+      "natal.mars|natal.neptune|square",
+      "natal.mars|natal.uranus|square",
+      "natal.mercury|natal.saturn|trine",
+      "natal.moon|natal.neptune|conjunction",
+      "natal.moon|natal.pluto|sextile",
+      "natal.moon|natal.uranus|conjunction",
+      "natal.neptune|natal.pluto|sextile",
+      "natal.neptune|natal.venus|trine",
+      "natal.pluto|natal.venus|opposition",
+      "natal.uranus|natal.venus|trine"
+     ],
+     "onlyB": [
+      "natal.chiron|natal.moon|sextile",
+      "natal.chiron|natal.saturn|opposition",
+      "natal.jupiter|natal.moon|square",
+      "natal.jupiter|natal.neptune|trine",
+      "natal.jupiter|natal.uranus|trine",
+      "natal.mars|natal.pluto|conjunction",
+      "natal.mars|natal.sun|conjunction",
+      "natal.neptune|natal.venus|square",
+      "natal.saturn|natal.sun|sextile",
+      "natal.uranus|natal.venus|square"
+     ]
+    },
+    {
+     "index": 3,
+     "id": "dee",
+     "score": 0.019166516021303676,
+     "swapped": false,
+     "shared": [
+      "natal.uranus|natal.venus|trine"
+     ],
+     "onlyA": [
+      "natal.chiron|natal.jupiter|conjunction",
+      "natal.chiron|natal.moon|opposition",
+      "natal.chiron|natal.neptune|opposition",
+      "natal.chiron|natal.pluto|trine",
+      "natal.chiron|natal.uranus|opposition",
+      "natal.chiron|natal.venus|sextile",
+      "natal.jupiter|natal.moon|opposition",
+      "natal.jupiter|natal.neptune|opposition",
+      "natal.jupiter|natal.pluto|trine",
+      "natal.jupiter|natal.uranus|opposition",
+      "natal.jupiter|natal.venus|sextile",
+      "natal.mars|natal.moon|square",
+      "natal.mars|natal.neptune|square",
+      "natal.mars|natal.uranus|square",
+      "natal.mercury|natal.saturn|trine",
+      "natal.moon|natal.neptune|conjunction",
+      "natal.moon|natal.pluto|sextile",
+      "natal.moon|natal.uranus|conjunction",
+      "natal.moon|natal.venus|trine",
+      "natal.neptune|natal.pluto|sextile",
+      "natal.neptune|natal.uranus|conjunction",
+      "natal.neptune|natal.venus|trine",
+      "natal.pluto|natal.venus|opposition"
+     ],
+     "onlyB": [
+      "natal.chiron|natal.neptune|trine",
+      "natal.chiron|natal.pluto|opposition",
+      "natal.chiron|natal.saturn|conjunction",
+      "natal.mars|natal.pluto|conjunction",
+      "natal.mars|natal.saturn|opposition",
+      "natal.mars|natal.sun|trine",
+      "natal.mars|natal.uranus|conjunction",
+      "natal.mars|natal.venus|trine",
+      "natal.neptune|natal.saturn|trine",
+      "natal.neptune|natal.venus|opposition",
+      "natal.pluto|natal.saturn|opposition",
+      "natal.pluto|natal.sun|trine",
+      "natal.pluto|natal.uranus|conjunction",
+      "natal.pluto|natal.venus|trine",
+      "natal.saturn|natal.uranus|opposition",
+      "natal.saturn|natal.venus|sextile",
+      "natal.sun|natal.uranus|trine",
+      "natal.sun|natal.venus|conjunction"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rank-rarity",
+   "spec": {
+    "id": "rank-rarity",
+    "type": "rank",
+    "target": {
+     "kind": "natal",
+     "charts": [
+      "ada"
+     ]
+    },
+    "sets": [
+     {
+      "kind": "natal",
+      "charts": [
+       "ada"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "ben"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "cy"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "dee"
+      ]
+     }
+    ],
+    "background": true
+   },
+   "result": [
+    {
+     "index": 0,
+     "id": "ada",
+     "score": 1.0,
+     "swapped": false,
+     "shared": [
+      "natal.chiron|natal.jupiter|conjunction",
+      "natal.chiron|natal.moon|opposition",
+      "natal.chiron|natal.neptune|opposition",
+      "natal.chiron|natal.pluto|trine",
+      "natal.chiron|natal.uranus|opposition",
+      "natal.chiron|natal.venus|sextile",
+      "natal.jupiter|natal.moon|opposition",
+      "natal.jupiter|natal.neptune|opposition",
+      "natal.jupiter|natal.pluto|trine",
+      "natal.jupiter|natal.uranus|opposition",
+      "natal.jupiter|natal.venus|sextile",
+      "natal.mars|natal.moon|square",
+      "natal.mars|natal.neptune|square",
+      "natal.mars|natal.uranus|square",
+      "natal.mercury|natal.saturn|trine",
+      "natal.moon|natal.neptune|conjunction",
+      "natal.moon|natal.pluto|sextile",
+      "natal.moon|natal.uranus|conjunction",
+      "natal.moon|natal.venus|trine",
+      "natal.neptune|natal.pluto|sextile",
+      "natal.neptune|natal.uranus|conjunction",
+      "natal.neptune|natal.venus|trine",
+      "natal.pluto|natal.venus|opposition",
+      "natal.uranus|natal.venus|trine"
+     ],
+     "onlyA": [],
+     "onlyB": []
+    },
+    {
+     "index": 2,
+     "id": "cy",
+     "score": 0.07596920718460831,
+     "swapped": false,
+     "shared": [
+      "natal.moon|natal.venus|trine",
+      "natal.neptune|natal.uranus|conjunction"
+     ],
+     "onlyA": [
+      "natal.chiron|natal.jupiter|conjunction",
+      "natal.chiron|natal.moon|opposition",
+      "natal.chiron|natal.neptune|opposition",
+      "natal.chiron|natal.pluto|trine",
+      "natal.chiron|natal.uranus|opposition",
+      "natal.chiron|natal.venus|sextile",
+      "natal.jupiter|natal.moon|opposition",
+      "natal.jupiter|natal.neptune|opposition",
+      "natal.jupiter|natal.pluto|trine",
+      "natal.jupiter|natal.uranus|opposition",
+      "natal.jupiter|natal.venus|sextile",
+      "natal.mars|natal.moon|square",
+      "natal.mars|natal.neptune|square",
+      "natal.mars|natal.uranus|square",
+      "natal.mercury|natal.saturn|trine",
+      "natal.moon|natal.neptune|conjunction",
+      "natal.moon|natal.pluto|sextile",
+      "natal.moon|natal.uranus|conjunction",
+      "natal.neptune|natal.pluto|sextile",
+      "natal.neptune|natal.venus|trine",
+      "natal.pluto|natal.venus|opposition",
+      "natal.uranus|natal.venus|trine"
+     ],
+     "onlyB": [
+      "natal.chiron|natal.moon|sextile",
+      "natal.chiron|natal.saturn|opposition",
+      "natal.jupiter|natal.moon|square",
+      "natal.jupiter|natal.neptune|trine",
+      "natal.jupiter|natal.uranus|trine",
+      "natal.mars|natal.pluto|conjunction",
+      "natal.mars|natal.sun|conjunction",
+      "natal.neptune|natal.venus|square",
+      "natal.saturn|natal.sun|sextile",
+      "natal.uranus|natal.venus|square"
+     ]
+    },
+    {
+     "index": 3,
+     "id": "dee",
+     "score": 0.011185234344659054,
+     "swapped": false,
+     "shared": [
+      "natal.uranus|natal.venus|trine"
+     ],
+     "onlyA": [
+      "natal.chiron|natal.jupiter|conjunction",
+      "natal.chiron|natal.moon|opposition",
+      "natal.chiron|natal.neptune|opposition",
+      "natal.chiron|natal.pluto|trine",
+      "natal.chiron|natal.uranus|opposition",
+      "natal.chiron|natal.venus|sextile",
+      "natal.jupiter|natal.moon|opposition",
+      "natal.jupiter|natal.neptune|opposition",
+      "natal.jupiter|natal.pluto|trine",
+      "natal.jupiter|natal.uranus|opposition",
+      "natal.jupiter|natal.venus|sextile",
+      "natal.mars|natal.moon|square",
+      "natal.mars|natal.neptune|square",
+      "natal.mars|natal.uranus|square",
+      "natal.mercury|natal.saturn|trine",
+      "natal.moon|natal.neptune|conjunction",
+      "natal.moon|natal.pluto|sextile",
+      "natal.moon|natal.uranus|conjunction",
+      "natal.moon|natal.venus|trine",
+      "natal.neptune|natal.pluto|sextile",
+      "natal.neptune|natal.uranus|conjunction",
+      "natal.neptune|natal.venus|trine",
+      "natal.pluto|natal.venus|opposition"
+     ],
+     "onlyB": [
+      "natal.chiron|natal.neptune|trine",
+      "natal.chiron|natal.pluto|opposition",
+      "natal.chiron|natal.saturn|conjunction",
+      "natal.mars|natal.pluto|conjunction",
+      "natal.mars|natal.saturn|opposition",
+      "natal.mars|natal.sun|trine",
+      "natal.mars|natal.uranus|conjunction",
+      "natal.mars|natal.venus|trine",
+      "natal.neptune|natal.saturn|trine",
+      "natal.neptune|natal.venus|opposition",
+      "natal.pluto|natal.saturn|opposition",
+      "natal.pluto|natal.sun|trine",
+      "natal.pluto|natal.uranus|conjunction",
+      "natal.pluto|natal.venus|trine",
+      "natal.saturn|natal.uranus|opposition",
+      "natal.saturn|natal.venus|sextile",
+      "natal.sun|natal.uranus|trine",
+      "natal.sun|natal.venus|conjunction"
+     ]
+    },
+    {
+     "index": 1,
+     "id": "ben",
+     "score": 0.006560437767892816,
+     "swapped": false,
+     "shared": [
+      "natal.chiron|natal.uranus|opposition",
+      "natal.neptune|natal.pluto|sextile"
+     ],
+     "onlyA": [
+      "natal.chiron|natal.jupiter|conjunction",
+      "natal.chiron|natal.moon|opposition",
+      "natal.chiron|natal.neptune|opposition",
+      "natal.chiron|natal.pluto|trine",
+      "natal.chiron|natal.venus|sextile",
+      "natal.jupiter|natal.moon|opposition",
+      "natal.jupiter|natal.neptune|opposition",
+      "natal.jupiter|natal.pluto|trine",
+      "natal.jupiter|natal.uranus|opposition",
+      "natal.jupiter|natal.venus|sextile",
+      "natal.mars|natal.moon|square",
+      "natal.mars|natal.neptune|square",
+      "natal.mars|natal.uranus|square",
+      "natal.mercury|natal.saturn|trine",
+      "natal.moon|natal.neptune|conjunction",
+      "natal.moon|natal.pluto|sextile",
+      "natal.moon|natal.uranus|conjunction",
+      "natal.moon|natal.venus|trine",
+      "natal.neptune|natal.uranus|conjunction",
+      "natal.neptune|natal.venus|trine",
+      "natal.pluto|natal.venus|opposition",
+      "natal.uranus|natal.venus|trine"
+     ],
+     "onlyB": [
+      "natal.chiron|natal.jupiter|sextile",
+      "natal.chiron|natal.mars|opposition",
+      "natal.chiron|natal.mercury|trine",
+      "natal.chiron|natal.saturn|opposition",
+      "natal.chiron|natal.venus|square",
+      "natal.jupiter|natal.mars|trine",
+      "natal.jupiter|natal.moon|trine",
+      "natal.jupiter|natal.saturn|trine",
+      "natal.jupiter|natal.uranus|trine",
+      "natal.mars|natal.moon|trine",
+      "natal.mars|natal.sun|sextile",
+      "natal.mars|natal.venus|square",
+      "natal.mercury|natal.saturn|sextile",
+      "natal.mercury|natal.uranus|sextile",
+      "natal.moon|natal.pluto|square",
+      "natal.moon|natal.sun|opposition",
+      "natal.pluto|natal.sun|square",
+      "natal.saturn|natal.uranus|conjunction",
+      "natal.saturn|natal.venus|square",
+      "natal.uranus|natal.venus|square"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stats-aspect",
+   "spec": {
+    "id": "stats-aspect",
+    "type": "stats",
+    "sets": [
+     {
+      "kind": "natal",
+      "charts": [
+       "ada"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "ben"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "cy"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "dee"
+      ]
+     }
+    ],
+    "groupBy": "aspect"
+   },
+   "result": {
+    "count": 4,
+    "groupBy": "aspect",
+    "rows": [
+     {
+      "key": "natal.chiron|natal.saturn|opposition",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 6.497400507953046,
+      "meanStrength": 0.1878249365058693
+     },
+     {
+      "key": "natal.chiron|natal.uranus|opposition",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 6.585127834905393,
+      "meanStrength": 0.1768590206368259
+     },
+     {
+      "key": "natal.jupiter|natal.uranus|trine",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 3.3197172554273493,
+      "meanStrength": 0.525754677796093
+     },
+     {
+      "key": "natal.mars|natal.pluto|conjunction",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 4.707858689912882,
+      "meanStrength": 0.4115176637608897
+     },
+     {
+      "key": "natal.moon|natal.venus|trine",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 1.1805256374141635,
+      "meanStrength": 0.8313534803694052
+     },
+     {
+      "key": "natal.neptune|natal.pluto|sextile",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 2.615509175321421,
+      "meanStrength": 0.3461227061696448
+     },
+     {
+      "key": "natal.neptune|natal.uranus|conjunction",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 4.422619553712707,
+      "meanStrength": 0.44717255578591164
+     },
+     {
+      "key": "natal.uranus|natal.venus|square",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 5.096224567267967,
+      "meanStrength": 0.27196791896171896
+     },
+     {
+      "key": "natal.uranus|natal.venus|trine",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 4.0497810537375045,
+      "meanStrength": 0.4214598494660708
+     },
+     {
+      "key": "natal.chiron|natal.jupiter|conjunction",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.7346170146146278,
+      "meanStrength": 0.9081728731731715
+     },
+     {
+      "key": "natal.chiron|natal.jupiter|sextile",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.21864250728538082,
+      "meanStrength": 0.9453393731786548
+     },
+     {
+      "key": "natal.chiron|natal.mars|opposition",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 6.416675048378636,
+      "meanStrength": 0.1979156189526705
+     },
+     {
+      "key": "natal.chiron|natal.mercury|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.443488436002156,
+      "meanStrength": 0.36521593771397776
+     },
+     {
+      "key": "natal.chiron|natal.moon|opposition",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 2.287139229156594,
+      "meanStrength": 0.7141075963554258
+     },
+     {
+      "key": "natal.chiron|natal.moon|sextile",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 3.0159901466120402,
+      "meanStrength": 0.24600246334698994
+     },
+     {
+      "key": "natal.chiron|natal.neptune|opposition",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 1.7335561024967205,
+      "meanStrength": 0.7833054871879099
+     },
+     {
+      "key": "natal.chiron|natal.neptune|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 2.3221026933248368,
+      "meanStrength": 0.6682710438107375
+     },
+     {
+      "key": "natal.chiron|natal.pluto|opposition",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 7.378896490158695,
+      "meanStrength": 0.07763793873016311
+     },
+     {
+      "key": "natal.chiron|natal.pluto|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.06585573819273804,
+      "meanStrength": 0.9905920374010374
+     },
+     {
+      "key": "natal.chiron|natal.saturn|conjunction",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 6.7189865685930386,
+      "meanStrength": 0.16012667892587018
+     },
+     {
+      "key": "natal.chiron|natal.venus|sextile",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 2.539112699585047,
+      "meanStrength": 0.36522182510373824
+     },
+     {
+      "key": "natal.chiron|natal.venus|square",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 1.0248709144146346,
+      "meanStrength": 0.8535898693693379
+     },
+     {
+      "key": "natal.jupiter|natal.mars|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 6.6353175556640736,
+      "meanStrength": 0.052097492047989524
+     },
+     {
+      "key": "natal.jupiter|natal.moon|opposition",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 1.5525222145419662,
+      "meanStrength": 0.8059347231822542
+     },
+     {
+      "key": "natal.jupiter|natal.moon|square",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.20042339758131789,
+      "meanStrength": 0.9713680860598117
+     },
+     {
+      "key": "natal.jupiter|natal.moon|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 5.886749737891819,
+      "meanStrength": 0.15903575172974016
+     },
+     {
+      "key": "natal.jupiter|natal.neptune|opposition",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.9989390878820927,
+      "meanStrength": 0.8751326140147384
+     },
+     {
+      "key": "natal.jupiter|natal.neptune|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 2.455109860385903,
+      "meanStrength": 0.649270019944871
+     },
+     {
+      "key": "natal.jupiter|natal.pluto|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.6687612764218756,
+      "meanStrength": 0.9044626747968749
+     },
+     {
+      "key": "natal.jupiter|natal.saturn|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 5.286810219393715,
+      "meanStrength": 0.2447413972294693
+     },
+     {
+      "key": "natal.jupiter|natal.uranus|opposition",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 6.483314985988841,
+      "meanStrength": 0.1895856267513949
+     },
+     {
+      "key": "natal.jupiter|natal.venus|sextile",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 1.8044956849704192,
+      "meanStrength": 0.5488760787573952
+     },
+     {
+      "key": "natal.mars|natal.moon|square",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 5.774694931184854,
+      "meanStrength": 0.17504358125930664
+     },
+     {
+      "key": "natal.mars|natal.moon|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.7485678177722264,
+      "meanStrength": 0.8930617403182534
+     },
+     {
+      "key": "natal.mars|natal.neptune|square",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 6.328278057844727,
+      "meanStrength": 0.0959602774507532
+     },
+     {
+      "key": "natal.mars|natal.saturn|opposition",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 5.157536190909298,
+      "meanStrength": 0.3553079761363378
+     },
+     {
+      "key": "natal.mars|natal.sun|conjunction",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.462074611686802,
+      "meanStrength": 0.44224067353914975
+     },
+     {
+      "key": "natal.mars|natal.sun|sextile",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 3.484599369289697,
+      "meanStrength": 0.1288501576775758
+     },
+     {
+      "key": "natal.mars|natal.sun|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.24358426994169236,
+      "meanStrength": 0.9652022471511869
+     },
+     {
+      "key": "natal.mars|natal.uranus|conjunction",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 1.5054528922519523,
+      "meanStrength": 0.811818388468506
+     },
+     {
+      "key": "natal.mars|natal.uranus|square",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.8439021597379792,
+      "meanStrength": 0.8794425486088601
+     },
+     {
+      "key": "natal.mars|natal.venus|square",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 5.391804133964001,
+      "meanStrength": 0.22974226657657126
+     },
+     {
+      "key": "natal.mars|natal.venus|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.926195698708511,
+      "meanStrength": 0.2962577573273555
+     },
+     {
+      "key": "natal.mercury|natal.saturn|sextile",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 1.06196429067694,
+      "meanStrength": 0.734508927330765
+     },
+     {
+      "key": "natal.mercury|natal.saturn|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 3.540669240642103,
+      "meanStrength": 0.4941901084796996
+     },
+     {
+      "key": "natal.mercury|natal.uranus|sextile",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 1.5088352332051613,
+      "meanStrength": 0.6227911916987097
+     },
+     {
+      "key": "natal.moon|natal.neptune|conjunction",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.5535831266598734,
+      "meanStrength": 0.9308021091675158
+     },
+     {
+      "key": "natal.moon|natal.pluto|sextile",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 2.221283490963856,
+      "meanStrength": 0.444679127259036
+     },
+     {
+      "key": "natal.moon|natal.pluto|square",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 5.315177913384929,
+      "meanStrength": 0.24068886951643875
+     },
+     {
+      "key": "natal.moon|natal.sun|opposition",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.233167187061895,
+      "meanStrength": 0.47085410161726315
+     },
+     {
+      "key": "natal.moon|natal.uranus|conjunction",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.930792771446875,
+      "meanStrength": 0.38365090356914067
+     },
+     {
+      "key": "natal.neptune|natal.saturn|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.396883875268202,
+      "meanStrength": 0.37187373210454255
+     },
+     {
+      "key": "natal.neptune|natal.venus|opposition",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.628224367468988,
+      "meanStrength": 0.4214719540663765
+     },
+     {
+      "key": "natal.neptune|natal.venus|square",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.14560865840468296,
+      "meanStrength": 0.9791987630850453
+     },
+     {
+      "key": "natal.neptune|natal.venus|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.8055565970882981,
+      "meanStrength": 0.8849204861302431
+     },
+     {
+      "key": "natal.pluto|natal.saturn|opposition",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.6599099215655997,
+      "meanStrength": 0.9175112598043
+     },
+     {
+      "key": "natal.pluto|natal.sun|square",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 1.0820107263230057,
+      "meanStrength": 0.8454270390967135
+     },
+     {
+      "key": "natal.pluto|natal.sun|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.254041999401977,
+      "meanStrength": 0.39227971437114617
+     },
+     {
+      "key": "natal.pluto|natal.uranus|conjunction",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 2.992173377091717,
+      "meanStrength": 0.6259783278635354
+     },
+     {
+      "key": "natal.pluto|natal.venus|opposition",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 2.4732569613922806,
+      "meanStrength": 0.6908428798259649
+     },
+     {
+      "key": "natal.pluto|natal.venus|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.4285694293648419,
+      "meanStrength": 0.9387757958050226
+     },
+     {
+      "key": "natal.saturn|natal.sun|sextile",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 2.0488231812494746,
+      "meanStrength": 0.48779420468763135
+     },
+     {
+      "key": "natal.saturn|natal.uranus|conjunction",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.44687094252822135,
+      "meanStrength": 0.9441411321839723
+     },
+     {
+      "key": "natal.saturn|natal.uranus|opposition",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 3.652083298657317,
+      "meanStrength": 0.5434895876678354
+     },
+     {
+      "key": "natal.saturn|natal.venus|sextile",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.23134049220078623,
+      "meanStrength": 0.9421648769498034
+     },
+     {
+      "key": "natal.saturn|natal.venus|square",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 6.53032364109373,
+      "meanStrength": 0.06709662270089567
+     },
+     {
+      "key": "natal.sun|natal.uranus|trine",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 1.26186862231026,
+      "meanStrength": 0.8197330539556771
+     },
+     {
+      "key": "natal.sun|natal.venus|conjunction",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.682611428766819,
+      "meanStrength": 0.4146735714041476
+     }
+    ]
+   }
+  },
+  {
+   "id": "stats-pair",
+   "spec": {
+    "id": "stats-pair",
+    "type": "stats",
+    "sets": [
+     {
+      "kind": "natal",
+      "charts": [
+       "ada"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "ben"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "cy"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "dee"
+      ]
+     }
+    ],
+    "groupBy": "pair"
+   },
+   "result": {
+    "count": 4,
+    "groupBy": "pair",
+    "rows": [
+     {
+      "key": "natal.uranus|natal.venus",
+      "sets": 4,
+      "frequency": 1.0,
+      "total": 4,
+      "meanOrb": 4.573002810502736,
+      "meanStrength": 0.3467138842138949
+     },
+     {
+      "key": "natal.chiron|natal.saturn",
+      "sets": 3,
+      "frequency": 0.75,
+      "total": 3,
+      "meanOrb": 6.571262528166376,
+      "meanStrength": 0.17859218397920293
+     },
+     {
+      "key": "natal.jupiter|natal.moon",
+      "sets": 3,
+      "frequency": 0.75,
+      "total": 3,
+      "meanOrb": 2.546565116671701,
+      "meanStrength": 0.645446186990602
+     },
+     {
+      "key": "natal.jupiter|natal.uranus",
+      "sets": 3,
+      "frequency": 0.75,
+      "total": 3,
+      "meanOrb": 4.37424983228118,
+      "meanStrength": 0.4136983274478603
+     },
+     {
+      "key": "natal.mars|natal.sun",
+      "sets": 3,
+      "frequency": 0.75,
+      "total": 3,
+      "meanOrb": 2.730086083639397,
+      "meanStrength": 0.5120976927893041
+     },
+     {
+      "key": "natal.neptune|natal.venus",
+      "sets": 3,
+      "frequency": 0.75,
+      "total": 3,
+      "meanOrb": 1.859796540987323,
+      "meanStrength": 0.7618637344272217
+     },
+     {
+      "key": "natal.chiron|natal.jupiter",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 0.4766297609500043,
+      "meanStrength": 0.9267561231759132
+     },
+     {
+      "key": "natal.chiron|natal.moon",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 2.651564687884317,
+      "meanStrength": 0.48005502985120785
+     },
+     {
+      "key": "natal.chiron|natal.neptune",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 2.0278293979107787,
+      "meanStrength": 0.7257882654993237
+     },
+     {
+      "key": "natal.chiron|natal.pluto",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 3.7223761141757166,
+      "meanStrength": 0.5341149880656002
+     },
+     {
+      "key": "natal.chiron|natal.uranus",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 6.585127834905393,
+      "meanStrength": 0.1768590206368259
+     },
+     {
+      "key": "natal.chiron|natal.venus",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 1.7819918069998408,
+      "meanStrength": 0.609405847236538
+     },
+     {
+      "key": "natal.jupiter|natal.neptune",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 1.727024474133998,
+      "meanStrength": 0.7622013169798048
+     },
+     {
+      "key": "natal.mars|natal.moon",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 3.26163137447854,
+      "meanStrength": 0.53405266078878
+     },
+     {
+      "key": "natal.mars|natal.pluto",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 4.707858689912882,
+      "meanStrength": 0.4115176637608897
+     },
+     {
+      "key": "natal.mars|natal.uranus",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 1.1746775259949658,
+      "meanStrength": 0.8456304685386831
+     },
+     {
+      "key": "natal.mars|natal.venus",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 5.158999916336256,
+      "meanStrength": 0.2630000119519634
+     },
+     {
+      "key": "natal.mercury|natal.saturn",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 2.3013167656595215,
+      "meanStrength": 0.6143495179052323
+     },
+     {
+      "key": "natal.moon|natal.pluto",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 3.7682307021743924,
+      "meanStrength": 0.3426839983877374
+     },
+     {
+      "key": "natal.moon|natal.venus",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 1.1805256374141635,
+      "meanStrength": 0.8313534803694052
+     },
+     {
+      "key": "natal.neptune|natal.pluto",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 2.615509175321421,
+      "meanStrength": 0.3461227061696448
+     },
+     {
+      "key": "natal.neptune|natal.uranus",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 4.422619553712707,
+      "meanStrength": 0.44717255578591164
+     },
+     {
+      "key": "natal.pluto|natal.sun",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 2.6680263628624914,
+      "meanStrength": 0.6188533767339298
+     },
+     {
+      "key": "natal.pluto|natal.venus",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 1.4509131953785612,
+      "meanStrength": 0.8148093378154937
+     },
+     {
+      "key": "natal.saturn|natal.uranus",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 2.049477120592769,
+      "meanStrength": 0.7438153599259039
+     },
+     {
+      "key": "natal.saturn|natal.venus",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 2,
+      "meanOrb": 3.380832066647258,
+      "meanStrength": 0.5046307498253495
+     },
+     {
+      "key": "natal.chiron|natal.mars",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 6.416675048378636,
+      "meanStrength": 0.1979156189526705
+     },
+     {
+      "key": "natal.chiron|natal.mercury",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.443488436002156,
+      "meanStrength": 0.36521593771397776
+     },
+     {
+      "key": "natal.jupiter|natal.mars",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 6.6353175556640736,
+      "meanStrength": 0.052097492047989524
+     },
+     {
+      "key": "natal.jupiter|natal.pluto",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.6687612764218756,
+      "meanStrength": 0.9044626747968749
+     },
+     {
+      "key": "natal.jupiter|natal.saturn",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 5.286810219393715,
+      "meanStrength": 0.2447413972294693
+     },
+     {
+      "key": "natal.jupiter|natal.venus",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 1.8044956849704192,
+      "meanStrength": 0.5488760787573952
+     },
+     {
+      "key": "natal.mars|natal.neptune",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 6.328278057844727,
+      "meanStrength": 0.0959602774507532
+     },
+     {
+      "key": "natal.mars|natal.saturn",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 5.157536190909298,
+      "meanStrength": 0.3553079761363378
+     },
+     {
+      "key": "natal.mercury|natal.uranus",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 1.5088352332051613,
+      "meanStrength": 0.6227911916987097
+     },
+     {
+      "key": "natal.moon|natal.neptune",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.5535831266598734,
+      "meanStrength": 0.9308021091675158
+     },
+     {
+      "key": "natal.moon|natal.sun",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.233167187061895,
+      "meanStrength": 0.47085410161726315
+     },
+     {
+      "key": "natal.moon|natal.uranus",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.930792771446875,
+      "meanStrength": 0.38365090356914067
+     },
+     {
+      "key": "natal.neptune|natal.saturn",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.396883875268202,
+      "meanStrength": 0.37187373210454255
+     },
+     {
+      "key": "natal.pluto|natal.saturn",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 0.6599099215655997,
+      "meanStrength": 0.9175112598043
+     },
+     {
+      "key": "natal.pluto|natal.uranus",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 2.992173377091717,
+      "meanStrength": 0.6259783278635354
+     },
+     {
+      "key": "natal.saturn|natal.sun",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 2.0488231812494746,
+      "meanStrength": 0.48779420468763135
+     },
+     {
+      "key": "natal.sun|natal.uranus",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 1.26186862231026,
+      "meanStrength": 0.8197330539556771
+     },
+     {
+      "key": "natal.sun|natal.venus",
+      "sets": 1,
+      "frequency": 0.25,
+      "total": 1,
+      "meanOrb": 4.682611428766819,
+      "meanStrength": 0.4146735714041476
+     }
+    ]
+   }
+  },
+  {
+   "id": "stats-kind",
+   "spec": {
+    "id": "stats-kind",
+    "type": "stats",
+    "sets": [
+     {
+      "kind": "natal",
+      "charts": [
+       "ada"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "ben"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "cy"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "dee"
+      ]
+     }
+    ],
+    "groupBy": "kind"
+   },
+   "result": {
+    "count": 4,
+    "groupBy": "kind",
+    "rows": [
+     {
+      "key": "trine",
+      "sets": 4,
+      "frequency": 1.0,
+      "total": 23,
+      "meanOrb": 2.8465296069970982,
+      "meanStrength": 0.5933529132861287
+     },
+     {
+      "key": "opposition",
+      "sets": 4,
+      "frequency": 1.0,
+      "total": 17,
+      "meanOrb": 4.342369280669165,
+      "meanStrength": 0.45720383991635444
+     },
+     {
+      "key": "conjunction",
+      "sets": 4,
+      "frequency": 1.0,
+      "total": 13,
+      "meanOrb": 3.483701478530085,
+      "meanStrength": 0.5645373151837394
+     },
+     {
+      "key": "sextile",
+      "sets": 4,
+      "frequency": 1.0,
+      "total": 12,
+      "meanOrb": 1.947175453890137,
+      "meanStrength": 0.5132061365274657
+     },
+     {
+      "key": "square",
+      "sets": 3,
+      "frequency": 0.75,
+      "total": 12,
+      "meanOrb": 3.5691286390391497,
+      "meanStrength": 0.49012448013726434
+     }
+    ]
+   }
+  },
+  {
+   "id": "stats-point",
+   "spec": {
+    "id": "stats-point",
+    "type": "stats",
+    "sets": [
+     {
+      "kind": "natal",
+      "charts": [
+       "ada"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "ben"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "cy"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "dee"
+      ]
+     }
+    ],
+    "groupBy": "point"
+   },
+   "result": {
+    "count": 4,
+    "groupBy": "point",
+    "rows": [
+     {
+      "key": "natal.uranus",
+      "sets": 4,
+      "frequency": 1.0,
+      "total": 19,
+      "meanOrb": 3.7143281480694825,
+      "meanStrength": 0.500371516108467
+     },
+     {
+      "key": "natal.venus",
+      "sets": 4,
+      "frequency": 1.0,
+      "total": 19,
+      "meanOrb": 2.961317538119069,
+      "meanStrength": 0.5622313286682257
+     },
+     {
+      "key": "natal.chiron",
+      "sets": 4,
+      "frequency": 1.0,
+      "total": 17,
+      "meanOrb": 3.8273523690901188,
+      "meanStrength": 0.4708745092667691
+     },
+     {
+      "key": "natal.mars",
+      "sets": 4,
+      "frequency": 1.0,
+      "total": 15,
+      "meanOrb": 4.088960007810681,
+      "meanStrength": 0.42306507020241974
+     },
+     {
+      "key": "natal.pluto",
+      "sets": 4,
+      "frequency": 1.0,
+      "total": 15,
+      "meanOrb": 2.8124448703153413,
+      "meanStrength": 0.5722770936220869
+     },
+     {
+      "key": "natal.neptune",
+      "sets": 4,
+      "frequency": 1.0,
+      "total": 14,
+      "meanOrb": 2.7460071346351844,
+      "meanStrength": 0.5890569293481319
+     },
+     {
+      "key": "natal.saturn",
+      "sets": 4,
+      "frequency": 1.0,
+      "total": 14,
+      "meanOrb": 3.7662144913346083,
+      "meanStrength": 0.47418545551520436
+     },
+     {
+      "key": "natal.jupiter",
+      "sets": 3,
+      "frequency": 0.75,
+      "total": 14,
+      "meanOrb": 2.826081289534052,
+      "meanStrength": 0.5932518618898965
+     },
+     {
+      "key": "natal.moon",
+      "sets": 3,
+      "frequency": 0.75,
+      "total": 14,
+      "meanOrb": 2.7915102313633264,
+      "meanStrength": 0.5784240010085705
+     },
+     {
+      "key": "natal.sun",
+      "sets": 3,
+      "frequency": 0.75,
+      "total": 9,
+      "meanOrb": 2.8614201551146246,
+      "meanStrength": 0.5518949737222768
+     },
+     {
+      "key": "natal.mercury",
+      "sets": 2,
+      "frequency": 0.5,
+      "total": 4,
+      "meanOrb": 2.63873930013159,
+      "meanStrength": 0.554176541305788
+     }
+    ]
+   }
+  },
+  {
+   "id": "cooccurrence",
+   "spec": {
+    "id": "cooccurrence",
+    "type": "cooccurrence",
+    "sets": [
+     {
+      "kind": "natal",
+      "charts": [
+       "ada"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "ben"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "cy"
+      ]
+     },
+     {
+      "kind": "natal",
+      "charts": [
+       "dee"
+      ]
+     }
+    ]
+   },
+   "result": [
+    {
+     "a": "natal.chiron|natal.saturn|opposition",
+     "b": "natal.jupiter|natal.uranus|trine",
+     "sets": 2,
+     "expected": 1.0,
+     "lift": 2.0
+    },
+    {
+     "a": "natal.chiron|natal.saturn|opposition",
+     "b": "natal.uranus|natal.venus|square",
+     "sets": 2,
+     "expected": 1.0,
+     "lift": 2.0
+    },
+    {
+     "a": "natal.chiron|natal.uranus|opposition",
+     "b": "natal.neptune|natal.pluto|sextile",
+     "sets": 2,
+     "expected": 1.0,
+     "lift": 2.0
+    },
+    {
+     "a": "natal.jupiter|natal.uranus|trine",
+     "b": "natal.uranus|natal.venus|square",
+     "sets": 2,
+     "expected": 1.0,
+     "lift": 2.0
+    },
+    {
+     "a": "natal.moon|natal.venus|trine",
+     "b": "natal.neptune|natal.uranus|conjunction",
+     "sets": 2,
+     "expected": 1.0,
+     "lift": 2.0
+    }
+   ]
+  },
+  {
+   "id": "when-transit",
+   "spec": {
+    "id": "when-transit",
+    "type": "when",
+    "fixed": {
+     "natal": "ada"
+    },
+    "start": [
+     2026,
+     1,
+     1
+    ],
+    "end": [
+     2027,
+     1,
+     1
+    ],
+    "clauses": [
+     {
+      "a": "transit.?x",
+      "b": "natal.?p",
+      "aspect": "conjunction"
+     },
+     {
+      "a": "transit.?y",
+      "b": "natal.?p",
+      "aspect": [
+       "square",
+       "opposition"
+      ]
+     }
+    ],
+    "opts": {
+     "bodies": [
+      "sun",
+      "mars",
+      "jupiter",
+      "saturn",
+      "uranus"
+     ]
+    }
+   },
+   "result": [
+    [
+     2461132.0674603553,
+     2461138.1595444116
+    ],
+    [
+     2461225.2621211056,
+     2461231.554933605
+    ],
+    [
+     2461282.0507252784,
+     2461291.5611348115
+    ],
+    [
+     2461400.795990681,
+     2461406.5
+    ]
+   ]
+  },
+  {
+   "id": "when-sky",
+   "spec": {
+    "id": "when-sky",
+    "type": "when",
+    "fixed": {},
+    "start": [
+     2026,
+     1,
+     1
+    ],
+    "end": [
+     2028,
+     1,
+     1
+    ],
+    "clauses": [
+     {
+      "a": "?a",
+      "b": "?b",
+      "aspect": "opposition"
+     },
+     {
+      "a": "?apex",
+      "b": "?a",
+      "aspect": "square"
+     },
+     {
+      "a": "?apex",
+      "b": "?b",
+      "aspect": "square"
+     }
+    ],
+    "opts": {
+     "bodies": [
+      "sun",
+      "mars",
+      "jupiter",
+      "saturn",
+      "uranus"
+     ],
+     "moving": "sky"
+    }
+   },
+   "result": [
+    [
+     2461363.2386611495,
+     2461375.7212146968
+    ],
+    [
+     2461450.460289534,
+     2461461.869972323
+    ]
+   ]
+  },
+  {
+   "id": "when-absent",
+   "spec": {
+    "id": "when-absent",
+    "type": "when",
+    "fixed": {
+     "natal": "ada"
+    },
+    "start": [
+     2026,
+     1,
+     1
+    ],
+    "end": [
+     2028,
+     1,
+     1
+    ],
+    "clauses": [
+     {
+      "a": "transit.jupiter",
+      "b": "natal.*",
+      "aspect": "trine",
+      "maxOrb": 2
+     },
+     {
+      "a": "transit.saturn",
+      "b": "natal.*",
+      "aspect": "square",
+      "absent": true
+     }
+    ]
+   },
+   "result": [
+    [
+     2461071.2221824285,
+     2461129.9318638407
+    ],
+    [
+     2461642.6396756335,
+     2461653.2599805053
+    ],
+    [
+     2461745.8928523697,
+     2461771.5
+    ]
+   ]
+  },
+  {
+   "id": "when-moving-bodies",
+   "spec": {
+    "id": "when-moving-bodies",
+    "type": "when",
+    "fixed": {
+     "natal": "ada"
+    },
+    "start": [
+     2026,
+     1,
+     1
+    ],
+    "end": [
+     2030,
+     1,
+     1
+    ],
+    "clauses": [
+     {
+      "a": "transit.?x",
+      "b": "natal.moon"
+     }
+    ],
+    "opts": {
+     "movingBodies": [
+      "jupiter",
+      "saturn",
+      "uranus"
+     ]
+    }
+   },
+   "result": [
+    [
+     2461083.370201683,
+     2461138.2298867977
+    ],
+    [
+     2461171.9235811196,
+     2461331.1716064266
+    ],
+    [
+     2461437.629271927,
+     2461492.222123336
+    ],
+    [
+     2461660.755130928,
+     2461689.375016198
+    ],
+    [
+     2461971.848969184,
+     2462041.302499951
+    ],
+    [
+     2462056.1100823395,
+     2462084.7809319203
+    ],
+    [
+     2462227.4401876274,
+     2462275.0666258084
+    ],
+    [
+     2462451.6337557463,
+     2462479.95798419
+    ]
+   ]
+  },
+  {
+   "id": "similar-dates-moving-bodies",
+   "spec": {
+    "id": "similar-dates-moving-bodies",
+    "type": "similarDates",
+    "fixed": {
+     "natal": "ada"
+    },
+    "target": {
+     "kind": "transit",
+     "charts": [
+      "ada"
+     ],
+     "jd": [
+      2026,
+      6,
+      1
+     ]
+    },
+    "start": [
+     2026,
+     4,
+     1
+    ],
+    "end": [
+     2026,
+     8,
+     1
+    ],
+    "step": 2,
+    "limit": 3,
+    "minGap": 14,
+    "opts": {
+     "bodies": [
+      "sun",
+      "moon",
+      "asc"
+     ],
+     "movingBodies": [
+      "mars",
+      "venus"
+     ]
+    }
+   },
+   "result": [
+    {
+     "jd": 2461189.5,
+     "score": 0.10535867942653966
+    },
+    {
+     "jd": 2461131.5,
+     "score": 0.0
+    },
+    {
+     "jd": 2461145.5,
+     "score": 0.0
+    }
+   ]
+  },
+  {
+   "id": "similar-dates",
+   "spec": {
+    "id": "similar-dates",
+    "type": "similarDates",
+    "fixed": {
+     "natal": "ada"
+    },
+    "target": {
+     "kind": "transit",
+     "charts": [
+      "ada"
+     ],
+     "jd": [
+      2026,
+      6,
+      1
+     ]
+    },
+    "start": [
+     2026,
+     4,
+     1
+    ],
+    "end": [
+     2026,
+     8,
+     1
+    ],
+    "step": 1,
+    "limit": 4,
+    "minGap": 14
+   },
+   "result": [
+    {
+     "jd": 2461192.5,
+     "score": 0.9999999999999999
+    },
+    {
+     "jd": 2461206.5,
+     "score": 0.35499082899944273
+    },
+    {
+     "jd": 2461222.5,
+     "score": 0.3203683159079407
+    },
+    {
+     "jd": 2461237.5,
+     "score": 0.3117667745918061
+    }
+   ]
+  }
+ ]
+}

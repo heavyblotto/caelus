@@ -73,7 +73,7 @@ relational atoms (0.20), embedded fixed stars (0.20.1), per-body wheel
 colors (0.21), Sky View (0.22), and the synthetic ephemeris (0.23). Unreleased
 work adds sky dating, chart stability, heliacal visibility, and physical
 observation, verification, chronolocation, and geolocation (`observe`). The MCP
-server now exposes forty-one chart tools.
+server now exposes forty-eight chart tools.
 
 The `ephemengine.com` site ships its full shape: landing page, browser
 playground, validation and provenance tables, build notes, a methods page
