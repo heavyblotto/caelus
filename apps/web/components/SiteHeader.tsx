@@ -15,8 +15,8 @@ export default function SiteHeader() {
   // Phone only: the links live in a sheet opened by a Menu button.
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
-  // "page" on the item's own page; "true" on a page the item only owns, such as
-  // an instrument under Ephemeris Engine or Accuracy under Docs.
+  // "page" on the item's own page; "true" on a subpage under that section,
+  // such as an individual instrument page under Instruments.
   const owner = navOwner(pathname);
   const current = (href: string) =>
     pathname === href ? "page" : owner === href ? "true" : undefined;

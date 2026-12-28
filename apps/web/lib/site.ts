@@ -45,37 +45,23 @@ export const PYPI = {
 export type NavItem = { href: string; label: string };
 
 /**
- * Primary navigation: Home, then one item for each kind of reader the home page
- * addresses, then Blog and Docs.
+ * Primary navigation: Home, then the main product surfaces (Games, Developers,
+ * Ephemeris Engine, Instruments, Features). Docs and Blog live in the footer.
  */
 export const NAV: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/games", label: "Games" },
   { href: "/developers", label: "Developers" },
   { href: "/ephemeris-engine", label: "Ephemeris Engine" },
-  { href: "/blog", label: "Blog" },
-  { href: "/docs", label: "Docs" },
-];
-
-/** Sections with no navigation item of their own, and the item that owns each. */
-const NAV_OWNERS: Array<[section: string, owner: string]> = [
-  ["/instruments", "/ephemeris-engine"],
-  ["/features", "/docs"],
-  ["/validation", "/docs"],
-  ["/provenance", "/docs"],
-  ["/how-it-was-built", "/docs"],
-  ["/lab", "/docs"],
-  ["/changelog", "/docs"],
+  { href: "/instruments", label: "Instruments" },
+  { href: "/features", label: "Features" },
 ];
 
 /** The navigation item to mark as current on a page, if there is one. */
 export function navOwner(pathname: string): string | undefined {
   const within = (section: string) => pathname === section || pathname.startsWith(`${section}/`);
   if (pathname === "/") return "/";
-  return (
-    NAV_OWNERS.find(([section]) => within(section))?.[1] ??
-    NAV.find((item) => item.href !== "/" && within(item.href))?.href
-  );
+  return NAV.find((item) => item.href !== "/" && within(item.href))?.href;
 }
 
 export type FooterColumn = { title: string; links: Array<NavItem & { external?: boolean }> };

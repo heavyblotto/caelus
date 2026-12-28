@@ -65,9 +65,9 @@ ok(docsGroupOf("/docs/api/Class.Engine")?.id === "start", "an API symbol belongs
 ok(docsGroupOf("/lab/chronosense")?.id === "evidence", "an experiment belongs with Lab");
 ok(docsNeighbours("/docs").previous === undefined, "the first page has nothing before it");
 ok(navOwner("/") === "/" && navOwner("/games") === "/games", "a page owns itself");
-ok(navOwner("/instruments/eclipses") === "/ephemeris-engine", "instruments belong to Ephemeris Engine");
-ok(navOwner("/validation") === "/docs" && navOwner("/lab/guest-stars") === "/docs", "evidence belongs to Docs");
-ok(navOwner("/privacy") === undefined, "a page outside every section marks nothing");
+ok(navOwner("/instruments/eclipses") === "/instruments", "instrument subpages belong to Instruments");
+ok(navOwner("/features") === "/features", "features owns itself");
+ok(navOwner("/privacy") === undefined && navOwner("/docs") === undefined, "pages outside top nav mark nothing");
 
 console.log(`capabilities: ${checks} checks, ${failures} failures`);
 if (failures) process.exit(1);
