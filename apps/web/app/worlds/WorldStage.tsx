@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { WORLD_NAMES } from "../../lib/world-names";
-import { WORLD_STILL, readLiveGate, whenLoadedAndIdle } from "./gate";
+import { WORLD_STILL, mayRunLive } from "./gate";
 import { useWorld, type WorldState, type WorldStore } from "./world-store";
 import { clockOf, dayFraction } from "./format";
 
@@ -27,9 +27,8 @@ function labelOf(s: WorldState, active: boolean): string | null {
  * A live world with its picture, its worlds to choose from, and its controls.
  *
  * The still is in the server's HTML at its final size. The sky engine and the
- * 3D runtime load once the page is idle and the scene is in view, and only for
- * a reader who can afford them (gate.ts); on a phone they wait for "Run it
- * live". The canvas then fades in over the same view.
+ * 3D runtime load when the reader presses "Run it live", and the canvas then
+ * fades in over the same view.
  *
  * The scene ignores the pointer until it is clicked, so a page can always be
  * scrolled past it, and lets go on Escape or when the pointer leaves.
@@ -60,26 +59,8 @@ export default function WorldStage({
     store.attach(box.current, canvas.current);
     const asked = new URLSearchParams(window.location.search).get("world");
     if (asked && WORLD_NAMES.some((w) => w.id === asked)) store.choose(asked);
-    const gate = readLiveGate();
-    setCanRun(gate.canRun);
-    let cancelIdle: (() => void) | null = null;
-    let io: IntersectionObserver | null = null;
-    if (gate.auto) {
-      io = new IntersectionObserver(
-        (entries) => {
-          if (!entries.some((e) => e.isIntersecting)) return;
-          io?.disconnect();
-          cancelIdle = whenLoadedAndIdle(() => store.run());
-        },
-        { threshold: 0.25 },
-      );
-      io.observe(box.current);
-    }
-    return () => {
-      io?.disconnect();
-      cancelIdle?.();
-      store.detach();
-    };
+    setCanRun(mayRunLive());
+    return () => store.detach();
   }, [store]);
 
   // Let go when the reader presses Escape or touches anything else.
@@ -179,9 +160,8 @@ export default function WorldStage({
               type="button"
               className="btn btn-secondary btn-sm world-stage__play"
               onClick={() => (s.wantLive ? store.set({ playing: !s.playing }) : store.run())}
-              disabled={s.status === "error"}
             >
-              {running ? "Pause" : s.wantLive ? "Play" : "Run it live"}
+              {running ? "Pause" : s.wantLive ? "Play" : s.status === "error" ? "Try again" : "Run it live"}
             </button>
           ) : null}
           {controls}

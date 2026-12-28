@@ -19,6 +19,7 @@ import {
 import type { AstrobotanyStageHandle, SkyFrameInput } from "../../lib/astrobotany-runtime-types";
 import { skyPressuresOf } from "../../lib/sky-pressures";
 import { dayFraction } from "./format";
+import { canDrawLive } from "./gate";
 import type { WorldState, WorldStore } from "./world-store";
 
 type RuntimeModule = {
@@ -155,6 +156,7 @@ export class WorldDriver {
     this.mounting = true;
     this.store.set({ status: "booting" });
     try {
+      if (!(await canDrawLive())) throw new Error("This browser has no 3D graphics available.");
       const runtimeUrl = "/demos/astrobotany-runtime.mjs";
       const mod = (await import(/* webpackIgnore: true */ /* @vite-ignore */ runtimeUrl)) as RuntimeModule;
       if (this.disposed || !this.canvas) return;
@@ -174,7 +176,11 @@ export class WorldDriver {
 
   private fail(err: unknown): void {
     if (this.disposed) return;
-    this.store.set({ status: "error", live: false, error: err instanceof Error ? err.message : String(err) });
+    // Back to the still, with nothing left running, so "Try again" starts afresh.
+    this.runtime?.dispose();
+    this.runtime = null;
+    this.grownKey = "";
+    this.store.set({ status: "error", live: false, wantLive: false, error: err instanceof Error ? err.message : String(err) });
   }
 
   /** Plant the world for its site, with species chosen for the light that reaches it over a year. */

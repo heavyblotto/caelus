@@ -25,7 +25,7 @@ export interface WorldState {
   /** "static" is AstrobotanyJS's original fixed sky, for comparison. */
   sky: "caelus" | "static";
   staticNight: boolean;
-  /** The 3D scene is wanted: started by hand, or by the page when it is cheap to. */
+  /** The 3D scene is wanted: the reader asked for it. */
   wantLive: boolean;
 
   // What the driver reports.
@@ -107,7 +107,7 @@ export class WorldStore {
 
   /** Start the 3D scene. */
   run(): void {
-    this.set({ wantLive: true, playing: true, status: this.state.status === "still" ? "booting" : this.state.status });
+    this.set({ wantLive: true, playing: true, status: this.state.live ? this.state.status : "booting" });
     void this.driver().catch(() => {});
   }
 
