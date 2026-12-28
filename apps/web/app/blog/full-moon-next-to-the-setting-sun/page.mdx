@@ -23,7 +23,7 @@ Three specific mistakes account for most impossible skies in generated images an
 <BlogToy
   id="sky-limb-lab"
   figure={1}
-  caption="Drag across a lunar month at dusk to see the bright limb angle track the real Sun direction computed by skyView()."
+  caption="The Moon at dusk through one month, turned as skyView() computes it, so its lit side always faces the Sun."
   instrumentHref="/docs/visualizations"
   instrumentLabel="Read visualizations guide"
 />
@@ -124,7 +124,7 @@ Caelus ships two star catalogs for different bundle budgets. The default core ca
 
 ## Run the checks yourself
 
-Read the visualization guide on [/docs/visualizations](/docs/visualizations), or test sky geometry interactively on the playground at [/ephemeris-engine](/ephemeris-engine) and in the historical sky reconstruction tool at [/lab/guest-stars](/lab/guest-stars). To call the same frame layer through MCP, connect `https://www.ephemengine.com/api/mcp` or run `claude mcp add caelus -- npx caelus-mcp` and invoke `sky_view` or `sky_view_sequence` with `overlays: ["ecliptic", "constellations"]`.
+Read the visualization guide on [/docs/visualizations](/docs/visualizations), or test sky geometry interactively with the chart tool at [/ephemeris-engine](/ephemeris-engine) and in the historical sky reconstruction tool at [/lab/guest-stars](/lab/guest-stars). To call the same frame layer through MCP, connect `https://www.ephemengine.com/api/mcp` or run `claude mcp add caelus -- npx caelus-mcp` and invoke `sky_view` or `sky_view_sequence` with `overlays: ["ecliptic", "constellations"]`.
 
 To inspect the Python reference parity locally:
 

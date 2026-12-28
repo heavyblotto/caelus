@@ -5,10 +5,10 @@ import GraduatedRange from "./motifs/GraduatedRange";
 
 const LENSES = ["ultrawide", "wide", "standard", "normal", "portrait", "telephoto", "supertele"];
 const AIM_PRESETS = [
-  { id: "N", label: "N", alt: "15" },
-  { id: "E", label: "E", alt: "15" },
-  { id: "S", label: "S", alt: "25" },
-  { id: "W", label: "W", alt: "10" },
+  { id: "N", label: "North", alt: "15" },
+  { id: "E", label: "East", alt: "15" },
+  { id: "S", label: "South", alt: "25" },
+  { id: "W", label: "West", alt: "10" },
   { id: "S", label: "Zenith", alt: "80" },
 ] as const;
 
@@ -95,8 +95,8 @@ export default function SkyViewTab({
   };
 
   return (
-    <div className="stack">
-      <div className="preset-bar" role="group" aria-label="Quick sky aim">
+    <div className="chart-parts">
+      <div className="chips" role="group" aria-label="Quick sky aim">
         {AIM_PRESETS.map((p) => {
           const active = azimuth.toUpperCase() === p.id && altitude === p.alt;
           return (
@@ -113,37 +113,37 @@ export default function SkyViewTab({
         })}
       </div>
 
-      <div className="controls">
+      <div className="chart-fields">
         <label className="field">
-          <span className="field__label">aim</span>
-          <input className="control" value={azimuth}
-            onChange={(e) => setAzimuth(e.target.value)} aria-label="aim azimuth (compass or degrees)" />
+          <span className="field__label">Aim, compass point or degrees</span>
+          <input value={azimuth}
+            onChange={(e) => setAzimuth(e.target.value)} />
         </label>
         <label className="field">
-          <span className="field__label">altitude°</span>
-          <input className="control" value={altitude} type="number"
-            onChange={(e) => setAltitude(e.target.value)} aria-label="aim altitude in degrees" />
+          <span className="field__label">Altitude, degrees</span>
+          <input value={altitude} type="number"
+            onChange={(e) => setAltitude(e.target.value)} />
         </label>
         <label className="field">
-          <span className="field__label">lens</span>
-          <select className="control" value={lens} onChange={(e) => setLens(e.target.value)} aria-label="lens preset">
-            {LENSES.map((l) => <option key={l}>{l}</option>)}
+          <span className="field__label">Lens</span>
+          <select value={lens} onChange={(e) => setLens(e.target.value)}>
+            {LENSES.map((l) => <option key={l} value={l}>{l.charAt(0).toUpperCase() + l.slice(1)}</option>)}
           </select>
         </label>
         <label className="field">
-          <span className="field__label">width</span>
-          <input className="control" value={w} type="number"
-            onChange={(e) => setW(e.target.value)} aria-label="image width in pixels" />
+          <span className="field__label">Image width, pixels</span>
+          <input value={w} type="number"
+            onChange={(e) => setW(e.target.value)} />
         </label>
         <label className="field">
-          <span className="field__label">height</span>
-          <input className="control" value={h} type="number"
-            onChange={(e) => setH(e.target.value)} aria-label="image height in pixels" />
+          <span className="field__label">Image height, pixels</span>
+          <input value={h} type="number"
+            onChange={(e) => setH(e.target.value)} />
         </label>
         <label className="field">
-          <span className="field__label">dark sky</span>
-          <select className="control" value={bortle} onChange={(e) => setBortle(e.target.value)} aria-label="Bortle dark-sky class">
-            <option value="">auto</option>
+          <span className="field__label">Darkness of the sky</span>
+          <select value={bortle} onChange={(e) => setBortle(e.target.value)}>
+            <option value="">Default</option>
             <option value="1">Bortle 1 (pristine)</option>
             <option value="2">Bortle 2</option>
             <option value="3">Bortle 3 (rural)</option>
@@ -155,38 +155,37 @@ export default function SkyViewTab({
         </label>
       </div>
 
-      <div className="scrubber-bar">
+      <div className="chart-skytime">
         {!reduceMotion && (
-          <button type="button" className="btn btn-sm btn-ghost mono"
+          <button type="button" className="btn btn-sm btn-secondary"
             onClick={() => setPlaying((p) => !p)} aria-label={playing ? "pause animation" : "play animation"}>
             {playing ? "Pause" : "Play"}
           </button>
         )}
-        <GraduatedRange className="scrubber__track" divisions={24} major={4} min={-120} max={OFFSET_MAX} step={1} value={offsetMin}
+        <GraduatedRange moment divisions={24} major={4} min={-120} max={OFFSET_MAX} step={1} value={offsetMin}
           onChange={(e) => { setPlaying(false); setOffsetMin(Number(e.target.value)); }}
           aria-label="time offset in minutes" />
-        <span className="mono small mute num">
-          {offsetMin >= 0 ? "+" : ""}{(offsetMin / 60).toFixed(1)} h
+        <span className="chart-skytime__value">
+          {offsetMin >= 0 ? "+" : "−"}{Math.abs(offsetMin / 60).toFixed(1)} hours
         </span>
         {offsetMin !== 0 && (
-          <button type="button" className="btn btn-ghost btn-sm"
+          <button type="button" className="btn btn-secondary btn-sm"
             onClick={() => { setPlaying(false); setOffsetMin(0); }} aria-label="reset time">Reset</button>
         )}
       </div>
 
-      <div className="row row--wrap viz-toolbar">
-        <span className="mono small mute">Overlays:</span>
+      <fieldset className="chart-checks">
+        <legend>Draw over the sky</legend>
         {(["ecliptic", "signs", "houses", "constellations"] as const).map((k) => (
-          <label key={k} className="row small">
-            <input type="checkbox" checked={ov[k]}
-              onChange={(e) => setOv((s) => ({ ...s, [k]: e.target.checked }))} />
-            <span>{k}</span>
+          <label key={k} className="chart-check">
+            <input type="checkbox" checked={ov[k]} onChange={(e) => setOv((s) => ({ ...s, [k]: e.target.checked }))} />
+            {k.charAt(0).toUpperCase() + k.slice(1)}
           </label>
         ))}
-      </div>
+      </fieldset>
 
       {"error" in result ? (
-        <p className="small badge badge--bad">{result.error}</p>
+        <p className="field__error" role="alert">{result.error}</p>
       ) : (
         <SkyViewBody
           result={result}
@@ -199,12 +198,6 @@ export default function SkyViewTab({
         />
       )}
 
-      <p className="dim small">
-        Caelus places the bodies and describes the sky; it does not render pixels. Aim takes a
-        compass point (W, WNW) or degrees from true north; the prompt is built for an image model.
-        Press Play or scrub time forward to watch the sky rotate, the Moon drift, and twilight
-        evolve from fresh exact computations.
-      </p>
     </div>
   );
 }
@@ -234,8 +227,8 @@ function SkyViewBody({
   const interactive = Boolean(onSelectBody || onHoverBody);
 
   return (
-    <div className="stack">
-      <div className="viz-stage viz-stage--wide">
+    <div className="chart-parts">
+      <div className="chart-sky">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           preserveAspectRatio="xMidYMid meet"
@@ -265,7 +258,7 @@ function SkyViewBody({
                 stroke="var(--wheel-horizon, var(--dim))" strokeWidth={H * 0.003}
                 strokeDasharray={`${H * 0.018} ${H * 0.014}`} />
               <text x={W * 0.018} y={Math.max(H * 0.04, sky.horizonY - H * 0.015)}
-                fill="var(--wheel-horizon, var(--dim))" fontSize={H * 0.025} fontFamily="var(--mono, monospace)">
+                fill="var(--wheel-horizon, var(--dim))" fontSize={H * 0.032} fontFamily="var(--sans, sans-serif)">
                 Horizon 0°
               </text>
             </g>
@@ -283,15 +276,15 @@ function SkyViewBody({
               ))}
               {(overlays.constellations?.labels ?? []).map((m, i) => (
                 <text key={`cl${i}`} x={m.x} y={m.y} fill="var(--dim)" opacity={0.85} textAnchor="middle"
-                  fontSize={H * 0.024} fontFamily="var(--mono, monospace)">{m.text}</text>
+                  fontSize={H * 0.032} fontFamily="var(--sans, sans-serif)">{m.text}</text>
               ))}
               {(overlays.signs ?? []).map((m, i) => (
                 <text key={`s${i}`} x={m.x} y={m.y} fill="var(--wheel-sign, var(--dim))" textAnchor="middle"
-                  fontSize={H * 0.032} fontFamily="var(--mono, monospace)">{m.text}</text>
+                  fontSize={H * 0.034} fontFamily="var(--sans, sans-serif)">{m.text}</text>
               ))}
               {(overlays.houses ?? []).map((m, i) => (
                 <text key={`h${i}`} x={m.x} y={m.y} fill="var(--accent)" textAnchor="middle"
-                  fontSize={H * 0.028} fontFamily="var(--mono, monospace)">{m.text}</text>
+                  fontSize={H * 0.032} fontFamily="var(--sans, sans-serif)">{m.text}</text>
               ))}
             </g>
           )}
@@ -318,14 +311,14 @@ function SkyViewBody({
                 data-dimmed={isDimmed ? "true" : undefined}
                 opacity={isDimmed ? 0.3 : 1}
                 {...handlers}>
-                <title>{`${b.name} · (${b.x}, ${b.y})${b.magnitude !== null ? ` · mag ${b.magnitude}` : ""}`}</title>
+                <title>{`${b.name} at pixel ${b.x}, ${b.y}${b.magnitude !== null ? `, magnitude ${b.magnitude}` : ""}`}</title>
                 {isHighlighted && (
                   <circle cx={b.x} cy={b.y} r={r + H * 0.022} fill="none" stroke="var(--accent)" strokeWidth={H * 0.0035} />
                 )}
                 <circle cx={b.x} cy={b.y} r={r} fill={colorOf(b.id)} opacity={b.nakedEye ? 0.96 : 0.5} />
                 {!isStar && (
                   <text x={b.x + r + H * 0.012} y={b.y + H * 0.01} fill="var(--text)"
-                    fontSize={H * 0.029} fontFamily="var(--mono, monospace)">
+                    fontSize={H * 0.032} fontFamily="var(--sans, sans-serif)">
                     {b.name}
                   </text>
                 )}
@@ -333,52 +326,33 @@ function SkyViewBody({
             );
           })}
           {/* Direct aim readout in upper-left corner */}
-          <text x={W * 0.018} y={H * 0.048} fill="var(--dim)" fontSize={H * 0.025} fontFamily="var(--mono, monospace)">
-            {`${aim.compass} (${aim.azimuthDeg}°) · alt ${aim.altitudeDeg}° · ${lens.hfovDeg}°×${lens.vfovDeg}°`}
+          <text x={W * 0.018} y={H * 0.048} fill="var(--dim)" fontSize={H * 0.032} fontFamily="var(--sans, sans-serif)">
+            {`Facing ${aim.compass}, ${aim.altitudeDeg}° up, ${lens.hfovDeg}° by ${lens.vfovDeg}°`}
           </text>
         </svg>
       </div>
 
-      <div className="telemetry">
-        <div className="telemetry__item">
-          <span className="telemetry__label">Twilight</span>
-          <span className="telemetry__val">{sky.twilight}</span>
-        </div>
-        <div className="telemetry__item">
-          <span className="telemetry__label">Sun</span>
-          <span className="telemetry__val">{sky.sunAltitudeDeg}° alt / {sky.sunAzimuthDeg}° az</span>
-        </div>
-        <div className="telemetry__item">
-          <span className="telemetry__label">Limiting mag</span>
-          <span className="telemetry__val">{sky.limitingMag}</span>
-        </div>
-        <div className="telemetry__item">
-          <span className="telemetry__label">Moon</span>
-          <span className="telemetry__val">
-            {sky.moonIllum !== null ? `${Math.round(sky.moonIllum * 100)}% lit` : "n/a"}
-            {sky.moonAltitudeDeg !== null ? ` · ${sky.moonAltitudeDeg}°` : ""}
-          </span>
-        </div>
-        {result.starfield.count > 0 && (
-          <div className="telemetry__item">
-            <span className="telemetry__label">Stars</span>
-            <span className="telemetry__val">
-              {result.starfield.count}{result.starfield.complete ? " complete" : ""}
-            </span>
-          </div>
-        )}
-      </div>
+      <p>
+        {sky.twilight.charAt(0).toUpperCase() + sky.twilight.slice(1)}, with the Sun at {sky.sunAltitudeDeg}° altitude. Stars to
+        magnitude {sky.limitingMag} are visible
+        {result.starfield.count > 0 ? `, ${result.starfield.count} of them in this frame` : ""}.
+        {sky.moonIllum !== null
+          ? ` The Moon is ${Math.round(sky.moonIllum * 100)}% lit${sky.moonAltitudeDeg !== null ? ` at ${sky.moonAltitudeDeg}° altitude` : ""}.`
+          : ""}{" "}
+        {offFrame.length > 0 ? `Just outside: ${offFrame.map((o) => `${o.name} (${o.side}, ${o.deltaDeg}°)`).join(", ")}. ` : ""}
+        Milky Way: {milkyWay.note}.
+      </p>
 
       {bodies.length > 0 && (
-        <div className="table-scroll" tabIndex={0}>
-          <table className="data-table data-table--interactive mono">
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Bodies in the frame">
+          <table className="chart-rows">
             <thead>
               <tr>
-                <th>Body</th>
-                <th>Pixel (x, y)</th>
-                <th>Angular size</th>
-                <th>Mag</th>
-                <th>Phase / note</th>
+                <th scope="col">Body</th>
+                <th scope="col">Pixel</th>
+                <th scope="col">Size, pixels</th>
+                <th scope="col">Magnitude</th>
+                <th scope="col">Phase</th>
               </tr>
             </thead>
             <tbody>
@@ -396,10 +370,10 @@ function SkyViewBody({
                     onMouseLeave={!isStar && onHoverBody ? () => onHoverBody(null) : undefined}
                   >
                     <td>{b.name}</td>
-                    <td className="mute">({b.x}, {b.y})</td>
-                    <td className="mute">{b.sizePx > 0 ? `${b.sizePx}px` : "point"}</td>
-                    <td className="mute">{b.magnitude !== null ? `m${b.magnitude}` : ""}</td>
-                    <td className="mute">
+                    <td>{b.x}, {b.y}</td>
+                    <td>{b.sizePx > 0 ? b.sizePx : "point"}</td>
+                    <td>{b.magnitude !== null ? b.magnitude : ""}</td>
+                    <td>
                       {b.phaseName ? `${b.phaseName}, limb ${b.brightLimbClock}` : b.note ?? ""}
                     </td>
                   </tr>
@@ -410,38 +384,25 @@ function SkyViewBody({
         </div>
       )}
       {bodies.length === 0 && (
-        <p className="dim small">No bodies in this frame. Try a wider lens or a different aim.</p>
+        <p className="help">No bodies in this frame. Try a wider lens or a different aim.</p>
       )}
 
-      {offFrame.length > 0 && (
-        <p className="dim small">
-          Just out of frame: {offFrame.map((o) => `${o.name} (${o.side}, ${o.deltaDeg}°)`).join(", ")}
+      <div className="chart-part">
+        <h3>Prompt for an image model</h3>
+        <p className="help">
+          Caelus computes where everything stands and does not draw a photograph. The render plan holds the same frame as
+          data: a background with no bodies, and the computed layers to place over it.
         </p>
-      )}
-
-      <p className="dim small">Milky Way: {milkyWay.note}.</p>
-
-      <div className="row row--wrap row--between">
-        <strong className="small mono">Image prompt &amp; render plan</strong>
-        <div className="row">
-          <button type="button" className="btn btn-sm btn-ghost mono" onClick={() => onCopy(prompt)}>
+        <pre>{prompt}</pre>
+        <div className="btn-row">
+          <button type="button" className="btn btn-sm btn-secondary" onClick={() => onCopy(prompt)}>
             {copied ? "Copied" : "Copy prompt"}
           </button>
-          <button
-            type="button"
-            className="btn btn-sm btn-ghost mono"
-            onClick={() => onCopy(JSON.stringify(result.renderPlan, null, 2))}
-            title="A machine-readable hybrid-render contract: a body-free background-plate prompt plus the computed layers to composite locally"
-          >
-            Copy render plan (JSON)
+          <button type="button" className="btn btn-sm btn-secondary" onClick={() => onCopy(JSON.stringify(result.renderPlan, null, 2))}>
+            Copy render plan
           </button>
         </div>
       </div>
-      <p className="dim small">
-        The render plan separates a body-free background plate (for an image model) from the computed
-        layers (bodies, stars, Milky Way, overlays) to composite locally.
-      </p>
-      <pre className="codeblock">{prompt}</pre>
     </div>
   );
 }

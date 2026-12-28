@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
 
 Cast a handful of natal charts in Caelus, compare them against your favorite desktop software, and everything looks fine. The Sun sits in the right degree, Venus turns retrograde on the right day, and the Moon crosses the Ascendant within a minute of what you expect. Early in the project, that felt reassuring. It turned out to be the exact environment where the nastiest astronomical bugs stay invisible for months.
 
-Our earlier [Build Notes](/notes) already walk through the first four bugs that automated sweeps caught: post-2016 ΔT extrapolation drift, a 500″ lunar node shift from mixing J2000 with the ecliptic of date, a double-counted light-time offset in the Chiron fit, and an aspect search wrapper that dropped negative quadrants. I am not going to rehash those four here. This essay is about the second wave of failures that showed up when we widened the validated range to `1000–3000`, packed binary data tables, and checked the engine against three separate oracle families instead of one.
+Our [build notes](/how-it-was-built#bug-cases) already walk through the first four bugs that automated sweeps caught: post-2016 ΔT extrapolation drift, a 500″ lunar node shift from mixing J2000 with the ecliptic of date, a double-counted light-time offset in the Chiron fit, and an aspect search wrapper that dropped negative quadrants. I am not going to rehash those four here. This essay is about the second wave of failures that showed up when we widened the validated range to `1000–3000`, packed binary data tables, and checked the engine against three separate oracle families instead of one.
 
 ## Why one oracle is never enough
 
@@ -30,7 +30,7 @@ One honest caveat belongs right beside that table: the Moon reads `21.091″` on
 <BlogToy
   id="harmonic-drawer"
   figure={1}
-  caption="Adding lunar periodic terms shrinks the longitude residual against the full ephemeris calculation."
+  caption="The Moon's distance from its mean longitude as a sum of waves, compared with the sum of the 12 largest."
   instrumentHref="/validation"
   instrumentLabel="Open validation tables"
 />
@@ -110,4 +110,4 @@ node packages/caelus/dist/test/packbin-golden.test.js
 node packages/caelus/dist/test/canonical-golden.test.js
 ```
 
-To inspect every per-body accuracy figure and the underlying reference integrations, visit [Validation](/validation), [Methods](/methods), and the earlier four postmortems in [Build Notes](/notes).
+To inspect every per-body accuracy figure and the underlying reference integrations, visit [Accuracy](/validation), and for the earlier four postmortems see [How it was built](/how-it-was-built#bug-cases).

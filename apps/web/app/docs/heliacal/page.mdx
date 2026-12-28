@@ -1,12 +1,11 @@
+import { SiriusFigure } from "../../../components/docs/GuideFigures";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "First & Last Visibility",
+  title: "First and last visibility",
   description: "Compute heliacal risings and settings, inner-planet apparitions, and first lunar crescents for a location across atmospheric clarity bounds.",
   path: "/docs/heliacal",
 });
-
-<div className="eyebrow" style={{ marginBottom: "0.6rem" }}>Guides</div>
 
 # First and last visibility
 
@@ -18,6 +17,8 @@ coordinates, and because those dates depend on observer latitude and sky
 clarity, `heliacal` computes them for a specific geographic location. You can
 also explore full-year visibility timelines interactively in the
 [First Visibility instrument](/instruments/first-visibility).
+
+<SiriusFigure />
 
 ```ts run
 import { Engine, heliacal, julianDay, calendarDate } from "caelus";
@@ -274,5 +275,5 @@ tool also accepts a `visibility` constraint.
 - Prior to roughly 800 BCE, ΔT clock uncertainty reaches 18 minutes or more (up to
   one hour by 3000 BCE), shifting which terrestrial longitudes witness a given
   sunset and potentially moving marginal lunar crescent dates by a day (star
-  and planetary dates are unaffected). See [Deep Time](/docs/deep-time) for ΔT
+  and planetary dates are unaffected). See [Deep time](/docs/deep-time) for ΔT
   uncertainty bounds.

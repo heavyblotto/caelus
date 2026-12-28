@@ -1,4 +1,4 @@
-import { A, Eyebrow, Lead, P } from "../components/Prose";
+import { A, Lead } from "../components/Prose";
 import CaelusMark from "../components/CaelusMark";
 
 export const metadata = {
@@ -17,16 +17,17 @@ export default function NotFound() {
       <div style={{ color: "var(--accent)", display: "flex", justifyContent: "center", marginBottom: "1.25rem" }}>
         <CaelusMark size={148} title="Caelus emblem" />
       </div>
-      <Eyebrow>404</Eyebrow>
       <h1>Page not found</h1>
       <Lead>
         We could not find a page at this address. It may have moved, or the link
         might be outdated.
       </Lead>
-      <P dim>
-        <A href="/">Home</A> · <A href="/docs">Docs</A> ·{" "}
-        <A href="/ephemeris-engine">Ephemeris Engine</A> · <A href="/validation">Validation</A>
-      </P>
+      <ul className="link-row">
+        <li><A href="/">Home</A></li>
+        <li><A href="/ephemeris-engine">Ephemeris Engine</A></li>
+        <li><A href="/docs">Docs</A></li>
+        <li><A href="/validation">Accuracy</A></li>
+      </ul>
     </main>
   );
 }

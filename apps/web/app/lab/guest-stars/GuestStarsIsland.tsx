@@ -20,7 +20,7 @@ const DATA_URL = "/demos/guest-stars.json";
 
 interface Region { name: string; ra: number; dec: number; r: number }
 interface Scene { jd: number; aimAz: number; aimAlt: number; target?: string; region?: Region | null }
-interface Row {
+export interface GuestStarRow {
   id: number;
   year: number;
   when: string;
@@ -39,9 +39,9 @@ interface Row {
   numbers: Record<string, string | number | null>;
   scene: Scene;
 }
-interface Payload {
+export interface GuestStarsPayload {
   source: { url: string; retrieved: string };
-  rows: Row[];
+  rows: GuestStarRow[];
 }
 
 type TestFilter = "T1" | "T2" | "T3" | "other";
@@ -52,7 +52,7 @@ const TESTS: { id: TestFilter; label: string }[] = [
   { id: "other", label: "Other dated records" },
 ];
 const VERDICTS = ["all", "consistent", "inconsistent", "inconclusive"] as const;
-const PAGE = 120;
+const PAGE = 40;
 
 // ------------------------------------------------------------------ helpers
 
@@ -100,34 +100,33 @@ function localTime(jdUt: number, lon: number): string {
   return `${c.day} ${MONTHS[c.month - 1]} ${y} ${julian ? "(Julian)" : "(Gregorian)"}, ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} local`;
 }
 
-function checkText(r: Row): string {
+function checkText(r: GuestStarRow): string {
   const n = r.numbers;
   switch (r.test) {
     case "T1":
       return n.margin === -99
         ? `Venus ${n.elongation}° from the Sun`
-        : `margin ${Number(n.margin) > 0 ? "+" : ""}${n.margin} mag · ${n.elongation}° from the Sun`;
+        : `margin ${Number(n.margin) > 0 ? "+" : ""}${n.margin} mag, ${n.elongation}° from the Sun`;
     case "T2":
-      return `Sun at ${n.sunLonJ2000}° (J2000) · ${n.shower} ${n.offset}° off`;
+      return `Sun at ${n.sunLonJ2000}° (J2000), ${n.shower} ${n.offset}° off`;
     case "T3":
-      return `${n.region}: ${n.maxDarkAlt ?? "never"}° up after dark · ${n.solarElongation}° from the Sun`;
+      return `${n.region}: ${n.maxDarkAlt ?? "never"}° up after dark, ${n.solarElongation}° from the Sun`;
     default:
       return "";
   }
 }
 
-const verdictClass: Record<Row["verdict"], string> = {
-  consistent: "badge badge--ok",
-  inconsistent: "badge badge--bad",
-  inconclusive: "badge badge--warm",
-  untested: "badge badge--muted",
-};
-
 // ------------------------------------------------------------------ island
 
-export default function GuestStarsIsland() {
+type GuestStarsIslandProps = {
+  /** The record drawn first, so the sky is on the page before the full list loads. */
+  first: GuestStarRow;
+  retrieved: string;
+};
+
+export default function GuestStarsIsland({ first, retrieved }: GuestStarsIslandProps) {
   const engine = useMemo(() => new Engine(embeddedData), []);
-  const [data, setData] = useState<Payload | null>(null);
+  const [data, setData] = useState<GuestStarsPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [test, setTest] = useState<TestFilter>("T2");
   const [verdict, setVerdict] = useState<(typeof VERDICTS)[number]>("all");
@@ -140,7 +139,7 @@ export default function GuestStarsIsland() {
     fetch(DATA_URL)
       .then((r) => {
         if (!r.ok) throw new Error(`${DATA_URL}: HTTP ${r.status}`);
-        return r.json() as Promise<Payload>;
+        return r.json() as Promise<GuestStarsPayload>;
       })
       .then((d) => { if (alive) setData(d); })
       .catch((e: Error) => { if (alive) setError(e.message); });
@@ -162,82 +161,81 @@ export default function GuestStarsIsland() {
   useEffect(() => { setShown(PAGE); }, [test, verdict, query]);
 
   const selected = useMemo(() => {
-    if (!data) return null;
-    return data.rows.find((r) => r.id === selectedId) ?? filtered[0] ?? null;
-  }, [data, selectedId, filtered]);
-
-  if (error) return <p className="small badge badge--bad">Could not load the records: {error}</p>;
-  if (!data) return <p className="dim small">Loading the Guest Stars records…</p>;
+    if (!data) return first;
+    return data.rows.find((r) => r.id === selectedId) ?? filtered[0] ?? first;
+  }, [data, selectedId, filtered, first]);
 
   const counts = (id: TestFilter) =>
-    data.rows.filter((r) => (id === "other" ? r.test === null : r.test === id)).length;
+    (data?.rows ?? []).filter((r) => (id === "other" ? r.test === null : r.test === id)).length;
 
   return (
-    <div className="stack">
-      {selected ? <SkyFrame engine={engine} row={selected} /> : null}
+    <div className="ev-guest">
+      <SkyFrame engine={engine} row={selected} />
 
-      <div className="preset-bar" role="group" aria-label="Test">
-        {TESTS.map((t) => (
-          <button key={t.id} type="button" className="chip" aria-pressed={test === t.id}
-            onClick={() => { setTest(t.id); setSelectedId(null); }}>
-            {t.label} <span className="mute">{counts(t.id)}</span>
-          </button>
-        ))}
-      </div>
-      <div className="controls">
+      <div className="ev-guest__pick">
+        <div className="preset-bar" role="group" aria-label="Kind of record">
+          {TESTS.map((t) => (
+            <button key={t.id} type="button" className="chip" aria-pressed={test === t.id}
+              onClick={() => { setTest(t.id); setSelectedId(null); }}>
+              {t.label}
+            </button>
+          ))}
+        </div>
         <label className="field">
-          <span className="field__label">verdict</span>
+          <span className="field__label">Verdict</span>
           <select className="control" value={verdict}
-            onChange={(e) => setVerdict(e.target.value as (typeof VERDICTS)[number])} aria-label="Filter by verdict">
-            {VERDICTS.map((v) => <option key={v} value={v}>{v}</option>)}
+            onChange={(e) => setVerdict(e.target.value as (typeof VERDICTS)[number])}>
+            {VERDICTS.map((v) => <option key={v} value={v}>{v[0].toUpperCase() + v.slice(1)}</option>)}
           </select>
         </label>
         <label className="field">
-          <span className="field__label">search</span>
-          <input className="control" value={query} placeholder="year, place, words"
-            onChange={(e) => setQuery(e.target.value)} aria-label="Search records" />
+          <span className="field__label">Search</span>
+          <input className="control" value={query} placeholder="Year, place, or words"
+            onChange={(e) => setQuery(e.target.value)} />
         </label>
       </div>
 
-      <div className="table-scroll" tabIndex={0} style={{ maxHeight: "28rem", overflowY: "auto" }}>
+      <div className="table-scroll ev-guest__list" tabIndex={0} role="region" aria-label="Records">
         <table className="data-table data-table--interactive">
           <thead>
             <tr>
-              <th>Date</th>
-              <th>Record</th>
-              <th>Observer</th>
-              <th>Caelus check</th>
-              <th>Verdict</th>
+              <th scope="col">Date</th>
+              <th scope="col">Record</th>
+              <th scope="col">Observer</th>
+              <th scope="col">Computed sky</th>
+              <th scope="col">Verdict</th>
             </tr>
           </thead>
           <tbody>
             {filtered.slice(0, shown).map((r) => (
-              <tr key={r.id}
-                data-selected={selected?.id === r.id ? "true" : undefined}
-                onClick={() => setSelectedId(r.id)}
-                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedId(r.id); } }}
-                tabIndex={0}
-                aria-label={`${yearLabel(r.year)} ${r.when}: ${r.title}. Show this sky.`}>
-                <td className="mono small">{yearLabel(r.year)} {r.when}</td>
-                <td>{r.title} <span className="mute small">({r.type})</span></td>
-                <td className="small">{r.site}</td>
-                <td className="mono small mute">{checkText(r)}</td>
-                <td><span className={verdictClass[r.verdict]}>{r.verdict}</span></td>
+              <tr key={r.id} data-selected={selected.id === r.id ? "true" : undefined}
+                onClick={() => setSelectedId(r.id)}>
+                <td className="num">
+                  <button type="button" className="ev-guest__open" aria-pressed={selected.id === r.id}
+                    aria-label={`Show the sky of ${yearLabel(r.year)} ${r.when}: ${r.title}`}>
+                    {yearLabel(r.year)} {r.when}
+                  </button>
+                </td>
+                <td>{r.title} ({r.type})</td>
+                <td>{r.site}</td>
+                <td>{checkText(r)}</td>
+                <td>{r.verdict}</td>
               </tr>
             ))}
           </tbody>
         </table>
+        {error ? <p role="alert">The records did not load ({error}). Reload the page to try again.</p> : null}
+        {!data && !error ? <p role="status">Loading the records.</p> : null}
+        {data && filtered.length === 0 ? <p role="status">No records match.</p> : null}
       </div>
-      {filtered.length === 0 ? <p className="dim small">No records match.</p> : null}
       {filtered.length > shown ? (
-        <button type="button" className="btn btn-sm btn-ghost mono" onClick={() => setShown((s) => s + PAGE)}>
-          Show more ({filtered.length - shown} left)
+        <button type="button" className="btn btn-sm btn-ghost ev-guest__more" onClick={() => setShown((n) => n + PAGE)}>
+          Show {Math.min(PAGE, filtered.length - shown)} more records
         </button>
       ) : null}
-      <p className="dim small">
-        Records from <a href={GUEST_STARS} target="_blank" rel="noreferrer">Guest Stars</a> by{" "}
-        <a href={AUTHOR_X} target="_blank" rel="noreferrer">@spallingerrer</a>,
-        snapshot of {data.source.retrieved}. Read each record&apos;s full text and sources there.
+      <p className="caption">
+        Records from <a href={GUEST_STARS}>Guest Stars</a> by <a href={AUTHOR_X}>@spallingerrer</a>, retrieved{" "}
+        {data?.source.retrieved ?? retrieved}. Read each record&apos;s full text and sources there.
       </p>
     </div>
   );
@@ -245,10 +243,18 @@ export default function GuestStarsIsland() {
 
 // ------------------------------------------------------------------ sky
 
+const SKY_STATE: Record<string, string> = {
+  day: "Daylight",
+  civil: "Civil twilight",
+  nautical: "Nautical twilight",
+  astronomical: "Astronomical twilight",
+  night: "Night",
+};
+
 const W = 1024;
 const H = 520;
 
-function SkyFrame({ engine, row }: { engine: Engine; row: Row }) {
+function SkyFrame({ engine, row }: { engine: Engine; row: GuestStarRow }) {
   const { scene } = row;
   const region = scene.region ?? null;
 
@@ -286,30 +292,26 @@ function SkyFrame({ engine, row }: { engine: Engine; row: Row }) {
     if (!region || "error" in view) return null;
     const [az, alt] = azAltJ2000(engine, region.ra, region.dec, scene.jd, row.lat, row.lon);
     const p = skyPlacer(scene.aimAz, scene.aimAlt, view.result.lens, W, H)(az, alt);
-    return { ...p, alt };
+    // Above the outline when it is drawn, so the words do not cross it.
+    const ys = view.outline.flatMap((pts) => pts.split(" ").map((q) => Number(q.split(",")[1])));
+    return { ...p, alt, top: Math.max(24, ys.length ? Math.min(...ys) : p.y) };
   }, [engine, region, view, scene, row]);
 
-  if ("error" in view) return <p className="small badge badge--bad">{view.error}</p>;
+  if ("error" in view) return <p role="alert">This sky could not be drawn: {view.error}</p>;
   const { result, outline } = view;
   const { sky, bodies, overlays } = result;
   const dotR = H * 0.012;
 
   return (
-    <figure className="tile">
-      <div className="tile__h">
-        <b>{yearLabel(row.year)} {row.when}</b>
-        <span>{row.title}</span>
-        <i><span className={verdictClass[row.verdict]}>{row.test ? `${row.test} ${row.verdict}` : "not tested"}</span></i>
-      </div>
-      <div className="tile__b tile__b--flush">
-        <div className="viz-stage viz-stage--wide">
+    <figure className="figure" data-figure="">
+      <div className="ev-sky">
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" role="img"
             aria-label={`Sky over ${row.site} for ${row.title}, aimed ${result.aim.compass} at ${result.aim.altitudeDeg} degrees`}>
             <rect x={0} y={0} width={W} height={H}
               fill={sky.twilight === "day" ? "var(--panel, var(--bg))" : "var(--panel-inset, var(--bg))"} />
             {overlays?.constellations?.lines.map((ln, i) => (
               <polyline key={`c${i}`} points={ln.points.map((p) => `${p.x},${p.y}`).join(" ")}
-                fill="none" stroke="var(--wheel-meridian, var(--accent))" strokeOpacity={0.35} strokeWidth={1.4} />
+                fill="none" stroke="var(--faint)" strokeOpacity={0.45} strokeWidth={1.4} />
             ))}
             {overlays?.ecliptic?.map((ln, i) => (
               <polyline key={`e${i}`} points={ln.points.map((p) => `${p.x},${p.y}`).join(" ")}
@@ -317,8 +319,8 @@ function SkyFrame({ engine, row }: { engine: Engine; row: Row }) {
                 strokeDasharray="10 7" />
             ))}
             {overlays?.constellations?.labels.map((m, i) => (
-              <text key={`l${i}`} x={m.x} y={m.y} fill="var(--dim)" opacity={0.75} textAnchor="middle"
-                fontSize={13} fontFamily="var(--mono, monospace)">{m.text}</text>
+              <text key={`l${i}`} className="ev-sky__figure" x={m.x} y={m.y} fill="var(--dim)" opacity={0.75} textAnchor="middle"
+                fontSize={15}>{m.text}</text>
             ))}
             {sky.horizonY !== null && sky.horizonY >= 0 && sky.horizonY <= H ? (
               <g>
@@ -332,8 +334,8 @@ function SkyFrame({ engine, row }: { engine: Engine; row: Row }) {
                 stroke="var(--accent)" strokeWidth={2.2} strokeDasharray="6 5" />
             ))}
             {region && regionLabel?.inFrame ? (
-              <text x={regionLabel.x} y={regionLabel.y - 8} fill="var(--accent)" textAnchor="middle"
-                fontSize={16} fontFamily="var(--mono, monospace)">{region.name}</text>
+              <text x={regionLabel.x} y={regionLabel.top - 10} fill="var(--accent)" textAnchor="middle"
+                fontSize={16}>{region.name}</text>
             ) : null}
             {bodies.map((b) => {
               const isStar = b.id.startsWith("star:");
@@ -344,64 +346,67 @@ function SkyFrame({ engine, row }: { engine: Engine; row: Row }) {
               const hit = scene.target === b.id;
               return (
                 <g key={b.id}>
-                  <title>{`${b.name}${b.magnitude !== null ? ` · mag ${b.magnitude}` : ""}`}</title>
+                  <title>{`${b.name}${b.magnitude !== null ? `, magnitude ${b.magnitude}` : ""}`}</title>
                   {hit ? <circle cx={b.x} cy={b.y} r={r + 12} fill="none" stroke="var(--accent)" strokeWidth={2.5} /> : null}
                   <circle cx={b.x} cy={b.y} r={r}
                     fill={isStar ? "var(--text)" : WHEEL_PLANET_COLORS[b.id] ?? "var(--accent)"}
                     opacity={isStar ? 0.75 : b.nakedEye ? 0.95 : 0.45} />
                   {!isStar ? (
-                    <text x={b.x + r + 6} y={b.y + 5} fill="var(--text)" fontSize={15}
-                      fontFamily="var(--mono, monospace)">{b.name}</text>
+                    <text x={b.x + r + 6} y={b.y + 5} fill="var(--text)" fontSize={15} >{b.name}</text>
                   ) : null}
                 </g>
               );
             })}
-            <text x={12} y={24} fill="var(--dim)" fontSize={14} fontFamily="var(--mono, monospace)">
-              {`${result.aim.compass} ${result.aim.azimuthDeg}° · alt ${result.aim.altitudeDeg}° · ${result.lens.hfovDeg}°×${result.lens.vfovDeg}°`}
-            </text>
           </svg>
-        </div>
       </div>
-      <div className="telemetry">
-        <div className="telemetry__item">
-          <span className="telemetry__label">Observer</span>
-          <span className="telemetry__val">{row.site} ({row.lat.toFixed(2)}°, {row.lon.toFixed(2)}°)</span>
+      <dl className="ev-facts">
+        <div>
+          <dt>Observer</dt>
+          <dd>{row.site} ({row.lat.toFixed(2)}°, {row.lon.toFixed(2)}°)</dd>
         </div>
-        <div className="telemetry__item">
-          <span className="telemetry__label">Instant</span>
-          <span className="telemetry__val">{localTime(scene.jd, row.lon)}</span>
+        <div>
+          <dt>Time</dt>
+          <dd>{localTime(scene.jd, row.lon)}</dd>
         </div>
-        <div className="telemetry__item">
-          <span className="telemetry__label">Sky</span>
-          <span className="telemetry__val">{sky.twilight} · Sun {sky.sunAltitudeDeg}° · limit m{sky.limitingMag}</span>
+        <div>
+          <dt>View</dt>
+          <dd>
+            Facing {result.aim.compass} ({result.aim.azimuthDeg}°), {result.aim.altitudeDeg}° up, {result.lens.hfovDeg}°
+            by {result.lens.vfovDeg}°
+          </dd>
         </div>
-        <div className="telemetry__item">
-          <span className="telemetry__label">Moon</span>
-          <span className="telemetry__val">
-            {sky.moonIllum !== null ? `${Math.round(sky.moonIllum * 100)}% lit` : "n/a"}
-            {sky.moonAltitudeDeg !== null ? ` · ${sky.moonAltitudeDeg}°` : ""}
-          </span>
+        <div>
+          <dt>Sky</dt>
+          <dd>
+            {SKY_STATE[sky.twilight] ?? sky.twilight}, Sun at {sky.sunAltitudeDeg}°, faintest star {sky.limitingMag} mag
+          </dd>
+        </div>
+        <div>
+          <dt>Moon</dt>
+          <dd>
+            {sky.moonIllum !== null ? `${Math.round(sky.moonIllum * 100)}% lit` : "Not computed"}
+            {sky.moonAltitudeDeg !== null ? `, at ${sky.moonAltitudeDeg}°` : ""}
+          </dd>
         </div>
         {row.test ? (
-          <div className="telemetry__item">
-            <span className="telemetry__label">Check</span>
-            <span className="telemetry__val">{checkText(row)}</span>
+          <div>
+            <dt>Check</dt>
+            <dd>{checkText(row)}: {row.verdict}</dd>
           </div>
         ) : null}
-      </div>
-      <figcaption className="tile__f dim small">
-        {row.cultures.join(", ")} record{row.grade ? `, graded ${row.grade}` : ""}. Sources:{" "}
+      </dl>
+      <figcaption className="caption">
+        {yearLabel(row.year)} {row.when}, {row.title} ({row.cultures.join(", ")}
+        {row.grade ? `, graded ${row.grade}` : ""}). Sources:{" "}
         {row.cites.length
           ? row.cites.map((c, i) => (
             <span key={`${c.text}-${i}`}>
               {i ? "; " : ""}
-              {c.url ? <a href={c.url} target="_blank" rel="noreferrer">{c.text}</a> : c.text}
+              {c.url ? <a href={c.url}>{c.text}</a> : c.text}
             </span>
           ))
           : row.source}
-        . Via{" "}
-        <a href={GUEST_STARS} target="_blank" rel="noreferrer">Guest Stars</a> by{" "}
-        <a href={AUTHOR_X} target="_blank" rel="noreferrer">@spallingerrer</a>.
+        .
       </figcaption>
     </figure>
   );

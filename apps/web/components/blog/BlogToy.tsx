@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { VERSION } from "caelus";
-import { readLiveGate } from "../home/worldsMiniGate";
+import ShadowCompass from "./toys/ShadowCompass";
 
 export type BlogToyId =
   | "harmonic-drawer"
@@ -23,7 +23,8 @@ export interface BlogToyInnerProps {
 
 export interface BlogToyProps {
   id: BlogToyId;
-  figure: number;
+  /** Its number in an essay. Leave out where it is the only figure. */
+  figure?: number;
   caption: string;
   spec?: Record<string, unknown>;
   snippet?: string;
@@ -53,7 +54,7 @@ const RESERVED_HEIGHT: Record<BlogToyId, number> = {
   "floating-point-hairline": 310,
   "horizon-dial": 360,
   "sky-limb-lab": 330,
-  "shadow-compass": 340,
+  "shadow-compass": 420,
 };
 
 const TOY_LABELS: Record<BlogToyId, string> = {
@@ -62,7 +63,7 @@ const TOY_LABELS: Record<BlogToyId, string> = {
   "nyquist-trap": "Polling step versus eclipse root finder",
   "daylight-venus": "Historical daylight Venus sky check",
   "floating-point-hairline": "Sign boundary float versus canonical quantum",
-  "horizon-dial": "Latitude and world horizon solar dome",
+  "horizon-dial": "The Sun's path by latitude and world",
   "sky-limb-lab": "Lunar bright-limb orientation and dusk brightness",
   "shadow-compass": "Sloped ground gnomon shadow comparator",
 };
@@ -85,7 +86,10 @@ export function BlogToy({
   instrumentLabel,
 }: BlogToyProps) {
   const figureRef = useRef<HTMLElement | null>(null);
-  const [Toy, setToy] = useState<ComponentType<BlogToyInnerProps> | null>(null);
+  // A figure that arrives with its first picture is part of the page, not a later download.
+  const [Toy, setToy] = useState<ComponentType<BlogToyInnerProps> | null>(() =>
+    id === "shadow-compass" && spec?.initial ? ShadowCompass : null,
+  );
   const [loadError, setLoadError] = useState<string | null>(null);
   const [near, setNear] = useState(false);
   const [dirty, setDirty] = useState(false);
@@ -94,11 +98,7 @@ export function BlogToy({
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const gate = readLiveGate();
-    const prefersReduced =
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    setReducedMotion(prefersReduced || !gate.auto);
+    setReducedMotion(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
   }, []);
 
   useEffect(() => {
@@ -176,49 +176,12 @@ export function BlogToy({
     }
   }, [snippet]);
 
-  const minHeight = RESERVED_HEIGHT[id];
-
   return (
-    <figure
-      ref={figureRef}
-      className="sheet blog-toy"
-      data-toy={id}
-      style={{
-        margin: "32px 0",
-        padding: 0,
-        background: "var(--panel, #FCFCF9)",
-        border: "1px solid var(--line, #D5DCD3)",
-        borderRadius: "var(--r-sheet, 14px)",
-        overflow: "hidden",
-        minWidth: 0,
-      }}
-    >
-      <div
-        className="blog-toy__stage"
-        style={{
-          padding: "20px",
-          background: "var(--panel, #FCFCF9)",
-          minHeight,
-          minWidth: 0,
-        }}
-      >
+    <figure ref={figureRef} className="blog-toy" data-toy={id}>
+      <div className="blog-toy__stage" style={{ minHeight: RESERVED_HEIGHT[id] }}>
         {loadError ? (
-          <div
-            role="status"
-            style={{
-              minHeight: minHeight - 40,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              background: "var(--marker, #F6E9B0)",
-              borderRadius: "var(--r-fig, 10px)",
-              padding: "16px",
-              color: "var(--text, #1C2530)",
-              fontFamily: "var(--sans, system-ui, sans-serif)",
-              fontSize: "14px",
-            }}
-          >
-            Figure unavailable: {loadError}
+          <div role="status" className="blog-toy__error">
+            This figure did not load. Reload the page to try again. ({loadError})
           </div>
         ) : Toy ? (
           <Toy
@@ -228,142 +191,28 @@ export function BlogToy({
             reducedMotion={reducedMotion}
           />
         ) : (
-          <div
-            aria-label={`Loading ${TOY_LABELS[id]}`}
-            style={{
-              minHeight: minHeight - 40,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "8px",
-              background: "var(--panel2, #F4F6F1)",
-              border: "1px solid var(--line, #D5DCD3)",
-              borderRadius: "var(--r-fig, 10px)",
-              color: "var(--faint, #5E6873)",
-              fontFamily: "var(--sans, system-ui, sans-serif)",
-              fontSize: "14px",
-            }}
-          >
-            <span>{TOY_LABELS[id]}</span>
-            <span style={{ fontSize: "12px" }}>Loading interactive figure.</span>
+          <div className="blog-toy__loading" role="status">
+            Loading: {TOY_LABELS[id].toLowerCase()}
           </div>
         )}
       </div>
 
-      <figcaption
-        className="blog-toy__caption"
-        style={{
-          borderTop: "1px solid var(--line, #D5DCD3)",
-          padding: "12px 20px 14px",
-          background: "var(--panel2, #F4F6F1)",
-          display: "flex",
-          flexDirection: "column",
-          gap: "10px",
-        }}
-      >
-        <p
-          style={{
-            margin: 0,
-            fontFamily: "var(--serif, Georgia, serif)",
-            fontStyle: "italic",
-            fontSize: "15px",
-            lineHeight: 1.5,
-            color: "var(--dim, #46505C)",
-          }}
-        >
-          <span
-            style={{
-              fontStyle: "normal",
-              fontWeight: 600,
-              fontFamily: "var(--sans, system-ui, sans-serif)",
-              color: "var(--text, #1C2530)",
-              marginRight: "6px",
-            }}
-          >
-            Fig. {figure}.
-          </span>
+      <figcaption className="blog-toy__caption">
+        <p className="caption">
+          {figure === undefined ? null : <b>Figure {figure}. </b>}
           {caption}
         </p>
-
-        <div
-          className="blog-toy__bar"
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "8px 16px",
-            fontFamily: "var(--sans, system-ui, sans-serif)",
-            fontSize: "13px",
-            color: "var(--faint, #5E6873)",
-            fontVariantNumeric: "tabular-nums",
-          }}
-        >
+        <div className="blog-toy__bar">
           <span>Computed by caelus {VERSION}</span>
-
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px" }}>
-            {dirty ? (
-              <button
-                type="button"
-                className="blog-toy__btn"
-                onClick={handleReset}
-                style={{
-                  minHeight: "36px",
-                  padding: "0 12px",
-                  borderRadius: "var(--r-ctl, 8px)",
-                  border: "1px solid var(--line2, #A9B4AB)",
-                  background: "var(--panel, #FCFCF9)",
-                  color: "var(--text, #1C2530)",
-                  fontFamily: "var(--sans, system-ui, sans-serif)",
-                  fontSize: "13px",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
-              >
-                Reset
-              </button>
-            ) : null}
-
-            {snippet ? (
-              <button
-                type="button"
-                className="blog-toy__btn"
-                onClick={handleCopy}
-                aria-label="Copy TypeScript call"
-                style={{
-                  minHeight: "36px",
-                  padding: "0 12px",
-                  borderRadius: "var(--r-ctl, 8px)",
-                  border: "1px solid var(--line2, #A9B4AB)",
-                  background: copied ? "var(--marker, #F6E9B0)" : "var(--panel, #FCFCF9)",
-                  color: "var(--text, #1C2530)",
-                  fontFamily: "var(--sans, system-ui, sans-serif)",
-                  fontSize: "13px",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
-              >
-                {copied ? "Copied" : "Copy call"}
-              </button>
-            ) : null}
-
-            {instrumentHref ? (
-              <a
-                href={instrumentHref}
-                className="blog-toy__link"
-                style={{
-                  color: "var(--accent, #2F4A8A)",
-                  fontWeight: 600,
-                  textDecoration: "none",
-                  padding: "6px 2px",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {instrumentLabel ?? "Open in instrument"} →
-              </a>
-            ) : null}
-          </div>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={handleReset} disabled={!dirty}>
+            Reset
+          </button>
+          {snippet ? (
+            <button type="button" className="btn btn-secondary btn-sm" onClick={handleCopy}>
+              {copied ? "Copied" : "Copy the call"}
+            </button>
+          ) : null}
+          {instrumentHref ? <a href={instrumentHref}>{instrumentLabel ?? "Open the instrument"}</a> : null}
         </div>
       </figcaption>
     </figure>

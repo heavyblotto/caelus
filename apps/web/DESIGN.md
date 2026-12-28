@@ -4,50 +4,61 @@ Rules for the site's visual design and layout. The direction is **Tables and
 curves**. Caelus adds up periodic terms and prints the answer, so the site
 takes its look from the people who did that work before computers: the printers
 of mathematical tables, and the builders of machines that drew a sum of waves
-as one line. It replaces the earlier Workbench direction. The voice is factual
-and evidence-forward (`docs/editorial-voice.md`).
+as one line. The voice is factual and evidence-forward
+(`docs/editorial-voice.md`).
 
-The design boards are in `design/tables-and-curves/`: foundations (`Main`),
-`Motifs`, `Components`, and the applied `Home` and `Engine` pages at desktop,
-tablet, and phone widths.
-
-**Status.** `apps/web/app/globals.css` carries the one stylesheet shared by
-both builds: Next.js in `apps/web` and Astro in `apps/site`. The tokens, the
-type, the chrome, Home, and the Ephemeris Engine opener follow these rules.
-The other pages take the new tokens and shared classes but keep their
-Workbench markup; the migration list at the end says what is left.
+The default surface is the paper: **the page is the ground, and a white sheet is
+for something you use.** The plan behind these rules is
+`design/site-plan-2026-12-27.md`; the original boards are in
+`design/tables-and-curves/`.
 
 ## Principles
 
-1. **One page, one job.** Nothing appears on a page before that job is served.
-   - Home orients and routes three kinds of reader (game developers,
-     application developers, and astrologers).
-   - Games shows what Caelus does for a game, opening on the live Worlds stage.
-   - Developers shows how to install and call the engine and why its numbers
-     can be trusted.
-   - Ephemeris Engine is the one long page for astrology and ephemeris work:
-     a chart from a moment and a place, the instruments, the Playground, and
-     the capability list.
-   - An instrument answers one astronomical or astrological question from a
-     small input.
-   - Features inventories; Docs teach; Validation, Methods, Provenance, and
-     Build Notes prove.
-2. **Open on a computed thing.** The first figure on every page is output from
-   the engine, and its caption says what moment and place it is for.
-3. **The call sits beside the result.** A figure or table has a listing near it
-   that produces it. A reader can copy the call and get the same answer.
-4. **Labels are captions.** There are no eyebrows, kickers, or header strips
-   with an ID. Each widget is a numbered **Fig.**, **Table**, or **Listing**
-   with an italic caption under it that says what it shows and what computed
-   it. A caveat is a **Note.** in a marker-yellow box beside the thing it
-   qualifies.
-5. **Every number carries its unit and its source.** Units go in the table
-   head. Counts are read from the engine at build time (`lib/facts.ts`).
-6. **State the status in a plain word.** Live or Verified, with a dot beside
-   it. The site describes what ships. It does not advertise work that is not
-   built, and carries no "coming soon", "planned", or "not yet released" text. Placeholder data is tagged in the place it is shown.
-7. **Sentence case everywhere.** Never capitals, in headings, labels, or
-   buttons.
+1. **Show the answer first, then how to change it, then how it was made.** That
+   order applies to a landing page, an instrument, a guide, and an evidence
+   page.
+2. **One page, one job.** Home shows what Caelus is and sends you to the right
+   door. Games shows what a game gets and which call returns it. Developers
+   gets it installed and shows why the numbers can be trusted. Ephemeris Engine
+   computes and explores a chart. Instruments helps you pick a tool, and each
+   instrument answers one question from a small input. Features lists
+   everything by group. Docs finds the guide for a task. Accuracy, Sources and
+   licensing, How it was built, and Lab are the evidence.
+3. **One list of categories.** Charts, Events, Finding times, Observation,
+   Worlds, and Output, in that order everywhere. `lib/capabilities.ts` holds
+   them; no page keeps its own list.
+4. **Open on a computed thing, on the first screen.** The positions are under
+   "The first screen" and `scripts/check-fold.mjs` measures them.
+5. **The call sits beside the result.** A reader can copy the call and get the
+   same answer.
+6. **Every number carries its unit and its source.** Units go in the table head,
+   or in the cell when rows differ. Counts are read from the engine at build
+   time (`lib/facts.ts`).
+7. **Describe what ships.** No "coming soon", "planned", or "not yet released"
+   text. Placeholder data is tagged where it is shown.
+8. **Sentence case everywhere**, in headings, labels, and buttons.
+
+## The first screen
+
+`components/Opener.tsx` has two layouts:
+
+- **Split.** Words in 5 columns (about 464px), figure in 7 (about 688px), both
+  starting at the same height. Home, Developers, and Blog.
+- **Wide.** Title left, lead right, figure full width beneath. Games, Ephemeris
+  Engine, Features, and Instruments.
+
+On a tablet and a phone both become title, lead, figure, then buttons.
+
+| Page | Desktop, 1440 x 900 | Phone, 390 x 844 |
+|------|---------------------|------------------|
+| Landing, docs index, and evidence | figure starts by 300px, 400px of it visible | by 420px, 240px visible |
+| Instrument | by 340px, 400px visible | by 420px, 240px visible |
+
+A smaller figure must be visible whole. On Developers the listing counts as the
+figure. The summed line never counts. The figure is marked `data-figure`.
+
+A finished first picture is in the page before scripts run, at its final size.
+Scripts bring it to life in place.
 
 ## Colour
 
@@ -57,22 +68,24 @@ restyle the old dark palette to fill the gap.
 | Name | Token | Hex | Use |
 |------|-------|-----|-----|
 | Ledger | `--bg` | `#EEF2EC` | page ground |
-| Sheet | `--panel` | `#FCFCF9` | surfaces that hold content |
+| Sheet | `--panel` | `#FCFCF9` | tools, clickable cards, the docs reading surface |
 | Well | `--panel2`, `--panel-inset` | `#F4F6F1` | code, inputs, figure stages |
 | Rule | `--line` | `#D5DCD3` | borders and row lines |
-| Rule strong | `--line2` | `#A9B4AB` | table heads, control edges |
+| Rule strong | `--line2` | `#A9B4AB` | table heads |
+| Edge | `--edge` | `#7D8A81` | borders of controls, at 3:1 or more |
 | Ink | `--text` | `#1C2530` | headings and data |
 | Ink 2 | `--dim` | `#46505C` | prose |
 | Ink 3 | `--faint` | `#5E6873` | captions and units |
 | Indigo | `--accent` | `#2F4A8A` | structure |
 | Vermilion | `--warm` | `#B23A22` | now |
-| Marker | `--marker` | `#F6E9B0` | hovered or selected row, notes, placeholder tag |
+| Marker | `--marker` | `#F6E9B0` | hovered row, a Note, placeholder tag |
 | Moss | `--ok` | `#4F7355` | passing checks, code comments, third chart ink |
 
 Two accents, one job each. **Indigo is structure**: links, selection, the
 primary button, the computed line, planet marks. **Vermilion is now**: the
 live value, the current-moment index on a scale, retrograde speeds, and the
-Asc and MC labels. Neither is used for decoration.
+Asc and MC labels. Counts, glyphs, and bars are ink. Neither accent is used for
+decoration. An error has a word and an icon as well as a colour.
 
 The token names are the ones the stylesheet already used, so older rules pick
 up the new palette. Per-body chart inks (`--wheel-planet-*`) stay distinct
@@ -80,88 +93,132 @@ where lines must be told apart on a map or a graph.
 
 ## Type
 
-Three faces with fixed roles, and no others.
+Three faces with fixed roles, and no others: **Newsreader** (`--serif`) for
+titles, prose, and captions; **Source Sans 3** (`--sans`) for the interface and
+every number in a table, with tabular figures; **JetBrains Mono** (`--mono`) for
+code only.
 
-- **Newsreader** (`--serif`; optical size, 400 to 600, with italics). Page
-  titles at weight 400 with `-0.02em` tracking; sheet headings at 500;
-  long-form prose at 19px on a 1.55 line; captions in italic at 15 to 16px.
-- **Source Sans 3** (`--sans`; 400 to 600). The interface, labels, and every
-  number in a table, with `font-variant-numeric: tabular-nums`.
-- **JetBrains Mono** (`--mono`). Code only. It no longer sets labels, headers,
-  data, or badges.
+| Style | Token | Desktop | Below 1024px | Face |
+|-------|-------|---------|--------------|------|
+| Landing title | `--type-landing` | 56/60 | 48/52, phone 38/42 | Newsreader 400, -0.02em |
+| Page title | `--type-page` | 44/48 | 40/44, phone 34/38 | Newsreader 400, -0.02em |
+| Section | `--type-section` | 34/40 | 28/34 | Newsreader 400; also large result numbers |
+| Entry | `--type-entry` | 22/28 | 21/27 | Newsreader 500; card, tool, and sub-section titles |
+| Lead | `--type-lead` | 20/30 | 18/27 | Newsreader 400; one paragraph, 30 words at most |
+| Prose | `--type-prose` | 18/29 | 18/28 | Newsreader 400; docs, essays, evidence |
+| Interface | `--type-ui` | 16/24 | 16/24 | Source Sans 3, 400 or 600 |
+| Small | `--type-small` | 14/20 | 14/20 | Source Sans 3; units, hints, field labels |
+| Caption | `--type-caption` | 15/21 | 15/21 | Newsreader italic; captions only |
+| Code | `--type-code` | 14/22 | 14/22 | JetBrains Mono |
 
-`--data` and `--cond` remain as aliases (to the sans and the serif) for rules
-written under Workbench.
+Each token has a matching line height, such as `--type-lead-lh`. Nothing in HTML
+goes below 14px. Text inside a drawing never renders below 11px on screen: show
+fewer labels rather than smaller ones, and move scale labels to HTML.
 
-## Shape and space
+## Space and shape
 
-Sheets of paper on a desk, not tiles in a grid.
-
-- Radii: 14 for a sheet (`--r-sheet`), 10 for a figure or well (`--r-fig`), 8
-  for a control (`--r-ctl`), and a pill (`--r-pill`) for segmented choices
-  only.
+- Four layout gaps: `--gap-group` 12 inside a group, `--gap-block` 24 between
+  blocks, `--gap-lead` 32 under a section's introduction, and `--gap-section` 96
+  between sections (64 below 1024px).
+- The title starts 32px below the navigation, 16px on a phone. Title to lead is
+  16, lead to buttons 24. A heading carries no margin of its own.
+- Sheet padding is 24, 16 on a phone (`--sheet-pad`).
+- Two corners: 14 for a sheet (`--r-sheet`) and 8 for everything inside it
+  (`--r-in`). A pill is for segmented choices and preset chips only.
 - One rule weight, 1px. A strong rule sits only under a table head.
 - No shadows, gradients, or glass. The one exception is the phone menu, which
   floats: `0 8px 24px rgba(28, 37, 48, 0.16)`.
-- Spacing steps of 4, 8, 12, 16, 24, 32, 48, and 64.
 - A page holds 1200px (`--maxw`); the reading measure is 42rem (`--measure`).
+- Two breakpoints, 640 and 1024: phone, tablet, desktop. A tool responds to its
+  own width, so it works in an essay and on a full page.
 - Touch targets are 44px.
 - Motion: a figure may draw itself once on arrival. Nothing loops, and
   `prefers-reduced-motion: reduce` turns the drawing off.
 
+## Containers
+
+| Container | Use | Rule |
+|-----------|-----|------|
+| **Opener** | title, lead, figure, actions | one per landing page |
+| **Section** | heading, lead, content | on the ground, no box |
+| **Tool** | anything the reader operates | one sheet, square regions inside, divided by 1px rules |
+| **Figure** | a drawing, table, or listing with its caption | on the ground; a listing keeps its well |
+| **Entry list** | links with a name, one line, and an optional thumbnail | ruled rows, no boxes |
+
+- No bordered card inside a sheet. Wells for code, inputs, and drawing stages
+  are fine.
+- Docs and evidence pages keep one large sheet as a reading surface.
+- Home's three audience cards and the instrument gallery are sheets, because the
+  whole card is something you click.
+- Large numbers sit on the ground without boxes (`.numbers`).
+
+## Captions, keys, help, and notes
+
+- **Caption.** One written sentence: what is shown, for what moment and place,
+  and which call computed it. If nobody can write that sentence, the block is
+  not a figure and gets a heading instead. Number captions (Fig., Table,
+  Listing) only on docs, essays, and evidence pages, where the text refers to
+  them.
+- **Key.** Chart symbols, plain, beside the figure.
+- **Help.** Small text under its field.
+- **Note.** Marker yellow, and only for something that could make the answer
+  wrong. One per tool view.
+
+There are no eyebrows, kickers, header strips, or ID labels.
+
+## Controls
+
+| Control | Means |
+|---------|-------|
+| Button | does something; one filled button per tool |
+| Preset chip | loads a complete worked example |
+| Segmented choice | picks one of two to five modes |
+| Select | picks from a longer list |
+| Tab | switches the view of one result |
+| Scale | sets a value on a graduated range, with one track |
+| Link | goes somewhere, including to a moment |
+
+- A button is 44px high with an 8px corner. Primary is indigo and turns ink on
+  hover; secondary is a sheet with an `--edge` border. Buttons follow the figure
+  on a phone, side by side when they fit.
+- A field has a weight-600 label above, a 16px value, and an `--edge` border.
+- A scale fills in indigo. A vermilion index appears only when it marks a moment
+  in time. A native `<input type="range">` takes the input.
+- The navigation marks the page's own item, or the item that owns the page:
+  Ephemeris Engine for the instruments; Docs for Features, the evidence pages,
+  Lab, and the changelog (`navOwner` in `lib/site.ts`).
+
+## Tables
+
+A real `<table>` with `scope` on its headers: no zebra stripes, no vertical
+rules, a strong rule under the head only, rows grouped in fives by extra top
+padding on the sixth row, and a marker-yellow row on hover. On a phone a numeric
+table keeps its rows and scrolls sideways with the name column pinned, reachable
+by keyboard, with a fade at the cut edge. A wordy table becomes stacked rows.
+Listings scroll sideways and never wrap.
+
 ## The four motifs
 
-Each has one job.
-
-1. **Summed line** (`components/motifs/SummedLine.tsx`). A few periodic terms
-   in rule-strong grey and their sum in 2px indigo. It is the site's only
-   ornament: a page opener, a section divider, a loading state. It is drawn
-   from real terms (`lib/summed-line.ts`: the four largest periodic terms of
-   the Moon's longitude) and its caption says so.
-2. **Rosette** (`components/motifs/Rosette.tsx`). A guilloché in moss, only
-   beside a verified result and on Validation and Provenance. Its lobe count
-   is the release's minor number.
-3. **Graduated scale** (`components/motifs/LongitudeScale.tsx`). Ticks at 5,
-   10, and 30 with a vermilion index. Every range control and axis uses it,
-   with a native `<input type="range">` under it for input.
-4. **Printed table.** A real `<table>`: no zebra stripes, no vertical rules, a
-   strong rule under the head only, units in the head, rows grouped in fives by
-   extra top padding on the sixth row, and a marker-yellow row on hover.
+1. **Summed line** (`components/motifs/SummedLine.tsx`). A few periodic terms in
+   grey and their sum in 2px indigo, drawn from real terms
+   (`lib/summed-line.ts`). A divider and a loading state only; it does not open
+   a page.
+2. **Rosette** (`components/motifs/Rosette.tsx`). A guilloche in moss, only
+   beside a verified result. Its lobe count is the release's minor number.
+3. **Graduated scale** (`components/motifs/LongitudeScale.tsx`). Ticks at 5, 10,
+   and 30. Every range control and axis uses it.
+4. **Printed table**, as above.
 
 Left out on purpose: star fields, nebula gradients, orbit rings as wallpaper,
 glows, a dark default, and zodiac glyphs as decoration.
 
-## Components
+## Rendered 3D scenes
 
-- **Navigation.** The wordmark in Newsreader, the links in Source Sans with
-  the current page in weight 600 over a 2px indigo underline, the version and
-  licence as plain text, and a GitHub button.
-- **Buttons.** 44px high, 8px radius, weight 600. Primary is indigo and turns
-  ink on hover; secondary is a sheet with a rule-strong edge.
-- **Fields.** 44px high on a well ground with a rule-strong edge and a
-  weight-600 label above.
-- **Segmented choice.** A pill track on a well ground; the chosen option is a
-  raised sheet with a rule-strong ring.
-- **Tabs.** Text with a 2px indigo underline on the selected one.
-- **Readings.** A large Newsreader figure over a plain label.
-- **Link rows.** A list of links, each a row with a rule above and an arrow at
-  the right, marker-yellow on hover.
-
-## Breakpoints
-
-Phone below 640px, tablet from 640 to 1023px, desktop from 1024px.
-
-- **Phone** (gutter 16, sheet padding 20, section gap 48). Navigation is the
-  wordmark and a Menu button that opens the links as a floating sheet. Page
-  title 44px on Home and 40px elsewhere; lead 19px; section heading 30px. The
-  install command and buttons stack full width. Tables keep their rows: a wide
-  one scrolls sideways inside its sheet with the row-name column pinned.
-  Listings scroll sideways and never wrap. The graduated scale drops its 5°
-  ticks.
-- **Tablet** (gutter 32, section gap 56). The full navigation still fits. Page
-  title 64px on Home; lead 22px; section heading 40px. Audience cards become
-  full-width sheets with text on the left and the figure on the right, so
-  three cards never wrap to two and one.
+A rendered scene may show its own sky. It opens in daylight, has no text over it
+except one opaque status label, and puts credits and diagnostics in the caption.
+The World Almanac globe may keep space behind it, without star specks. A scene
+ignores the wheel and touch until it is clicked, and lets go on Escape or when
+the pointer leaves. On a phone it is a still with a *Run it live* button.
 
 ## Chart inks
 
@@ -184,33 +241,20 @@ Phone below 640px, tablet from 640 to 1023px, desktop from 1024px.
   cut through them, and on a phone the small labels are scaled up
   (`WHEEL_THEME_PHONE`).
 
-## How older pages are carried
+## Stylesheets
 
-The class names are the ones the pages were written with under Workbench.
-`globals.css` replaced the tokens and the mechanical rules in place (no
-capitals, no label tracking, labels out of the mono face) and redefines the
-shared classes in the "Tables and curves" section at its end.
+Both builds, `apps/web` (Next) and `apps/site` (Astro), import the same files in
+the same order:
 
-Home, Games, Developers, and the Ephemeris Engine opener are written in the new
-grammar (`.opener`, `.section`, `.sheet`, `.index`, `.columns`,
-`.caption`). Every other page still uses `.bench` and `.tile` markup, and the
-stylesheet carries it:
+| File | Cascade layer | Holds |
+|------|---------------|-------|
+| `app/globals.css` | `legacy` | the older rules; nothing new goes here |
+| `app/styles/base.css` | `base` | tokens and rules on plain elements |
+| `app/styles/components.css` | `components` | the containers and controls above |
+| `app/styles/home.css`, `games.css`, `engine.css`, `instruments.css`, `reference.css`, `evidence.css` | none | one part of the site each |
 
-- A tile's header strip is shown as the caption under its sheet, and its ID is
-  hidden.
-- The caption is numbered by what the sheet holds: Table for a table, Listing
-  for code, Fig. for a drawn figure. Numbers run per page.
-- A sheet that holds only prose has no caption; its header shows the status
-  word alone.
-- A header that carries controls stays on top as a plain toolbar row and is
-  not numbered.
-
-## Still to do
-
-- Give the Playground, the instruments, Features, Docs, and the evidence pages
-  hand-written captions that say what computed each figure. Their numbered
-  captions currently reuse the old header text.
-- The instruments' own sliders (in `caelus-widgets`) do not use the graduated
-  scale yet. The Worlds, Playground, and Sky view scrubbers do.
-- The redefinitions at the end of `globals.css` are not yet folded into the
-  rules they override. Rules for classes nothing uses were deleted.
+A later layer wins whatever the specificity, and a rule in no layer wins over
+all of them, so a page file can adjust a component with one class. Page files
+apply to the whole site, so start each selector with a class of that page.
+Rules in `globals.css` are deleted as the pages that use them are rewritten;
+`.tile`, `.bench`, and `.head` go with the last of them.

@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { julianDay, sceneGeometry, skyView, type Engine } from "caelus";
 import { getSharedEngine } from "../../../lib/shared-engine";
-import GraduatedRange from "../../motifs/GraduatedRange";
 import type { BlogToyInnerProps } from "../BlogToy";
+import { Toy, ToyKey, ToyRange, ToyStatus, degrees } from "./kit";
 
 // June 2026 New Moon (~2026-06-14 12:00 UTC) over New York at dusk (01:20 UTC = 21:20 EDT).
 const NEW_MOON_2026_JD = julianDay(2026, 6, 14, 12, 0, 0, "gregorian");
@@ -13,9 +13,10 @@ const OBS_LON = -74.006;
 
 const W = 680;
 const H = 228;
-const MOON_CX = 210;
-const MOON_CY = 116;
-const MOON_R = 54;
+const BOX = 300;
+const MID = BOX / 2;
+const MOON_R = 64;
+const REACH = 100;
 
 /**
  * Compute an SVG path for the lit lunar disc given illumination fraction in [0, 1].
@@ -92,7 +93,10 @@ export default function SkyLimbLab({
     );
     const moonBody = view.bodies.find((b) => b.id === "moon");
     const limbAngleDeg =
-      moonBody?.brightLimbAngleDeg ?? sc.moon.brightLimbZenithDeg ?? 270;
+      // skyView measures from the right, counterclockwise; the drawing from the top, clockwise.
+      moonBody?.brightLimbAngleDeg === undefined
+        ? sc.moon.brightLimbZenithDeg ?? 270
+        : (450 - moonBody.brightLimbAngleDeg) % 360;
     const limbClock = moonBody?.brightLimbClock ?? sc.moon.brightLimbClock ?? "n/a";
     const illum = moonBody?.illum ?? sc.moon.illum;
     const phaseName = moonBody?.phaseName ?? sc.moon.phaseName;
@@ -111,237 +115,75 @@ export default function SkyLimbLab({
     };
   }, [engine, daysAfterNew]);
 
-  if (error) {
-    return (
-      <p style={{ margin: 0, color: "var(--warm, #B23A22)", fontFamily: "var(--sans, sans-serif)" }}>
-        Could not compute lunar limb: {error}
-      </p>
-    );
-  }
+  if (error || !computed) return <ToyStatus error={error}>Computing the Moon at dusk</ToyStatus>;
 
-  if (!computed) {
-    return (
-      <div
-        style={{
-          minHeight: "250px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "var(--panel2, #F4F6F1)",
-          border: "1px solid var(--line, #D5DCD3)",
-          borderRadius: "var(--r-fig, 10px)",
-          color: "var(--faint, #5E6873)",
-          fontFamily: "var(--sans, system-ui, sans-serif)",
-          fontSize: "14px",
-        }}
-      >
-        Computing dusk sky brightness and bright limb...
-      </div>
-    );
-  }
-
-  // Convert compass clockwise-from-top angle (0 = up/zenith) to SVG rotate angle
-  // for a base shape whose bright side faces +X (90 deg clockwise from top).
-  const svgRot = computed.limbAngleDeg - 90;
-  const dirRad = ((computed.limbAngleDeg - 90) * Math.PI) / 180;
-  const vx = MOON_CX + Math.cos(dirRad) * (MOON_R + 38);
-  const vy = MOON_CY + Math.sin(dirRad) * (MOON_R + 38);
-
-  // Common artist error: tilting the lit crescent 90 deg perpendicular to the Sun vector.
-  const wrongRad = ((computed.limbAngleDeg + 90 - 90) * Math.PI) / 180;
-  const wx = MOON_CX + Math.cos(wrongRad) * (MOON_R + 32);
-  const wy = MOON_CY + Math.sin(wrongRad) * (MOON_R + 32);
+  // The limb angle runs clockwise from straight up; the lit half is drawn facing right.
+  const turn = computed.limbAngleDeg - 90;
+  const along = (deg: number): [number, number] => {
+    const a = ((computed.limbAngleDeg + deg - 90) * Math.PI) / 180;
+    return [MID + Math.cos(a) * REACH, MID + Math.sin(a) * REACH];
+  };
+  const [sx, sy] = along(0);
+  const [wx, wy] = along(90);
+  const day = Math.round(daysAfterNew);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "10px",
-          fontFamily: "var(--sans, system-ui, sans-serif)",
-          fontVariantNumeric: "tabular-nums",
-        }}
-      >
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 14px" }}>
-          <span style={{ fontSize: "15px", fontWeight: 600, color: "var(--text, #1C2530)" }}>
-            Day +{Math.round(daysAfterNew)} · {computed.phaseName}
-          </span>
-          <span
-            style={{
-              fontSize: "13px",
-              color: "var(--dim, #46505C)",
-            }}
-          >
-            {Math.round(computed.illum * 100)}% lit · Sun elongation {computed.elong.toFixed(0)}°
-          </span>
-        </div>
-
-        <button
-          type="button"
-          aria-pressed={showSunVector}
-          onClick={() => setShowSunVector((v) => !v)}
-          style={{
-            minHeight: "34px",
-            padding: "0 12px",
-            borderRadius: "var(--r-ctl, 8px)",
-            border: showSunVector
-              ? "1px solid var(--ok, #4F7355)"
-              : "1px solid var(--line2, #A9B4AB)",
-            background: showSunVector ? "var(--panel2, #F4F6F1)" : "var(--panel, #FCFCF9)",
-            color: showSunVector ? "var(--ok, #4F7355)" : "var(--text, #1C2530)",
-            fontFamily: "var(--sans, system-ui, sans-serif)",
-            fontSize: "13px",
-            fontWeight: 600,
-            cursor: "pointer",
-          }}
+    <Toy
+      answer={`The lit side points to ${computed.limbClock}, straight at the Sun.`}
+      detail={`Day ${day}: ${computed.phaseName}, ${Math.round(computed.illum * 100)}% lit, ${computed.elong.toFixed(0)}° from the Sun.`}
+    >
+      <div className="toy__split">
+        <svg
+          className="toy__drawing"
+          viewBox={`0 0 ${BOX} ${BOX}`}
+          role="img"
+          aria-label={`The Moon ${Math.round(computed.illum * 100)}% lit, its bright side toward ${computed.limbClock}`}
         >
-          {showSunVector ? "Real Sun vector: on" : "Show real Sun vector"}
-        </button>
-      </div>
-
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        role="img"
-        aria-label={`Moon ${computed.phaseName} at ${Math.round(computed.illum * 100)}% illumination with bright limb at ${computed.limbClock}`}
-        style={{
-          width: "100%",
-          height: "auto",
-          display: "block",
-          background: "var(--panel2, #F4F6F1)",
-          border: "1px solid var(--line, #D5DCD3)",
-          borderRadius: "var(--r-fig, 10px)",
-        }}
-      >
-        {/* Subtle crosshair for zenith reference */}
-        <line x1={MOON_CX} y1={24} x2={MOON_CX} y2={208} stroke="var(--line, #D5DCD3)" strokeDasharray="3 4" />
-        <line x1={116} y1={MOON_CY} x2={304} y2={MOON_CY} stroke="var(--line, #D5DCD3)" strokeDasharray="3 4" />
-        <text x={MOON_CX} y={18} textAnchor="middle" fill="var(--faint, #5E6873)" fontSize={10.5} fontFamily="var(--sans, sans-serif)">
-          Zenith (12 o&apos;clock)
-        </text>
-
-        {/* Dark disc + rotated lit phase */}
-        <circle
-          cx={MOON_CX}
-          cy={MOON_CY}
-          r={MOON_R}
-          fill="var(--text, #1C2530)"
-          fillOpacity={0.14}
-          stroke="var(--line2, #A9B4AB)"
-          strokeWidth={1.2}
-        />
-        <g transform={`translate(${MOON_CX}, ${MOON_CY}) rotate(${svgRot.toFixed(1)})`}>
-          <path d={litMoonPath(computed.illum, MOON_R)} fill="var(--panel, #FCFCF9)" stroke="var(--accent, #2F4A8A)" strokeWidth={1.6} />
-        </g>
-
-        {/* Wrong artist angle comparison */}
-        <line
-          x1={MOON_CX}
-          y1={MOON_CY}
-          x2={wx}
-          y2={wy}
-          stroke="var(--warm, #B23A22)"
-          strokeWidth={1.4}
-          strokeDasharray="4 4"
-        />
-        <text
-          x={wx + (wx > MOON_CX ? 6 : -6)}
-          y={wy + 4}
-          textAnchor={wx > MOON_CX ? "start" : "end"}
-          fill="var(--warm, #B23A22)"
-          fontSize={10.5}
-          fontFamily="var(--sans, sans-serif)"
-        >
-          90° error
-        </text>
-
-        {/* Real Sun direction vector */}
-        {showSunVector ? (
-          <g>
-            <line
-              x1={MOON_CX}
-              y1={MOON_CY}
-              x2={vx}
-              y2={vy}
-              stroke="var(--ok, #4F7355)"
-              strokeWidth={2.2}
-            />
-            <circle cx={vx} cy={vy} r={5} fill="var(--ok, #4F7355)" />
-            <text
-              x={vx + (vx > MOON_CX ? 8 : -8)}
-              y={vy + 4}
-              textAnchor={vx > MOON_CX ? "start" : "end"}
-              fill="var(--ok, #4F7355)"
-              fontSize={11.5}
-              fontWeight={600}
-              fontFamily="var(--sans, sans-serif)"
-            >
-              To Sun
-            </text>
+          <line x1={MID} y1={26} x2={MID} y2={MID - MOON_R} stroke="var(--line2)" strokeDasharray="3 4" />
+          <text x={MID} y={18} textAnchor="middle">Straight up</text>
+          <circle cx={MID} cy={MID} r={MOON_R} fill="var(--line2)" />
+          <g transform={`translate(${MID}, ${MID}) rotate(${turn.toFixed(1)})`}>
+            <path d={litMoonPath(computed.illum, MOON_R)} fill="var(--panel)" stroke="var(--text)" strokeWidth={1.25} />
           </g>
-        ) : null}
-
-        {/* Right-hand telemetry panel */}
-        <line x1={376} y1={28} x2={376} y2={200} stroke="var(--line, #D5DCD3)" strokeWidth={1} />
-        <text x={402} y={54} fill="var(--text, #1C2530)" fontSize={14} fontWeight={600} fontFamily="var(--sans, system-ui, sans-serif)">
-          brightLimbClock: {computed.limbClock}
-        </text>
-        <text x={402} y={76} fill="var(--dim, #46505C)" fontSize={12.5} fontFamily="var(--sans, system-ui, sans-serif)" style={{ fontVariantNumeric: "tabular-nums" }}>
-          Bright limb angle: {computed.limbAngleDeg.toFixed(1)}° from zenith
-        </text>
-        <text x={402} y={108} fill="var(--text, #1C2530)" fontSize={13} fontWeight={600} fontFamily="var(--sans, system-ui, sans-serif)">
-          Dusk sky brightness (21:20 EDT)
-        </text>
-        <text x={402} y={130} fill="var(--dim, #46505C)" fontSize={12.5} fontFamily="var(--sans, system-ui, sans-serif)" style={{ fontVariantNumeric: "tabular-nums" }}>
-          Stage: {computed.twilight} · Sun {computed.sunAlt.toFixed(1)}°
-        </text>
-        <text x={402} y={152} fill="var(--dim, #46505C)" fontSize={12.5} fontFamily="var(--sans, system-ui, sans-serif)" style={{ fontVariantNumeric: "tabular-nums" }}>
-          Zenith: {computed.zenithBrightness.toFixed(1)} mag/arcsec²
-        </text>
-        <text x={402} y={174} fill="var(--dim, #46505C)" fontSize={12.5} fontFamily="var(--sans, system-ui, sans-serif)" style={{ fontVariantNumeric: "tabular-nums" }}>
-          Horizon: {computed.horizonBrightness.toFixed(1)} mag/arcsec²
-        </text>
-        <text x={402} y={196} fill="var(--faint, #5E6873)" fontSize={11.5} fontFamily="var(--sans, system-ui, sans-serif)" style={{ fontVariantNumeric: "tabular-nums" }}>
-          Moon altitude: {computed.moonAlt.toFixed(1)}° (smaller mag = brighter)
-        </text>
-      </svg>
-
-      <label
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "4px",
-          fontFamily: "var(--sans, system-ui, sans-serif)",
-        }}
-      >
-        <span
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            fontSize: "13px",
-            fontWeight: 600,
-            color: "var(--text, #1C2530)",
-          }}
-        >
-          <span>Days after June 2026 new moon</span>
-          <span style={{ fontWeight: 400, color: "var(--faint, #5E6873)" }}>
-            New York (40.7°N, 74.0°W)
-          </span>
-        </span>
-        <GraduatedRange
-          min={1}
-          max={28}
-          step={1}
-          value={daysAfterNew}
-          divisions={27}
-          major={9}
-          labels={["Day 1", "Day 10", "Day 19", "Day 28"]}
-          aria-label="Days after June 2026 new moon"
-          onChange={(e) => setDaysAfterNew(Number(e.target.value))}
-        />
+          <line x1={MID} y1={MID} x2={wx} y2={wy} stroke="var(--faint)" strokeWidth={1.5} strokeDasharray="4 4" />
+          {showSunVector ? (
+            <>
+              <line x1={MID} y1={MID} x2={sx} y2={sy} stroke="var(--accent)" strokeWidth={2.25} />
+              <circle cx={sx} cy={sy} r={5} fill="var(--accent)" />
+            </>
+          ) : null}
+        </svg>
+        <dl className="toy__facts">
+          <div><dt>Bright side</dt><dd>{computed.limbAngleDeg.toFixed(1)}° clockwise from straight up</dd></div>
+          <div><dt>Moon</dt><dd>{degrees(computed.moonAlt)} altitude</dd></div>
+          <div><dt>Sun</dt><dd>{degrees(computed.sunAlt)} altitude, {computed.twilight} twilight</dd></div>
+          <div><dt>Sky overhead</dt><dd>{computed.zenithBrightness.toFixed(1)} mag/arcsec²</dd></div>
+          <div><dt>Sky at the horizon</dt><dd>{computed.horizonBrightness.toFixed(1)} mag/arcsec²</dd></div>
+        </dl>
+      </div>
+      <ToyKey
+        items={[
+          [<line key="s" x1="1" y1="5" x2="23" y2="5" stroke="var(--accent)" strokeWidth="2.25" />, "Toward the Sun"],
+          [<line key="w" x1="1" y1="5" x2="23" y2="5" stroke="var(--faint)" strokeWidth="1.5" strokeDasharray="4 4" />, "A common drawing error, 90° off"],
+        ]}
+      />
+      <ToyRange
+        label={`Day ${day} after the new moon of June 2026, New York at 21:20`}
+        name="Days after the new moon of June 2026"
+        moment
+        min={1}
+        max={28}
+        step={1}
+        value={daysAfterNew}
+        divisions={27}
+        major={9}
+        labels={["Day 1", "Day 10", "Day 19", "Day 28"]}
+        onChange={(e) => setDaysAfterNew(Number(e.target.value))}
+      />
+      <label className="check">
+        <input type="checkbox" checked={showSunVector} onChange={(e) => setShowSunVector(e.target.checked)} />
+        Show the direction of the Sun
       </label>
-    </div>
+    </Toy>
   );
 }

@@ -10,7 +10,7 @@ type Row = [name: string, country: string, lat: number, lon: number];
 // shared across every CityPicker via this module-level promise. It never sits
 // in the main bundle, and the request is the only one this feature makes.
 let cache: Promise<Row[]> | null = null;
-function loadCities(): Promise<Row[]> {
+export function loadCities(): Promise<Row[]> {
   if (!cache) {
     cache = fetch("/gazetteer.json")
       .then((r) => (r.ok ? r.json() : { cities: [] }))
@@ -19,6 +19,20 @@ function loadCities(): Promise<Row[]> {
   }
   return cache;
 }
+
+/** The country's English name, from its two-letter code. */
+let regions: Intl.DisplayNames | null = null;
+function countryName(code: string): string {
+  try {
+    regions ??= new Intl.DisplayNames("en", { type: "region" });
+    return regions.of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+const latText = (v: number) => `${Math.abs(v).toFixed(1)}° ${v < 0 ? "S" : "N"}`;
+const lonText = (v: number) => `${Math.abs(v).toFixed(1)}° ${v < 0 ? "W" : "E"}`;
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
@@ -39,19 +53,34 @@ function search(rows: Row[], query: string, limit = 8): Row[] {
 
 export default function CityPicker({
   onSelect,
-  placeholder = "search a city…",
+  placeholder = "Search for a city",
   width,
+  value,
+  label = "City",
+  id,
 }: {
   onSelect: (city: City) => void;
   placeholder?: string;
   width?: string | number;
+  /** Name of the current place, shown until the reader types. */
+  value?: string;
+  label?: string;
+  id?: string;
 }) {
   const listId = useId();
   const [rows, setRows] = useState<Row[] | null>(null);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(value ?? "");
+  const [typed, setTyped] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(-1);
   const boxRef = useRef<HTMLDivElement>(null);
+
+  // A place chosen elsewhere (an example, a link, the map) replaces the text.
+  useEffect(() => {
+    if (value === undefined) return;
+    setQuery(value);
+    setTyped(false);
+  }, [value]);
 
   // Close when focus leaves the whole widget (input + list).
   useEffect(() => {
@@ -64,9 +93,13 @@ export default function CityPicker({
 
   const results = rows ? search(rows, query) : [];
 
+  /** Two places in one country can share a name; their coordinates tell them apart. */
+  const twin = (row: Row) => results.some((r) => r !== row && r[0] === row[0] && r[1] === row[1]);
+
   function choose(row: Row) {
     onSelect({ name: row[0], country: row[1], lat: row[2], lon: row[3] });
     setQuery(`${row[0]}, ${row[1]}`);
+    setTyped(false);
     setOpen(false);
   }
 
@@ -89,6 +122,7 @@ export default function CityPicker({
   return (
     <div ref={boxRef} className="city-picker" style={width != null ? { width } : undefined}>
       <input
+        id={id}
         className="control"
         type="text"
         value={query}
@@ -98,21 +132,31 @@ export default function CityPicker({
         aria-controls={listId}
         aria-activedescendant={open && results[active] ? `${listId}-${active}` : undefined}
         aria-autocomplete="list"
-        aria-label="birth place"
+        aria-label={label}
         autoComplete="off"
         spellCheck={false}
-        onFocus={() => {
+        onFocus={(e) => {
           if (!rows) loadCities().then(setRows);
-          if (query.trim()) setOpen(true);
+          if (!typed) e.target.select();
+          else if (query.trim()) setOpen(true);
+        }}
+        onBlur={() => {
+          setOpen(false);
+          // Nothing was chosen, so the field goes back to the current place.
+          if (value !== undefined && typed) {
+            setQuery(value);
+            setTyped(false);
+          }
         }}
         onChange={(e) => {
           setQuery(e.target.value);
-          setActive(0);
+          setTyped(true);
+          setActive(-1);
           setOpen(true);
         }}
         onKeyDown={onKey}
       />
-      {open && query.trim() && (
+      {open && typed && query.trim() && (
         <div className="city-results">
           {results.length > 0 && (
             <ul id={listId} role="listbox" aria-label="City matches" className="city-listbox">
@@ -130,8 +174,11 @@ export default function CityPicker({
                     choose(row);
                   }}
                 >
-                  <span>{row[0]}</span>
-                  <span className="mute" style={{ marginLeft: "0.5rem", fontSize: "0.85em" }}>{row[1]}</span>
+                  <span>{row[0]}</span>{" "}
+                  <span className="mute">
+                    {countryName(row[1])}
+                    {twin(row) ? `, ${latText(row[2])}, ${lonText(row[3])}` : ""}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -146,8 +193,7 @@ export default function CityPicker({
             rel="noreferrer"
             onMouseDown={(e) => e.preventDefault()}
           >
-            {rows && results.length === 0 ? "Not in the list. " : "Somewhere smaller? "}
-            Find “{query.trim()}” on OpenStreetMap, then paste lat/lon →
+            Look up “{query.trim()}” on OpenStreetMap, then enter its latitude and longitude
           </a>
         </div>
       )}

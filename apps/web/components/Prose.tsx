@@ -29,11 +29,6 @@ export const Code = ({ children }: { children: React.ReactNode }) => <code>{chil
 
 export const Pre = ({ children }: { children: React.ReactNode }) => <pre>{children}</pre>;
 
-/** Eyebrow label above a heading, set in mono. */
-export const Eyebrow = ({ children }: { children: React.ReactNode }) => (
-  <div className="eyebrow">{children}</div>
-);
-
 /** A bordered aside for caveats and tips. */
 export const Note = ({ children }: { children: React.ReactNode }) => (
   <aside className="card small aside-note">{children}</aside>

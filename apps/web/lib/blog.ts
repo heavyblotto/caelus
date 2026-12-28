@@ -49,12 +49,10 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     author: "Caelus",
     readingMinutes: 8,
     toy: "floating-point-hairline",
-    featured: true,
     related: [
-      { href: "/docs/canonical", label: "Canonical Mode" },
-      { href: "/docs/edge-cases", label: "Edge Cases & Stability" },
-      { href: "/methods", label: "Methods" },
-      { href: "/validation", label: "Validation" },
+      { href: "/docs/canonical", label: "Canonical mode" },
+      { href: "/docs/edge-cases", label: "Edge cases and stability" },
+      { href: "/validation", label: "Accuracy" },
     ],
   },
   {
@@ -68,8 +66,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     readingMinutes: 8,
     toy: "horizon-dial",
     related: [
-      { href: "/lab", label: "Lab Notes" },
-      { href: "/docs/chronosense", label: "Chronosense Middleware" },
+      { href: "/lab", label: "Lab notes" },
+      { href: "/docs/chronosense", label: "Chronosense middleware" },
       { href: `${SITE.repo}/blob/main/lab/graveyard/KILL-007-pretrained-georope-adapter.md`, label: "KILL-007 postmortem" },
       { href: "/blog/seven-ideas-we-killed", label: "Seven ideas we killed" },
     ],
@@ -85,10 +83,10 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     readingMinutes: 7,
     toy: "sky-limb-lab",
     related: [
-      { href: "/docs/observation", label: "Physical Observation" },
+      { href: "/docs/observation", label: "Physical observation" },
       { href: "/docs/visualizations", label: "Visualizations" },
-      { href: "/docs/mcp", label: "MCP Setup" },
-      { href: "/docs/heliacal", label: "First & Last Visibility" },
+      { href: "/docs/mcp", label: "MCP setup" },
+      { href: "/docs/heliacal", label: "First and last visibility" },
     ],
   },
   {
@@ -101,11 +99,12 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     author: "Caelus",
     readingMinutes: 8,
     toy: "shadow-compass",
+    featured: true,
     related: [
-      { href: "/instruments/field-verifier", label: "Field Verifier (I-05)" },
-      { href: "/docs/observation", label: "Physical Observation" },
-      { href: "/lab", label: "Lab Notes" },
-      { href: "/docs/mcp", label: "MCP Setup" },
+      { href: "/instruments/field-verifier", label: "Field Verifier" },
+      { href: "/docs/observation", label: "Physical observation" },
+      { href: "/lab", label: "Lab notes" },
+      { href: "/docs/mcp", label: "MCP setup" },
     ],
   },
   {
@@ -119,9 +118,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     readingMinutes: 8,
     toy: "harmonic-drawer",
     related: [
-      { href: "/notes", label: "Build Notes" },
-      { href: "/validation", label: "Validation" },
-      { href: "/methods", label: "Methods" },
+      { href: "/how-it-was-built", label: "How it was built" },
+      { href: "/validation", label: "Accuracy" },
       { href: "/provenance", label: "Provenance" },
     ],
   },
@@ -136,8 +134,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     readingMinutes: 9,
     toy: "kill-bench",
     related: [
-      { href: "/lab", label: "Lab Notes" },
-      { href: "/how-it-was-built", label: "How this was built" },
+      { href: "/lab", label: "Lab notes" },
+      { href: "/how-it-was-built", label: "How it was built" },
       { href: `${SITE.repo}/blob/main/lab/CHARTER.md`, label: "lab/CHARTER.md" },
       { href: `${SITE.repo}/tree/main/lab/graveyard`, label: "lab/graveyard/" },
     ],
@@ -155,8 +153,8 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     related: [
       { href: "/games", label: "Games" },
       { href: "/instruments/world-almanac", label: "World Almanac" },
-      { href: "/docs/synthetic", label: "Synthetic Ephemeris" },
-      { href: "/docs/time-queries", label: "Time Queries" },
+      { href: "/docs/synthetic", label: "Custom worlds" },
+      { href: "/docs/time-queries", label: "Time queries" },
     ],
   },
   {
@@ -170,10 +168,10 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     readingMinutes: 8,
     toy: "daylight-venus",
     related: [
-      { href: "/lab/guest-stars", label: "Guest Stars interactive report" },
-      { href: "/lab", label: "Lab Notes" },
-      { href: "/docs/heliacal", label: "First & Last Visibility" },
-      { href: "/docs/sky-dating", label: "Sky Dating" },
+      { href: "/lab/guest-stars", label: "Guest Stars report" },
+      { href: "/lab", label: "Lab notes" },
+      { href: "/docs/heliacal", label: "First and last visibility" },
+      { href: "/docs/sky-dating", label: "Sky dating" },
     ],
   },
 ];
@@ -196,6 +194,13 @@ export function getAdjacentPosts(slug: string): {
 
 export function trackSlug(track: BlogTrack): string {
   return track.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+/** 22 December 2026, the form dates take on the site. */
+export function formatPostDate(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  });
 }
 
 function escapeXml(text: string): string {

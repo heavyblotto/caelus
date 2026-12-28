@@ -39,7 +39,7 @@ Chronicles match the physical window nearly twice as often as shifted dates (`+4
 <BlogToy
   id="daylight-venus"
   figure={1}
-  caption="Scrub local solar time on curated records from EXP-014 to test whether each chronicled sighting sits above the horizon with positive visibility margin."
+  caption="The sky over four recorded daylight sightings of Venus. The margin is how much brighter Venus is than the faintest object the eye can find in that sky."
   instrumentHref="/lab/guest-stars"
   instrumentLabel="Open full Guest Stars catalog"
 />
@@ -75,7 +75,7 @@ Treating old chronicles as testable numerical inputs points in three directions 
 
 - **Dating undated manuscripts with `dateSky()`.** When a text omits a year and names only planetary positions ("Saturn in Libra, Jupiter in Gemini, a waning Moon") plus an optional first or last visibility via `heliacal()`, `dateSky()` (`packages/caelus/src/datesky.ts`) prunes millennia from the slowest body down to the Moon and returns every candidate window inside classical CPK1 binary packs (`3000 BCE–1000 CE`).
 - **Closing the pre-1948 ΔT validation gap (`EXP-008`).** Both JPL Horizons and Swiss Ephemeris validate Caelus in Uniform Terrestrial Time (TT). Our next queued lab item, `EXP-008`, cross-checks Caelus's UT-to-TT path against independent historical eclipse contact records (Stephenson, Morrison, and Hohenkerk 2016) where earth-rotation drift actually shows up.
-- **Forensic sky reconstruction.** The same `skyView()` and `visibility()` primitives that check a 1032 Korean annal power [Instrument I-05 (Field Verifier)](/instruments/field-verifier) for checking modern shadows, lunar bright-limb angles, and timestamps against physical geometry.
+- **Forensic sky reconstruction.** The same `skyView()` and `visibility()` primitives that check a 1032 Korean annal power the [Field Verifier](/instruments/field-verifier) for checking modern shadows, lunar bright-limb angles, and timestamps against physical geometry.
 
 ## Run the checks yourself
 

@@ -2,16 +2,38 @@
  * Standalone browser runtime for the Caelus x AstrobotanyJS live world showcase.
  *
  * Bundled by `scripts/build-astrobotany-demo.mjs` into
- * `apps/web/public/demos/astrobotany-runtime.mjs` and lazy-loaded only on
- * `/worlds`, so Three.js WebGPU and AstrobotanyJS add zero bytes to SSR,
+ * `apps/web/public/demos/astrobotany-runtime.mjs` and lazy-loaded only by the
+ * Home and Games stage (app/worlds/driver.ts), so Three.js WebGPU and AstrobotanyJS add zero bytes to SSR,
  * Cloudflare Workers, or any other page on the site.
  *
  * Procedural flora engine: AstrobotanyJS by Adam Sturrock (MIT).
  * Earth tree kin recipes: ProcThreeTree by SamG-Coder (MIT).
  * Sky, orbits, multi-sun vectors, eclipses, and seasons: Caelus v0.27 (MIT).
+ * The graded sky, hills, ground, turf, and shadows are this file's own.
  */
 import * as THREE from "three/webgpu";
-import { emissive, mrt, output, pass } from "three/tsl";
+import {
+  emissive,
+  float,
+  mix,
+  mrt,
+  mx_fractal_noise_float,
+  normalWorld,
+  normalWorldGeometry,
+  output,
+  pass,
+  positionWorld,
+  smoothstep as smoothstepNode,
+  uniform,
+  hash,
+  instanceIndex,
+  positionLocal,
+  sin,
+  time,
+  transformNormalToView,
+  uv,
+  vec3,
+} from "three/tsl";
 import { bloom } from "three/addons/tsl/display/BloomNode.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import {
@@ -170,6 +192,87 @@ function plantGenomes(worldDef, genomes, area, { seed = 1, individuals = 3, dens
   return group;
 }
 
+/** How thickly turf covers the ground, by AstrobotanyJS surface type. */
+const TURF = { earth: 1, jungle: 0.8, desert: 0.1, ice: 0 };
+const TURF_TUFTS = 26000;
+
+/**
+ * Low turf between the plants: one instanced tuft, in the planet's leaf colours. It is this
+ * runtime's own ground cover, not an AstrobotanyJS species, and is never counted as one.
+ */
+function makeTurf(root, tip, bloom) {
+  const blades = 8;
+  const rows = 2;
+  const pos = [];
+  const uvs = [];
+  const nor = [];
+  const idx = [];
+  const rng = new Rng("turf-blade");
+  for (let b = 0; b < blades; b++) {
+    const a = (b / blades) * Math.PI * 2 + rng.range(-0.4, 0.4);
+    const lean = rng.range(0.12, 0.42);
+    const h = rng.range(0.6, 1);
+    const w = 0.045;
+    const cx = Math.cos(a);
+    const cz = Math.sin(a);
+    const base = pos.length / 3;
+    for (let j = 0; j <= rows; j++) {
+      const t = j / rows;
+      const out = 0.06 + lean * t * t;
+      const half = w * (1 - t * 0.92);
+      for (const side of [-1, 1]) {
+        pos.push(cx * out - cz * half * side, h * t * (1 - 0.18 * t), cz * out + cx * half * side);
+        // Normals lean up, so the turf takes light like a surface and not like cut paper.
+        nor.push(cx * 0.35, 0.94, cz * 0.35);
+        uvs.push((side + 1) / 2, t);
+      }
+    }
+    for (let j = 0; j < rows; j++) {
+      const k = base + j * 2;
+      idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
+    }
+  }
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  geom.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+  geom.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geom.setIndex(idx);
+
+  const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0, side: THREE.DoubleSide });
+  const t = uv().y;
+  const each = hash(instanceIndex);
+  const drift = mx_fractal_noise_float(positionWorld.xz.mul(0.16), 2).mul(0.5).add(0.5);
+  const top = mix(tip, bloom, smoothstepNode(0.32, 0.62, drift.mul(0.72).add(each.mul(0.28))));
+  mat.colorNode = mix(root, top, t.mul(0.75)).mul(float(0.9).add(t.mul(0.2)));
+  // One upward normal for both faces of a blade: a flipped back face would turn it black.
+  mat.normalNode = transformNormalToView(vec3(0, 1, 0));
+  const wave = sin(time.mul(1.3).add(each.mul(6.283)).add(instanceIndex.toFloat().mul(0.013))).mul(0.07).mul(t.mul(t));
+  mat.positionNode = positionLocal.add(vec3(wave, 0, wave.mul(0.6)));
+
+  const mesh = new THREE.InstancedMesh(geom, mat, TURF_TUFTS);
+  mesh.receiveShadow = true;
+  mesh.frustumCulled = false;
+  const r = new Rng("turf-layout");
+  const m = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const up = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i < TURF_TUFTS; i++) {
+    // Even over a disc, thinner towards the edge, where the haze takes over.
+    const d = 38 * Math.pow(r.next(), 0.6);
+    const a = r.range(0, Math.PI * 2);
+    const s = r.range(0.16, 0.42) * (r.chance(0.08) ? 1.5 : 1);
+    mesh.setMatrixAt(
+      i,
+      m.compose(
+        new THREE.Vector3(Math.cos(a) * d, -0.02, Math.sin(a) * d),
+        q.setFromAxisAngle(up, r.range(0, Math.PI * 2)),
+        new THREE.Vector3(s * 2.1, s, s * 2.1),
+      ),
+    );
+  }
+  return mesh;
+}
+
 function clamp01(x) {
   return x < 0 ? 0 : x > 1 ? 1 : x;
 }
@@ -246,8 +349,11 @@ function makeStarfield() {
 }
 
 export async function mountAstrobotanyStage(container) {
-  const width = Math.max(320, container.clientWidth || 960);
-  const height = Math.max(320, container.clientHeight || 560);
+  const width = Math.max(1, container.clientWidth || 960);
+  const height = Math.max(1, container.clientHeight || 560);
+
+  // A phone draws half the turf and a smaller shadow map.
+  const small = Boolean(window.matchMedia?.("(pointer: coarse)").matches);
 
   const renderer = new THREE.WebGPURenderer({ antialias: true });
   await renderer.init();
@@ -258,6 +364,8 @@ export async function mountAstrobotanyStage(container) {
   renderer.setSize(width, height);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.domElement.style.display = "block";
   renderer.domElement.style.width = "100%";
   renderer.domElement.style.height = "100%";
@@ -271,31 +379,67 @@ export async function mountAstrobotanyStage(container) {
   controls.target.set(0, 3.4, 0);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
-  controls.minDistance = 6;
+  controls.minDistance = 4;
   controls.maxDistance = 72;
   controls.maxPolarAngle = Math.PI * 0.492;
   controls.update();
 
+  // The sky is graded: a pale band at the horizon, the world's own colour overhead, and a wide
+  // glow round the brightest sun. The fog takes the horizon colour, so the ground runs out into
+  // the haze and never ends in a hard edge.
   const bgColor = new THREE.Color("#0b0f1b");
-  const fogColor = new THREE.Color("#131a2c");
-  scene.background = bgColor;
-  const fog = new THREE.Fog(fogColor, 34, 155);
+  const horizonColor = new THREE.Color("#131a2c");
+  const sunDirNode = uniform(new THREE.Vector3(0, 1, 0));
+  const sunHazeNode = uniform(new THREE.Color("#000000"));
+  {
+    const up = normalWorldGeometry.y.max(0);
+    const grade = smoothstepNode(0, 0.5, up).pow(0.8);
+    const toSun = normalWorldGeometry.dot(sunDirNode).max(0);
+    scene.backgroundNode = mix(uniform(horizonColor), uniform(bgColor), grade).add(
+      sunHazeNode.mul(toSun.pow(6).mul(0.28).add(toSun.pow(48).mul(0.35))),
+    );
+  }
+  const fog = new THREE.Fog(horizonColor, 20, 135);
+  fog.color = horizonColor; // Fog copies the colour it is given; share the one the sky uses.
   scene.fog = fog;
 
   const hemiLight = new THREE.HemisphereLight("#89a9d4", "#1b1d24", 1.0);
   scene.add(hemiLight);
 
-  const groundMat = new THREE.MeshStandardNodeMaterial({
-    color: "#22242a",
-    roughness: 0.94,
-    metalness: 0.04,
-  });
-  const groundMesh = new THREE.Mesh(
-    new THREE.CircleGeometry(180, 96).rotateX(-Math.PI / 2),
-    groundMat,
-  );
+  // Ground: the planet's own mineral colour with patches of its leaf colour, broken up by noise.
+  const groundMat = new THREE.MeshStandardNodeMaterial({ roughness: 1, metalness: 0 });
+  const groundSoil = uniform(new THREE.Color("#22242a"));
+  const groundTurf = uniform(new THREE.Color("#22242a"));
+  {
+    const broad = mx_fractal_noise_float(positionWorld.xz.mul(0.11), 3).mul(0.5).add(0.5);
+    const fine = mx_fractal_noise_float(positionWorld.xz.mul(1.9), 3).mul(0.5).add(0.5);
+    groundMat.colorNode = mix(groundSoil, groundTurf, smoothstepNode(0.3, 0.7, broad)).mul(float(0.7).add(fine.mul(0.5)));
+  }
+  // Flat where things are planted, rising into low hills beyond, so the haze has something to hold.
+  const groundGeom = new THREE.RingGeometry(0, 180, 120, 60).rotateX(-Math.PI / 2);
+  {
+    const p = groundGeom.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i);
+      const z = p.getZ(i);
+      const a = Math.atan2(z, x);
+      const rise = smoothstep(36, 96, Math.hypot(x, z));
+      const hills = 0.5 + 0.28 * Math.sin(a * 3 + 0.8) + 0.2 * Math.sin(a * 7 + 2.1) + 0.12 * Math.sin(a * 13 + 0.4);
+      p.setY(i, rise * Math.max(0, hills) * 9);
+    }
+    groundGeom.computeVertexNormals();
+  }
+  const groundMesh = new THREE.Mesh(groundGeom, groundMat);
   groundMesh.position.y = -0.02;
+  groundMesh.receiveShadow = true;
   scene.add(groundMesh);
+
+  const turfRoot = uniform(new THREE.Color("#22242a"));
+  const turfTip = uniform(new THREE.Color("#22242a"));
+  const turfBloom = uniform(new THREE.Color("#22242a"));
+  const turf = makeTurf(turfRoot, turfTip, turfBloom);
+  turf.count = 0;
+  scene.add(turf);
 
   const glowTex = makeGlowTexture();
   const { points: starPoints, material: starMat } = makeStarfield();
@@ -306,6 +450,19 @@ export async function mountAstrobotanyStage(container) {
   for (let i = 0; i < 2; i++) {
     const light = new THREE.DirectionalLight("#ffffff", i === 0 ? 3.0 : 0);
     light.position.set(-20, 30, 15);
+    // The first sun casts shadows, so plants stand on the ground instead of floating over it.
+    if (i === 0) {
+      light.castShadow = true;
+      light.shadow.mapSize.setScalar(small ? 1024 : 2048);
+      const cam = light.shadow.camera;
+      cam.left = cam.bottom = -26;
+      cam.right = cam.top = 26;
+      cam.near = 20;
+      cam.far = 140;
+      light.shadow.bias = -0.0006;
+      light.shadow.normalBias = 0.04;
+      light.shadow.radius = 4;
+    }
     scene.add(light);
 
     const discMat = new THREE.MeshBasicNodeMaterial({
@@ -339,10 +496,12 @@ export async function mountAstrobotanyStage(container) {
   const moonGeom = new THREE.SphereGeometry(1, 24, 18);
   const rimGeom = new THREE.RingGeometry(1.0, 1.18, 40);
   for (let i = 0; i < 2; i++) {
-    const discMat = new THREE.MeshBasicNodeMaterial({
-      color: "#2a2d38",
-      fog: false,
-    });
+    // Lit from the side the brightest sun is on, so the moon shows its phase. The unlit part takes
+    // the sky's colour by day and is a dark disc in an eclipse.
+    const lit = uniform(new THREE.Color("#ffffff"));
+    const unlit = uniform(new THREE.Color("#2a2d38"));
+    const discMat = new THREE.MeshBasicNodeMaterial({ fog: false });
+    discMat.colorNode = mix(unlit, lit, smoothstepNode(-0.04, 0.32, normalWorld.dot(sunDirNode)));
     const disc = new THREE.Mesh(moonGeom, discMat);
     disc.visible = false;
     disc.renderOrder = 3;
@@ -362,7 +521,7 @@ export async function mountAstrobotanyStage(container) {
     rim.renderOrder = 4;
     scene.add(rim);
 
-    moonVisuals.push({ disc, discMat, rim, rimMat });
+    moonVisuals.push({ disc, lit, unlit, rim, rimMat });
   }
 
   // MRT + bloom post-processing runs on WebGPU only. On WebGL2 fallback,
@@ -424,7 +583,9 @@ export async function mountAstrobotanyStage(container) {
   const tmpEclipseSky = new THREE.Color("#0b1024");
   const tmpEclipseTint = new THREE.Color("#d86128");
   const tmpHemiGround = new THREE.Color();
-  const tmpMoonLit = new THREE.Color("#9aa3b8");
+  const tmpHsl = { h: 0, s: 0, l: 0 };
+  const tmpHaze = new THREE.Color("#ffc98f");
+  const tmpMoonLit = new THREE.Color("#f2f0e6");
   const tmpMoonDark = new THREE.Color("#090b12");
   const defaultStaticSunDir = new THREE.Vector3(-0.62, 1.15, 0.75).normalize();
 
@@ -432,7 +593,10 @@ export async function mountAstrobotanyStage(container) {
     if (disposed) return;
 
     tmpSkyDay.set(currentWorldDef.sky);
-    tmpFogDay.set(currentWorldDef.low);
+    tmpSkyDay.getHSL(tmpHsl);
+    tmpSkyDay.setHSL(tmpHsl.h, Math.min(1, tmpHsl.s * 1.35), tmpHsl.l * 0.94);
+    // The daytime horizon is the sky colour washed towards white, as scattered light is.
+    tmpFogDay.copy(tmpSkyDay).lerp(tmpHaze, 0.8).multiplyScalar(1.15);
     tmpGround.set(currentWorldDef.ground);
 
     if (frame.mode === "static") {
@@ -462,7 +626,7 @@ export async function mountAstrobotanyStage(container) {
       hemiLight.intensity = night ? 0.08 : 1.2;
 
       bgColor.copy(night ? tmpSkyNight : tmpSkyDay);
-      fog.color.copy(night ? tmpSkyNight : tmpFogDay);
+      horizonColor.copy(night ? tmpSkyNight : tmpFogDay);
       starMat.opacity = night ? 0.72 : 0.0;
 
       astroWorld.sun.value.copy(defaultStaticSunDir);
@@ -537,8 +701,15 @@ export async function mountAstrobotanyStage(container) {
     if (domSunIdx >= 0) {
       const ds = frame.suns[domSunIdx];
       enuAzAltToVec3(ds.azimuthDeg, ds.altitudeApparentDeg, astroWorld.sun.value).normalize();
+      sunDirNode.value.copy(astroWorld.sun.value);
+      sunHazeNode.value
+        .copy(sunVisuals[domSunIdx].light.color)
+        .multiplyScalar(dayFactor * (1 - eclDarken) * 0.6);
+    } else {
+      sunHazeNode.value.setScalar(0);
     }
 
+    const moonsShown = [];
     for (let i = 0; i < moonVisuals.length; i++) {
       const mv = moonVisuals[i];
       const m = frame.moons[i];
@@ -556,8 +727,8 @@ export async function mountAstrobotanyStage(container) {
       mv.disc.position.copy(tmpVec).multiplyScalar(moonR);
       mv.disc.scale.setScalar(radius);
 
-      const litShare = clamp01(m.illum) * (1 - eclDarken * 0.92);
-      mv.discMat.color.copy(tmpMoonDark).lerp(tmpMoonLit, litShare);
+      mv.lit.value.copy(tmpMoonLit).multiplyScalar(1.15 - 0.95 * eclDarken);
+      moonsShown.push(mv);
 
       const showCorona = ecl > 0.35;
       mv.rim.visible = showCorona;
@@ -573,9 +744,14 @@ export async function mountAstrobotanyStage(container) {
     bgColor.lerp(tmpTwilight, twilightPeak * 0.52 * (1 - eclDarken * 0.65));
     bgColor.lerp(tmpEclipseSky, eclDarken * 0.88);
 
-    fog.color.copy(tmpSkyNight).lerp(tmpFogDay, dayFactor);
-    fog.color.lerp(tmpTwilight, twilightPeak * 0.6 * (1 - eclDarken * 0.6));
-    fog.color.lerp(tmpEclipseSky, eclDarken * 0.85);
+    horizonColor.copy(tmpSkyNight).lerp(tmpFogDay, dayFactor);
+    horizonColor.lerp(tmpTwilight, twilightPeak * 0.6 * (1 - eclDarken * 0.6));
+    horizonColor.lerp(tmpEclipseSky, eclDarken * 0.85);
+
+    for (const mv of moonsShown) {
+      mv.unlit.value.copy(bgColor).lerp(horizonColor, 0.35);
+      mv.unlit.value.lerp(tmpMoonDark, Math.max(eclDarken, smoothstep(0.02, 0.2, ecl)));
+    }
 
     hemiLight.color.copy(bgColor);
     tmpHemiGround.copy(tmpGround).multiplyScalar(0.35 + 0.65 * dayFactor * (1 - eclDarken * 0.8));
@@ -607,7 +783,16 @@ export async function mountAstrobotanyStage(container) {
       forestGroup = null;
     }
 
-    groundMat.color.set(currentWorldDef.ground);
+    groundSoil.value.set(currentWorldDef.ground);
+    const leaf = currentWorldDef.palettes[0];
+    groundTurf.value.set(leaf.stem).lerp(tmpGround.set(leaf.disc), 0.18);
+    groundSoil.value.lerp(groundTurf.value, currentWorldDef.surface === "earth" ? 0.45 : 0.15);
+    if (currentWorldDef.surface === "ice") groundTurf.value.lerp(groundSoil.value, 0.8);
+    turfRoot.value.copy(groundTurf.value).multiplyScalar(0.95);
+    turfTip.value.set(leaf.disc);
+    // Patches of the turf turn towards the world's light colour, as a meadow in flower does.
+    turfBloom.value.set(leaf.disc).lerp(tmpGround.set(leaf.glow), 0.7);
+    turf.count = Math.round(TURF_TUFTS * (TURF[currentWorldDef.surface] ?? 0) * (small ? 0.5 : 1));
 
     await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 
@@ -616,9 +801,9 @@ export async function mountAstrobotanyStage(container) {
       individuals: 2,
       detail: 0.2,
       density: 0.95,
-      gaps: 0.34,
-      most: 240,
-      triangles: 550_000,
+      gaps: 0.12,
+      most: 500,
+      triangles: 900_000,
       // No per-copy shade. A tint goes through three's instance colour, which costs the plant
       // material a 17th fragment input on its two-sided lists (16 outputs plus front_facing), one
       // over WebGPU's limit: the pipeline fails and every frame that uses it is dropped.
@@ -626,13 +811,16 @@ export async function mountAstrobotanyStage(container) {
     };
     const picked = sky?.pressures ? selectFlora(currentWorldDef, sky.pressures, seed, { species: 7 }) : null;
     const forest = picked
-      ? plantGenomes(currentWorldDef, picked.species, 56, fieldOpts)
-      : plantWorld(currentWorldDef, 56, { ...fieldOpts, species: 7 });
+      ? plantGenomes(currentWorldDef, picked.species, 40, fieldOpts)
+      : plantWorld(currentWorldDef, 40, { ...fieldOpts, species: 7 });
     // A load that started while another was still growing: drop what that one planted.
     if (forestGroup) {
       scene.remove(forestGroup);
       disposeGroup(forestGroup);
     }
+    forest.traverse((o) => {
+      if (o.isMesh) o.castShadow = true;
+    });
     scene.add(forest);
     forestGroup = forest;
 
@@ -673,21 +861,44 @@ export async function mountAstrobotanyStage(container) {
     controls.update();
   };
 
+  /**
+   * Stand the camera at a composed view of the planted patch: `distance` metres out on compass
+   * bearing `azimuthDeg` from the middle, at `height`, looking at a point `lookY` up.
+   */
+  const frameView = ({ azimuthDeg = 180, distance = 14, height = 2.4, lookY = 2.6, x = 0, z = 0 } = {}) => {
+    const az = azimuthDeg * DEG;
+    controls.target.set(x, lookY, z);
+    camera.position.set(x + distance * Math.sin(az), height, z - distance * Math.cos(az));
+    controls.update();
+  };
+
+  /** Turn the camera round its target by degrees and move it in (zoom under 1) or out, for the keyboard. */
+  const orbit = (turnDeg = 0, tiltDeg = 0, zoom = 1) => {
+    const offset = tmpVec.copy(camera.position).sub(controls.target);
+    const sph = new THREE.Spherical().setFromVector3(offset);
+    sph.theta += turnDeg * DEG;
+    sph.phi = Math.min(controls.maxPolarAngle, Math.max(0.2, sph.phi + tiltDeg * DEG));
+    sph.radius = Math.min(controls.maxDistance, Math.max(controls.minDistance, sph.radius * zoom));
+    camera.position.copy(controls.target).add(offset.setFromSpherical(sph));
+    controls.update();
+  };
+
   const setPaused = (paused) => {
     clock.rate = paused ? 0 : 1;
   };
 
   const resize = () => {
     if (disposed) return;
-    const w = Math.max(320, container.clientWidth || 960);
-    const h = Math.max(320, container.clientHeight || 560);
+    const w = Math.max(1, container.clientWidth || 960);
+    const h = Math.max(1, container.clientHeight || 560);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
   };
 
   const onResize = () => resize();
-  window.addEventListener("resize", onResize);
+  const resizeObserver = new ResizeObserver(onResize);
+  resizeObserver.observe(container);
 
   // Callers waiting for a drawn frame (the pages cross-fade from a still once one exists).
   let frameWaiters = [];
@@ -730,7 +941,7 @@ export async function mountAstrobotanyStage(container) {
     disposed = true;
     frameWaiters = [];
     renderer.setAnimationLoop(null);
-    window.removeEventListener("resize", onResize);
+    resizeObserver.disconnect();
     renderer.domElement.removeEventListener("pointermove", onPointerMove);
     controls.dispose();
     if (forestGroup) {
@@ -738,6 +949,8 @@ export async function mountAstrobotanyStage(container) {
       disposeGroup(forestGroup);
       forestGroup = null;
     }
+    turf.geometry.dispose();
+    turf.material.dispose();
     glowTex.dispose();
     sunGeom.dispose();
     moonGeom.dispose();
@@ -749,6 +962,8 @@ export async function mountAstrobotanyStage(container) {
     loadPlanet,
     applySky,
     frameCameraToAzimuth,
+    frameView,
+    orbit,
     setPaused,
     setRendering,
     nextFrame,

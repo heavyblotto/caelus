@@ -21,7 +21,7 @@ import {
   type Engine,
 } from "caelus";
 import {
-  ChartWheel, GLYPHS, PLATE_THEME, PLATE_TOKENS, type WheelChart, type WheelTheme,
+  ChartWheel, GLYPHS, PLATE_THEME, PLATE_TOKENS, type WheelChart, type WheelLabels, type WheelTheme,
 } from "caelus-wheel";
 import { fmtZodiac } from "./format.js";
 import { wheelPayload } from "./payload.js";
@@ -140,14 +140,16 @@ export interface SectFlipFigureProps {
   mode?: SectMode;
   /** Square size in px. */
   size?: number;
-  /** Wheel theme; defaults to the plate theme. Lot markers stay on the accent. */
+  /** Wheel theme; defaults to the plate theme. The lots take its
+   *  `planetColors.fortune` and `spirit`, or the plate accent. */
   theme?: Partial<WheelTheme>;
+  labels?: WheelLabels;
 }
 
 /** The wheel with the two lots on it for the working mode, in
  *  oxblood: the highlighted elements the flip moves. */
 export function SectFlipFigure({
-  scene, mode, size = 520, theme,
+  scene, mode, size = 520, theme, labels,
 }: SectFlipFigureProps): ReactElement {
   const m = mode ?? restMode(scene);
   const lots = scene.lots[m];
@@ -167,10 +169,11 @@ export function SectFlipFigure({
         ...base,
         planetColors: {
           ...base.planetColors,
-          fortune: PLATE_TOKENS.accent,
-          spirit: PLATE_TOKENS.accent,
+          fortune: base.planetColors?.fortune ?? PLATE_TOKENS.accent,
+          spirit: base.planetColors?.spirit ?? PLATE_TOKENS.accent,
         },
       }}
+      labels={labels}
       glyphs={{ fortune: "⊕", spirit: "⊗" }}
     />
   );

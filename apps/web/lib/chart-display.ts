@@ -1,5 +1,5 @@
 /**
- * Shared chart-display helpers for the playground components (SkyNow, the
+ * Shared chart-display helpers for the chart tool (the
  * synastry panel, the bi-wheel). Pure presentation: aspect glyphs and colours,
  * the inter-chart aspect test, the aspectable body order, and pattern labels.
  */

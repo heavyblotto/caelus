@@ -1,17 +1,20 @@
 "use client";
 
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import dynamic from "next/dynamic";
+import { synastryAspects } from "caelus";
 import {
   angularity, dignityScore, ephemeris, fmtLon,
   type BodyId, type Chart, type Engine, type Zodiac,
 } from "caelus";
-import { GLYPHS, type WheelChart } from "caelus-wheel";
+import type { WheelChart } from "caelus-wheel";
+import { Measured } from "caelus-widgets/measured";
 import BiWheel, { type SynContact } from "../BiWheel";
-import { WHEEL_LINE_COLORS, WHEEL_LINE_DASHES, WHEEL_THEME } from "../../lib/wheelTheme";
+import { WHEEL_LINE_COLORS, WHEEL_LINE_DASHES, WHEEL_THEME_PLOT, wheelLabelsAt, wheelThemeAt } from "../../lib/wheelTheme";
+import LongitudeScale from "../motifs/LongitudeScale";
 import type { KundliStyle, Tradition } from "../../lib/share";
 import {
-  CLASSICAL, speedRegime,
+  CLASSICAL, bodyName, speedRegime,
   type CompanionView, type DocKind, type FigureView, type PlaygroundChartParams,
 } from "./util";
 import {
@@ -23,25 +26,35 @@ import {
 } from "./VizBridge";
 import LocationalMap from "./LocationalMap";
 
-const HouseComparatorSlot = dynamic(() => import("./widgets/HouseComparatorSlot"), { ssr: false });
-const SectFlipSlot = dynamic(() => import("./widgets/SectFlipSlot"), { ssr: false });
-const DerivationSlot = dynamic(() => import("./widgets/DerivationSlot"), { ssr: false });
-const RetrogradeSlot = dynamic(() => import("./widgets/RetrogradeSlot"), { ssr: false });
-const AspectDialSlot = dynamic(() => import("./widgets/AspectDialSlot"), { ssr: false });
+function Loading() {
+  return <p className="help">Drawing the figure.</p>;
+}
 
-const COMPANION_OPTS: Array<{ id: CompanionView; label: string }> = [
-  { id: "sphere", label: "3D Sphere" },
-  { id: "sky", label: "Sky View" },
-  { id: "map", label: "Astrocartography" },
-  { id: "ephemeris", label: "Ephemeris Graph" },
-];
+const HouseComparatorSlot = dynamic(() => import("./widgets/HouseComparatorSlot"), { ssr: false, loading: Loading });
+const SectFlipSlot = dynamic(() => import("./widgets/SectFlipSlot"), { ssr: false, loading: Loading });
+const DerivationSlot = dynamic(() => import("./widgets/DerivationSlot"), { ssr: false, loading: Loading });
+const RetrogradeSlot = dynamic(() => import("./widgets/RetrogradeSlot"), { ssr: false, loading: Loading });
+const AspectDialSlot = dynamic(() => import("./widgets/AspectDialSlot"), { ssr: false, loading: Loading });
+
+/** Views in the row of buttons; the others are in the More views menu. */
+const MAIN_VIEWS: FigureView[] = ["natal", "transits", "sphere", "houses"];
+
+/** These figures are made for the tropical zodiac and do not read the zodiac option. */
+const TROPICAL_ONLY: FigureView[] = ["houses", "derive", "sect", "retrograde", "dial"];
+
+const SHORT: Record<string, string> = {
+  sun: "Su", moon: "Mo", mercury: "Me", venus: "Ve", mars: "Ma",
+  jupiter: "Ju", saturn: "Sa", uranus: "Ur", neptune: "Ne", pluto: "Pl",
+};
+
+/** Widest a wheel is drawn, so it and the positions beside it fit one screen. */
+const WHEEL_MAX = 480;
 
 export interface VizStageProps {
   engine: Engine;
   docKind: DocKind;
   tradition: Tradition;
   kundliStyle: KundliStyle;
-  advanced: boolean;
   chart: Chart | null;
   formWheel: WheelChart | null;
   figureChart: WheelChart | null;
@@ -49,9 +62,7 @@ export interface VizStageProps {
   setFigure: (v: FigureView) => void;
   figureOpts: Array<[FigureView, string]>;
   paired: boolean;
-  setPaired: (v: boolean) => void;
   companion: CompanionView;
-  setCompanion: (v: CompanionView) => void;
   harmonicN: number;
   setHarmonicN: (n: number) => void;
   natalJd: number | null;
@@ -63,6 +74,8 @@ export interface VizStageProps {
   extraBodies: string[];
   widgetParams: PlaygroundChartParams | null;
   transit: { chart: Chart; contacts: SynContact[] } | null;
+  /** The saved chart this one is compared with. */
+  other: { chart: Chart; name: string } | null;
   progressed: { chart: Chart; stamp: "directed" | "progressed" } | null;
   focusBodies?: string[];
   selectedBody: string | null;
@@ -70,9 +83,10 @@ export interface VizStageProps {
   onSelectBody: (body: string | null) => void;
   onHoverBody: (body: string | null) => void;
   onRelocate: (lat: number, lon: number, name?: string) => void;
-  onJumpToCode: () => void;
-  stamp: string;
-  ms: number;
+  /** One sentence: what is drawn, for when and where, and the call that computed it. */
+  caption: React.ReactNode;
+  /** A limit on trusting the answer. */
+  note: string | null;
 }
 
 export default function VizStage({
@@ -80,7 +94,6 @@ export default function VizStage({
   docKind,
   tradition,
   kundliStyle,
-  advanced,
   chart,
   formWheel,
   figureChart,
@@ -88,9 +101,7 @@ export default function VizStage({
   setFigure,
   figureOpts,
   paired,
-  setPaired,
   companion,
-  setCompanion,
   harmonicN,
   setHarmonicN,
   natalJd,
@@ -102,6 +113,7 @@ export default function VizStage({
   extraBodies,
   widgetParams,
   transit,
+  other,
   progressed,
   focusBodies,
   selectedBody,
@@ -109,10 +121,13 @@ export default function VizStage({
   onSelectBody,
   onHoverBody,
   onRelocate,
-  onJumpToCode,
-  stamp,
-  ms,
+  caption,
+  note,
 }: VizStageProps) {
+  const id = useId();
+  const mainViews = figureOpts.filter(([v]) => MAIN_VIEWS.includes(v));
+  const moreViews = figureOpts.filter(([v]) => !MAIN_VIEWS.includes(v));
+  const inMore = moreViews.some(([v]) => v === figure);
   const activeBody = hoveredBody ?? selectedBody;
   const activeJd = targetJd ?? natalJd ?? chart?.jdUt ?? null;
 
@@ -171,113 +186,84 @@ export default function VizStage({
     onSelectBody(selectedBody === body ? null : body);
   };
 
-  const tileSpan = paired && docKind === "birth" ? "tile s12" : "tile s7";
-
   return (
-    <section className={tileSpan} aria-label="Chart visualization stage">
-      <div className="tile__h">
-        <b>FIG</b>
-        <span>{stamp}</span>
-        {chart && <i className="mono num">{ms.toFixed(1)} ms</i>}
-      </div>
-
-      <div className="tile__b stack--sm">
+    <div className="tool__stage chart-stage">
+      <div className="chart-stage__head">
+        <h2 className="tool__title">Chart</h2>
         {docKind === "birth" && (
-          <div className="viz-stage__toolbar row row--between row--wrap">
-            <div className="seg seg--wrap" role="group" aria-label="Primary figure">
-              {figureOpts.map(([id, name]) => (
-                <button
-                  key={id}
-                  type="button"
-                  className="seg__btn"
-                  aria-pressed={figure === id}
-                  onClick={() => setFigure(id)}
-                >
+          <>
+            <div className="seg" role="group" aria-label="View">
+              {mainViews.map(([v, name]) => (
+                <button key={v} type="button" className="seg__btn" aria-pressed={figure === v} onClick={() => setFigure(v)}>
                   {name}
                 </button>
               ))}
             </div>
-            <div className="row row--wrap">
-              <div className="seg" role="group" aria-label="Stage layout">
-                <button
-                  type="button"
-                  className="seg__btn"
-                  aria-pressed={!paired}
-                  onClick={() => setPaired(false)}
-                >
-                  Single
-                </button>
-                <button
-                  type="button"
-                  className="seg__btn"
-                  aria-pressed={paired}
-                  onClick={() => setPaired(true)}
-                >
-                  Paired
-                </button>
-              </div>
-              {paired && (
-                <div className="seg" role="group" aria-label="Companion figure">
-                  {COMPANION_OPTS.map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      className="seg__btn"
-                      aria-pressed={companion === opt.id}
-                      onClick={() => setCompanion(opt.id)}
-                    >
-                      + {opt.label}
-                    </button>
-                  ))}
-                </div>
-              )}
+            <div className="chart-stage__more" data-on={inMore || undefined}>
+              <label className="sr-only" htmlFor={`${id}-more`}>More views</label>
+              <select id={`${id}-more`} value={inMore ? figure : ""} onChange={(e) => e.target.value && setFigure(e.target.value as FigureView)}>
+                <option value="">More views</option>
+                {moreViews.map(([v, name]) => <option key={v} value={v}>{name}</option>)}
+              </select>
             </div>
-          </div>
+          </>
         )}
+      </div>
 
-        <div className={paired && docKind === "birth" ? "viz-stage viz-stage--paired" : "viz-stage"}>
-          <div className="viz-stage__pane">
+        <div className={paired && docKind === "birth" ? "chart-figure chart-figure--two" : "chart-figure"}>
+          <div className="chart-figure__pane">
             {docKind === "form" && formWheel && (
-              <InteractiveChartWheel
-                chart={formWheel}
-                size={460}
-                theme={WHEEL_THEME}
-                selectedBody={selectedBody}
-                hoveredBody={hoveredBody}
-                onSelectBody={handleSelectBody}
-                onHoverBody={onHoverBody}
-              />
+              <Measured max={WHEEL_MAX}>
+                {(width) => (
+                  <InteractiveChartWheel
+                    chart={formWheel}
+                    size={width}
+                    theme={wheelThemeAt(width)}
+                    labels={wheelLabelsAt(width)}
+                    selectedBody={selectedBody}
+                    hoveredBody={hoveredBody}
+                    onSelectBody={handleSelectBody}
+                    onHoverBody={onHoverBody}
+                  />
+                )}
+              </Measured>
             )}
 
             {docKind === "birth" && chart && figure === "natal" && tradition === "western" && figureChart && (
-              <InteractiveChartWheel
-                chart={figureChart === chart ? chart : figureChart}
-                size={460}
-                bodies={focusBodies}
-                theme={WHEEL_THEME}
-                selectedBody={selectedBody}
-                hoveredBody={hoveredBody}
-                onSelectBody={handleSelectBody}
-                onHoverBody={onHoverBody}
-              />
+              <Measured max={WHEEL_MAX}>
+                {(width) => (
+                  <InteractiveChartWheel
+                    chart={figureChart === chart ? chart : figureChart}
+                    size={width}
+                    bodies={focusBodies}
+                    theme={wheelThemeAt(width)}
+                    labels={wheelLabelsAt(width)}
+                    selectedBody={selectedBody}
+                    hoveredBody={hoveredBody}
+                    onSelectBody={handleSelectBody}
+                    onHoverBody={onHoverBody}
+                  />
+                )}
+              </Measured>
             )}
 
             {docKind === "birth" && chart && figure === "natal" && tradition === "vedic" && (
               <div className="stack--sm">
-                <InteractiveKundli
-                  chart={chart}
-                  layout={kundliStyle}
-                  size={advanced ? 400 : 460}
-                  theme={WHEEL_THEME}
-                  bodies={focusBodies}
-                  selectedBody={selectedBody}
-                  hoveredBody={hoveredBody}
-                  onSelectBody={handleSelectBody}
-                  onHoverBody={onHoverBody}
-                />
-                {advanced && natalJd != null && (
-                  <p className="dim small">D1 Rashi chart. Navamsa (D9) and all 16 vargas appear in the Vedic rail.</p>
-                )}
+                <Measured max={WHEEL_MAX}>
+                  {(width) => (
+                    <InteractiveKundli
+                      chart={chart}
+                      layout={kundliStyle}
+                      size={width}
+                      theme={wheelThemeAt(width, "kundli")}
+                      bodies={focusBodies}
+                      selectedBody={selectedBody}
+                      hoveredBody={hoveredBody}
+                      onSelectBody={handleSelectBody}
+                      onHoverBody={onHoverBody}
+                    />
+                  )}
+                </Measured>
               </div>
             )}
 
@@ -299,20 +285,25 @@ export default function VizStage({
 
             {docKind === "birth" && chart && (figure === "harmonic" || figure === "antiscia" || figure === "heliocentric") && figureChart && (
               <div className="stack--sm">
-                <InteractiveChartWheel
-                  chart={figureChart}
-                  size={460}
-                  theme={WHEEL_THEME}
-                  selectedBody={selectedBody}
-                  hoveredBody={hoveredBody}
-                  onSelectBody={handleSelectBody}
-                  onHoverBody={onHoverBody}
-                />
-                {figure === "harmonic" && advanced && (
-                  <div className="field field--compact">
-                    <span className="field__label">harmonic n</span>
+                <Measured max={WHEEL_MAX}>
+                  {(width) => (
+                    <InteractiveChartWheel
+                      chart={figureChart}
+                      size={width}
+                      theme={wheelThemeAt(width)}
+                      labels={wheelLabelsAt(width)}
+                      selectedBody={selectedBody}
+                      hoveredBody={hoveredBody}
+                      onSelectBody={handleSelectBody}
+                      onHoverBody={onHoverBody}
+                    />
+                  )}
+                </Measured>
+                {figure === "harmonic" && (
+                  <div className="field chart-short">
+                    <label htmlFor={`${id}-n`}>Harmonic</label>
                     <input
-                      className="control mono"
+                      id={`${id}-n`}
                       type="number"
                       min={2}
                       max={12}
@@ -325,18 +316,22 @@ export default function VizStage({
             )}
 
             {figure === "sphere" && chart && (
-              <InteractiveChartSphere
-                chart={chart}
-                size={460}
-                theme={WHEEL_THEME}
-                showDeclinationBands
-                aspects={chart.aspects}
-                showAspects
-                selectedBody={selectedBody}
-                hoveredBody={hoveredBody}
-                onSelectBody={handleSelectBody}
-                onHoverBody={onHoverBody}
-              />
+              <Measured max={WHEEL_MAX}>
+                {(width) => (
+                  <InteractiveChartSphere
+                    chart={chart}
+                    size={width}
+                    theme={wheelThemeAt(width, "sphere")}
+                    showDeclinationBands
+                    aspects={chart.aspects}
+                    showAspects
+                    selectedBody={selectedBody}
+                    hoveredBody={hoveredBody}
+                    onSelectBody={handleSelectBody}
+                    onHoverBody={onHoverBody}
+                  />
+                )}
+              </Measured>
             )}
 
             {figure === "map" && natalJd != null && (
@@ -355,20 +350,40 @@ export default function VizStage({
             )}
 
             {figure === "ephemeris" && ephemerisSeries && (
-              <InteractiveEphemerisGraph
-                series={ephemerisSeries}
-                width={520}
-                height={300}
-                wrap={360}
-                xLabels
-                yUnit="°"
-                theme={WHEEL_THEME}
-                colors={WHEEL_LINE_COLORS} dashes={WHEEL_LINE_DASHES}
-                selectedBody={selectedBody}
-                hoveredBody={hoveredBody}
-                onSelectBody={handleSelectBody}
-                onHoverBody={onHoverBody}
-              />
+              <Measured max={880}>
+                {(width) => (
+                  <InteractiveEphemerisGraph
+                    series={ephemerisSeries}
+                    width={width}
+                    height={Math.max(280, Math.round(width * 0.45))}
+                    wrap={360}
+                    xLabels
+                    yUnit="°"
+                    theme={WHEEL_THEME_PLOT}
+                    colors={WHEEL_LINE_COLORS}
+                    dashes={WHEEL_LINE_DASHES}
+                    selectedBody={selectedBody}
+                    hoveredBody={hoveredBody}
+                    onSelectBody={handleSelectBody}
+                    onHoverBody={onHoverBody}
+                  />
+                )}
+              </Measured>
+            )}
+
+            {docKind === "birth" && chart && figure === "strip" && (
+              <Measured max={880}>
+                {(width) => (
+                  <LongitudeScale
+                    width={width}
+                    marks={Object.keys(SHORT).flatMap((b) => {
+                      const p = chart.bodies[b];
+                      return p ? [{ id: b, short: SHORT[b], lon: p.lon }] : [];
+                    })}
+                    label="Ten bodies on a scale of ecliptic longitude from 0 to 360 degrees"
+                  />
+                )}
+              </Measured>
             )}
 
             {figure === "transits" && transit && chart && (
@@ -376,9 +391,21 @@ export default function VizStage({
                 inner={chart}
                 outer={transit.chart}
                 contacts={transit.contacts}
-                size={460}
-                innerLabel="natal"
-                outerLabel="transit"
+                size={WHEEL_MAX}
+                innerLabel="this chart"
+                outerLabel="the comparison date"
+              />
+            )}
+
+            {figure === "compare" && other && chart && (
+              <BiWheel
+                inner={chart}
+                outer={other.chart}
+                contacts={synastryAspects(chart, other.chart).slice(0, 16)
+                  .map((h) => ({ aBody: h.a, bBody: h.b, aspect: h.aspect, orb: h.orb }))}
+                size={WHEEL_MAX}
+                innerLabel="this chart"
+                outerLabel={other.name}
               />
             )}
 
@@ -388,7 +415,7 @@ export default function VizStage({
                 mid={progressed.chart}
                 outer={transit.chart}
                 contacts={transit.contacts}
-                size={460}
+                size={WHEEL_MAX}
                 innerLabel="natal"
                 midLabel={progressed.stamp}
                 outerLabel="transit"
@@ -397,20 +424,24 @@ export default function VizStage({
           </div>
 
           {paired && docKind === "birth" && chart && (
-            <div className="viz-stage__pane">
+            <div className="chart-figure__pane">
               {companion === "sphere" && (
-                <InteractiveChartSphere
-                  chart={chart}
-                  size={440}
-                  theme={WHEEL_THEME}
-                  showDeclinationBands
-                  aspects={chart.aspects}
-                  showAspects
-                  selectedBody={selectedBody}
-                  hoveredBody={hoveredBody}
-                  onSelectBody={handleSelectBody}
-                  onHoverBody={onHoverBody}
-                />
+                <Measured max={WHEEL_MAX}>
+                  {(width) => (
+                    <InteractiveChartSphere
+                      chart={chart}
+                      size={width}
+                      theme={wheelThemeAt(width, "sphere")}
+                      showDeclinationBands
+                      aspects={chart.aspects}
+                      showAspects
+                      selectedBody={selectedBody}
+                      hoveredBody={hoveredBody}
+                      onSelectBody={handleSelectBody}
+                      onHoverBody={onHoverBody}
+                    />
+                  )}
+                </Measured>
               )}
               {companion === "sky" && (
                 <InteractiveSkyViewTab
@@ -440,89 +471,48 @@ export default function VizStage({
                 />
               )}
               {companion === "ephemeris" && ephemerisSeries && (
-                <InteractiveEphemerisGraph
-                  series={ephemerisSeries}
-                  width={500}
-                  height={320}
-                  wrap={360}
-                  xLabels
-                  yUnit="°"
-                  theme={WHEEL_THEME}
-                  colors={WHEEL_LINE_COLORS} dashes={WHEEL_LINE_DASHES}
-                  selectedBody={selectedBody}
-                  hoveredBody={hoveredBody}
-                  onSelectBody={handleSelectBody}
-                  onHoverBody={onHoverBody}
-                />
+                <Measured max={880}>
+                  {(width) => (
+                    <InteractiveEphemerisGraph
+                      series={ephemerisSeries}
+                      width={width}
+                      height={Math.max(280, Math.round(width * 0.45))}
+                      wrap={360}
+                      xLabels
+                      yUnit="°"
+                      theme={WHEEL_THEME_PLOT}
+                      colors={WHEEL_LINE_COLORS}
+                    dashes={WHEEL_LINE_DASHES}
+                      selectedBody={selectedBody}
+                      hoveredBody={hoveredBody}
+                      onSelectBody={handleSelectBody}
+                      onHoverBody={onHoverBody}
+                    />
+                  )}
+                </Measured>
               )}
             </div>
           )}
         </div>
 
-        <div className="viz-stage__readout">
+        {!TROPICAL_ONLY.includes(figure) && <p className="chart-readout">
           {bodyTelemetry ? (
-            <div className="row row--between row--wrap">
-              <div className="telemetry">
-                <div className="telemetry__item">
-                  <span className="telemetry__label">Body</span>
-                  <span className="telemetry__val mono">
-                    {GLYPHS[bodyTelemetry.body] ? `${GLYPHS[bodyTelemetry.body]} ` : ""}
-                    {bodyTelemetry.body}
-                  </span>
-                </div>
-                <div className="telemetry__item">
-                  <span className="telemetry__label">Longitude</span>
-                  <span className="telemetry__val mono num">
-                    {fmtLon(bodyTelemetry.pos.lon)}{bodyTelemetry.pos.retrograde ? " R" : ""}
-                  </span>
-                </div>
-                <div className="telemetry__item">
-                  <span className="telemetry__label">House</span>
-                  <span className="telemetry__val mono num">
-                    H{bodyTelemetry.pos.house} ({angularity(bodyTelemetry.pos.house)})
-                  </span>
-                </div>
-                {bodyTelemetry.pos.speed != null && (
-                  <div className="telemetry__item">
-                    <span className="telemetry__label">Motion</span>
-                    <span className="telemetry__val mono num">
-                      {bodyTelemetry.pos.speed >= 0 ? "+" : ""}
-                      {bodyTelemetry.pos.speed.toFixed(2)}°/d · {bodyTelemetry.regime}
-                    </span>
-                  </div>
-                )}
-                {bodyTelemetry.digLabel && (
-                  <div className="telemetry__item">
-                    <span className="telemetry__label">Dignity</span>
-                    <span className="telemetry__val mono">
-                      {bodyTelemetry.digLabel}
-                      {bodyTelemetry.digScore != null ? ` (${bodyTelemetry.digScore >= 0 ? "+" : ""}${bodyTelemetry.digScore})` : ""}
-                    </span>
-                  </div>
-                )}
-                <div className="telemetry__item">
-                  <span className="telemetry__label">Aspects</span>
-                  <span className="telemetry__val mono num">{bodyTelemetry.aspectCount}</span>
-                </div>
-              </div>
-              <div className="row">
-                <button type="button" className="btn btn-ghost btn-sm" onClick={onJumpToCode}>
-                  Code call
-                </button>
-                {selectedBody && (
-                  <button type="button" className="btn btn-secondary btn-sm" onClick={() => onSelectBody(null)}>
-                    Clear focus
-                  </button>
-                )}
-              </div>
-            </div>
+            <>
+              <strong>{bodyName(bodyTelemetry.body)}</strong> is at {fmtLon(bodyTelemetry.pos.lon).trim()} in house{" "}
+              {bodyTelemetry.pos.house} ({angularity(bodyTelemetry.pos.house)}),{" "}
+              {bodyTelemetry.regime === "stationary" ? "stationary" : `${bodyTelemetry.regime} at ${Math.abs(bodyTelemetry.pos.speed).toFixed(2)}° a day`},
+              {bodyTelemetry.digLabel ? ` ${bodyTelemetry.digLabel} (dignity ${bodyTelemetry.digScore! >= 0 ? "+" : ""}${bodyTelemetry.digScore}),` : ""}{" "}
+              with {bodyTelemetry.aspectCount} aspect{bodyTelemetry.aspectCount === 1 ? "" : "s"}.
+            </>
           ) : (
-            <p className="dim small">
-              Click or hover any planet in the figure or placements table to cross-highlight its aspects, dignity, and code call.
-            </p>
+            "Select a body in the figure or the table to see its aspects."
           )}
-        </div>
-      </div>
-    </section>
+        </p>}
+        <p className="caption">{caption}</p>
+        {TROPICAL_ONLY.includes(figure) && zodiac !== "tropical" ? (
+          <p className="help">This view is drawn in the tropical zodiac.</p>
+        ) : null}
+        {note ? <p className="note">{note}</p> : null}
+    </div>
   );
 }

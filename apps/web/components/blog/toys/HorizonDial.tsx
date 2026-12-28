@@ -8,8 +8,8 @@ import {
   type Engine,
 } from "caelus";
 import { getSharedEngine } from "../../../lib/shared-engine";
-import GraduatedRange from "../../motifs/GraduatedRange";
 import type { BlogToyInnerProps } from "../BlogToy";
+import { Toy, ToyChoice, ToyRange, ToyStatus, degrees } from "./kit";
 
 interface SitePreset {
   id: string;
@@ -21,22 +21,21 @@ interface SitePreset {
 }
 
 const SITES: readonly SitePreset[] = [
-  { id: "oslo", label: "Oslo (59.9°N)", lat: 59.9139, lon: 10.7522, world: "earth", utcOffsetHours: 1 },
-  { id: "equator", label: "Equator (0°N)", lat: 0, lon: 0, world: "earth", utcOffsetHours: 0 },
-  { id: "tromso", label: "Tromsø (69.6°N)", lat: 69.6492, lon: 18.9553, world: "earth", utcOffsetHours: 1 },
-  { id: "mars", label: "Mars (45°N)", lat: 45, lon: 0, world: "mars", utcOffsetHours: 0 },
+  { id: "oslo", label: "Oslo, 59.9°N", lat: 59.9139, lon: 10.7522, world: "earth", utcOffsetHours: 1 },
+  { id: "equator", label: "The equator", lat: 0, lon: 0, world: "earth", utcOffsetHours: 0 },
+  { id: "tromso", label: "Tromsø, 69.6°N", lat: 69.6492, lon: 18.9553, world: "earth", utcOffsetHours: 1 },
+  { id: "mars", label: "Mars, 45°N", lat: 45, lon: 0, world: "mars", utcOffsetHours: 0 },
 ];
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const W = 680;
-const H = 260;
-const CX = 190;
-const CY = 136;
-const R = 108;
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const BOX = 300;
+const CX = BOX / 2;
+const CY = BOX / 2;
+const R = 118;
 
 function dayLabel(dayOfYear: number): string {
   const d = new Date(Date.UTC(2026, 0, dayOfYear));
-  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
 }
 
 function projectDome(azDeg: number, altDeg: number): [number, number] {
@@ -148,226 +147,63 @@ export default function HorizonDial({
     };
   }, [engine, site, dayOfYear]);
 
-  if (error) {
-    return (
-      <p style={{ margin: 0, color: "var(--warm, #B23A22)", fontFamily: "var(--sans, sans-serif)" }}>
-        Could not compute solar track: {error}
-      </p>
-    );
-  }
+  if (error || !computed) return <ToyStatus error={error}>Computing the path of the Sun</ToyStatus>;
 
-  if (!computed) {
-    return (
-      <div
-        style={{
-          minHeight: "280px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "var(--panel2, #F4F6F1)",
-          border: "1px solid var(--line, #D5DCD3)",
-          borderRadius: "var(--r-fig, 10px)",
-          color: "var(--faint, #5E6873)",
-          fontFamily: "var(--sans, system-ui, sans-serif)",
-          fontSize: "14px",
-        }}
-      >
-        Computing polar horizon dome with Caelus...
-      </div>
-    );
-  }
-
-  const regimeColor =
-    computed.regimeText === "polar_night"
-      ? "var(--warm, #B23A22)"
-      : computed.regimeText === "circumpolar_day"
-        ? "var(--accent, #2F4A8A)"
-        : "var(--ok, #4F7355)";
-
-  const peakAltClamped = Math.max(0, computed.maxAlt);
-  const peakY = 196 - (peakAltClamped / 90) * 120;
+  const date = dayLabel(dayOfYear);
+  const place = site.id === "equator" ? "the equator" : site.id === "mars" ? "Mars at 45°N" : site.label.split(",")[0];
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-      <div
-        role="tablist"
-        aria-label="Observer location or world"
-        style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}
-      >
-        {SITES.map((s) => {
-          const active = s.id === site.id;
-          return (
-            <button
-              key={s.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setSiteId(s.id)}
-              style={{
-                minHeight: "38px",
-                padding: "0 12px",
-                borderRadius: "var(--r-ctl, 8px)",
-                border: active
-                  ? "1px solid var(--accent, #2F4A8A)"
-                  : "1px solid var(--line, #D5DCD3)",
-                background: active ? "var(--panel2, #F4F6F1)" : "var(--panel, #FCFCF9)",
-                color: active ? "var(--text, #1C2530)" : "var(--dim, #46505C)",
-                fontFamily: "var(--sans, system-ui, sans-serif)",
-                fontSize: "13px",
-                fontWeight: active ? 600 : 500,
-                cursor: "pointer",
-                fontVariantNumeric: "tabular-nums",
-              }}
-            >
-              {s.label}
-            </button>
-          );
-        })}
+    <Toy
+      answer={
+        computed.maxAlt <= 0
+          ? `On ${date} the Sun never rises at ${place}.`
+          : computed.minAlt > 0
+            ? `On ${date} the Sun never sets at ${place}.`
+            : `On ${date} the Sun is up for ${computed.daylightHours.toFixed(1)} hours at ${place}.`
+      }
+    >
+      <ToyChoice legend="Place" options={SITES.map((s) => [s.id, s.label] as const)} value={siteId} onChange={setSiteId} />
+      <div className="toy__split">
+        <svg
+          className="toy__drawing"
+          viewBox={`0 0 ${BOX} ${BOX}`}
+          role="img"
+          aria-label={`The sky from above at ${place} on ${date}, with the path of the Sun. The edge is the horizon and the center is straight up.`}
+        >
+          <circle cx={CX} cy={CY} r={R} fill="var(--panel)" stroke="var(--line2)" strokeWidth={1.25} />
+          <circle cx={CX} cy={CY} r={(R * 2) / 3} fill="none" stroke="var(--line)" />
+          <circle cx={CX} cy={CY} r={R / 3} fill="none" stroke="var(--line)" />
+          {[30, 60].map((alt) => (
+            <text key={alt} x={CX + 4} y={CY - (R * (90 - alt)) / 90 + 13}>{alt}°</text>
+          ))}
+          <text x={CX} y={CY - R - 9} textAnchor="middle">N</text>
+          <text x={CX} y={CY + R + 19} textAnchor="middle">S</text>
+          <text x={CX + R + 9} y={CY + 4}>E</text>
+          <text x={CX - R - 9} y={CY + 4} textAnchor="end">W</text>
+          {computed.arcs.map((pts, i) => (
+            <polyline key={i} points={pts} fill="none" stroke="var(--ink-ochre)" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+          ))}
+        </svg>
+        <dl className="toy__facts">
+          <div><dt>Highest</dt><dd>{degrees(computed.maxAlt)}</dd></div>
+          <div><dt>Lowest</dt><dd>{degrees(computed.minAlt)}</dd></div>
+          <div><dt>Sunrise and sunset</dt><dd>{computed.sunriseNull && computed.sunsetNull ? "None on this day" : "Both on this day"}</dd></div>
+        </dl>
       </div>
-
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        role="img"
-        aria-label={`Solar altitude dome for ${site.label} on ${dayLabel(dayOfYear)}`}
-        style={{
-          width: "100%",
-          height: "auto",
-          display: "block",
-          background: "var(--panel2, #F4F6F1)",
-          border: "1px solid var(--line, #D5DCD3)",
-          borderRadius: "var(--r-fig, 10px)",
-        }}
-      >
-        {/* Polar sky dome rings: horizon (0 deg), 30 deg, 60 deg */}
-        <circle cx={CX} cy={CY} r={R} fill="var(--panel, #FCFCF9)" stroke="var(--line2, #A9B4AB)" strokeWidth={1.3} />
-        <circle cx={CX} cy={CY} r={R * (2 / 3)} fill="none" stroke="var(--line, #D5DCD3)" strokeWidth={1} />
-        <circle cx={CX} cy={CY} r={R * (1 / 3)} fill="none" stroke="var(--line, #D5DCD3)" strokeWidth={1} />
-        <line x1={CX - R} y1={CY} x2={CX + R} y2={CY} stroke="var(--line, #D5DCD3)" strokeWidth={1} />
-        <line x1={CX} y1={CY - R} x2={CX} y2={CY + R} stroke="var(--line, #D5DCD3)" strokeWidth={1} />
-
-        {/* Cardinal labels */}
-        <text x={CX} y={CY - R - 7} textAnchor="middle" fill="var(--faint, #5E6873)" fontSize={11} fontFamily="var(--sans, sans-serif)">N</text>
-        <text x={CX} y={CY + R + 15} textAnchor="middle" fill="var(--faint, #5E6873)" fontSize={11} fontFamily="var(--sans, sans-serif)">S</text>
-        <text x={CX + R + 11} y={CY + 4} textAnchor="start" fill="var(--faint, #5E6873)" fontSize={11} fontFamily="var(--sans, sans-serif)">E</text>
-        <text x={CX - R - 11} y={CY + 4} textAnchor="end" fill="var(--faint, #5E6873)" fontSize={11} fontFamily="var(--sans, sans-serif)">W</text>
-
-        {/* Sun track */}
-        {computed.arcs.map((pts, i) => (
-          <polyline
-            key={i}
-            points={pts}
-            fill="none"
-            stroke="var(--warm, #B23A22)"
-            strokeWidth={2.4}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        ))}
-        {computed.arcs.length === 0 ? (
-          <text
-            x={CX}
-            y={CY + 4}
-            textAnchor="middle"
-            fill="var(--warm, #B23A22)"
-            fontSize={12.5}
-            fontWeight={600}
-            fontFamily="var(--sans, system-ui, sans-serif)"
-          >
-            Sun stays below horizon
-          </text>
-        ) : null}
-
-        {/* Right-hand altitude gauge & regime readout */}
-        <line x1={380} y1={40} x2={380} y2={224} stroke="var(--line, #D5DCD3)" strokeWidth={1} />
-
-        <text x={410} y={54} fill="var(--text, #1C2530)" fontSize={15} fontWeight={600} fontFamily="var(--sans, system-ui, sans-serif)">
-          {site.label} · {dayLabel(dayOfYear)}
-        </text>
-
-        <rect
-          x={410}
-          y={66}
-          width={236}
-          height={28}
-          rx={14}
-          fill={computed.regimeText === "polar_night" ? "var(--marker, #F6E9B0)" : "var(--panel, #FCFCF9)"}
-          stroke={regimeColor}
-          strokeWidth={1.2}
-        />
-        <text
-          x={426}
-          y={84}
-          fill={regimeColor}
-          fontSize={12.5}
-          fontWeight={600}
-          fontFamily="var(--sans, system-ui, sans-serif)"
-        >
-          Regime: {computed.regimeText}
-        </text>
-
-        {/* Noon elevation bar */}
-        <line x1={410} y1={196} x2={640} y2={196} stroke="var(--line2, #A9B4AB)" strokeWidth={1.2} />
-        <line x1={410} y1={136} x2={640} y2={136} stroke="var(--line, #D5DCD3)" strokeDasharray="3 4" />
-        <line x1={410} y1={76} x2={640} y2={76} stroke="var(--line, #D5DCD3)" strokeOpacity={0} />
-        <rect
-          x={418}
-          y={peakY}
-          width={36}
-          height={Math.max(2, 196 - peakY)}
-          rx={3}
-          fill={computed.maxAlt > 0 ? "var(--accent, #2F4A8A)" : "var(--warm, #B23A22)"}
-          fillOpacity={0.85}
-        />
-        <text x={468} y={132} fill="var(--text, #1C2530)" fontSize={14} fontWeight={600} fontFamily="var(--sans, system-ui, sans-serif)" style={{ fontVariantNumeric: "tabular-nums" }}>
-          Peak altitude: {computed.maxAlt >= 0 ? "+" : ""}{computed.maxAlt.toFixed(1)}°
-        </text>
-        <text x={468} y={156} fill="var(--dim, #46505C)" fontSize={13} fontFamily="var(--sans, system-ui, sans-serif)" style={{ fontVariantNumeric: "tabular-nums" }}>
-          Daylight: {computed.daylightHours.toFixed(1)} h
-        </text>
-        <text x={468} y={180} fill="var(--faint, #5E6873)" fontSize={12} fontFamily="var(--sans, system-ui, sans-serif)">
-          {computed.sunriseNull && computed.sunsetNull
-            ? "riseSet(): explicit null (no crossing)"
-            : `Low point: ${computed.minAlt >= 0 ? "+" : ""}${computed.minAlt.toFixed(1)}°`}
-        </text>
-        <text x={410} y={216} fill="var(--faint, #5E6873)" fontSize={11} fontFamily="var(--sans, system-ui, sans-serif)">
-          0° horizon line · zenith at 90°
-        </text>
-      </svg>
-
-      <label
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "4px",
-          fontFamily: "var(--sans, system-ui, sans-serif)",
-        }}
-      >
-        <span
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            fontSize: "13px",
-            fontWeight: 600,
-            color: "var(--text, #1C2530)",
-          }}
-        >
-          <span>Day of year (2026)</span>
-          <span style={{ fontWeight: 400, color: "var(--faint, #5E6873)" }}>
-            {dayLabel(dayOfYear)} · {site.world === "mars" ? "MARS_WORLD_FRAME" : "Earth"}
-          </span>
-        </span>
-        <GraduatedRange
-          min={1}
-          max={365}
-          step={1}
-          value={dayOfYear}
-          divisions={12}
-          major={3}
-          labels={["Jan", "Apr", "Jul", "Oct", "Dec"]}
-          aria-label="Day of year"
-          onChange={(e) => setDayOfYear(Number(e.target.value))}
-        />
-      </label>
-    </div>
+      <ToyRange
+        label={`Date in 2026: ${date}`}
+        name="Day of 2026"
+        moment
+        min={1}
+        max={365}
+        step={1}
+        value={dayOfYear}
+        divisions={12}
+        major={3}
+        labels={["Jan", "Apr", "Jul", "Oct", "Dec"]}
+        aria-valuetext={date}
+        onChange={(e) => setDayOfYear(Number(e.target.value))}
+      />
+    </Toy>
   );
 }

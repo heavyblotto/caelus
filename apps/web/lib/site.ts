@@ -14,6 +14,7 @@ export {
   formatHouseSystemsProse,
   formatSiderealProse,
 } from "./facts";
+import { DOCS_GROUPS } from "./capabilities";
 
 export const SITE = {
   name: "Caelus",
@@ -46,9 +47,8 @@ export const PYPI = {
 export type NavItem = { href: string; label: string };
 
 /**
- * Primary navigation: Home, then one tab for each kind of reader the home page
- * addresses, then Docs. Features and Lab are reached from the footer and from
- * the pages that cite them.
+ * Primary navigation: Home, then one item for each kind of reader the home page
+ * addresses, then Blog and Docs.
  */
 export const NAV: NavItem[] = [
   { href: "/", label: "Home" },
@@ -59,111 +59,79 @@ export const NAV: NavItem[] = [
   { href: "/docs", label: "Docs" },
 ];
 
+/** Sections with no navigation item of their own, and the item that owns each. */
+const NAV_OWNERS: Array<[section: string, owner: string]> = [
+  ["/instruments", "/ephemeris-engine"],
+  ["/features", "/docs"],
+  ["/validation", "/docs"],
+  ["/provenance", "/docs"],
+  ["/how-it-was-built", "/docs"],
+  ["/lab", "/docs"],
+  ["/changelog", "/docs"],
+];
+
+/** The navigation item to mark as current on a page, if there is one. */
+export function navOwner(pathname: string): string | undefined {
+  const within = (section: string) => pathname === section || pathname.startsWith(`${section}/`);
+  if (pathname === "/") return "/";
+  return (
+    NAV_OWNERS.find(([section]) => within(section))?.[1] ??
+    NAV.find((item) => item.href !== "/" && within(item.href))?.href
+  );
+}
+
 export type FooterColumn = { title: string; links: Array<NavItem & { external?: boolean }> };
 
-export type DocsGroup = { title: string; items: NavItem[] };
+export type DocsGroup = { id: string; title: string; question?: string; items: NavItem[] };
 
-/** Sidebar for the /docs section. */
-export const DOCS_NAV: DocsGroup[] = [
-  {
-    title: "Getting Started",
-    items: [
-      { href: "/docs", label: "Overview" },
-      { href: "/docs/quickstart", label: "Quickstart" },
-      { href: "/docs/charts", label: "Computing Charts" },
-      { href: "/docs/cookbook", label: "Common Tasks" },
-    ],
-  },
-  {
-    title: "Guides",
-    items: [
-      { href: "/docs/architecture", label: "Architecture" },
-      { href: "/docs/houses-and-zodiacs", label: "Houses & Zodiacs" },
-      { href: "/docs/derived", label: "Derived Charts" },
-      { href: "/docs/hellenistic", label: "Hellenistic Time-Lords" },
-      { href: "/docs/vedic", label: "Vedic & Jyotish" },
-      { href: "/docs/data-tiers", label: "Data Tiers" },
-      { href: "/docs/recipes", label: "Recipes" },
-      { href: "/docs/astrocartography", label: "Astrocartography" },
-      { href: "/docs/eclipses", label: "Eclipses" },
-      { href: "/docs/sky-events", label: "Rise, Set & Sky Events" },
-      { href: "/docs/time-queries", label: "Time Queries" },
-      { href: "/docs/electional", label: "Electional Search" },
-      { href: "/docs/visualizations", label: "Visualizations" },
-      { href: "/docs/synthetic", label: "Synthetic Ephemeris" },
-      { href: "/docs/sky-dating", label: "Sky Dating" },
-      { href: "/docs/heliacal", label: "First & Last Visibility" },
-      { href: "/docs/observation", label: "Physical Observation" },
-      { href: "/docs/chronosense", label: "Chronosense Middleware" },
-      { href: "/docs/uncertain-time", label: "Uncertain Times" },
-      { href: "/docs/minted-bodies", label: "Minted Bodies" },
-      { href: "/docs/deep-time", label: "Deep Time" },
-      { href: "/docs/canonical", label: "Canonical Mode" },
-      { href: "/docs/interpretation", label: "Interpretation Layer" },
-      { href: "/docs/provenance", label: "Chart Provenance" },
-      { href: "/docs/corpus", label: "Building a Corpus" },
-    ],
-  },
-  {
-    title: "Integrations",
-    items: [{ href: "/docs/mcp", label: "MCP Setup" }],
-  },
-  {
-    title: "Reference",
-    items: [
-      { href: "/docs/api", label: "API Reference" },
-      { href: "/docs/edge-cases", label: "Edge Cases & Stability" },
-      { href: "/changelog", label: "Changelog" },
-    ],
-  },
-];
+/** Sidebar for the docs shell: Start, the six capability groups, Reference, Evidence. */
+export const DOCS_NAV: DocsGroup[] = DOCS_GROUPS;
+
+/** Footer links to docs pages take their names from the one list. */
+function docsLinks(hrefs: string[]): NavItem[] {
+  const pages = DOCS_GROUPS.flatMap((g) => g.items);
+  return hrefs.map((href) => {
+    const page = pages.find((p) => p.href === href);
+    if (!page) throw new Error(`Footer link ${href} is not in lib/capabilities.ts`);
+    return { href, label: page.label };
+  });
+}
 
 export const FOOTER: FooterColumn[] = [
   {
-    title: "Packages",
+    title: "Use it",
     links: [
-      { href: NPM.caelus, label: "caelus", external: true },
-      { href: NPM.mcp, label: "caelus-mcp", external: true },
-      { href: NPM.birth, label: "caelus-birth", external: true },
-      { href: NPM.wheel, label: "caelus-wheel", external: true },
-      { href: NPM.delineationsPd, label: "caelus-delineations-pd", external: true },
-      { href: PYPI.caelusEngine, label: "caelus-engine (PyPI)", external: true },
+      { href: "/games", label: "Games" },
+      { href: "/developers", label: "Developers" },
+      { href: "/ephemeris-engine", label: "Ephemeris Engine" },
+      { href: "/instruments", label: "Instruments" },
+      { href: "/features", label: "Features" },
     ],
   },
   {
-    title: "Documentation",
+    title: "Docs",
     links: [
-      { href: "/docs", label: "Docs home" },
-      { href: "/features", label: "Features" },
-      { href: "/docs/api", label: "API reference" },
-      { href: "/docs/quickstart", label: "Quickstart" },
-      { href: "/docs/mcp", label: "MCP setup" },
+      { href: "/docs", label: "All guides" },
+      ...docsLinks(["/docs/quickstart", "/docs/recipes", "/docs/mcp", "/docs/api"]),
+      { href: "/api/chart?lat=27.94&lon=-82.46", label: "REST endpoint", external: true },
+      { href: "/api/mcp", label: "MCP endpoint", external: true },
       { href: "/llms.txt", label: "llms.txt", external: true },
     ],
   },
   {
     title: "Evidence",
-    links: [
-      { href: "/validation", label: "Validation" },
-      { href: "/lab", label: "Lab Notes" },
-      { href: "/provenance", label: "Provenance" },
-      { href: "/notes", label: "Build Notes" },
-      { href: "/methods", label: "Methods" },
-      { href: "/how-it-was-built", label: "How it was built" },
-    ],
+    links: docsLinks(["/validation", "/provenance", "/how-it-was-built", "/lab"]),
   },
   {
     title: "Project",
     links: [
       { href: SITE.repo, label: "GitHub", external: true },
-      { href: SITE.x, label: "X (@vibecodemogul)", external: true },
       { href: SITE.starter, label: "Starter template", external: true },
       { href: `${SITE.repo}/blob/main/ROADMAP.md`, label: "Roadmap", external: true },
-      { href: "/blog", label: "Blog" },
-      { href: "/blog/rss.xml", label: "RSS feed" },
       { href: "/changelog", label: "Changelog" },
-      { href: "/api/chart?lat=27.94&lon=-82.46", label: "REST API", external: true },
-      { href: "/api/mcp", label: "MCP endpoint", external: true },
+      { href: "/blog", label: "Blog" },
+      { href: "/blog/rss.xml", label: "RSS feed", external: true },
+      { href: SITE.x, label: "X (@vibecodemogul)", external: true },
     ],
   },
 ];

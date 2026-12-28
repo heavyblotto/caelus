@@ -75,12 +75,14 @@ export default defineConfig({
   redirects: {
     "/about": { status: 307, destination: "/how-it-was-built" },
     "/favicon.ico": { status: 307, destination: "/icon.svg" },
-    // The Playground and the Instruments index are sections of one page now.
+    // The Playground is a section of the Ephemeris Engine page.
     // No fragment in the destination, so a shared chart link (#c=...) keeps its own.
     "/playground": { status: 308, destination: "/ephemeris-engine" },
-    "/instruments": { status: 308, destination: "/ephemeris-engine" },
     // Worlds is the live stage of the Games page.
     "/worlds": { status: 308, destination: "/games" },
+    // Methods is part of Accuracy, and Build Notes part of How it was built.
+    "/methods": { status: 308, destination: "/validation" },
+    "/notes": { status: 308, destination: "/how-it-was-built" },
   },
   vite: {
     plugins: [
@@ -92,24 +94,25 @@ export default defineConfig({
           // through the nested-island registry (src/islands).
           "components/Cta.tsx": "src/islands/web/Cta.tsx",
           "components/CodeBlock.tsx": "src/islands/web/CodeBlock.tsx",
-          "components/PlaygroundPanels.tsx": "src/islands/web/PlaygroundPanels.tsx",
-          "components/PlaygroundStickyBar.tsx": "src/islands/web/PlaygroundStickyBar.tsx",
           "components/home/HomeLiveIsland.tsx": "src/islands/web/HomeLiveIsland.tsx",
-          // Not client components in apps/web: the home page's dated pieces,
-          // made islands here so a static page shows the reader's date.
+          // Not a client component in apps/web: the home page's dated line,
+          // made an island here so a static page draws it for the reader's date.
           "components/home/HomeNow.tsx": "src/islands/web/HomeNow.tsx",
-          "components/home/HomeLongitudes.tsx": "src/islands/web/HomeLongitudes.tsx",
           "app/instruments/sky-dating/SkyDatingIsland.tsx": "src/islands/web/SkyDatingIsland.tsx",
           "app/instruments/uncertain-time/ChartStabilityIsland.tsx": "src/islands/web/ChartStabilityIsland.tsx",
           "app/instruments/eclipses/EclipsesIsland.tsx": "src/islands/web/EclipsesIsland.tsx",
           "app/instruments/first-visibility/FirstVisibilityIsland.tsx": "src/islands/web/FirstVisibilityIsland.tsx",
           "app/instruments/field-verifier/FieldVerifierIsland.tsx": "src/islands/web/FieldVerifierIsland.tsx",
           "app/instruments/world-almanac/WorldAlmanacIsland.tsx": "src/islands/web/WorldAlmanacIsland.tsx",
-          "app/worlds/WorldsDemoIsland.tsx": "src/islands/web/WorldsDemoIsland.tsx",
+          "app/worlds/GamesStage.tsx": "src/islands/web/GamesStage.tsx",
+          "app/worlds/WorldInside.tsx": "src/islands/web/WorldInside.tsx",
+          "app/docs/game-integration/WorldKit.tsx": "src/islands/web/WorldKit.tsx",
           "components/home/WorldsMiniIsland.tsx": "src/islands/web/WorldsMiniIsland.tsx",
           "components/engine/EngineOpenerIsland.tsx": "src/islands/web/EngineOpenerIsland.tsx",
           "app/lab/guest-stars/GuestStarsIsland.tsx": "src/islands/web/GuestStarsIsland.tsx",
           "components/blog/BlogToy.tsx": "src/islands/web/BlogToy.tsx",
+          "components/blog/EssayList.tsx": "src/islands/web/EssayList.tsx",
+          "components/docs/ApiFilter.tsx": "src/islands/web/ApiFilter.tsx",
           // Reads apps/web/content/api relative to process.cwd() in apps/web.
           "lib/api-docs.ts": { to: "src/lib/api-docs.ts", always: true },
         },

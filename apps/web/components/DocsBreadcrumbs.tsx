@@ -30,7 +30,7 @@ export default function DocsBreadcrumbs() {
 
   if (pathname !== "/docs") {
     if (pathname.startsWith("/docs/api/")) {
-      items.push({ name: "API Reference", url: `${SITE.url}/docs/api` });
+      items.push({ name: "API reference", url: `${SITE.url}/docs/api` });
     }
     items.push({ name: labelFor(pathname), url: `${SITE.url}${pathname}` });
   }

@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import type { Engine } from "caelus";
-import { deriveScene } from "caelus-widgets/derivation";
+import { deriveScene, VIEW_HANDOFF } from "caelus-widgets/derivation";
 import { ChartDerivation } from "caelus-widgets/derivation-widget";
 import { WHEEL_THEME } from "../../../lib/wheelTheme";
 import type { PlaygroundChartParams } from "../util";
@@ -14,8 +14,8 @@ export default function DerivationSlot({
   return (
     <ChartDerivation
       scene={scene}
-      size={460}
-      initialT={0}
+      size={560}
+      initialT={VIEW_HANDOFF}
       theme={WHEEL_THEME}
       getEngine={() => Promise.resolve(engine)}
     />

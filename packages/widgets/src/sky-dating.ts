@@ -19,6 +19,8 @@ import {
   type PackManifest, type PackManifestEntry, type SkyConstraint, type Zodiac,
 } from "caelus";
 
+import { inRange, mcpCall, readPlace, shortEra, type CodeBundle, type ToolExample } from "./tool-core.js";
+
 /** The bodies the form offers, slowest first, with their glyphs. */
 export const SKY_BODIES = [
   { id: "saturn", label: "Saturn", glyph: "♄" },
@@ -81,6 +83,62 @@ export interface SkyQuery {
    *  the form's visibility block is off. */
   visibility?: SkyVisibilityQuery;
 }
+
+/** The widest span the form accepts, in astronomical years. */
+export const SKY_SPAN = { from: -2998, to: 2998 } as const;
+
+/** The zodiacs the form offers. */
+export const SKY_ZODIACS: ReadonlyArray<{ id: Zodiac; label: string }> = [
+  { id: "tropical", label: "Tropical" },
+  { id: "sidereal:fagan_bradley", label: "Sidereal, Fagan-Bradley" },
+  { id: "sidereal:lahiri", label: "Sidereal, Lahiri" },
+];
+
+/** A query from an untrusted value, such as a shared link, or null. */
+export function readSkyQuery(v: unknown): SkyQuery | null {
+  if (!v || typeof v !== "object") return null;
+  const { signs: rawSigns, phase, zodiac, pad, startYear, endYear, visibility: rawVis } = v as Record<string, unknown>;
+  if (!rawSigns || typeof rawSigns !== "object") return null;
+  const signs: SkyQuery["signs"] = {};
+  for (const b of SKY_BODIES) {
+    const s = (rawSigns as Record<string, unknown>)[b.id];
+    if (s === undefined) continue;
+    if (!Number.isInteger(s) || !inRange(s, 0, 11)) return null;
+    signs[b.id] = s as number;
+  }
+  if (phase !== null && !SKY_PHASES.some((p) => p.id === phase)) return null;
+  if (!SKY_ZODIACS.some((z) => z.id === zodiac) || !inRange(pad, 0, 15)) return null;
+  if (!Number.isInteger(startYear) || !Number.isInteger(endYear)) return null;
+  const q = { signs, phase, zodiac, pad, startYear, endYear } as SkyQuery;
+  if (rawVis !== undefined) {
+    if (!rawVis || typeof rawVis !== "object") return null;
+    const { target, kind, place: at, within } = rawVis as Record<string, unknown>;
+    const place = readPlace(at);
+    if (!place || typeof target !== "string" || typeof kind !== "string") return null;
+    if (target.length > 40 || !/^[a-z_]+$/.test(kind) || !inRange(within, 0, 60)) return null;
+    q.visibility = { target, kind: kind as HeliacalKind, place, within: within as number };
+  }
+  return skyQueryOk(q) ? q : null;
+}
+
+/** Whether a query can be run. */
+export function skyQueryOk(q: SkyQuery): boolean {
+  return q.startYear >= SKY_SPAN.from && q.endYear <= SKY_SPAN.to && q.endYear >= q.startYear
+    && buildConstraints(q).length > 0 && visibilityIssue(q) === null;
+}
+
+/** Milliseconds a year of searching takes on the embedded tier, by the body
+ *  the search starts from. A slow body leaves little to look through. */
+const COST = { saturn: 1.5, jupiter: 1.5, mars: 2, sun: 1, venus: 5, mercury: 6.5, moon: 10 } as const;
+
+/** About how long a query takes, in milliseconds. */
+export function searchCost(q: SkyQuery): number {
+  const first = SKY_BODIES.find((b) => q.signs[b.id] !== undefined);
+  return (q.endYear - q.startYear + 1) * (first ? COST[first.id] : q.phase ? 20 : 60);
+}
+
+/** The longest search that runs on every edit, in milliseconds. */
+export const SKY_LIVE_COST = 2000;
 
 /** The first day the Gregorian calendar was in use: 15 October 1582. */
 export const GREGORIAN_START_JD = 2299160.5;
@@ -333,6 +391,66 @@ export function windowDates(start: number, end: number, q: SkyQuery): string {
   return windowText(start + shift, Math.max(start + shift, end + shift - 1 / 1440));
 }
 
+/** The answer in one sentence. */
+export function skyAnswer(q: SkyQuery, search: SkySearch): string {
+  const { windows } = search;
+  const year = (y: number): string => shortEra(eraYear(y));
+  const span = q.startYear === q.endYear
+    ? `in ${year(q.startYear)}` : `from ${year(q.startYear)} to ${year(q.endYear)}`;
+  if (windows.length === 0) return `No date ${span} fits`;
+  const date = shortEra(windowDates(windows[0][0], windows[0][1], q));
+  if (windows.length === 1) return `Only ${date} fits, ${span}`;
+  return `${windows.length.toLocaleString("en-US")} dates fit ${span}, the first on ${date}`;
+}
+
+/** A stable name for a window, for keys and shared links. */
+export const windowId = (w: readonly [number, number]): string => `w${w[0].toFixed(2)}`;
+
+/** A step that puts at most five labels across a range. */
+function niceStep(range: number): number {
+  for (const s of [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000]) {
+    if (range / s <= 5) return s;
+  }
+  return 5000;
+}
+
+/** The scale of years under the funnel: labels at both ends and at round
+ *  years between them, and short ticks at a fifth of the labelled step (a
+ *  half for two years, a quarter year for one). Years before 1 CE are round
+ *  in BCE terms. Positions run from 0 to 1. */
+export function yearScale(startYear: number, endYear: number): {
+  labels: Array<{ year: number; at: number }>; minor: number[];
+} {
+  const jd0 = jdOfYear(startYear);
+  const jd1 = jdOfYear(endYear + 1);
+  const at = (y: number): number => {
+    const whole = Math.floor(y);
+    const a = jdOfYear(whole);
+    const jd = y === whole ? a : a + (y - whole) * (jdOfYear(whole + 1) - a);
+    return (jd - jd0) / (jd1 - jd0);
+  };
+  const step = niceStep(endYear - startYear);
+  const labels = [{ year: startYear, at: 0 }];
+  const add = (year: number): void => {
+    const x = at(year);
+    // clear of the labels at the two ends
+    if (year > startYear && year < endYear && x > 0.12 && x < 0.88 && !labels.some((l) => l.year === year)) {
+      labels.push({ year, at: x });
+    }
+  };
+  for (let n = Math.ceil((1 - endYear) / step) * step; 1 - n >= startYear; n += step) if (n >= step) add(1 - n);
+  for (let y = step; y <= endYear; y += step) add(y);
+  if (startYear < -step / 2 && endYear > step / 2) add(1);
+  labels.sort((a, b) => a.year - b.year);
+  if (endYear > startYear) labels.push({ year: endYear, at: 1 });
+
+  const sub = step >= 5 ? step / 5 : step === 2 ? 1 : 0.25;
+  const minor: number[] = [];
+  for (let y = sub; y <= endYear + 1 && minor.length < 400; y += sub) if (y >= startYear) minor.push(at(y));
+  for (let n = sub; 1 - n >= startYear && minor.length < 400; n += sub) if (1 - n <= endYear + 1) minor.push(at(1 - n));
+  return { labels, minor };
+}
+
 /** A longitude as degrees and minutes within its sign: `19°36′`. */
 export function signDegree(lon: number): string {
   const within = ((lon % 30) + 30) % 30;
@@ -555,8 +673,49 @@ export function callSource(q: SkyQuery, tier: SkyTier = "embedded", manifestUrl 
     ...lines,
     `], ${jd(q.startYear)}, ${jd(q.endYear + 1)}${optText});`,
     "",
-    "windows.map((w) => calendarDate(w.start, \"julian\"));",
+    `windows.map((w) => calendarDate(w.start, "${q.endYear < 1583 ? "julian" : "gregorian"}"));`,
   ].join("\n");
+}
+
+/** The code for the present inputs. */
+export function skyCode(
+  q: SkyQuery, search: SkySearch | null, tier: SkyTier = "embedded", manifestUrl?: string,
+): CodeBundle {
+  const constraints = buildConstraints(q);
+  // The same constraints, spelled for Python and for the MCP server.
+  const spelled = (lon: string, within: string): Array<Record<string, unknown>> => constraints.map((c) => {
+    if (!("visibility" in c)) return { ...c } as Record<string, unknown>;
+    const { target, kind, lat, lonEast } = c.visibility;
+    return { visibility: { target, kind, lat, [lon]: lonEast }, ...(c.within ? { [within]: c.within } : {}) };
+  });
+  const jd = (y: number): string => `julian_day(${y}, 1, 1${y < 1583 ? ", calendar=\"julian\"" : ""})`;
+  return {
+    ts: callSource(q, tier, manifestUrl),
+    python: [
+      "from astroengine import Engine",
+      "from astroengine.core import julian_day",
+      "from astroengine.datesky import date_sky",
+      "",
+      "engine = Engine()",
+      "constraints = [",
+      ...spelled("lon_east", "within").map((c) => `    ${JSON.stringify(c).replace(/([:,])(?=\S)/g, "$1 ")},`),
+      "]",
+      `result = date_sky(engine, constraints, ${jd(q.startYear)},`,
+      `                  ${jd(q.endYear + 1)}, zodiac="${q.zodiac}"${q.pad ? `, pad=${q.pad}` : ""})`,
+      "print(result[\"windows\"])",
+    ].join("\n"),
+    mcp: mcpCall("date_sky", {
+      constraints: spelled("lon", "within_days"),
+      start_year: q.startYear, end_year: q.endYear, zodiac: q.zodiac, pad: q.pad,
+    }),
+    json: {
+      startYear: q.startYear, endYear: q.endYear, zodiac: q.zodiac, pad: q.pad, constraints,
+      count: search?.windows.length ?? null,
+      windows: (search?.windows ?? []).slice(0, 20).map(([start, end]) => ({
+        dates: windowDates(start, end, q), start: Number(start.toFixed(5)), end: Number(end.toFixed(5)),
+      })),
+    },
+  };
 }
 
 /** Named starting points for the form. */
@@ -592,7 +751,7 @@ export const SKY_PRESETS: SkyPreset[] = [
     id: "babylon",
     label: "Babylonian tablet, four planets",
     note: "The four planetary signs quoted from the oldest surviving Babylonian "
-      + "horoscope tablet, dated by A. Sachs to April 29, 410 BCE.",
+      + "horoscope tablet, dated by A. Sachs to April 29, 410 BCE. That is within the second of the three dates.",
     query: {
       signs: {
         saturn: sign("Cancer"), jupiter: sign("Pisces"), mars: sign("Gemini"),
@@ -617,3 +776,12 @@ export const SKY_PRESETS: SkyPreset[] = [
     },
   },
 ];
+
+const EXAMPLE_LABEL: Record<string, string> = {
+  babylon: "Babylonian tablet", hadrian: "Horoscope of Hadrian", venus: "Venus in the evening, Jupiter in Leo",
+};
+
+/** The presets as the tool's examples, the quickest search first. */
+export const SKY_EXAMPLES: Array<ToolExample<SkyQuery>> = ["babylon", "hadrian", "venus"].map((id) => ({
+  id, label: EXAMPLE_LABEL[id], query: SKY_PRESETS.find((p) => p.id === id)!.query,
+}));

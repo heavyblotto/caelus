@@ -1,0 +1,499 @@
+/* Evidence (/validation, /provenance, /how-it-was-built, /lab and its experiments): opening figures and full tables. */
+
+/* ---- plots: HTML rows, so labels keep their size at every width ---- */
+.ev-plot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  font: 400 var(--type-small) / var(--type-small-lh) var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.ev-plot__rows,
+.ev-plot__group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ev-plot__group + .ev-plot__group {
+  margin-top: 12px;
+}
+
+.ev-plot__title {
+  padding-bottom: 4px;
+  font-weight: 600;
+}
+
+.ev-row {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr) 6.5rem;
+  column-gap: 16px;
+  align-items: center;
+  min-height: 24px;
+}
+
+.ev-row__text {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ev-row--axis > .ev-track {
+  grid-column: 2;
+  height: 24px;
+}
+
+.ev-track {
+  position: relative;
+  display: block;
+  align-self: stretch;
+  min-height: 24px;
+}
+
+.ev-track > *,
+.ev-graph__plot > span {
+  position: absolute;
+}
+
+.ev-track__grid,
+.ev-track__rule {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+
+.ev-track__rule {
+  background: var(--text);
+}
+
+.ev-track__join {
+  top: calc(50% - 1px);
+  height: 2px;
+  background: var(--line2);
+}
+
+.ev-mark {
+  flex: none;
+  width: 10px;
+  height: 10px;
+}
+
+.ev-track > .ev-mark,
+.ev-graph__plot > .ev-mark {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ev-mark--caelus {
+  background: var(--accent);
+}
+
+.ev-mark--other {
+  background: var(--panel);
+  border: 2px solid var(--faint);
+}
+
+.ev-tick {
+  top: 4px;
+  transform: translateX(-50%);
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.ev-tick--rule {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---- which source covers which years ---- */
+.ev-row--span {
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+}
+
+.ev-bar {
+  top: 5px;
+  height: 8px;
+}
+
+.ev-bar--embedded {
+  top: 15px;
+  height: 4px;
+}
+
+.ev-swatch {
+  flex: none;
+  width: 20px;
+  height: 8px;
+}
+
+.ev-bar--horizons {
+  background: var(--accent);
+}
+
+.ev-bar--series {
+  background: var(--ok);
+}
+
+.ev-bar--elements {
+  background: #a8791f;
+}
+
+.ev-row--span .ev-tick:first-child {
+  transform: none;
+}
+
+.ev-row--span .ev-tick:last-child {
+  transform: translateX(-100%);
+}
+
+/* ---- delta T ---- */
+.ev-graph {
+  padding: 0 52px 28px 48px;
+}
+
+.ev-graph__plot {
+  position: relative;
+  height: 320px;
+  border-bottom: 1px solid var(--line2);
+}
+
+.ev-graph__plot > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ev-graph__plot :is(line, polyline) {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.ev-graph__grid {
+  stroke: var(--line);
+}
+
+.ev-graph__old {
+  stroke: var(--faint);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.ev-graph__new {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.ev-graph__y,
+.ev-graph__x {
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.ev-graph__y {
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+}
+
+.ev-graph__x {
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+}
+
+.ev-graph__end {
+  left: calc(100% + 8px);
+  transform: translateY(-50%);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ev-line {
+  flex: none;
+  width: 24px;
+  border-top: 2px solid var(--accent);
+}
+
+.ev-line--old {
+  border-top: 2px dashed var(--faint);
+}
+
+@media (max-width: 639px) {
+  .ev-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    padding-bottom: 6px;
+  }
+
+  .ev-row:not(.ev-row--span) > .ev-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 16px;
+    margin-inline: 6px;
+  }
+
+  .ev-row--span {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    padding-bottom: 0;
+  }
+
+  .ev-row--span .ev-tick:nth-child(even) {
+    display: none;
+  }
+
+  .ev-graph {
+    padding: 0 44px 28px 40px;
+  }
+
+  .ev-graph__plot {
+    height: 260px;
+  }
+}
+
+/* ---- full tables ---- */
+:is(.ev-stack, .ev-table) > table caption {
+  caption-side: top;
+  padding-bottom: 8px;
+  text-align: left;
+}
+
+.ev-stack > table,
+.ev-table > table {
+  font: 400 var(--type-ui) / var(--type-ui-lh) var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+:is(.ev-stack, .ev-table) > table tbody th {
+  font: 600 var(--type-ui) / var(--type-ui-lh) var(--sans);
+  color: var(--text);
+  white-space: normal;
+}
+
+:is(.ev-stack, .ev-table) > table .r {
+  text-align: right;
+}
+
+.ev-stack > table .r {
+  white-space: nowrap;
+}
+
+.ev-table > table :is(th, td) {
+  min-width: 0;
+  white-space: normal;
+}
+
+/* A wordy table becomes stacked rows on a phone. */
+@media (max-width: 639px) {
+  .ev-stack > table,
+  .ev-stack > table :is(caption, tbody, tr, tbody th, td) {
+    display: block;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    border: 0;
+    text-align: left;
+  }
+
+  .ev-stack > table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .ev-stack > table tbody > tr {
+    padding: 12px 0 !important;
+    border-top: 1px solid var(--line);
+  }
+
+  .ev-stack > table > caption {
+    padding-bottom: 12px !important;
+  }
+
+  .ev-stack > table tbody th {
+    position: static !important;
+  }
+
+  .ev-stack > table td:empty {
+    display: none;
+  }
+
+  .ev-stack > table td[data-label] {
+    display: inline-block;
+    margin-right: 20px;
+    color: var(--text);
+  }
+
+  .ev-stack > table td[data-label]::before {
+    content: attr(data-label) " ";
+    color: var(--faint);
+  }
+}
+
+/* ---- the emblem beside its paragraph ---- */
+.ev-name {
+  display: grid;
+  gap: 24px;
+  max-width: var(--measure);
+}
+
+.ev-name > p {
+  margin: 0;
+  color: var(--text);
+  font: 400 var(--type-prose) / var(--type-prose-lh) var(--serif);
+}
+
+.ev-name svg {
+  width: 132px;
+  color: var(--accent);
+}
+
+@media (min-width: 640px) {
+  .ev-name {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+}
+
+/* ---- Lab ---- */
+.ev-id {
+  font: 400 var(--type-small) / var(--type-small-lh) var(--sans);
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+:is(.ev-stack, .ev-table) > table tbody th {
+  border-color: var(--line);
+}
+
+/* ---- Guest Stars: the sky first, then the list that changes it ---- */
+.ev-guest-page > header {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.ev-guest-page > header > * {
+  margin: 0;
+}
+
+.ev-guest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.ev-guest .figure,
+.ev-guest .caption {
+  margin: 0;
+}
+
+.ev-sky > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.ev-sky text {
+  font-family: var(--sans);
+}
+
+.ev-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 12px 24px;
+  margin: 16px 0;
+  font: 400 var(--type-small) / var(--type-small-lh) var(--sans);
+}
+
+.ev-facts dt {
+  color: var(--faint);
+}
+
+.ev-facts dd {
+  margin: 0;
+  color: var(--text);
+}
+
+.ev-guest__pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 16px;
+}
+
+.ev-guest__list {
+  height: 28rem;
+  overflow-y: auto;
+}
+
+.ev-guest__list tr {
+  cursor: pointer;
+}
+
+.ev-guest__open {
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ev-guest__more {
+  justify-self: start;
+}
+
+@media (max-width: 639px) {
+  /* The drawing is about a third of its size here, so the labels that stay are larger. */
+  .ev-sky__figure {
+    display: none;
+  }
+
+  .ev-sky text {
+    font-size: 40px;
+  }
+}
+
+.ev-guest .preset-bar {
+  padding: 0;
+}
+
+.ev-guest__list tr > * {
+  border-left: 0 !important;
+  box-shadow: none !important;
+}
+
+.ev-guest__list tr[data-selected] > * {
+  background: var(--accent-soft, var(--panel2));
+}
+
+:is(.ev-stack, .ev-table) > table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.ev-method {
+  display: block;
+}
+
+.ev-finding {
+  margin-top: 20px;
+}
+
+/* The opening figure sits close under the lead, inside the first screen. */
+.docs-content > .lead + .figure[data-figure] {
+  margin-top: 12px;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .ev-sky text {
+    font-size: 21px;
+  }
+}

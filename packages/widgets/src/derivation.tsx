@@ -210,6 +210,18 @@ export const HOME_DERIVATION_STATIONS: ConsoleStation[] = [
   { id: "wheel", label: "Wheel", t: 1 },
 ];
 
+/** What each step of the morph shows, in one line for a reader. */
+export const STEP_HINTS: Record<string, string> = {
+  view: "The sky from this place.",
+  ecliptic: "The path the Sun takes through the year.",
+  horizon: "It crosses the ecliptic at the Ascendant.",
+  figures: "The constellations where they stand today.",
+  zodiac: "Twelve signs of 30 degrees along the ecliptic.",
+  sky: "The dome overhead, with the houses drawn on it.",
+  sphere: "The whole sphere, seen from outside.",
+  wheel: "The same sky, flattened onto the ecliptic.",
+};
+
 /** Optional per-station captions (params.captions draws them), in
  *  apparatus register: one sentence naming what the station shows. */
 export const STATION_CAPTIONS: Record<string, string> = {
@@ -465,9 +477,13 @@ export function DerivationFigure({
   const N = 96;
   const path = (dirAt: (u: number) => Vec3): string => {
     const pts: string[] = [];
+    let drawing = false;
     for (let k = 0; k <= N; k++) {
       const [x, y] = XY(dirAt((k / N) * 360));
-      pts.push(`${k ? "L" : "M"}${x} ${y}`);
+      // A point exactly behind the camera has no place on the page.
+      if (!Number.isFinite(x) || !Number.isFinite(y)) { drawing = false; continue; }
+      pts.push(`${drawing ? "L" : "M"}${x} ${y}`);
+      drawing = true;
     }
     return pts.join("");
   };
@@ -565,7 +581,10 @@ export function DerivationFigure({
   const muted = overlayTheme && theme?.labelText ? theme.labelText : PLATE_TOKENS.mutedInk;
   const accent = overlayTheme && theme?.axis ? theme.axis : PLATE_TOKENS.accent;
   const faint = overlayTheme && theme?.houseText ? theme.houseText : PLATE_TOKENS.faintInk;
-  const haloStroke = overlayTheme ? "var(--bg)" : PLATE_TOKENS.paper;
+  const rule = overlayTheme && theme?.ring ? theme.ring : PLATE_TOKENS.rule;
+  const textScale = overlayTheme ? theme?.labelScale ?? 1 : 1;
+  const face = overlayTheme && theme?.fontFamily ? theme.fontFamily : MONO;
+  const haloStroke = overlayTheme ? theme?.halo ?? "var(--bg)" : PLATE_TOKENS.paper;
   const halo = (
     key: string, x: number, y: number, text: string,
     fill: string, fontSize: number, opacity: number,
@@ -573,7 +592,7 @@ export function DerivationFigure({
   ): ReactElement => (
     <text key={key} x={x + (extra?.dx ?? 0)} y={y + (extra?.dy ?? 0)}
       textAnchor={extra?.anchor ?? "middle"} dominantBaseline="central"
-      fontSize={fontSize} fontFamily={MONO}
+      fontSize={fontSize * textScale} fontFamily={face}
       fill={fill} stroke={haloStroke}
       strokeWidth={Math.min(1.2, Math.max(0.7, fontSize * 0.05))}
       strokeLinejoin="round"
@@ -585,7 +604,7 @@ export function DerivationFigure({
   // photo and the ecliptic can light first.
   if (oHorizon > 0) {
     els.push(<path key="horizon" d={horizonPath} fill="none"
-      stroke={PLATE_TOKENS.ink} strokeWidth={1.75}
+      stroke={ink} strokeWidth={1.75}
       {...(overlays ? { opacity: fix(oHorizon) } : {})} />);
   }
 
@@ -596,7 +615,7 @@ export function DerivationFigure({
         const d = visiblePoly(seg.map(([lo, la]) => eclDir(lo, la)));
         if (!d) continue;
         els.push(<path key={`con-${fig.con}-${fi++}`} d={d} fill="none"
-          stroke={PLATE_TOKENS.mutedInk} strokeWidth={0.7}
+          stroke={muted} strokeWidth={0.7}
           opacity={fix(oConst * 0.45)} />);
       }
     }
@@ -616,7 +635,7 @@ export function DerivationFigure({
       const d = mixedBand(scene.cusps[hi], -75, 75, 0.50, 0.84, 48);
       if (!d) continue;
       els.push(<path key={`house-m-${hi}`} d={d} fill="none"
-        stroke={PLATE_TOKENS.rule} strokeWidth={0.6}
+        stroke={rule} strokeWidth={0.6}
         opacity={fix(oHouseMeridians * 0.7)} />);
     }
   }
@@ -625,12 +644,12 @@ export function DerivationFigure({
   // ECLIPTIC station and stays, so the great cross can be followed.
   if (oEcl > 0) {
     els.push(<path key="ecliptic" d={eclipticPath} fill="none"
-      stroke={PLATE_TOKENS.accent} strokeWidth={1.25} opacity={fix(oEcl)} />);
+      stroke={accent} strokeWidth={1.25} opacity={fix(oEcl)} />);
   }
 
   if (oMeridian > 0) {
     els.push(<path key="meridian" d={meridianPath} fill="none"
-      stroke={PLATE_TOKENS.mutedInk} strokeWidth={0.75}
+      stroke={muted} strokeWidth={0.75}
       opacity={fix(oMeridian)} />);
   }
 
@@ -642,13 +661,13 @@ export function DerivationFigure({
         const b = converge(placeXY(eclDir(si * 30, 4)), si * 30, 1);
         if (!inFrame(a) || !inFrame(b)) continue;
         els.push(<line key={`sign-${si}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]}
-          stroke={PLATE_TOKENS.accent} strokeWidth={0.75}
+          stroke={accent} strokeWidth={0.75}
           opacity={fix(oSigns)} />);
       } else {
         const [x1, y1] = XY(eclDir(si * 30, -4));
         const [x2, y2] = XY(eclDir(si * 30, 4));
         els.push(<line key={`sign-${si}`} x1={x1} y1={y1} x2={x2} y2={y2}
-          stroke={PLATE_TOKENS.accent} strokeWidth={0.75}
+          stroke={accent} strokeWidth={0.75}
           opacity={fix(oSigns)} />);
       }
     }
@@ -657,7 +676,7 @@ export function DerivationFigure({
         const lon = si * 30 + 15;
         const xy = converge(placeXY(eclDir(lon, 8)), lon, 0.92);
         if (!inFrame(xy)) continue;
-        els.push(halo(`sglyph-${si}`, xy[0], xy[1], SIGN_GLYPHS[si],
+        els.push(halo(`sglyph-${si}`, xy[0], xy[1], (overlayTheme && theme?.signGlyphs?.[si]) || SIGN_GLYPHS[si],
           accent, size * (0.036 + 0.009 * k), oSignGlyphs));
       }
     }
@@ -697,13 +716,13 @@ export function DerivationFigure({
       const p = converge(placeXY(eclDir(b.lon, 0)), b.lon, 0.84);
       if (!inFrame(a) || !inFrame(p)) continue;
       els.push(<line key={`tick-${b.id}`} x1={a[0]} y1={a[1]} x2={p[0]} y2={p[1]}
-        stroke={held ? PLATE_TOKENS.accent : PLATE_TOKENS.faintInk}
+        stroke={held ? accent : faint}
         strokeWidth={held ? 1 : 0.5} opacity={fix(o)} />);
     } else {
       const [x1, y1] = XY(bodyDir(b));
       const [x2, y2] = XY(eclDir(b.lon, 0));
       els.push(<line key={`tick-${b.id}`} x1={x1} y1={y1} x2={x2} y2={y2}
-        stroke={held ? PLATE_TOKENS.accent : PLATE_TOKENS.faintInk}
+        stroke={held ? accent : faint}
         strokeWidth={held ? 1 : 0.5} opacity={fix(o)} />);
     }
   }
@@ -716,12 +735,12 @@ export function DerivationFigure({
         const xy = converge(placeXY(eclDir(lon, 0)), lon, 1);
         if (!inFrame(xy)) continue;
         els.push(<circle key={`angle-${key}`} cx={xy[0]} cy={xy[1]} r={6} fill="none"
-          stroke={PLATE_TOKENS.accent} strokeWidth={1}
+          stroke={accent} strokeWidth={1}
           opacity={fix(oAngles)} />);
       } else {
         const [x, y] = XY(eclDir(lon, 0));
         els.push(<circle key={`angle-${key}`} cx={x} cy={y} r={6} fill="none"
-          stroke={PLATE_TOKENS.accent} strokeWidth={1}
+          stroke={accent} strokeWidth={1}
           opacity={fix(oAngles)} />);
       }
     }
@@ -736,7 +755,7 @@ export function DerivationFigure({
       for (let ci = 0; ci < scene.cusps.length; ci++) {
         const [x, y] = XY(eclDir(scene.cusps[ci], 0));
         els.push(<line key={`cusp-${ci}`} x1={cx0} y1={cy0} x2={x} y2={y}
-          stroke={PLATE_TOKENS.rule} strokeWidth={0.75}
+          stroke={rule} strokeWidth={0.75}
           opacity={fix(oDress)} />);
       }
     }
@@ -750,13 +769,13 @@ export function DerivationFigure({
         const p2 = converge(placeXY(bodyDir(pb)), pb.lon, 0.50);
         if (!inFrame(p1) || !inFrame(p2)) return;
         els.push(<line key={`aspect-${ai}`} x1={p1[0]} y1={p1[1]} x2={p2[0]} y2={p2[1]}
-          stroke={PLATE_TOKENS.mutedInk} strokeWidth={0.5}
+          stroke={muted} strokeWidth={0.5}
           opacity={fix(oDress * 0.8)} />);
       } else {
         const [x1, y1] = XY(bodyDir(pa));
         const [x2, y2] = XY(bodyDir(pb));
         els.push(<line key={`aspect-${ai}`} x1={x1} y1={y1} x2={x2} y2={y2}
-          stroke={PLATE_TOKENS.mutedInk} strokeWidth={0.5}
+          stroke={muted} strokeWidth={0.5}
           opacity={fix(oDress * 0.8)} />);
       }
     });
@@ -795,7 +814,7 @@ export function DerivationFigure({
       const [x, y] = XY(bodyDir(b));
       const hidden = b.altDeg < 0 ? 0.25 + 0.75 * whole : 1;
       els.push(<circle key={`body-${b.id}`} cx={x} cy={y} r={held ? 4.5 : 3.5}
-        fill={held ? PLATE_TOKENS.accent : PLATE_TOKENS.mutedInk}
+        fill={held ? accent : muted}
         opacity={fix(hidden)}
         {...(onPick ? { onClick: () => onPick(b.id) } : {})} />);
     }

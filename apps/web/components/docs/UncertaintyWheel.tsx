@@ -1,7 +1,7 @@
 import { Engine, julianDay } from "caelus";
 import { embeddedData } from "caelus/data-embedded";
 import { ChartWheel } from "caelus-wheel";
-import { WHEEL_THEME } from "../../lib/wheelTheme";
+import { wheelThemeAt } from "../../lib/wheelTheme";
 import { DocFigure } from "./DocFigure";
 
 const engine = new Engine(embeddedData);
@@ -28,8 +28,8 @@ export function UncertaintyWheel() {
         </>
       }
     >
-      <div className="chart-fluid" style={{ maxWidth: 420, width: "100%" }}>
-        <ChartWheel chart={at(0)} size={420} theme={WHEEL_THEME} uncertainty={{ samples }} />
+      <div className="chart-fluid">
+        <ChartWheel chart={at(0)} size={420} theme={wheelThemeAt(290)} labels="none" uncertainty={{ samples }} />
       </div>
     </DocFigure>
   );

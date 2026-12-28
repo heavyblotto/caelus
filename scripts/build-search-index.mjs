@@ -27,6 +27,13 @@ function slug(text) {
     .replace(/ /g, "-");
 }
 
+/** Addresses that redirect elsewhere: a page file may still exist, but no reader can open it. */
+const REDIRECTED = new Set(
+  [...readFileSync(join(ROOT, "apps", "web", "next.config.mjs"), "utf8").matchAll(/source: "([^":]+)", destination:/g)].map(
+    (m) => m[1],
+  ),
+);
+
 /** Route for an app-dir page file, or null if it should be skipped. */
 function routeOf(file) {
   const rel = relative(APP_DIR, file).replace(/\\/g, "/");
@@ -35,7 +42,8 @@ function routeOf(file) {
   if (segments.some((s) => s.startsWith("[") || s.startsWith("_") || s === "api")) {
     return null;
   }
-  return "/" + segments.join("/");
+  const route = "/" + segments.join("/");
+  return REDIRECTED.has(route) ? null : route;
 }
 
 function walk(dir, out = []) {
@@ -101,7 +109,7 @@ for (const file of walk(APP_DIR)) {
         title: heading,
         kind: "heading",
         url: `${route}#${slug(m[2])}`,
-        text: `${title} · ${description}`.slice(0, 240),
+        text: `${title}. ${description}`.slice(0, 240),
       });
     }
   } else {

@@ -4,9 +4,9 @@ import {
 } from "caelus";
 import { toUT } from "caelus-birth";
 import { ChartWheel } from "caelus-wheel";
-import { WHEEL_THEME } from "../../lib/wheelTheme";
+import { wheelThemeAt } from "../../lib/wheelTheme";
 import { sampleEngine, jdToMinute } from "../../lib/sample-chart";
-import { DocFigure, cell } from "./DocFigure";
+import { DocFigure } from "./DocFigure";
 
 const place = { lat: 40.69, lon: -73.99 }; // Brooklyn, NY
 
@@ -41,30 +41,22 @@ export function ElectionalResult() {
     <DocFigure
       caption={<>Top result from a 72-sample hourly sweep across the three-day window above ({from.zone}, {jdToMinute(best.jd)} UT, score {best.score}). The table lists the five highest-scoring timestamps.</>}
     >
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "minmax(0, 300px) minmax(0, 1fr)",
-          gap: "1.5rem",
-          alignItems: "center",
-          width: "100%",
-        }}
-      >
-        <div className="chart-fluid" style={{ maxWidth: 300 }}>
-          <ChartWheel chart={chart} size={300} theme={WHEEL_THEME} />
+      <div className="doc-pair">
+        <div className="chart-fluid">
+          <ChartWheel chart={chart} size={300} theme={wheelThemeAt(290)} labels="none" />
         </div>
-        <table className="mono" style={{ fontSize: "0.82rem", width: "auto" }}>
+        <table className="rd doc-table">
           <thead>
-            <tr style={{ color: "var(--text-mute)" }}>
-              <td style={cell}>rank</td><td style={cell}>instant (UT)</td><td style={cell}>score</td>
+            <tr>
+              <th scope="col">rank</th><th scope="col">instant (UT)</th><th scope="col">score</th>
             </tr>
           </thead>
           <tbody>
             {ranked.map((m, i) => (
-              <tr key={m.jd} style={i === 0 ? { color: "var(--accent)" } : undefined}>
-                <td style={cell}>{i + 1}</td>
-                <td style={cell}>{jdToMinute(m.jd)}</td>
-                <td style={cell}>{m.score}</td>
+              <tr key={m.jd} className={i === 0 ? "is-current" : undefined}>
+                <td>{i + 1}</td>
+                <td>{jdToMinute(m.jd)}</td>
+                <td>{m.score}</td>
               </tr>
             ))}
           </tbody>

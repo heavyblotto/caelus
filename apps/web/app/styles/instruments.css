@@ -1,0 +1,1567 @@
+/* Instruments (/instruments and every /instruments/* page): the gallery drawings and the shared tool shell.
+
+   The markup comes from packages/widgets/src/tool.tsx and the *-widget.tsx
+   files beside it. Every rule starts at a class only instruments use, because
+   this file loads on every page. */
+
+/* ---- page: head, examples, sheet, method, related ---- */
+.tool-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.tool-page > * {
+  min-width: 0;
+}
+
+.tool-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--gap-block);
+}
+
+.tool-head .back-link {
+  justify-self: start;
+  align-self: center;
+}
+
+.tool-head h1 {
+  grid-column: 1;
+  grid-row: 2;
+  max-width: none;
+}
+
+.tool-head__question {
+  grid-column: 1;
+  grid-row: 3;
+  margin: 4px 0 0;
+  font: 400 var(--type-lead) / var(--type-lead-lh) var(--serif);
+  color: var(--dim);
+}
+
+.tool-head .tool-copy {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-self: end;
+  min-width: 112px;
+}
+
+.tool-examples--top {
+  margin: 16px 0;
+}
+
+.tool-page .tool-examples--inline {
+  display: none;
+}
+
+.tool-edited {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 8px;
+  font: 400 var(--type-small) / var(--type-small-lh) var(--sans);
+  color: var(--dim);
+}
+
+.tool-textbtn {
+  min-height: 36px;
+  padding: 0 8px;
+  font: 600 var(--type-small) / var(--type-small-lh) var(--sans);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.tool-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tool-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- inputs ---- */
+.tool-page .tool__inputs {
+  gap: 16px;
+}
+
+.tool-change {
+  display: none;
+}
+
+.tool-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tool-fields > .help {
+  margin-top: -8px;
+}
+
+.field-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Number fields keep their whole width for the number. */
+.tool-page .field input[type="number"] {
+  appearance: textfield;
+}
+
+.tool-page .field input[type="number"]::-webkit-inner-spin-button,
+.tool-page .field input[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.tool-page .field input[aria-invalid="true"] {
+  border-color: var(--bad);
+}
+
+.tool-more__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.tool-check {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  font: 400 var(--type-ui) / var(--type-ui-lh) var(--sans);
+  color: var(--text);
+}
+
+.tool-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.tool-seg {
+  display: flex;
+  overflow: clip;
+  border: 0;
+  border-radius: var(--r-pill);
+}
+
+.tool-seg > button {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  font: 400 var(--type-small) / var(--type-small-lh) var(--sans);
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+
+.tool-seg > button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.tool-run {
+  display: grid;
+  gap: 12px;
+}
+
+.tool-run progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--accent);
+}
+
+/* ---- stage ---- */
+/* The figure is one block, so dimming an old result dims it once. */
+.tool-page .tool__stage {
+  container: stage / inline-size;
+}
+
+.tool-page .fig-narrow {
+  display: none;
+}
+
+.tool-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tool-page .tool__answer {
+  text-wrap: balance;
+}
+
+@container stage (max-width: 559px) {
+  .tool-page .fig-wide {
+    display: none;
+  }
+
+  .tool-page .fig-narrow {
+    display: block;
+  }
+}
+
+.tool-page .tool__stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ins-frame {
+  fill: var(--panel2);
+  stroke: none;
+}
+
+.ins-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.ins-axisline {
+  stroke: var(--line2);
+  stroke-width: 1;
+}
+
+.ins-lab {
+  font: 400 14px var(--sans);
+  font-variant-numeric: tabular-nums;
+  fill: var(--faint);
+}
+
+.ins-lab--strong {
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.fig-narrow .ins-lab {
+  font-size: 12.5px;
+}
+
+.ins-band {
+  fill: var(--accent-soft);
+}
+
+.ins-edge,
+.ins-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.ins-line {
+  stroke-width: 1.75;
+}
+
+.ins-line--beside {
+  stroke: var(--dim);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.ins-dot {
+  fill: var(--accent);
+}
+
+.ins-city {
+  fill: var(--faint);
+}
+
+.ins-place {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.ins-bar {
+  fill: var(--line2);
+}
+
+.ins-bar--on {
+  fill: var(--text);
+}
+
+/* ---- tracks: marks along a scale ---- */
+.ins-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ins-tracks > .key {
+  margin-top: 4px;
+}
+
+.ins-row {
+  display: grid;
+  grid-template-columns: var(--ins-label, 48px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.ins-tracks--events {
+  --ins-label: 104px;
+}
+
+.ins-tracks--facts {
+  --ins-label: 136px;
+}
+
+.ins-row__label {
+  font: 600 var(--type-small) / var(--type-small-lh) var(--sans);
+  color: var(--text);
+}
+
+.ins-row__label small {
+  font-weight: 400;
+  color: var(--dim);
+}
+
+.mark-track {
+  position: relative;
+  height: 32px;
+  background: var(--panel2);
+  border-radius: var(--r-in);
+  cursor: pointer;
+}
+
+.mark-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.track-gap,
+.track-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.track-gap {
+  background: var(--line);
+}
+
+.track-range {
+  min-width: 4px;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* A value held for a while, named inside its run where the name fits. */
+.track-run {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  padding: 6px 0 0;
+  text-indent: 10px;
+  font: 400 var(--type-small) / var(--type-small-lh) var(--sans);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dim);
+  background: var(--line);
+  border-left: 1px solid var(--panel);
+}
+
+.track-run[data-stated] {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.track-stated {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid var(--text);
+}
+
+.mark--change {
+  bottom: 0;
+  width: 2px;
+  height: 100%;
+  margin-left: -1px;
+  background: var(--edge);
+}
+
+.stability-figure {
+  display: grid;
+  gap: var(--gap-block);
+  min-width: 0;
+}
+
+.stability-figure > * {
+  min-width: 0;
+}
+
+.stability-wheel {
+  max-width: 460px;
+}
+
+@container stage (min-width: 720px) {
+  .stability-figure {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  }
+}
+
+.ins-tracks--funnel {
+  --ins-label: 184px;
+}
+
+.sky-track {
+  height: 32px;
+  overflow: clip;
+  background: var(--panel2);
+  border-radius: var(--r-in);
+}
+
+.tool-page .tool__stage .sky-spans {
+  width: 100%;
+  height: 100%;
+}
+
+.sky-spans path {
+  fill: var(--accent);
+}
+
+.tool-removable {
+  position: relative;
+}
+
+.tool-removable__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tool-page .tool-removable > .tool-textbtn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+}
+
+.tool-scale__value {
+  font: 400 var(--type-ui) / var(--type-ui-lh) var(--sans);
+  color: var(--text);
+}
+
+.tool-page .tool-scale {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.tool-scale__ends {
+  display: flex;
+  justify-content: space-between;
+  font: 400 var(--type-small) / var(--type-small-lh) var(--sans);
+  color: var(--dim);
+}
+
+/* ---- field verifier ---- */
+.verify-figure {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.verify-figure > * {
+  min-width: 0;
+}
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scene__stage {
+  position: relative;
+  aspect-ratio: 480 / 260;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  background: var(--panel2);
+  border-radius: var(--r-in);
+}
+
+.scene__stage[data-over] {
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+}
+
+.scene__stage > img,
+.tool-page .tool__stage .scene__stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene__stage > img {
+  object-fit: contain;
+}
+
+.scene__sky {
+  fill: var(--panel2);
+}
+
+.scene__stage[data-tint="twilight"] .scene__sky {
+  fill: var(--accent-soft);
+}
+
+.scene__stage[data-tint="night"] .scene__sky {
+  fill: var(--line2);
+}
+
+.scene__ground {
+  fill: var(--line);
+}
+
+:is(.scene__slope, .scene__north, .scene__object, .scene__seen, .scene__predicted) {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.scene__slope {
+  stroke: var(--edge);
+  stroke-width: 1;
+}
+
+.scene__north {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.scene__object {
+  stroke: var(--text);
+  stroke-width: 5;
+}
+
+.scene__seen {
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.scene__predicted {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+
+.scene__moon {
+  fill: var(--panel);
+  stroke: var(--edge);
+}
+
+.scene__n {
+  position: absolute;
+  font: 400 var(--type-small) / 1 var(--sans);
+  color: var(--text);
+  transform: translateX(-50%);
+}
+
+.scene__handle {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  touch-action: none;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: grab;
+}
+
+.scene__handle::before {
+  position: absolute;
+  inset: 13px;
+  content: "";
+  background: var(--panel);
+  border: 2px solid var(--text);
+  border-radius: 50%;
+}
+
+.scene__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.scene__tools > .help {
+  flex: 1 1 160px;
+}
+
+.scene__turn > label {
+  font: 600 var(--type-ui) / var(--type-ui-lh) var(--sans);
+}
+
+.tool-page .tool__stage .dial {
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+:is(.dial, .length-bar) text {
+  font: 400 10.5px var(--sans);
+  fill: var(--dim);
+}
+
+.length-bar text {
+  font-size: 12px;
+}
+
+.dial .dial__name {
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.dial__ring {
+  stroke: var(--line2);
+}
+
+.dial__sun {
+  fill: var(--text);
+}
+
+.dial__moon {
+  fill: var(--panel);
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.dial__below {
+  fill: none;
+  stroke: var(--faint);
+  stroke-dasharray: 2 2;
+}
+
+.key-line.key-line--seen {
+  border-top-color: var(--text);
+}
+
+.key-line.key-line--predicted {
+  border-top-style: dashed;
+}
+
+.fit {
+  cursor: pointer;
+}
+
+.fit__reach {
+  fill: transparent;
+}
+
+.fit__bar {
+  fill: var(--line2);
+}
+
+.fit:hover .fit__bar {
+  fill: var(--edge);
+}
+
+.fit--on .fit__bar,
+.fit__dot {
+  fill: var(--text);
+}
+
+.fit__edge {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1;
+}
+
+.fit--on .fit__edge {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.allowance {
+  position: relative;
+  display: block;
+  width: 96px;
+  height: 10px;
+  margin-top: 6px;
+  background: linear-gradient(to right, var(--accent-soft) 50%, var(--line) 50%);
+}
+
+.allowance > i {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--text);
+}
+
+.tool-facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font: 400 var(--type-ui) / var(--type-ui-lh) var(--sans);
+}
+
+.tool-facts > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.tool-facts dt {
+  font-weight: 600;
+}
+
+.tool-facts dd {
+  margin: 0;
+  color: var(--dim);
+}
+
+.tool-line {
+  overflow-wrap: anywhere;
+}
+
+.heat {
+  fill: var(--panel2);
+}
+
+.heat--day {
+  fill: var(--line);
+}
+
+.heat--near {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+}
+
+.heat--fits {
+  fill: var(--text);
+}
+
+.heat-key--day {
+  background: var(--line);
+}
+
+.heat-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 760px;
+}
+
+.heat-figure--narrow {
+  display: none;
+}
+
+.heat-figure--narrow .ins-lab {
+  font-size: 12px;
+}
+
+@container tool (max-width: 639px) {
+  .heat-figure {
+    display: none;
+  }
+
+  .heat-figure--narrow {
+    display: block;
+  }
+}
+
+@container stage (min-width: 720px) {
+  .verify-figure {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+  }
+}
+
+/* ---- world almanac ---- */
+.globe {
+  position: relative;
+  isolation: isolate;
+  height: 440px;
+  overflow: clip;
+  background: var(--panel2);
+  border-radius: var(--r-in);
+}
+
+/* The globe takes no pointer until it is clicked, so the page scrolls past it. */
+.globe__canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.globe__canvas > canvas {
+  display: block;
+}
+
+.globe__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+  transition: opacity 700ms ease-out;
+}
+
+.globe[data-live] .globe__still {
+  opacity: 0;
+}
+
+.globe__grab {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  cursor: grab;
+}
+
+.globe__grab:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.globe[data-active] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.globe[data-active] .globe__canvas {
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.globe[data-active] .globe__grab {
+  pointer-events: none;
+}
+
+.globe__label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  margin: 0;
+  padding: 4px 10px;
+  font: 600 var(--type-small) / var(--type-small-lh) var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: var(--panel);
+  border-radius: var(--r-in);
+  pointer-events: none;
+}
+
+.globe__run {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+}
+
+.globe-time > label {
+  font: 600 var(--type-ui) / var(--type-ui-lh) var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* In line with the scale above, whose track is inset by its handle. */
+.globe-time .ins-axis {
+  margin-inline: 8px;
+}
+
+.globe-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.globe-controls > .field {
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+}
+
+.globe-play {
+  min-width: 84px;
+}
+
+/* Three modes on one line of the inputs column. */
+.tool-page .tool-seg > button {
+  padding-inline: clamp(4px, 0.6vw, 10px);
+  white-space: nowrap;
+}
+
+.tool-page .tool__stage .tool-seg > button {
+  padding-inline: 12px;
+}
+
+.tool-page .length-bar {
+  display: block;
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+.tide-figure {
+  max-width: 760px;
+  cursor: pointer;
+}
+
+.tide-high {
+  fill: var(--text);
+}
+
+.tide-low {
+  fill: var(--panel);
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.tide-at {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+@media (max-width: 639px) {
+  .globe {
+    height: 260px;
+  }
+}
+
+.mark {
+  position: absolute;
+  bottom: 6px;
+  width: 6px;
+  height: 20px;
+  margin-left: -3px;
+  background: var(--text);
+}
+
+.mark--partial {
+  height: 12px;
+}
+
+.mark--penumbral {
+  height: 5px;
+}
+
+.mark--off {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.mark[aria-selected="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mark-key {
+  display: inline-block;
+  flex: none;
+  align-self: flex-end;
+  width: 6px;
+  height: 14px;
+  margin-bottom: 3px;
+  background: var(--text);
+}
+
+.mark-key.mark--partial {
+  height: 9px;
+}
+
+.mark-key.mark--penumbral {
+  height: 4px;
+}
+
+.mark-key.mark--off {
+  background: var(--panel);
+}
+
+.key-line {
+  flex: none;
+  width: 24px;
+  border-top: 2px solid var(--accent);
+}
+
+.key-line--beside {
+  border-top: 2px dashed var(--dim);
+}
+
+.key-swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--line2);
+}
+
+.key-swatch--on {
+  background: var(--text);
+}
+
+.key-swatch--band {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.ins-axis {
+  position: relative;
+  height: 20px;
+  font: 400 var(--type-small) / var(--type-small-lh) var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}
+
+.ins-axis > span {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.ins-axis > span:first-child {
+  transform: none;
+}
+
+.ins-axis--months > span,
+.ins-axis--months > span:first-child {
+  padding-left: 4px;
+  transform: none;
+}
+
+.ins-axis > .ins-axis__end {
+  transform: translateX(-100%);
+}
+
+@container stage (max-width: 559px) {
+  .ins-axis > [data-odd] {
+    display: none;
+  }
+}
+
+/* ---- details ---- */
+.tool-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tool-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.tool-panel p:not(.help, .caption, .note, .field__error) {
+  margin: 0;
+  max-width: var(--measure);
+  color: var(--dim);
+}
+
+.tool-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tool-tabs {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.tool-tabs > button {
+  flex: none;
+  min-height: 44px;
+  padding: 0;
+  font: 600 var(--type-ui) / var(--type-ui-lh) var(--sans);
+  color: var(--dim);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.tool-tabs > button[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.pick-table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font: 400 var(--type-ui) / var(--type-ui-lh) var(--sans);
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+  border: 0;
+}
+
+.pick-table :is(th, td) {
+  padding: 10px 16px 10px 0;
+  text-align: left;
+  vertical-align: top;
+  color: var(--dim);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pick-table :is(th, td):last-child {
+  padding-right: 8px;
+}
+
+.pick-table :is(th, td):first-child {
+  padding-left: 8px;
+}
+
+.pick-table thead th {
+  padding-block: 0 8px;
+  font: 600 var(--type-small) / var(--type-small-lh) var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--dim);
+  border-bottom-color: var(--line2);
+}
+
+.pick-table tbody th {
+  font: 600 var(--type-ui) / var(--type-ui-lh) var(--sans);
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.pick-table .num {
+  text-align: right;
+}
+
+.pick-table small {
+  display: block;
+  font: 400 var(--type-small) / var(--type-small-lh) var(--sans);
+  color: var(--faint);
+}
+
+.pick-table tbody button {
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 1023px), (pointer: coarse) {
+  .pick-table tbody button {
+    min-height: 44px;
+  }
+}
+
+.pick-table .pickable {
+  cursor: pointer;
+}
+
+.pick-table .pickable:hover > * {
+  background: var(--marker);
+}
+
+.pick-table [data-picked] > * {
+  background: var(--accent-soft);
+}
+
+.tool-showmore {
+  align-self: flex-start;
+}
+
+/* A wide table of numbers scrolls inside its own frame. */
+
+@container tool (max-width: 639px) {
+  .pick-table,
+  .pick-table tbody {
+    display: block;
+  }
+
+  .pick-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  .pick-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    align-items: baseline;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pick-table tbody :is(th, td),
+  .pick-table tbody :is(th, td):first-child,
+  .pick-table tbody :is(th, td):last-child {
+    padding: 0;
+    text-align: left;
+    border: 0;
+  }
+
+  .pick-table tbody td:empty {
+    display: none;
+  }
+
+  .pick-table tbody td.num::before {
+    margin-right: 4px;
+    content: attr(data-label);
+    color: var(--faint);
+  }
+
+  .pick-table tbody td:last-child:not(.num) {
+    flex-basis: 100%;
+  }
+
+  .pick-table .pickable:hover > *,
+  .pick-table [data-picked] > * {
+    background: none;
+  }
+
+  .pick-table .pickable:hover {
+    background: var(--marker);
+  }
+
+  .pick-table [data-picked] {
+    background: var(--accent-soft);
+  }
+}
+
+/* ---- code ---- */
+.tool-codehead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tool-page .tool-codehead > .btn {
+  display: none;
+}
+
+.tool-page .tool__code {
+  gap: 12px;
+}
+
+.tool-codebody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tool-codebody .tabs__list {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.tool-codebody .code-compare,
+.tool-codebody .codeblock {
+  margin: 0;
+}
+
+.tool-codebody pre {
+  max-height: 480px;
+  overflow: auto;
+}
+
+/* ---- method and related ---- */
+.tool-method {
+  display: grid;
+  gap: var(--gap-lead) 48px;
+  margin-top: 64px;
+}
+
+.tool-method h2,
+.tool-next h2 {
+  margin: 0 0 8px;
+  font: 500 var(--type-entry) / var(--type-entry-lh) var(--serif);
+}
+
+.tool-method p {
+  margin: 0;
+  max-width: var(--measure);
+  font: 400 var(--type-ui) / var(--type-ui-lh) var(--sans);
+  color: var(--dim);
+}
+
+.tool-method p + p {
+  margin-top: 12px;
+}
+
+.tool-next {
+  margin-top: 48px;
+}
+
+@media (min-width: 1024px) {
+  .tool-method {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tool-next .entries {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 48px;
+    border-bottom: 0;
+  }
+}
+
+/* ---- phone ---- */
+@media (max-width: 639px) {
+  .tool-head {
+    column-gap: 12px;
+  }
+
+  .tool-head .tool-copy {
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .tool-head :is(h1, .tool-head__question) {
+    grid-column: 1 / -1;
+  }
+
+  .tool-page > .tool-examples--top {
+    display: none;
+  }
+
+  .tool-page > .tool {
+    margin-top: 12px;
+  }
+
+  .tool-page .tool-examples--inline {
+    display: flex;
+    margin-inline: 0;
+    padding: 12px var(--sheet-pad);
+    border-top: 1px solid var(--line);
+  }
+
+  .tool-page .tool-codehead > .btn {
+    display: inline-flex;
+  }
+
+  .tool-page .tool__inputs > .tool__title {
+    display: none;
+  }
+
+  .tool-page .tool__inputs {
+    padding-block: 12px;
+  }
+
+  .tool-change {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tool-change p {
+    margin: 0;
+    font: 400 var(--type-ui) / var(--type-ui-lh) var(--sans);
+    color: var(--text);
+  }
+
+  .tool-fields:not([data-open]),
+  .tool-codebody:not([data-open]) {
+    display: none;
+  }
+
+  .tool-textbtn {
+    min-height: 44px;
+  }
+
+  .mark-track {
+    height: 44px;
+  }
+
+  .mark:not(.mark--change) {
+    bottom: 10px;
+  }
+
+  .track-run {
+    padding-top: 12px;
+  }
+
+  /* Thin bars, each with a taller area that takes the tap. */
+  .ins-tracks--facts .mark-track {
+    height: 28px;
+  }
+
+  .ins-tracks--facts .mark-track::after {
+    position: absolute;
+    inset: -8px 0;
+    content: "";
+  }
+
+  .ins-tracks--facts .track-run {
+    padding-top: 4px;
+  }
+
+  .ins-tracks:is(.ins-tracks--facts, .ins-tracks--funnel) > .ins-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .ins-tracks:is(.ins-tracks--facts, .ins-tracks--funnel) > .ins-row > span:empty {
+    display: none;
+  }
+}
+
+/* ---- the gallery's cards ---- */
+.card-link__drawing > img {
+  aspect-ratio: 360 / 200;
+  object-fit: cover;
+}
+
+/* The planet alone, without the black sky it was drawn on. */
+.card-link__drawing > .card-globe {
+  clip-path: circle(28.6% at 52.2% 50%);
+}
+
+.card-drawing__ground {
+  fill: var(--panel);
+}
+
+.card-drawing__line {
+  fill: var(--accent);
+}
+
+.card-drawing__ink {
+  fill: var(--text);
+}
+
+.card-drawing__band {
+  fill: var(--accent-soft);
+}
+
+.card-drawing__other {
+  fill: var(--line2);
+}
+
+:is(.card-drawing__grid, .card-drawing__index, .card-drawing__curve, .card-drawing__beside, .card-drawing__ring, .card-drawing__stroke) {
+  fill: none;
+}
+
+.card-drawing__grid {
+  stroke: var(--line);
+}
+
+.card-drawing__index {
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.card-drawing__curve {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.card-drawing__beside {
+  stroke: var(--dim);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.card-drawing__ring {
+  stroke: var(--line2);
+}
+
+.card-drawing__stroke {
+  stroke: var(--text);
+  stroke-width: 4;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .cards__wide .card-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    gap: 8px 32px;
+  }
+
+  .cards__wide .card-link__drawing {
+    grid-row: 1 / -1;
+  }
+
+  .cards__wide .card-link__question {
+    grid-row: 2;
+  }
+
+  .cards__wide .card-link__name {
+    grid-row: 3;
+  }
+
+  .cards__wide .card-link__result {
+    grid-row: 4;
+  }
+}
+
+
+/* ---- a tool with many fields and a short figure: the details go under the figure ---- */
+@media (min-width: 1024px) {
+  .tool-page--beside .tool {
+    display: grid;
+    grid-template-columns: 304px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .tool-page--beside .tool__body {
+    display: contents;
+  }
+
+  .tool-page--beside .tool__inputs {
+    grid-row: 1 / span 2;
+  }
+
+  .tool-page--beside .tool__stage,
+  .tool-page--beside .tool__details {
+    grid-column: 2;
+  }
+
+  .tool-page--beside .tool__details {
+    border-left: 1px solid var(--line);
+  }
+
+  .tool-page--beside .tool__code {
+    grid-column: 1 / -1;
+  }
+}
+
+/* In three columns the chart card is the same height as its neighbours. */
+@media (min-width: 1024px) {
+  .cards__wide .card-link__drawing > svg {
+    aspect-ratio: 360 / 200;
+  }
+}

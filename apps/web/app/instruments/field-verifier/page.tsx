@@ -1,11 +1,10 @@
 import FieldVerifierIsland from "./FieldVerifierIsland";
-import PageClose from "../../../components/PageClose";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
   title: "Field Verifier",
   description:
-    "Verify outdoor shadows, twilight, and lunar bright-limb tilt against claimed timestamps, or invert physical sky observations to matching UTC windows or coordinates in the browser.",
+    "Check a photo or an observation of a shadow, the light, or the Moon against a claimed time and place, or find the times and places that fit it. Runs in your browser.",
   path: "/instruments/field-verifier",
 });
 
@@ -13,13 +12,6 @@ export default function FieldVerifierPage() {
   return (
     <main>
       <FieldVerifierIsland />
-      <div className="bench">
-        <PageClose
-          title="Use the observation API in your own code"
-          secondaryHref="/docs/observation"
-          secondaryLabel="Observation guide"
-        />
-      </div>
     </main>
   );
 }

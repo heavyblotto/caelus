@@ -10,6 +10,15 @@ export const metadata = pageMetadata({
 
 Games and worldbuilding tools usually fake their skies with a single directional light, a fixed moon-phase counter, and a random timer for eclipses. That approach works until a player notices that a solar panel went dark before the moon reached the sun, or until a worldbuilder asks when three moons line up over a harbour across a century. Caelus v0.27 adds `WorldFrame`, hierarchical `SyntheticSystem` orbits, `binary_pair` stellar motion, `skyClimate()`, `equilibriumTide()`, and `worldAlmanac()` so a simulation can query real orbital geometry at any timestamp instead of running a separate tick script.
 
+<BlogToy
+  id="nyquist-trap"
+  figure={1}
+  caption="A 40-minute eclipse of a red dwarf by its moon. Fixed checks can step over it, while when() finds its start and end."
+  snippet="when(engine, inEclipse(sunA, moonB, lat, lon), jdStart, jdEnd)"
+  instrumentHref="/instruments/world-almanac"
+  instrumentLabel="Open World Almanac"
+/>
+
 To make sure those new primitives hold up on extreme systems, we built an offline reproduction script in `lab/experiments/exp-circumbinary-seasons/repro.mjs` using real published elements for **Kepler-16b** (Doyle et al. 2011, *Science* 333, 1602) and **Kepler-47b and Kepler-47c** (Orosz et al. 2012, *Science* 337, 1511; Orosz et al. 2019, *AJ* 157, 174). Running real circumbinary worlds through the API confirmed two peer-reviewed papers, uncovered three non-obvious physical effects, and caught a missing eclipse term inside `skyClimate()` that we closed right afterward.
 
 ## Building a circumbinary world in `v0.27.0`
@@ -17,6 +26,9 @@ To make sure those new primitives hold up on extreme systems, we built an offlin
 A quick version note helps if you read older docs or release posts. Flat `SyntheticSystem` lists shipped in `v0.23.0`, whereas `WorldFrame` and the hierarchical `SyntheticSystem` DAG (`barycenter`, `binary_pair`, `parentId`, spin orientation, and generalized atmospheres) landed in **`v0.27.0`**. In that model, a circumbinary planet orbits a `binary_pair` node whose two stars orbit their shared barycenter with exact 6D inertial state conservation.
 
 The minimal setup below builds an Earth-analog observer around Kepler-16AB, validates the system for Roche limits, Hill spheres, and Kepler's third law, and binds both the `WorldFrame` and the `SyntheticSystem` to an `Engine`:
+
+<details>
+<summary>Show the full Kepler-16b listing</summary>
 
 ```ts
 import {
@@ -142,20 +154,13 @@ console.log(
 // 0.0704 0.000049 3 (3 primary eclipses occur while Star A is above the horizon at 0, 0)
 ```
 
+</details>
+
 Notice the two validation calls before `withWorld()`. Running `diagnoseSyntheticSystem()` and `validateWorldFrame()` at author time catches impossible orbital elements, Roche breaches, bad twilight thresholds, and missing orientation fields before a player ever sees a broken terminator. All six benchmark worlds in our reproduction (three binaries and three matched single-star barycenter controls) pass both validators with zero warnings and match Kepler's third law within 0.13%.
 
 ## Why fixed-step polling misses eclipses
 
-If a game polls sky state once per in-game hour, short eclipses disappear between ticks. That is the standard Nyquist aliasing trap, and it gets worse on close-in moons or fast red-dwarf systems where totality lasts only minutes. `when()` avoids that failure mode by computing a Nyquist-safe step from the body speeds and using bracketed peak/dip refinement so grazing windows are caught inside exact `[start, end]` intervals.
-
-<BlogToy
-  id="nyquist-trap"
-  figure={1}
-  caption="Fixed-step polling skips across a short eclipse as the interval widens, while when(inEclipse(...)) brackets the exact transit window."
-  snippet="when(engine, inEclipse(sunA, moonB, lat, lon), jdStart, jdEnd)"
-  instrumentHref="/instruments/world-almanac"
-  instrumentLabel="Open World Almanac"
-/>
+If a game polls sky state once per in-game hour, short eclipses disappear between ticks. That is aliasing, as Figure 1 shows, and it gets worse on close-in moons or fast red-dwarf systems where totality lasts only minutes. `when()` avoids that failure mode by computing a Nyquist-safe step from the body speeds and using bracketed peak/dip refinement so grazing windows are caught inside exact `[start, end]` intervals.
 
 If you are scheduling software cron jobs or agent wakeups against real Earth sunrise and sunset, keep the right tool on the job. In `EXP-011` (`KILL-006`), injecting periodic software tasks as fake heliocentric bodies inside `synthetic.ts` broke on Earth parallax (`F1 = 0.0255`). Use `riseSet()` and `sceneGeometry().diurnal.minutesToNextTwilight` for real-Earth wall clocks, and save `synthetic.ts` plus `when()` for multi-body celestial queries where closed-form interval endpoints do not exist.
 
@@ -187,7 +192,7 @@ When we first ran `repro.mjs`, `skyClimate()` reported `eclipse.lossFraction ===
 
 Quantifying the omitted loss showed an interesting split. In annual-mean energy balance, skipping mutual stellar eclipses changed total insolation by only `0.077%` on Kepler-16b and `0.253%` on Kepler-47c (0.241% at observed inclination). Instantaneously, however, Kepler-47c suffers a 15.2% primary flux drop roughly every 3.8 days, spending 4.64% of its orbit in stellar eclipse. Closing that inconsistency in commit `3c8df18` took only a few lines in both `climate.ts` and `python/astroengine/climate.py`, pinned by a new `binary-eclipse-climate-golden.json` fixture wired into CI.
 
-## Five `WorldFrame` traps to avoid
+## `WorldFrame` traps to avoid
 
 If you author custom worlds, commit `b63a241` provides a useful checklist of subtle frame bugs we hit and fixed during `v0.27.0`:
 
@@ -205,7 +210,7 @@ Keep the physics boundary explicit when you plug these into a game or showcase. 
 
 ## Run the checks yourself
 
-Explore a live multi-moon globe and generated timetable in [Instrument I-06: World Almanac](/instruments/world-almanac), or inspect the colony and flora examples on [/games](/games). To re-run the Kepler-16b and Kepler-47 reproduction offline with zero network calls:
+Explore a live multi-moon globe and generated timetable in [World Almanac](/instruments/world-almanac), or inspect the colony and flora examples on [/games](/games). To re-run the Kepler-16b and Kepler-47 reproduction offline with zero network calls:
 
 ```bash
 git clone https://github.com/heavyblotto/caelus && cd caelus

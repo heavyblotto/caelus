@@ -143,6 +143,11 @@ export default function Search() {
     }
   };
 
+  // Keep the option the arrow keys reached inside the scrolling list.
+  useEffect(() => {
+    document.getElementById(`search-opt-${active}`)?.scrollIntoView({ block: "nearest" });
+  }, [active]);
+
   const activeId = results[active] ? `search-opt-${active}` : undefined;
   const closedByProps = { closedby: "any" } as Record<string, string>;
 
@@ -170,8 +175,7 @@ export default function Search() {
       >
         <div className="search-head">
           <span className="search-head__title" id={titleId}>
-            <b>SEARCH</b>
-            <span>Docs &amp; API</span>
+            Search the docs
           </span>
           <button
             type="button"
@@ -187,7 +191,7 @@ export default function Search() {
           ref={inputRef}
           className="search-input"
           type="search"
-          placeholder="Search functions, guides, recipes..."
+          placeholder="A function, a guide, or a term"
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -207,7 +211,7 @@ export default function Search() {
 
         {query.trim() && results.length === 0 ? (
           <p className="search-empty" role="status">
-            {index === null ? "Loading search index..." : "No matching documentation entries."}
+            {index === null ? "Loading the index" : "No page matches. Try a shorter word."}
           </p>
         ) : (
           <ul
@@ -240,15 +244,13 @@ export default function Search() {
         )}
 
         <div className="search-foot">
-          <span>
-            <kbd>↑</kbd> <kbd>↓</kbd> navigate · <kbd>↵</kbd> open
+          <span className="search-foot__keys">
+            <kbd>↑</kbd> <kbd>↓</kbd> to move, <kbd>↵</kbd> to open
           </span>
           <span role="status" aria-live="polite">
             {query.trim()
               ? `${results.length} ${results.length === 1 ? "result" : "results"}`
-              : index
-                ? `${index.length} entries indexed`
-                : "Type to filter"}
+              : ""}
           </span>
         </div>
       </dialog>

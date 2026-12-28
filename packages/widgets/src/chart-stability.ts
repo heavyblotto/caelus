@@ -13,11 +13,12 @@
  * The interactive component lives in chart-stability-widget.tsx.
  */
 import {
-  BODIES, calendarDate, chartStability, findAspects, julianDay, STABILITY_KINDS,
+  BODIES, calendarDate, chartStability, findAspects, HOUSE_SYSTEMS, julianDay, STABILITY_KINDS,
   type Engine, type HouseSystem, type Position, type StabilityFact,
   type StabilityKind, type StabilityOptions, type StabilityResult,
   type StabilitySegment, type StabilityValue, type Zodiac,
 } from "caelus";
+import { mcpCall, readPlace, type CodeBundle, type ToolExample } from "./tool-core.js";
 import { sweptArc, type WheelChart, type WheelUncertaintySample } from "caelus-wheel";
 
 /** How uncertain the stated time is: half the window on each side of it. */
@@ -60,6 +61,46 @@ export const STABILITY_DEFAULT: StabilityQuery = {
   place: { lat: 27.95, lonEast: -82.46 },
   window: "1h", houseSystem: "placidus", zodiac: "tropical",
 };
+
+/** The zodiacs the form offers. */
+export const STABILITY_ZODIACS: ReadonlyArray<{ id: Zodiac; label: string }> = [
+  { id: "tropical", label: "Tropical" },
+  { id: "sidereal:fagan_bradley", label: "Sidereal, Fagan-Bradley" },
+  { id: "sidereal:lahiri", label: "Sidereal, Lahiri" },
+];
+
+/** The examples. The ids are the ones older links carry. */
+export const STABILITY_EXAMPLES: Array<ToolExample<StabilityQuery>> = [
+  { id: "tampa-1h", label: "Tampa, within 1 hour", query: STABILITY_DEFAULT },
+  {
+    id: "london-day", label: "London, time unknown",
+    query: {
+      year: 2000, month: 8, day: 22, hour: 12, minute: 0,
+      place: { lat: 51.51, lonEast: -0.13 }, window: "day", houseSystem: "placidus", zodiac: "tropical",
+    },
+  },
+  {
+    id: "delhi-sidereal", label: "Delhi, sidereal, within 1 hour",
+    query: {
+      year: 1990, month: 6, day: 10, hour: 18, minute: 30,
+      place: { lat: 28.61, lonEast: 77.21 }, window: "1h", houseSystem: "whole_sign", zodiac: "sidereal:lahiri",
+    },
+  },
+];
+
+/** A query from an untrusted value, such as a shared link, or null. */
+export function readStabilityQuery(v: unknown): StabilityQuery | null {
+  if (!v || typeof v !== "object") return null;
+  const { year, month, day, hour, minute, place: at, window, houseSystem, zodiac } = v as Record<string, unknown>;
+  if (![year, month, day, hour, minute].every(Number.isInteger)) return null;
+  if ((year as number) < 1 || (year as number) > 9999) return null;
+  const place = at === null ? null : readPlace(at);
+  if (at !== null && !place) return null;
+  if (!STABILITY_WINDOWS.some((w) => w.id === window) || !STABILITY_ZODIACS.some((z) => z.id === zodiac)
+    || !(HOUSE_SYSTEMS as readonly unknown[]).includes(houseSystem)) return null;
+  const q = { year, month, day, hour, minute, place, window, houseSystem, zodiac } as StabilityQuery;
+  return queryOk(q) ? q : null;
+}
 
 /** Half the window of a query, in seconds. */
 export function halfWidthOf(q: StabilityQuery): number {
@@ -353,6 +394,23 @@ export function changesOf(facts: StabilityFact[]): StabilityChange[] {
   return out.sort((a, b) => a.jd - b.jd);
 }
 
+/** How far the time may be off, in words: `1 hour`, `15 minutes`. */
+export function widthText(q: StabilityQuery): string {
+  return STABILITY_WINDOWS.find((w) => w.id === q.window)!.label.replace(/^.*± /, "");
+}
+
+/** The answer in one sentence. */
+export function stabilityAnswer(q: StabilityQuery, scan: StabilityScan): string {
+  const { facts, stable } = scan.summary;
+  return stable === facts
+    ? `All ${facts} facts of this chart hold within ${widthText(q)}`
+    : `${stable} of ${facts} facts hold within ${widthText(q)}`;
+}
+
+/** A stable name for a change, for keys and shared links. */
+export const changeId = (c: StabilityChange): string =>
+  `${keyOf(c.fact)}@${c.fact.segments.findIndex((s) => s.from === c.jd)}`;
+
 const KIND_LABEL: Record<StabilityKind, string> = {
   angle_sign: "Angle signs",
   sect: "Sect",
@@ -445,24 +503,41 @@ export function stabilitySource(q: StabilityQuery): string {
   ].join("\n");
 }
 
-/** The shape a scan returns, abridged, as source text for the code tile. */
-export function returnedSource(scan: StabilityScan | null): string {
-  if (!scan) return "{ facts: [], summary: { facts: 0, stable: 0 } }";
-  const show = (v: StabilityValue): string => (typeof v === "string" ? `"${v}"` : String(v));
-  const unstable = scan.facts.filter((f) => !f.stable);
-  const pick = unstable[0] ?? scan.facts[0];
-  const lines = [`{ summary: { facts: ${scan.summary.facts}, stable: ${scan.summary.stable} },`, "  facts: ["];
-  if (pick) {
-    lines.push(`    { kind: "${pick.kind}", subject: "${pick.subject}",`);
-    lines.push(`      value: ${show(pick.value)}, stable: ${pick.stable}, share: ${pick.share.toFixed(3)},`);
-    lines.push("      segments: [");
-    for (const s of pick.segments.slice(0, 3)) {
-      lines.push(`        { value: ${show(s.value)}, from: ${s.from.toFixed(5)}, to: ${s.to.toFixed(5)} },`);
-    }
-    if (pick.segments.length > 3) lines.push(`        // ${pick.segments.length - 3} more`);
-    lines.push("      ] },");
-  }
-  if (scan.facts.length > 1) lines.push(`    // ${scan.facts.length - 1} more`);
-  lines.push("  ] }");
-  return lines.join("\n");
+/** The code for the present inputs. */
+export function stabilityCode(q: StabilityQuery, scan: StabilityScan | null): CodeBundle {
+  const iso = `${String(q.year).padStart(4, "0")}-${pad2(q.month)}-${pad2(q.day)}T${pad2(q.hour)}:${pad2(q.minute)}:00Z`;
+  const half = halfWidthOf(q);
+  return {
+    ts: stabilitySource(q),
+    python: [
+      "from astroengine import Engine",
+      "from astroengine.core import julian_day",
+      "from astroengine.stability import chart_stability",
+      "",
+      "engine = Engine()",
+      `jd = julian_day(${q.year}, ${q.month}, ${q.day}, ${q.hour}, ${q.minute}, 0)`,
+      `report = chart_stability(engine, jd, half_width_seconds=${half},`,
+      ...(q.place ? [
+        `                         lat=${q.place.lat}, lon_east=${q.place.lonEast},`,
+        `                         house_system="${q.houseSystem}",`,
+      ] : []),
+      `                         zodiac="${q.zodiac}")`,
+      "print(report[\"summary\"])",
+    ].join("\n"),
+    mcp: mcpCall("chart_stability", {
+      date: iso,
+      ...(q.place ? { lat: q.place.lat, lon: q.place.lonEast, house_system: q.houseSystem } : {}),
+      uncertainty_minutes: half / 60, zodiac: q.zodiac,
+    }),
+    json: {
+      date: iso, uncertaintyMinutes: half / 60, place: q.place,
+      summary: scan?.summary ?? null,
+      changing: (scan?.facts ?? []).filter((f) => !f.stable).map((f) => ({
+        kind: f.kind, subject: f.subject, value: f.value, share: Number(f.share.toFixed(3)),
+        segments: f.segments.map((s) => ({
+          value: s.value, from: Number(s.from.toFixed(5)), to: Number(s.to.toFixed(5)),
+        })),
+      })),
+    },
+  };
 }

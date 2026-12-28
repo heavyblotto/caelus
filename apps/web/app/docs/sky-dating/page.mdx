@@ -1,12 +1,11 @@
+import { SkyDatingFigure } from "../../../components/docs/GuideFigures";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Sky Dating",
+  title: "Sky dating",
   description: "Work backward from observed planetary positions to candidate historical dates using dateSky, including constraint syntax, funnel diagnostics, and browser pack loading.",
   path: "/docs/sky-dating",
 });
-
-<div className="eyebrow" style={{ marginBottom: "0.6rem" }}>Guides</div>
 
 # Sky dating
 
@@ -15,6 +14,8 @@ Chart functions compute planetary positions from a known timestamp. The
 searches a date range and returns every time window where those positions
 occur together. Historians and researchers use this to date ancient horoscopes
 or texts that preserve planetary placements without a calendar year.
+
+<SkyDatingFigure />
 
 You can run the same search interactively in the browser on the
 [Sky Dating instrument](/instruments/sky-dating), which plots the pruning
@@ -210,7 +211,7 @@ The instrument starts on the embedded tier, and its Data selector switches to
 the full ephemeris packs: it lists the pack files needed for the current
 search alongside their download size, fetches them when you run the query, and
 verifies each file against its SHA-256 hash before decoding. See
-[Deep Time](/docs/deep-time) for details on the browser pack loader.
+[Deep time](/docs/deep-time) for details on the browser pack loader.
 
 | Preset | Files | Download | Search, full packs | Search, embedded |
 |---|---|---|---|---|

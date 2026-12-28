@@ -13,7 +13,7 @@
 import type { ReactElement } from "react";
 import {
   DARK_THEME, GLYPHS, spreadAngles,
-  type WheelChart, type WheelTheme,
+  type WheelChart, type WheelLabels, type WheelTheme,
 } from "./index.js";
 
 const SIGN_GLYPHS = ["♈", "♉", "♊", "♋", "♌", "♍",
@@ -66,6 +66,8 @@ export interface MultiWheelProps {
   aspectTypes?: string[];
   /** Ring 0's house cusps and numbers (on by default). */
   showHouses?: boolean;
+  /** Small text to draw (default "full"); see ChartWheel. */
+  labels?: WheelLabels;
   theme?: Partial<WheelTheme>;
   glyphs?: Record<string, string>;
   /** Currently selected body id for linked cross-highlighting. */
@@ -85,6 +87,7 @@ export function MultiWheel({
   showAspects = false,
   aspectTypes = ["conjunction", "sextile", "square", "trine", "opposition"],
   showHouses = true,
+  labels = "full",
   theme,
   glyphs,
   selectedBody,
@@ -97,6 +100,8 @@ export function MultiWheel({
     planetColors: { ...(DARK_THEME.planetColors ?? {}), ...(theme?.planetColors ?? {}) } };
   const ringMinor = T.ringMinor ?? T.ring;
   const G = { ...GLYPHS, ...glyphs };
+  const signs = T.signGlyphs ?? SIGN_GLYPHS;
+  const small = T.labelScale ?? 1;
   const n = rings.length;
   const base = rings[0]?.chart;
   const asc = base?.angles.asc ?? 0;
@@ -125,6 +130,13 @@ export function MultiWheel({
         fontFamily={T.fontFamily} {...extra}>{content}</text>
     );
   };
+
+  const dashOf = (aspect: string): string | undefined => T.aspectDashes
+    ? T.aspectDashes[aspect] || undefined
+    : HARD_ASPECTS.has(aspect) ? undefined : "4 3";
+  const halo = T.halo
+    ? { stroke: T.halo, strokeWidth: fix(size * 0.011), strokeLinejoin: "round" as const, paintOrder: "stroke" }
+    : {};
 
   const activeBody = hoveredBody ?? selectedBody ?? null;
   const hasFocus = activeBody !== null;
@@ -156,7 +168,7 @@ export function MultiWheel({
   }
   for (let s = 0; s < 12; s++) {
     el.push(line(s * 30, ZODIAC_IN, 1.0, { stroke: T.ring, strokeWidth: 1 }, `sb-${s}`));
-    el.push(text(s * 30 + 15, 0.92, SIGN_GLYPHS[s], size * 0.044, T.signText, `sg-${s}`));
+    el.push(text(s * 30 + 15, 0.92, signs[s], size * 0.044, T.signText, `sg-${s}`));
   }
   for (let d = 0; d < 360; d += 5) {
     const is10 = d % 10 === 0;
@@ -172,15 +184,18 @@ export function MultiWheel({
       fill="none" stroke={T.ring} strokeWidth={0.75} opacity={0.7} />);
   }
 
+  // House numbers wait for the core lines when they have a halo to stand on.
+  const houseNumbers: ReactElement[] = [];
   // houses and axes from ring 0
   if (base && showHouses) {
     const cusps = base.cusps;
     for (let i = 0; i < 12; i++) {
       el.push(line(cusps[i], CORE, ZODIAC_IN,
         { stroke: ringMinor, strokeWidth: 0.75, opacity: 0.55 }, `cusp-${i}`));
+      if (labels === "none") continue;
       const arc = mod(cusps[(i + 1) % 12] - cusps[i], 360);
-      el.push(text(cusps[i] + arc / 2, 0.455, String(i + 1),
-        size * 0.023, T.houseText, `hn-${i}`));
+      (T.halo ? houseNumbers : el).push(text(cusps[i] + arc / 2, 0.455, String(i + 1),
+        size * 0.023 * small, T.houseText, `hn-${i}`, halo));
     }
   }
   if (base) {
@@ -190,7 +205,8 @@ export function MultiWheel({
     ];
     for (const [lon, label] of axes) {
       el.push(line(lon, CORE, 1.0, { stroke: T.axis, strokeWidth: 1.75 }, `axis-${label}`));
-      el.push(text(lon, 1.048, label, size * 0.026, T.axis, `axl-${label}`, { fontWeight: 600 }));
+      if (labels === "none") continue;
+      el.push(text(lon, 1.048, label, size * 0.026 * small, T.axis, `axl-${label}`, { fontWeight: 600 }));
     }
   }
 
@@ -210,7 +226,7 @@ export function MultiWheel({
         x1={fix(x1)} y1={fix(y1)} x2={fix(x2)} y2={fix(y2)}
         stroke={T.aspectColors[a.aspect] ?? T.ring}
         strokeWidth={fix(highlighted ? 1.45 + tightness : 1 + tightness)}
-        strokeDasharray={HARD_ASPECTS.has(a.aspect) ? undefined : "4 3"}
+        strokeDasharray={dashOf(a.aspect)}
         opacity={fix(highlighted ? 0.9 : dimmed ? 0.12 : 0.25 + 0.65 * tightness)} />);
     }
   }
@@ -230,16 +246,27 @@ export function MultiWheel({
         x1={fix(x1)} y1={fix(y1)} x2={fix(x2)} y2={fix(y2)}
         stroke={T.aspectColors[k.aspect] ?? T.ring}
         strokeWidth={fix(highlighted ? 1.5 + tightness : 1 + tightness)}
-        strokeDasharray={HARD_ASPECTS.has(k.aspect) ? undefined : "4 3"}
+        strokeDasharray={dashOf(k.aspect)}
         opacity={fix(highlighted ? 0.95 : dimmed ? 0.12 : 0.3 + 0.6 * tightness)}>
         <title>{`${bodyTitle(k.a.body)} ${k.aspect} ${bodyTitle(k.b.body)} (orb ${k.orb.toFixed(2)}°)`}</title>
       </line>,
     );
   }
 
+  el.push(...houseNumbers);
+
   // bodies, ring by ring: pointer tick at the band's outer edge on the true
   // longitude, glyph at a fanned angle, degree label when the band is tall enough
   const glyphSize = size * Math.max(0.032, 0.048 - 0.006 * (n - 1));
+  // Enlarged degree labels keep clear of each other, of every ring's glyphs,
+  // and of the angle lines; one with no free place is left out.
+  const crowded = small > 1 && n <= 2;
+  const taken: Array<[x0: number, x1: number, y0: number, y1: number]> = [];
+  const claim = (x: number, y: number, w: number, hh: number): boolean => {
+    const free = !taken.some(([x0, x1, y0, y1]) => x - w < x1 && x + w > x0 && y - hh < y1 && y + hh > y0);
+    if (free) taken.push([x - w, x + w, y - hh, y + hh]);
+    return free;
+  };
   rings.forEach((ring, i) => {
     const rIn = CORE + i * h;
     const rOut = rIn + h;
@@ -250,6 +277,20 @@ export function MultiWheel({
     const trueLons = names.map((b) => ring.chart.bodies[b]!.lon);
     const minSep = Math.max(showLabel ? 9.5 : 6.5, (1.25 * glyphSize * 180) / (Math.PI * glyphR * R));
     const dispLons = spreadAngles(trueLons, minSep);
+    if (crowded) {
+      if (i === 0 && base) {
+        for (const lon of [asc, asc + 180, base.angles.mc, base.angles.mc + 180]) {
+          for (let r = CORE; r < ZODIAC_IN; r += 0.02) {
+            const [x, y] = pt(lon, r);
+            taken.push([x - 2, x + 2, y - 2, y + 2]);
+          }
+        }
+      }
+      for (const d of dispLons) {
+        const [x, y] = pt(d, glyphR);
+        taken.push([x - glyphSize * 0.4, x + glyphSize * 0.4, y - glyphSize * 0.4, y + glyphSize * 0.4]);
+      }
+    }
     const ringColor = ring.color ?? (i === 0 ? undefined : T.axis);
 
     names.forEach((b, j) => {
@@ -286,12 +327,16 @@ export function MultiWheel({
         );
       }
       children.push(
-        text(disp, glyphR, G[b] ?? b.slice(0, 2).toUpperCase(), glyphSize, pColor, `r${i}-pg-${b}`),
+        text(disp, glyphR, G[b] ?? b.slice(0, 2).toUpperCase(), glyphSize, pColor, `r${i}-pg-${b}`, halo),
       );
-      if (showLabel) {
+      const degrees = `${deg}°${min}'${retro ? "℞" : ""}`;
+      const [lx, ly] = pt(disp, rIn + h * 0.24);
+      const fits = !crowded || isSelected || isHovered
+        || claim(lx, ly, degrees.length * size * 0.020 * small * 0.26 + 1, size * 0.010 * small + 1);
+      if (showLabel && fits && (labels === "full" || (labels === "active" && (isSelected || isHovered)))) {
         children.push(
-          text(disp, rIn + h * 0.24, `${deg}°${min}'${retro ? "℞" : ""}`,
-            size * 0.020, T.labelText, `r${i}-pl-${b}`),
+          text(disp, rIn + h * 0.24, degrees,
+            size * 0.020 * small, T.labelText, `r${i}-pl-${b}`, halo),
         );
       }
 

@@ -159,6 +159,8 @@ export function ChartSphere({
   const gl = { ...GLYPHS, ...glyphs };
   const c = size / 2;
   const R = size * 0.42;
+  const signs = th.signGlyphs ?? SIGN_GLYPHS;
+  const small = th.labelScale ?? 1;
   const flat = Math.max(0, Math.min(1, flatten));
   const effTilt = tilt * (1 - flat * 0.85);
   const ctx: ChartSphereCtx = { turn, tilt: effTilt, R, c };
@@ -226,7 +228,7 @@ export function ChartSphere({
         <line x1={r2(northPole.x)} y1={r2(northPole.y)} x2={r2(southPole.x)} y2={r2(southPole.y)}
           strokeDasharray="2 3" opacity={0.35} />
       </g>
-      <g fontFamily={th.fontFamily} fontSize={size * 0.02} fill={th.houseText}
+      <g fontFamily={th.fontFamily} fontSize={size * 0.02 * small} fill={th.houseText}
         textAnchor="middle" dominantBaseline="central">
         <text x={r2(northPole.x)} y={r2(northPole.y - size * 0.02)} opacity={0.75}>N</text>
         <text x={r2(southPole.x)} y={r2(southPole.y + size * 0.02)} opacity={0.55}>S</text>
@@ -254,7 +256,7 @@ export function ChartSphere({
       </g>
 
       {/* direct circle labels (no detached legend) */}
-      <g fontFamily={th.fontFamily} fontSize={size * 0.019} textAnchor="start" dominantBaseline="central">
+      <g fontFamily={th.fontFamily} fontSize={size * 0.019 * small} textAnchor="start" dominantBaseline="central">
         <text x={r2(Math.min(size - 48, eclLab.x + 6))} y={r2(eclLab.y - 8)} fill={eclColor} opacity={0.8}>
           Ecliptic
         </text>
@@ -266,9 +268,9 @@ export function ChartSphere({
       </g>
 
       {/* zodiac sign marks at each 30 deg of ecliptic longitude */}
-      <g fontFamily={th.fontFamily} fontSize={size * 0.028} fill={th.signText}
+      <g fontFamily={th.fontFamily} fontSize={size * 0.028 * small} fill={th.signText}
         textAnchor="middle" dominantBaseline="central">
-        {SIGN_GLYPHS.map((g, i) => {
+        {signs.map((g, i) => {
           const m = project(eclVec(i * 30, 0), ctx);
           return (
             <text key={i} x={r2(m.x)} y={r2(m.y)} opacity={m.front ? 0.85 : 0.28}>{g}</text>
@@ -290,7 +292,9 @@ export function ChartSphere({
                 x1={r2(da.p.x)} y1={r2(da.p.y)} x2={r2(db.p.x)} y2={r2(db.p.y)}
                 stroke={th.aspectColors[a.aspect] ?? th.ring}
                 strokeWidth={highlighted ? 1.5 : 0.9}
-                strokeDasharray={HARD_ASPECTS.has(a.aspect) ? undefined : "3 3"}
+                strokeDasharray={th.aspectDashes
+                  ? th.aspectDashes[a.aspect] || undefined
+                  : HARD_ASPECTS.has(a.aspect) ? undefined : "3 3"}
                 opacity={highlighted ? 0.92 : dimmed ? 0.1 : 0.42} />
             );
           })}
@@ -359,7 +363,7 @@ export function ChartSphere({
               <text x={r2(p.x)} y={r2(p.y)} fontSize={size * 0.044} fill={pColor}
                 textAnchor="middle" dominantBaseline="central">{gl[name] ?? name.slice(0, 2)}</text>
               {retrograde && (
-                <text x={r2(p.x + size * 0.03)} y={r2(p.y - size * 0.028)} fontSize={size * 0.021}
+                <text x={r2(p.x + size * 0.03)} y={r2(p.y - size * 0.028)} fontSize={size * 0.021 * small}
                   fill={th.labelText} textAnchor="middle">℞</text>
               )}
             </g>

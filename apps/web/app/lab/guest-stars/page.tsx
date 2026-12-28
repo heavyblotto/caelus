@@ -1,15 +1,14 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import Link from "next/link";
 import CodeBlock from "../../../components/CodeBlock";
-import { A, Code, H2, H3, P } from "../../../components/Prose";
-import PageClose from "../../../components/PageClose";
-import PageHero from "../../../components/PageHero";
+import { A, Code, H2, H3, Lead, P } from "../../../components/Prose";
 import { pageMetadata } from "../../../lib/seo";
 import { SITE } from "../../../lib/site";
-import GuestStarsIsland from "./GuestStarsIsland";
+import GuestStarsIsland, { type GuestStarsPayload } from "./GuestStarsIsland";
 
 export const metadata = pageMetadata({
-  title: "Guest Stars, Checked Against the Sky",
+  title: "Guest Stars, checked against the sky",
   description:
     "Caelus checks the dated records of Guest Stars (comets, novae, meteor storms, Venus by day, 687 BCE to 1900) against computed sky geometry, beats a moved-date null on Venus-by-day and meteor-storm records, and redraws each record's sky in the sky view.",
   path: "/lab/guest-stars",
@@ -128,16 +127,17 @@ node lab/experiments/EXP-014-guest-stars-annals/experiment.mjs  # about 2 minute
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 
-function StatCell({ label, t, note }: { label: string; t: TestSummary; note: string }) {
-  return (
-    <div className="stat-cell">
-      <span className="stat__label">{label}</span>
-      <span className="stat__num">{pct(t.rate)}</span>
-      <span className="stat__src">
-        of {t.n} records vs {pct(t.baselineRate)} null · z {t.z.toFixed(1)} · {note}
-      </span>
-    </div>
-  );
+/** The first meteor storm in the demo data, drawn on the server so the page opens with a sky. */
+function firstRecord() {
+  for (const base of [join(process.cwd(), "..", ".."), process.cwd()]) {
+    const p = join(base, "apps/web/public/demos/guest-stars.json");
+    if (existsSync(p)) {
+      const data = JSON.parse(readFileSync(p, "utf8")) as GuestStarsPayload;
+      const first = data.rows.find((r) => r.test === "T2");
+      if (first) return { first, retrieved: data.source.retrieved };
+    }
+  }
+  throw new Error("apps/web/public/demos/guest-stars.json has no meteor storm; run scripts/build-guest-stars-demo.mjs");
 }
 
 export default function GuestStarsPage() {
@@ -145,103 +145,83 @@ export default function GuestStarsPage() {
   const t = receipt?.tests;
 
   return (
-    <main className="container page">
-      <PageHero eyebrow="Caelus R&D Lab · EXP-014" title="Guest Stars, checked against the sky">
-        <P>
-          <A href={GUEST_STARS}>Guest Stars</A> is an annal of the sky from 687 BCE
-          to 1900: about 3,700 comets, guest stars, novae, meteor storms, daylight
-          sightings of Venus and other portents, gathered from Chinese, Korean,
-          Japanese, Islamic, Byzantine, European and other records, each graded
-          and cited. Here Caelus takes those records as input. For each dated
-          record with a known court or city, Caelus places the observer,
-          computes the sky for the recorded date, asks whether the record could
-          have happened, and draws that sky so you can look.
-        </P>
-        <P dim>
-          Guest Stars is by <A href={AUTHOR_X}>@spallingerrer</A> on X{" "}
-          (<A href={AUTHOR_POST}>announcement</A>). The records, titles, dates,
-          sky regions, grades and citations are theirs, used with credit. Open{" "}
-          <A href={GUEST_STARS}>the Guest Stars timeline</A> for the full text of
-          each record and its sources.
-          {receipt ? ` Snapshot retrieved ${receipt.source.retrieved}.` : ""}{" "}
-          <a href="#run-it-yourself">Run the checks yourself</a>.
-        </P>
-      </PageHero>
+    <main className="container page ev-guest-page">
+      <header>
+        <Link href="/lab" className="back-link">
+          <span aria-hidden="true">←</span> Lab
+        </Link>
+        <h1>Guest Stars, checked against the sky</h1>
+        <Lead>
+          Pick a historical record of a comet, a nova, a meteor storm, or Venus by day, and Caelus
+          draws the sky its observer saw.
+        </Lead>
+      </header>
+      <GuestStarsIsland {...firstRecord()} />
+
+      <H2 id="records">What the records are</H2>
+      <P>
+        <A href={GUEST_STARS}>Guest Stars</A> is an annal of the sky from 687 BCE to 1900: about 3,700
+        comets, guest stars, novae, meteor storms, daylight sightings of Venus and other portents,
+        gathered from Chinese, Korean, Japanese, Islamic, Byzantine, European and other records, each
+        graded and cited. For each dated record with a known court or city, Caelus places the
+        observer, computes the sky for the recorded date, and asks whether the record could have
+        happened.
+      </P>
+      <P>
+        The drawing uses the instant Caelus picked: Venus at its best daylight margin, a named region
+        at its highest after dark, or the pre-dawn sky of a meteor storm. It shows constellation
+        figures, the ecliptic, and an outline of the region the record names. Dates before 15 October
+        1582 are Julian, and times are local mean time.
+      </P>
+      <P>
+        Guest Stars is by <A href={AUTHOR_X}>@spallingerrer</A> on X (
+        <A href={AUTHOR_POST}>announcement</A>). The records, titles, dates, sky regions, grades and
+        citations are theirs, used with credit.
+      </P>
 
       {t ? (
-        <div className="stat-grid lab-summary-grid" aria-label="EXP-014 test results">
-          <StatCell label="T1 Venus seen by day" t={t.t1} note="clears the bar" />
-          <StatCell label="T2 Meteor storms near a shower" t={t.t2} note="clears the bar" />
-          <StatCell label="T3 Named region up after dark" t={t.t3} note="no power: null ties" />
-        </div>
+        <>
+          <H2 id="results">Results</H2>
+          <div className="table-scroll ev-stack" tabIndex={0} role="region" aria-label="Test results">
+            <table className="data-table">
+              <caption className="caption">
+                Share of records that match the computed sky, against the same check on moved dates or
+                other records (EXP-014).
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Test</th>
+                  <th scope="col" className="r">Records</th>
+                  <th scope="col" className="r">Match</th>
+                  <th scope="col" className="r">Baseline</th>
+                  <th scope="col" className="r">z</th>
+                  <th scope="col">Outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(
+                  [
+                    ["T1, Venus seen by day", t.t1, "Clears the bar"],
+                    ["T2, meteor storms near a shower", t.t2, "Clears the bar"],
+                    ["T3, named region up after dark", t.t3, "No power: the baseline ties"],
+                  ] as const
+                ).map(([name, r, outcome]) => (
+                  <tr key={name}>
+                    <th scope="row">{name}</th>
+                    <td className="r num" data-label="Records">{r.n}</td>
+                    <td className="r num" data-label="Match">{pct(r.rate)}</td>
+                    <td className="r num" data-label="Baseline">{pct(r.baselineRate)}</td>
+                    <td className="r num" data-label="z">{r.z.toFixed(1)}</td>
+                    <td>{outcome}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       ) : null}
 
-      <H2>Explore the records</H2>
-      <P>
-        Pick a record to redraw its sky: the observer at the recording court, the
-        instant Caelus picked (Venus at its best daylight margin, a named region
-        at its highest after dark, the pre-dawn sky of a meteor storm), with
-        constellation figures, the ecliptic and the region the record names
-        outlined. Dates before 15 October 1582 are Julian; times are local mean
-        time.
-      </P>
-      <GuestStarsIsland />
-
-      <H2 id="run-it-yourself">Run the checks yourself</H2>
-      <P>
-        Caelus is open source (MIT). Three ways to check Guest Stars records
-        with it, from easiest to most complete.
-      </P>
-
-      <H3>1. Ask your AI (no code)</H3>
-      <P>
-        Caelus runs a free public MCP server; no account or key is needed. Add{" "}
-        <Code>{MCP_URL}</Code> as a custom connector in your AI app (in Claude:
-        Settings, Connectors, Add custom connector; in other MCP clients, add it
-        as a remote MCP server). In Claude Code, run{" "}
-        <Code>claude mcp add caelus -- npx caelus-mcp</Code>. Then paste this
-        prompt and give it the records you want checked:
-      </P>
-      <CodeBlock code={AI_PROMPT} lang="bash" label="Prompt" />
-      <P dim>
-        The AI path uses <Code>sky_view</Code>&apos;s naked-eye flag for daylight
-        Venus, a simpler test than the <Code>visibility()</Code> model below, and
-        checks named regions through constellation overlays. Good for spot checks;
-        use option 3 for the whole catalog.
-      </P>
-
-      <H3>2. Check one record in Node (2 minutes)</H3>
-      <P>Needs Node 22. Make a folder and install Caelus from npm:</P>
-      <CodeBlock code={ONE_RECORD_SETUP} lang="bash" />
-      <P>
-        Save this as <Code>check.mjs</Code>. It checks the 1032 Korean
-        &quot;Venus seen by day&quot; record from Kaesong:
-      </P>
-      <CodeBlock code={ONE_RECORD} lang="typescript" label="check.mjs" />
-      <CodeBlock code={ONE_RECORD_RUN} lang="bash" />
-      <P>
-        To check another record, change the date and coordinates. Use{" "}
-        <Code>&quot;julian&quot;</Code> for dates before 15 October 1582 and{" "}
-        <Code>&quot;gregorian&quot;</Code> after. Years are astronomical, so
-        1 BCE is <Code>0</Code> and 687 BCE is <Code>-686</Code>.
-      </P>
-
-      <H3>3. Re-run every check on the current catalog</H3>
-      <P>
-        This pulls the live Guest Stars page and runs all three tests, the nulls,
-        and a sky-view scene for every dated, located record:
-      </P>
-      <CodeBlock code={FULL_RUN} lang="bash" />
-      <P>
-        Results land in <Code>results.json</Code> next to the script: one row
-        per record with its test, verdict and the numbers behind it. To try
-        other observing sites, edit <Code>observerFor()</Code> in{" "}
-        <Code>experiment.mjs</Code>. The{" "}
-        <A href={`${SITE.repo}/blob/main/${EXP_DIR}/README.md`}>experiment README</A>{" "}
-        explains each test and its caveats.
-      </P>
-
-      <H2>What was tested</H2>
+      <H2 id="tests">What was tested</H2>
       <P>
         <strong>T1, Venus seen by day.</strong> For each daylight-Venus record,
         Caelus&apos;s <Code>visibility()</Code> model (sky brightness, extinction,
@@ -273,7 +253,7 @@ export default function GuestStarsPage() {
         peak, the drift of that stream&apos;s node over a millennium, which the
         fixed modern table counts as a miss.
       </P>
-      <P dim>
+      <P>
         Receipt: <A href={`${SITE.repo}/tree/main/${EXP_DIR}`}>{EXP_DIR}</A>
         {receipt ? ` (run ${receipt.run_at.slice(0, 10)}, ${receipt.git_sha}).` : "."}{" "}
         Observing sites are representative capitals per culture and era (for
@@ -281,8 +261,59 @@ export default function GuestStarsPage() {
         Kaesong and Hanseong for Korea); records from cultures with no single
         site, such as Europe at large, are not located.
       </P>
+      <H2 id="run-it-yourself">Run the checks yourself</H2>
+      <P>
+        Caelus is open source (MIT). Three ways to check Guest Stars records
+        with it, from easiest to most complete.
+      </P>
 
-      <PageClose />
+      <H3>Ask your AI (no code)</H3>
+      <P>
+        Caelus runs a free public MCP server; no account or key is needed. Add{" "}
+        <Code>{MCP_URL}</Code> as a custom connector in your AI app (in Claude:
+        Settings, Connectors, Add custom connector; in other MCP clients, add it
+        as a remote MCP server). In Claude Code, run{" "}
+        <Code>claude mcp add caelus -- npx caelus-mcp</Code>. Then paste this
+        prompt and give it the records you want checked:
+      </P>
+      <CodeBlock code={AI_PROMPT} lang="bash" label="Prompt" />
+      <P>
+        The AI path uses <Code>sky_view</Code>&apos;s naked-eye flag for daylight
+        Venus, a simpler test than the <Code>visibility()</Code> model below, and
+        checks named regions through constellation overlays. Good for spot checks;
+        re-run every check for the whole catalog.
+      </P>
+
+      <H3>Check one record in Node (2 minutes)</H3>
+      <P>Needs Node 22. Make a folder and install Caelus from npm:</P>
+      <CodeBlock code={ONE_RECORD_SETUP} lang="bash" />
+      <P>
+        Save this as <Code>check.mjs</Code>. It checks the 1032 Korean
+        &quot;Venus seen by day&quot; record from Kaesong:
+      </P>
+      <CodeBlock code={ONE_RECORD} lang="typescript" label="check.mjs" />
+      <CodeBlock code={ONE_RECORD_RUN} lang="bash" />
+      <P>
+        To check another record, change the date and coordinates. Use{" "}
+        <Code>&quot;julian&quot;</Code> for dates before 15 October 1582 and{" "}
+        <Code>&quot;gregorian&quot;</Code> after. Years are astronomical, so
+        1 BCE is <Code>0</Code> and 687 BCE is <Code>-686</Code>.
+      </P>
+
+      <H3>Re-run every check on the current catalog</H3>
+      <P>
+        This pulls the live Guest Stars page and runs all three tests, the nulls,
+        and a sky-view scene for every dated, located record:
+      </P>
+      <CodeBlock code={FULL_RUN} lang="bash" />
+      <P>
+        Results land in <Code>results.json</Code> next to the script: one row
+        per record with its test, verdict and the numbers behind it. To try
+        other observing sites, edit <Code>observerFor()</Code> in{" "}
+        <Code>experiment.mjs</Code>. The{" "}
+        <A href={`${SITE.repo}/blob/main/${EXP_DIR}/README.md`}>experiment README</A>{" "}
+        explains each test and its caveats.
+      </P>
     </main>
   );
 }

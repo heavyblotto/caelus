@@ -4,9 +4,10 @@
  * what a place sees, the figures the guide quotes come back on the embedded
  * tier, a central path traces and plots, a partial eclipse has no path, the
  * text reads correctly, the generated calls are the calls that were run, and
- * the instrument renders its Workbench tiles at rest.
+ * the instrument renders in the shared shell with its first result.
  */
 import { renderToStaticMarkup } from "react-dom/server";
+import { shellProblems } from "./shell.js";
 import {
   Engine, julianDay, lunarEclipses, solarEclipseLimits, solarEclipses,
 } from "caelus";
@@ -14,7 +15,7 @@ import { embeddedData } from "caelus/data-embedded";
 import { jdOfYear } from "../src/sky-dating.js";
 import {
   clockText, contactsText, dateText, defaultEclipseQuery, ECLIPSE_PLACES,
-  ECLIPSE_SPAN, eclipseQueryOk, eclipseReturned, eclipseSource, foldEclipses,
+  ECLIPSE_SPAN, eclipseQueryOk, ECLIPSE_EXAMPLES, eclipseAnswer, eclipseCode, eclipseSource, foldEclipses,
   lunarSeen, plotPath, searchEclipses, seenCount, seenText, solarSeen,
   sunAltitude, tracePath,
   type EclipseQuery, type EclipseRow, type EclipseSearch,
@@ -44,7 +45,7 @@ const SYDNEY = { lat: -33.87, lonEast: 151.21 };
 {
   const q = defaultEclipseQuery(2026);
   assert(q.startYear === 2026 && q.endYear === 2028 && q.kinds === "both", "the opening span is a year and the two after it");
-  assert(q.place.lat === ECLIPSE_PLACES[0].lat && ECLIPSE_PLACES.length === 5, "five preset places, the first is the default");
+  assert(q.place.lat === ECLIPSE_PLACES[0].lat && ECLIPSE_PLACES.length === 7, "seven places, the first is the default");
   assert(eclipseQueryOk(q), "the opening query runs");
   assert(!eclipseQueryOk({ ...q, endYear: 2025 }) && !eclipseQueryOk({ ...q, startYear: 2026.5 }), "years are whole and in order");
   assert(!eclipseQueryOk({ ...q, endYear: q.startYear + ECLIPSE_SPAN.maxYears })
@@ -246,32 +247,22 @@ const SYDNEY = { lat: -33.87, lonEast: 151.21 };
   assert(!eclipseSource({ ...q, kinds: "lunar" }).includes("solarEclipses"), "lunar only: no solar call");
   assert(eclipseSource({ ...q, startYear: -600, endYear: -580 }).includes('julianDay(-600, 1, 1, 0, 0, 0, "julian")'), "years before 1583 use the Julian calendar");
   const s = await searchEclipses(eng, q, { yieldFn: immediate });
-  const ret = eclipseReturned(s.rows);
-  assert(ret.includes('type: "annular"') && ret.includes("solarEclipseLocal") && ret.includes("lunarEclipseLocal"), "the returned shapes show a solar and a lunar eclipse");
-  assert(eclipseReturned([]) === "[]", "the returned shape at rest");
+  const json = JSON.stringify(eclipseCode(q, s.rows, null).json);
+  assert(json.includes('"annular"') && json.includes("lunar"), "the printed result has a solar and a lunar eclipse");
 }
 
-// the instrument at rest
+// the page with its first result
 {
-  const html = renderToStaticMarkup(<Eclipses engine={eng} />);
-  for (const id of ["IN", "OUT", "TBL", "PATH", "TS", "RET", "M-1", "M-2", "M-3"]) {
-    assert(html.includes(`<b>${id}</b>`), `tile ${id} renders`);
-  }
-  assert(html.includes("Instrument I-03") && html.includes("<h1>Eclipses</h1>"), "title tile");
-  {
-    // 2026 to 2028: a long tick at each year and the end, a short tick each quarter
-    const long = /<path class="grad-range__major" d="([^"]*)"/.exec(html)?.[1] ?? "";
-    const short = /<path class="grad-range__minor" d="([^"]*)"/.exec(html)?.[1] ?? "";
-    assert((html.match(/class="grad-axis"/g) ?? []).length === 1 && (long.match(/v10/g) ?? []).length === 4
-      && (short.match(/v5/g) ?? []).length === 9, `the year axis is the graduated scale (${long} | ${short})`);
-  }
-  assert(html.includes('value="2026"') && html.includes('value="2028"'), "at rest the span is a fixed year and the two after it");
-  assert(html.includes(">Madrid</option>") && html.includes(">Sydney</option>"), "preset places");
-  assert(html.includes("solarEclipses(engine, from, to)"), "the call tile shows the opening query");
-  assert(!html.includes("<img") && !/https?:\/\//.test(html), "no images and no addresses in the markup");
-  assert(!/style="[^"]*(gradient|shadow|radius)/.test(html), "no inline decoration");
-  const other = renderToStaticMarkup(<Eclipses engine={eng} year={1999} />);
-  assert(other.includes('value="1999"') && other.includes('value="2001"'), "a host can set the opening year");
+  const first = ECLIPSE_EXAMPLES[0].query;
+  const initial = await searchEclipses(eng, first, { yieldFn: immediate });
+  const html = renderToStaticMarkup(<Eclipses engine={eng} initial={initial} />);
+  const problems = shellProblems(html, {
+    title: "Eclipses", question: "Which eclipses can I see from here?", answer: eclipseAnswer(initial.rows, first, "Madrid"),
+  });
+  assert(problems.length === 0, `the shell: ${problems.join("; ")}`);
+  assert(html.includes(`value="${first.startYear}"`) && html.includes(`value="${first.endYear}"`), "the form shows the years searched");
+  assert(html.includes(">Madrid</option>") && html.includes(">Sydney</option>"), "places by name");
+  assert(html.includes("solarEclipses(engine, from, to)"), "the code shows the opening query");
 }
 
 console.log(`${checks} checks, ${failures} failures`);

@@ -15,7 +15,7 @@ import {
   ASPECTARIAN_ORB, AspectDialFigure, DEFAULT_DIAL_ORB, deriveDial, dialDatum,
   dialReadout,
 } from "../src/aspect-dial.js";
-import { AspectDial } from "../src/aspect-dial-widget.js";
+import { AspectDial, dialSentence } from "../src/aspect-dial-widget.js";
 import type { AspectDialSpec } from "../src/spec.js";
 
 let checks = 0;
@@ -111,22 +111,26 @@ const scene = deriveDial(eng, spec.params);
 
 // ------------------------------------------------------------- widget
 {
-  const html = renderToStaticMarkup(<AspectDial scene={scene} />);
-  assert(html.includes(`orb ≤ ${DEFAULT_DIAL_ORB}°00′`),
-    "the rail label names the resting orb");
-  const rows = scene.aspectarian.filter(
-    (r) => Math.abs(r.orb) <= DEFAULT_DIAL_ORB,
-  );
-  assert(html.includes(`${rows.length} of ${scene.aspectarian.length}`),
-    "the count tracks the filter");
-  assert(!html.includes("reset"), "no reset affordance at rest");
-  // The accent: the rail index, plus the orb arc when the resting
-  // pair sits inside an orb zone.
+  const html = renderToStaticMarkup(<AspectDial scene={scene} />).replace(/<!-- -->/g, "");
+  // The two lunar nodes stand for one point, so the list keeps the true one.
+  const all = scene.aspectarian.filter((r) => r.a !== "mean_node" && r.b !== "mean_node");
+  const rows = all.filter((r) => Math.abs(r.orb) <= DEFAULT_DIAL_ORB);
+  assert(html.includes(`Aspects within ${DEFAULT_DIAL_ORB}° of exact, ${rows.length} of ${all.length}`),
+    "the orb control names the resting orb and counts what it keeps");
+  assert((html.match(/<th scope="row">/g) ?? []).length === Math.min(10, rows.length)
+    && html.includes(`Show all ${rows.length}`) === rows.length > 10, "a row for each pair inside it, ten before Show all");
+  assert(/disabled=""[^>]*>Return Moon to the chart/.test(html), "nothing to return at rest");
   const r = dialReadout(scene, scene.bodies.find((b) => b.id === "moon")!.lon)!;
   const inOrb = Math.abs(r.orb) <= (scene.orbs[r.aspect] ?? 0);
-  const want = 1 + (inOrb ? 1 : 0);
+  const said = dialSentence(scene);
+  assert(html.includes(said) && said.includes(r.aspect) && said.includes(inOrb ? "from exact" : "no major aspect"),
+    "the sentence reads the pair as the dial does");
+  // The accent marks one thing: the orb arc, when the pair sits in an orb zone.
   const got = html.split("#8c2f2a").length - 1;
-  assert(got === want, `oxblood ${want} times (rail${inOrb ? " + orb arc" : ""}), got ${got}`);
+  assert(got === (inOrb ? 1 : 0), `oxblood ${inOrb ? 1 : 0} times (the orb arc), got ${got}`);
+  const sunLon = scene.bodies.find((b) => b.id === "sun")!.lon;
+  assert(dialSentence(scene, sunLon + 120).includes("in trine, 0°00′ from exact"),
+    "moving the second body reads its new place");
 }
 
 console.log(`\n${checks} checks, ${failures} failures`);

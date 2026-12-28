@@ -2,12 +2,10 @@ import { ElectionalResult } from "../../../components/docs/ElectionalDemo";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Electional Search",
+  title: "Electional search",
   description: "Build an end-to-end electional search combining timezone lookup (caelus-birth), moment ranking (rankMoments), and SVG chart rendering (caelus-wheel).",
   path: "/docs/electional",
 });
-
-<div className="eyebrow" style={{ marginBottom: "0.6rem" }}>Guides</div>
 
 # Electional search
 
@@ -122,7 +120,7 @@ export function FindAMoment() {
   return (
     <figure>
       <ChartWheel chart={chart} size={520} showAspects />
-      <figcaption>{from.zone} · score {best.score}</figcaption>
+      <figcaption>{from.zone}, score {best.score}</figcaption>
     </figure>
   );
 }`}
@@ -155,8 +153,8 @@ also run inside a Web Worker.
 ## Next steps
 
 See <a href="/docs/architecture">Architecture</a> for the single-chart natal
-pipeline, <a href="/docs/recipes">Recipes</a> for `when()` queries and event
-searches, <a href="/docs/edge-cases">Edge Cases &amp; Stability</a> for DST and
+pipeline, <a href="/docs/recipes">Worked examples</a> for `when()` queries and event
+searches, <a href="/docs/edge-cases">Edge cases and stability</a> for DST and
 polar boundary rules, or clone{" "}
 <a href="https://github.com/heavyblotto/caelus-starter">caelus-starter</a> as a
 deployable Next.js starting point.

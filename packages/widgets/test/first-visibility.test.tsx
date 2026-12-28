@@ -5,17 +5,18 @@
  * the first that follows it, the twilight curve clears zero on the event day
  * and stays under it on the day beside, Yallop's test is run for the evenings
  * around a new Moon, the text reads correctly, the generated call is the
- * call that was run, and the instrument renders its Workbench tiles at rest.
+ * call that was run, and the instrument renders in the shared shell with its first result.
  */
 import { renderToStaticMarkup } from "react-dom/server";
+import { shellProblems } from "./shell.js";
 import { Engine, heliacal, julianDay, localDay, type HeliacalEvent } from "caelus";
 import { embeddedData } from "caelus/data-embedded";
 import { jdOfYear, stampOf } from "../src/sky-dating.js";
 import {
   absencesOf, crescentDays, dateText, defaultKind, gapDays, gapsOf, isFirst, isMorning, kindLabel, kindsOf,
   longestAbsence, neverLost, pickEvent, searchVisibility, shortDate, twilightCurve, VISIBILITY_EXTINCTIONS,
-  VISIBILITY_PLACES, VISIBILITY_PRESETS, VISIBILITY_SPAN, VISIBILITY_TARGETS,
-  visibilityQueryOk, visibilityReturned, visibilitySource, windowText,
+  firstEvent, VISIBILITY_EXAMPLES, VISIBILITY_PLACES, VISIBILITY_PRESETS, VISIBILITY_SPAN, VISIBILITY_TARGETS,
+  visibilityQueryOk, visibilityAnswer, visibilityCode, visibilitySource, windowText,
   YALLOP_ZONES,
   type VisibilityQuery, type VisibilitySearch,
 } from "../src/first-visibility.js";
@@ -230,31 +231,24 @@ const moon = await run(preset("crescent").query);
   assert(m.includes("kind: \"evening_first\"") && !m.includes("extinction"), "the Moon's call takes no extinction");
 
   const rising = pickEvent(sirius.events, preset("sirius").pick)!;
-  const ret = visibilityReturned(rising);
-  assert(ret.includes("kind: \"morning_first\"") && ret.includes("margin: 0.26") && ret.includes("arcusVisionis: 9.5") && ret.includes("extinction: 0.25, spread: 0.05"), "the returned event is printed with its figures");
-  const cres = visibilityReturned(pickEvent(moon.events, preset("crescent").pick));
-  assert(cres.includes("method: \"crescent\"") && cres.includes("zone: \"A\"") && !cres.includes("margin"), "a crescent prints q, zone, and lag");
-  assert(visibilityReturned(null) === "null", "no event prints null");
+  const json = (id: string, from: VisibilitySearch): string =>
+    JSON.stringify(visibilityCode(preset(id).query, from, pickEvent(from.events, preset(id).pick)).json);
+  assert(rising !== null && json("sirius", sirius).includes('"morning_first"') && json("sirius", sirius).includes('"margin"'), "the printed result has the event and its figures");
+  assert(json("crescent", moon).includes('"zone"'), "a crescent prints its zone");
 }
 
-// the instrument at rest
+// the page with its first result
 {
-  const html = renderToStaticMarkup(<FirstVisibility engine={eng} />);
-  assert(html.includes("Instrument I-04") && html.includes("<h1>First visibility</h1>"), "the title tile");
-  assert((html.match(/class="grad-axis"/g) ?? []).length === 1
-    && html.includes('class="tl__axis tl__axis--months tl__axis--grad"'), "the month axis is the graduated scale");
-  for (const id of ["IN", "OUT", "TWL", "TBL", "TS", "RET", "M-1", "M-2", "M-3"]) {
-    assert(html.includes(`<b>${id}</b>`), `tile ${id} renders`);
-  }
-  assert(html.includes("Sirius at Memphis, 139 CE") && html.includes("New crescent at Mecca, March 2025"), "the presets are offered");
-  assert(html.includes("value=\"139\"") && html.includes("29.85"), "the form opens on the Sirius preset");
-  assert(html.includes("heliacal(engine, &quot;Sirius&quot;, start, 29.85, 31.25)"), "the call tile shows the opening call");
-  assert(!html.includes("—"), "no em dash in the instrument's prose");
+  const { query } = VISIBILITY_EXAMPLES[0];
+  const html = renderToStaticMarkup(<FirstVisibility engine={eng} initial={sirius} />);
+  const problems = shellProblems(html, {
+    title: "First Visibility", question: "When does it vanish and return?",
+    answer: visibilityAnswer(query, sirius, firstEvent(query, sirius.events), "Memphis"),
+  });
+  assert(problems.length === 0, `the shell: ${problems.join("; ")}`);
+  assert(html.includes('value="139"') && html.includes("29.85"), "the form opens on Sirius at Memphis");
+  assert(html.includes("&quot;Sirius&quot;, start, 29.85, 31.25"), "the code shows the opening query");
   assert(!/astrolog|horoscope|natal/i.test(html), "the instrument is framed as astronomy");
-
-  const moonHtml = renderToStaticMarkup(<FirstVisibility engine={eng} initialPreset="crescent" />);
-  assert(moonHtml.includes("<b>Q</b>") && !moonHtml.includes("<b>TWL</b>"), "the Moon swaps the twilight tile for the q tile");
-  assert(moonHtml.includes("disabled") && moonHtml.includes("takes no extinction"), "and its extinction field is off");
 }
 
 console.log(`\n${checks} checks, ${failures} failures`);

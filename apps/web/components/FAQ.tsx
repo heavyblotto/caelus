@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 import { A } from "./Prose";
-import { formatMcpToolsProse, SITE } from "../lib/site";
-
-const MCP_TOOLS_PROSE = formatMcpToolsProse();
+import Section from "./Section";
 
 /**
  * Each item carries the display answer (with links) and a plain-text twin for
@@ -13,46 +11,17 @@ type QA = { q: string; a: ReactNode; text: string };
 
 const ITEMS: QA[] = [
   {
-    q: "Is Caelus free to use in commercial projects?",
-    a: (
-      <>
-        Yes. All published packages (<code>caelus</code>, <code>caelus-mcp</code>,{" "}
-        <code>caelus-birth</code>, <code>caelus-wheel</code>, and{" "}
-        <code>caelus-delineations-pd</code>) are{" "}
-        <A href={`${SITE.repo}/blob/main/LICENSE`}>MIT licensed</A> with no Swiss
-        Ephemeris dependency and no AGPL restrictions, so you can ship them in
-        commercial or closed-source products. The four core packages share lockstep
-        versions, while <code>caelus-delineations-pd</code> follows its own semver.
-      </>
-    ),
-    text:
-      "Yes. All published packages (caelus, caelus-mcp, caelus-birth, caelus-wheel, and caelus-delineations-pd) are MIT licensed with no Swiss Ephemeris dependency and no AGPL restrictions, so you can ship them in commercial or closed-source products. The four core packages share lockstep versions, while caelus-delineations-pd follows its own semver.",
-  },
-  {
     q: "How accurate is it?",
     a: (
       <>
         Every planetary position is benchmarked against JPL Horizons and Swiss
         Ephemeris, and verified in CI against thousands of golden test cases. You
         can inspect the full accuracy tables and methodology on the{" "}
-        <A href="/validation">Validation</A> page.
+        <A href="/validation">Accuracy</A> page.
       </>
     ),
     text:
-      "Every planetary position is benchmarked against JPL Horizons and Swiss Ephemeris, and verified in CI against thousands of golden test cases. You can inspect the full accuracy tables and methodology on the Validation page.",
-  },
-  {
-    q: "Do I need Swiss Ephemeris or ephemeris files?",
-    a: (
-      <>
-        No. Ephemeris coefficients are bundled directly in the package, so there are
-        no separate binary files to download or configure at runtime. See{" "}
-        <A href="/docs/data-tiers">Data Tiers</A> for bundle details and extended
-        date-range packs.
-      </>
-    ),
-    text:
-      "No. Ephemeris coefficients are bundled directly in the package, so there are no separate binary files to download or configure at runtime.",
+      "Every planetary position is benchmarked against JPL Horizons and Swiss Ephemeris, and verified in CI against thousands of golden test cases. You can inspect the full accuracy tables and methodology on the Accuracy page.",
   },
   {
     q: "What date range does it cover?",
@@ -90,24 +59,12 @@ const ITEMS: QA[] = [
         Yes. The engine has zero network or filesystem dependencies, so your app can
         calculate charts entirely client-side without transmitting birth details to a
         backend. You can test client-side execution in the{" "}
-        <A href="/ephemeris-engine#playground">Playground</A> or read more on{" "}
+        <A href="#playground">chart tool</A> on this page or read more on{" "}
         <A href="/privacy">Privacy</A>.
       </>
     ),
     text:
       "Yes. The engine has zero network or filesystem dependencies, so your app can calculate charts entirely client-side without transmitting birth details to a backend.",
-  },
-  {
-    q: "Can I use it with AI assistants like Claude or Cursor?",
-    a: (
-      <>
-        Yes. The <code>caelus-mcp</code> package provides {MCP_TOOLS_PROSE} chart
-        tools over the Model Context Protocol, available both as a hosted endpoint
-        and as a local stdio server. See <A href="/docs/mcp">MCP Setup</A>.
-      </>
-    ),
-    text:
-      `Yes. The caelus-mcp package provides ${MCP_TOOLS_PROSE} chart tools over the Model Context Protocol, available both as a hosted endpoint and as a local stdio server.`,
   },
   {
     q: "Does it interpret a chart, or just compute it?",
@@ -160,19 +117,14 @@ export default function FAQ() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <div className="band">
-        <h2 id="faq-heading">Frequently asked questions</h2>
-      </div>
-      <section className="tile s12" aria-labelledby="faq-heading">
-        <div className="faq">
-          {ITEMS.map(({ q, a }) => (
-            <details key={q}>
-              <summary>{q}</summary>
-              <div>{a}</div>
-            </details>
-          ))}
-        </div>
-      </section>
+      <Section id="faq" title="Questions about charts" className="faq">
+        {ITEMS.map(({ q, a }) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </Section>
     </>
   );
 }

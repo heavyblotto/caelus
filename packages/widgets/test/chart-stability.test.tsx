@@ -4,17 +4,18 @@
  * changes, with the instants agreeing to the scan's own resolution), runs cut
  * by a slice boundary are stitched back, a fact a slice does not mention gets
  * a null run, the names read correctly, the generated call is the call that
- * was run, and the instrument renders its Workbench tiles at rest.
+ * was run, and the instrument renders in the shared shell with its first result.
  */
 import { renderToStaticMarkup } from "react-dom/server";
+import { shellProblems } from "./shell.js";
 import { StabilityAxis } from "../src/chart-stability-widget.js";
 import { Engine, chartStability, julianDay, type StabilityFact, type StabilityResult } from "caelus";
 import { embeddedData } from "caelus/data-embedded";
 import {
   baseOptions, changesOf, emptyScan, factLabel, foldStability, halfWidthOf,
-  jdOfQuery, kindLabel, mergeSegments, queryOk, returnedSource, scanStability,
+  jdOfQuery, kindLabel, mergeSegments, queryOk, scanStability,
   STABILITY_DEFAULT, STABILITY_PLACES, STABILITY_WINDOWS, stabilitySource,
-  statedText, subjectLabel, timeText, trackLabel, valueAt, valueLabel,
+  STABILITY_EXAMPLES, stabilityAnswer, stabilityCode, statedText, subjectLabel, timeText, trackLabel, valueAt, valueLabel,
   windowInstants, windowWheel,
   type StabilityQuery,
 } from "../src/chart-stability.js";
@@ -196,9 +197,9 @@ function sameAsDirect(label: string, facts: StabilityFact[], direct: StabilityRe
     "no place: no lat, lon, or house system, and the zodiac is named");
   assert(stabilitySource({ ...STABILITY_DEFAULT, houseSystem: "koch" }).includes('houseSystem: "koch"'), "a house system other than Placidus is named");
   const scan = await scanStability(eng, STABILITY_DEFAULT, { yieldFn: immediate });
-  const ret = returnedSource(scan);
-  assert(ret.includes("summary: { facts: 61, stable: 48 }") && ret.includes('kind: "angle_sign", subject: "asc"'), "the returned shape shows the summary and the first fact that changes");
-  assert(returnedSource(null).includes("facts: 0"), "the returned shape at rest");
+  const json = JSON.stringify(stabilityCode(STABILITY_DEFAULT, scan).json);
+  assert(json.includes('"facts":61') && json.includes('"stable":48'), "the printed result carries the summary");
+  assert(stabilityAnswer(STABILITY_DEFAULT, scan) === "48 of 61 facts hold within 1 hour", "the answer is the count that holds");
 }
 
 // the window on the wheel
@@ -263,31 +264,23 @@ function sameAsDirect(label: string, facts: StabilityFact[], direct: StabilityRe
   assert(count(axis(300), "grad-range__minor", "5") === 8 && count(axis(900), "grad-range__minor", "5") === 4
     && count(axis(21600), "grad-range__minor", "5") === 10 && count(axis(43200), "grad-range__minor", "5") === 22,
     "5 minutes by the minute, 15 by 5 minutes, 6 and 12 hours by the hour");
-  assert(hour.includes('class="grad-range__index"') && hour.includes("left:50%"), "the index is at the stated time");
-  assert(hour.includes(" stated</span>") && (hour.match(/<span /g) ?? []).length === 3, "the three labels are unchanged");
+  assert(hour.includes("left:50%") && hour.includes(" stated</span>"), "the stated time is named in the middle");
 }
 
-// the instrument at rest
+// the page with its first result
 {
-  const html = renderToStaticMarkup(<ChartStability engine={eng} />);
-  for (const id of ["IN", "OUT", "WHEEL", "TBL", "HOLD", "TS", "RET", "M-1", "M-2", "M-3"]) {
-    assert(html.includes(`<b>${id}</b>`), `tile ${id} renders`);
-  }
-  assert(html.includes("Instrument I-02") && html.includes("<h1>Uncertain time</h1>"), "title tile");
+  const first = STABILITY_EXAMPLES[0].query;
+  const initial = await scanStability(eng, first, { yieldFn: immediate });
+  const html = renderToStaticMarkup(<ChartStability engine={eng} initial={initial} />);
+  const problems = shellProblems(html, {
+    title: "Uncertain Time", question: "What survives if the birth time is off?", answer: "48 of 61 facts hold within 1 hour",
+  });
+  assert(problems.length === 0, `the shell: ${problems.join("; ")}`);
   assert(html.includes('value="1990-06-10"') && html.includes('value="18:30"'), "the form opens on the guide's birth");
-  assert((html.match(/<option value="(5m|15m|1h|6h|day)"/g) ?? []).length === 5, "five windows on offer");
-  assert(html.includes(">Tampa</option>") && html.includes(">No place</option>"), "preset places and a no-place option");
-  assert(html.includes("halfWidthSeconds: 3600"), "the call tile shows the opening query");
-  assert(!/style="[^"]*(gradient|shadow|radius)/.test(html), "no inline decoration");
-  // the wheel tile: the stated chart with the window drawn on it
-  const arcs = (h: string): number => (h.match(/<path fill="none"/g) ?? []).length;
-  assert(html.includes('aria-label="astrological chart wheel"') && arcs(html) >= 3, `the wheel draws arcs for the window (${arcs(html)})`);
-  assert(html.includes(">AC<") && html.includes("No body changes sign across this window, and the Ascendant and the Midheaven do."), "the tile says what changes sign");
-  const themed = renderToStaticMarkup(<ChartStability engine={eng} wheelTheme={{ axis: "var(--accent)" }} />);
+  assert(html.includes("halfWidthSeconds: 3600"), "the code shows the opening query");
+  assert(html.includes('aria-label="astrological chart wheel"') && html.includes(">AC<"), "the wheel is drawn with its angles");
+  const themed = renderToStaticMarkup(<ChartStability engine={eng} initial={initial} wheelTheme={{ axis: "var(--accent)" }} />);
   assert(themed.includes('stroke="var(--accent)" stroke-width="3"'), "the arcs take the host's axis color");
-  const bare = renderToStaticMarkup(<ChartStability engine={eng} initial={{ ...STABILITY_DEFAULT, place: null }} />);
-  assert(bare.includes("<b>WHEEL</b>") && !bare.includes(">AC<") && bare.includes("With no place there is no Ascendant"), "with no place the wheel has no angles and the tile says so");
-  assert(!bare.includes('id="cs-lat"') && !bare.includes('id="cs-houses"'), "with no place the latitude, longitude, and house fields are not shown");
 }
 
 console.log(`${checks} checks, ${failures} failures`);

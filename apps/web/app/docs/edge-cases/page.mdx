@@ -1,14 +1,12 @@
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Edge Cases & Stability",
+  title: "Edge cases and stability",
   description: "Supported date ranges, polar house fallbacks, daylight saving hazards, east-positive coordinates, missing data packs, cross-runtime float differences, and semver guarantees.",
   path: "/docs/edge-cases",
 });
 
-<div className="eyebrow" style={{ marginBottom: "0.6rem" }}>Reference</div>
-
-# Edge Cases & Stability
+# Edge cases and stability
 
 Review these boundary behaviors and compatibility commitments before shipping
 Caelus in a production application.
@@ -106,7 +104,7 @@ When optional data files are absent on disk, `loadNodeData` degrades **per
 body** to the embedded dataset instead of failing. Bodies defined exclusively
 in external packs (asteroids, Uranian points, and deep-field stars) become
 unavailable, while core planets continue computing at embedded precision. See
-[Data Tiers](/docs/data-tiers) for details on pack coverage.
+[Data tiers](/docs/data-tiers) for details on pack coverage.
 
 ## Floating-point output across runtimes
 
@@ -128,15 +126,14 @@ the largest discrepancy was 5e-14 degrees.
 Because low-order bits vary across runtimes, avoid hashing raw float
 responses, diffing them byte-for-byte, or using them directly as cross-runtime
 cache keys. Compare values with a small numeric tolerance, or enable
-[Canonical Mode](/docs/canonical), which quantizes positions onto an integer
+[Canonical mode](/docs/canonical), which quantizes positions onto an integer
 grid so payloads and digests stay bitwise identical across runtimes and
 languages. (Note that `/api/chart` returns raw floating-point JSON dependent on
 the worker runtime.)
 
 ## Versioning and API stability
 
-All four core packages (`caelus`, `caelus-mcp`, `caelus-birth`, `caelus-wheel`)
-publish in **lockstep** at matching version numbers. Keep them pinned together
+`caelus`, `caelus-mcp`, `caelus-birth`, and `caelus-wheel` publish in **lockstep** at matching version numbers. Keep them pinned together
 and avoid mixing minor versions across packages.
 
 Pre-1.0 releases follow **semver-zero** conventions: minor bumps (`0.x.0`) may

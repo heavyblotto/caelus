@@ -40,6 +40,9 @@ export interface AstroMapProps {
   /** Optional per-body short mark (e.g. "Su"). When given, every line is
    *  labelled with it at its end, so colour is never the only key. */
   endLabels?: Record<string, string>;
+  /** Lines that carry text (default "all"). With "active", only the selected
+   *  or hovered body is labelled, for a host that prints its own key. */
+  lineLabels?: "all" | "active";
   graticule?: boolean;
   /** Optional observer pin drawn as a precision crosshair with direct label. */
   observer?: AstroMapObserver;
@@ -85,6 +88,7 @@ export function AstroMap({
   colors,
   weights,
   endLabels,
+  lineLabels = "all",
   graticule = true,
   observer,
   theme,
@@ -95,6 +99,7 @@ export function AstroMap({
   onHoverBody,
 }: AstroMapProps) {
   const th: WheelTheme = { ...DARK_THEME, ...theme };
+  const small = th.labelScale ?? 1;
   const ringMinor = th.ringMinor ?? th.ring;
   const px = (lon: number): number => ((lon + 180) / 360) * width;
   const py = (lat: number): number => ((90 - lat) / 180) * height;
@@ -123,6 +128,7 @@ export function AstroMap({
 
   // MC labels crowd into an unreadable run where meridians sit close in
   // longitude. Pack them into staggered rows so every "<Body> MC" tag stays legible.
+  const labelled = (body: string): boolean => lineLabels === "all" || body === activeBody;
   const mcLabels = show.includes("mc")
     ? Object.keys(lines)
         .map((body, i) => ({
@@ -131,16 +137,17 @@ export function AstroMap({
           x: px(lines[body].mc),
           col: colorOf(body, i),
         }))
+        .filter((l) => labelled(l.body))
         .sort((a, b) => a.x - b.x)
     : [];
   const rowEnds: number[] = [];
   const placedLabels = mcLabels.map((l) => {
-    const w = l.display.length * 6.4 + 4;
+    const w = l.display.length * 6.4 * small + 4;
     const xClamped = Math.max(2, Math.min(width - w - 2, l.x + 2));
     let row = 0;
     while (row < rowEnds.length && rowEnds[row] > xClamped - 4) row++;
     rowEnds[row] = xClamped + w;
-    return { ...l, lx: xClamped, y: 12 + row * 13, w };
+    return { ...l, lx: xClamped, y: 12 * small + row * 13 * small, w };
   });
 
   return (
@@ -164,7 +171,7 @@ export function AstroMap({
                 strokeWidth={lat === 0 ? 0.9 : 0.5} opacity={lat === 0 ? 0.65 : 0.35} />
             ))}
           </g>
-          <g fontFamily={th.fontFamily} fontSize={9} fill={th.houseText} opacity={0.75}>
+          <g fontFamily={th.fontFamily} fontSize={9 * small} fill={th.houseText} opacity={0.75}>
             {[-60, -30, 0, 30, 60].map((lat) => (
               <text key={`pl${lat}`} x={4} y={r1(py(lat) - 3)}>
                 {lat === 0 ? "0° Eq" : lat > 0 ? `${lat}°N` : `${-lat}°S`}
@@ -187,7 +194,7 @@ export function AstroMap({
         const isDimmed = activeBody !== null && !isHighlighted;
         const base = weights?.[body] ?? 1.45;
         const sw = isHighlighted ? base + 0.75 : base;
-        const mark = endLabels?.[body];
+        const mark = labelled(body) ? endLabels?.[body] : undefined;
         // Where a track ends: the last coordinate pair of its last segment.
         const endOf = (segs: string[]): [number, number] | null => {
           const m = segs[segs.length - 1]?.match(/(-?[\d.]+)[ ,](-?[\d.]+)\s*$/);
@@ -195,7 +202,7 @@ export function AstroMap({
         };
         const tag = (x: number, y: number, key: string) => (
           <text key={key} x={r1(Math.min(width - 9, Math.max(9, x)))} y={r1(Math.min(height - 5, Math.max(11, y)))}
-            textAnchor="middle" fontFamily={th.fontFamily} fontSize={10} fontWeight={600}
+            textAnchor="middle" fontFamily={th.fontFamily} fontSize={10 * small} fontWeight={600}
             stroke={th.halo ?? "none"} strokeWidth={th.halo ? 3 : 0} strokeLinejoin="round"
             paintOrder="stroke" strokeDasharray="none">{mark}</text>
         );
@@ -255,7 +262,7 @@ export function AstroMap({
             fill="none" stroke={th.axis} strokeWidth={1.25} />
           {observer.label && (
             <text x={r1(px(observer.lonEast) + 8)} y={r1(py(observer.lat) + 3)}
-              fontFamily={th.fontFamily} fontSize={10} fontWeight={600} fill={th.planetText}>
+              fontFamily={th.fontFamily} fontSize={10 * small} fontWeight={600} fill={th.planetText}>
               {observer.label}
             </text>
           )}
@@ -263,7 +270,7 @@ export function AstroMap({
       )}
 
       {/* MC labels last, staggered into rows so close meridians stay legible */}
-      <g fontFamily={th.fontFamily} fontSize={10.5}>
+      <g fontFamily={th.fontFamily} fontSize={10.5 * small}>
         {placedLabels.map((l) => {
           const isHighlighted = activeBody === l.body;
           const isDimmed = activeBody !== null && !isHighlighted;

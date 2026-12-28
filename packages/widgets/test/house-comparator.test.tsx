@@ -14,7 +14,8 @@ import { loadNodeData } from "caelus/node";
 import {
   CuspTable, deriveComparator, HouseComparatorFigure, houseOf,
 } from "../src/house-comparator.js";
-import { HouseComparator } from "../src/house-comparator-widget.js";
+import { compareSentence, HouseComparator, movesText } from "../src/house-comparator-widget.js";
+import { nameOf } from "../src/names.js";
 import type { HouseComparatorSpec } from "../src/spec.js";
 
 let checks = 0;
@@ -115,19 +116,38 @@ const scene = deriveComparator(eng, spec.params);
 {
   const html = renderToStaticMarkup(<HouseComparator scene={scene} />);
   for (const s of HOUSE_SYSTEMS) {
-    assert(html.includes(`>${s.replace(/_/g, " ")}</button>`),
-      `picker lists ${s}`);
+    assert(html.includes(`>${nameOf(s)}</option>`), `the list names ${s}`);
   }
-  const accents = html.split("#8c2f2a").length - 1;
-  assert(accents === 1,
-    `picker: oxblood exactly once (the selection), got ${accents}`);
-  assert(!html.includes("lat "), "no latitude walk without an engine");
+  const chosen = html.match(/<option[^>]*selected=""[^>]*>([^<]*)</g) ?? [];
+  assert(chosen.length === 1 && chosen[0].includes(">Whole sign<"),
+    "exactly one system is selected, the one the spec compares");
+  assert(!html.includes("10° north"), "no latitude buttons without an engine");
+  assert((html.match(/<th scope="row">/g) ?? []).length === 12, "one row for each house");
+  assert(html.includes(compareSentence(scene, "whole_sign")), "the sentence is on the page");
+  const ref = scene.systems.find((s) => s.id === "placidus")!;
+  const movedIn = (s: (typeof scene.systems)[number]) =>
+    Object.keys(s.houses).filter((b) => b !== "mean_node" && s.houses[b] !== ref.houses[b]);
+  const ws = scene.systems.find((s) => movedIn(s).length > 0)!;
+  assert(!!ws, "some system moves a body (precondition)");
+  const moved = movedIn(ws);
+  const said = movesText(scene, ws.id);
+  assert(compareSentence(scene, ws.id).startsWith(moved.length === 1 ? "One body" : `${moved.length} bodies`),
+    "it counts the bodies that change house");
+  assert(moved.every((b) => said.includes(`${nameOf(b)} from house ${ref.houses[b]} to ${ws.houses[b]}`)),
+    "and names each body that changes house, with both houses");
+  assert((renderToStaticMarkup(<HouseComparator
+    scene={{ ...scene, params: { ...scene.params, compare: "placidus" } }} />).match(/scope="col"/g) ?? []).length === 2,
+  "the reference against itself prints one column of cusps");
   const withEngine = renderToStaticMarkup(
     <HouseComparator scene={scene}
       getEngine={() => Promise.reject(new Error("ssr"))} />,
   );
-  assert(withEngine.includes("φ 27.9°"),
-    "latitude walk prints the working latitude");
+  assert(withEngine.includes("Latitude, <!-- -->27.9<!-- -->° <!-- -->north") || /Latitude, .*27\.9.*north/.test(withEngine),
+    "the latitude control prints the working latitude");
+  const polar = deriveComparator(eng, { ...spec.params, place: { latDeg: 78, lonEastDeg: 16 }, compare: "placidus" });
+  const far = renderToStaticMarkup(<HouseComparator scene={polar} />);
+  assert(far.includes("Placidus, not defined here") && far.includes("not defined at this latitude, so the engine uses whole sign"),
+    "a system that fails at a latitude is marked in the list and explained");
 }
 
 console.log(`\n${checks} checks, ${failures} failures`);

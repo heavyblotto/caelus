@@ -15,8 +15,8 @@ export type KundliStyle = "north" | "south";
  * keep the link compact; `n` is an optional, user-chosen nickname (not PII
  * unless the minter puts it there). `t` is the UT instant, so a link is
  * tz-unambiguous. `v: 1` birth links keep working; newer writes may add
- * `trad`, `kundli`, and `time: "unknown"`. Depth (Casual / Advanced) is never
- * encoded: a recipient always lands Casual.
+ * `trad`, `kundli`, and `time: "unknown"`. What the page shows (the view, the
+ * open tab, the comparison date) travels beside it as ViewState.
  */
 export type BirthShare = {
   v: 1;
@@ -103,4 +103,56 @@ export function readUrlState(): { set: Share[] | null; single: Share | null } {
     set: setRaw ? decSet(setRaw) : null,
     single: singleRaw ? decShare(singleRaw) : null,
   };
+}
+
+/**
+ * What the chart tool is showing, written after the chart in readable keys:
+ * `#c=...&view=transits&at=2026-12-27T09:00`. Links made before these keys
+ * existed have none of them and open on the wheel and the reading.
+ */
+export type ViewState = {
+  /** Figure, unless it is the wheel. */
+  view?: string;
+  /** Second figure. */
+  beside?: string;
+  /** Open tab under the chart. */
+  detail?: string;
+  /** Comparison date, UT, when the reader set one. */
+  at?: string;
+  /** One orb for all five aspects, in degrees. */
+  orb?: string;
+  /** Harmonic number, unless it is 5. */
+  n?: string;
+  /** Switched-on options: topocentric, extras, spatial. */
+  options?: string[];
+  /** Name of the place. */
+  place?: string;
+  /** The local date and time as typed, when the inputs are in local time. */
+  local?: string;
+};
+
+const VIEW_KEYS = ["view", "beside", "detail", "at", "orb", "n", "place", "local"] as const;
+
+/** The fragment, without its `#`. A set of saved charts is included when there is one. */
+export function writeFragment(share: Share, view: ViewState = {}, set: Share[] = []): string {
+  const parts = [`c=${b64urlEncode(share)}`];
+  if (set.length) parts.push(`s=${b64urlEncode({ v: 1, c: set })}`);
+  for (const k of VIEW_KEYS) {
+    const v = view[k];
+    if (v) parts.push(`${k}=${encodeURIComponent(v).replace(/%3A/g, ":").replace(/%2C/g, ",")}`);
+  }
+  if (view.options?.length) parts.push(`options=${view.options.join(",")}`);
+  return parts.join("&");
+}
+
+export function readViewState(hash = window.location.hash): ViewState {
+  const q = new URLSearchParams(hash.replace(/^#/, ""));
+  const out: ViewState = {};
+  for (const k of VIEW_KEYS) {
+    const v = q.get(k);
+    if (v) out[k] = v;
+  }
+  const options = q.get("options");
+  if (options) out.options = options.split(",").filter(Boolean);
+  return out;
 }

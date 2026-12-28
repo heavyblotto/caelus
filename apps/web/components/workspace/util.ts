@@ -9,49 +9,86 @@ export type DocKind = "birth" | "form";
 export type ProgressMethod = "secondary" | "solar-arc";
 export type FigureView =
   | "natal" | "sphere" | "map" | "ephemeris" | "transits" | "tri" | "harmonic" | "antiscia" | "heliocentric"
-  | "houses" | "derive" | "sect" | "retrograde" | "dial";
+  | "houses" | "derive" | "sect" | "retrograde" | "dial" | "strip" | "compare";
 export type CompanionView = "sphere" | "sky" | "map" | "ephemeris";
 export type RailId =
   | "reading" | "placements" | "aspects" | "timing" | "compare"
-  | "compose" | "sky" | "rectify" | "vedic" | "json"
+  | "compose" | "sky" | "rectify" | "vedic"
   | "electional" | "synthetic";
 
 export const pad = (n: number, w = 2) => String(Math.abs(n)).padStart(w, "0");
+/** Years are astronomical: 0 is 1 BCE, -43 is 44 BCE. */
 export const fmtIso = (y: number, mo: number, d: number, h: number, mi: number) =>
-  `${pad(y, 4)}-${pad(mo)}-${pad(d)}T${pad(h)}:${pad(mi)}`;
+  `${y < 0 ? "-" : ""}${pad(y, 4)}-${pad(mo)}-${pad(d)}T${pad(h)}:${pad(mi)}`;
+
+export interface IsoParts { y: number; mo: number; d: number; h: number; mi: number }
+
+/** Read `YYYY-MM-DD HH:MM` (or with a T), with an optional minus sign before the year. */
+export function parseIso(text: string): IsoParts | null {
+  const m = text.trim().match(/^([+-]?\d{1,6})-(\d{1,2})-(\d{1,2})(?:[T ]+(\d{1,2}):(\d{2})(?::\d{2})?)?Z?$/);
+  if (!m) return null;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const [h, mi] = [Number(m[4] ?? 0), Number(m[5] ?? 0)];
+  if (mo < 1 || mo > 12 || d < 1 || h > 23 || mi > 59) return null;
+  // Day 0 of the next month is the last day of this one; +2000 keeps the leap cycle for early years.
+  const last = new Date(Date.UTC(2000 + (((y % 400) + 400) % 400), mo, 0)).getUTCDate();
+  return d > last ? null : { y, mo, d, h, mi };
+}
 
 export function isoFromJd(jd: number): string {
-  return new Date((jd - 2440587.5) * 86400000).toISOString().slice(0, 16);
+  const d = new Date(Math.round((jd - 2440587.5) * 86400000));
+  return fmtIso(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes());
 }
 
 export function jdFromIso(iso: string): number {
-  const d = new Date(iso.length === 16 ? iso + ":00Z" : iso);
-  return julianDay(
-    d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(),
-    d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds(),
-  );
+  const p = parseIso(iso);
+  if (!p) throw new RangeError(`invalid date: ${iso}`);
+  return julianDay(p.y, p.mo, p.d, p.h, p.mi, 0);
 }
+
+/** The same instant as a full ISO string; years before 0 need six digits. */
+export function isoZ(iso: string): string {
+  return `${iso.replace(/^-(\d+)/, (_, y: string) => `-${y.padStart(6, "0")}`)}:00Z`;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "22 Aug 2000, 12:00" for captions and summaries. */
+export function readableIso(iso: string, withTime = true): string {
+  const p = parseIso(iso);
+  if (!p) return iso;
+  const year = p.y > 0 ? String(p.y) : `${1 - p.y} BCE`;
+  return `${p.d} ${MONTHS[p.mo - 1]} ${year}${withTime ? `, ${pad(p.h)}:${pad(p.mi)}` : ""}`;
+}
+
+/** Body ids as words: true_node is "True node". */
+const ANGLE_LABEL: Record<string, string> = { asc: "Ascendant", mc: "Midheaven", dsc: "Descendant", ic: "Imum coeli" };
+
+export function bodyName(id: string): string {
+  const angle = ANGLE_LABEL[id.toLowerCase()];
+  if (angle) return angle;
+  const s = id.replace(/_/g, " ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+export const houseSystemName = bodyName;
 
 export function jdToUtc(jd: number): string {
   return isoFromJd(jd).replace("T", " ");
 }
 
-/** Human-readable signed offset between two Julian Days (e.g. "+12d 4h", "-3h", "exact"). */
-export function formatDeltaJd(deltaDays: number): string {
-  const totalMin = Math.round(deltaDays * 1440);
-  if (Math.abs(totalMin) < 1) return "exact";
-  const sign = totalMin > 0 ? "+" : "-";
-  const absMin = Math.abs(totalMin);
-  const days = Math.floor(absMin / 1440);
-  const hours = Math.floor((absMin % 1440) / 60);
-  const mins = absMin % 60;
-  if (days >= 365) {
-    const yrs = (absMin / (365.25 * 1440)).toFixed(1);
-    return `${sign}${yrs}y`;
-  }
-  if (days > 0) return hours > 0 ? `${sign}${days}d ${hours}h` : `${sign}${days}d`;
-  if (hours > 0) return mins > 0 ? `${sign}${hours}h ${mins}m` : `${sign}${hours}h`;
-  return `${sign}${mins}m`;
+/** The gap between a date and the chart, in words: "26.3 years after the chart". */
+export function describeOffset(deltaDays: number): string {
+  const min = Math.round(Math.abs(deltaDays) * 1440);
+  if (min < 1) return "The date of the chart";
+  const amount = (n: number, unit: string) => `${n} ${unit}${n === 1 ? "" : "s"}`;
+  const days = Math.floor(min / 1440);
+  const hours = Math.floor((min % 1440) / 60);
+  const parts =
+    days >= 365 ? [`${(min / (365.25 * 1440)).toFixed(1)} years`]
+    : days ? [amount(days, "day"), hours ? amount(hours, "hour") : ""]
+    : [hours ? amount(hours, "hour") : "", min % 60 ? amount(min % 60, "minute") : ""];
+  return `${parts.filter(Boolean).join(" ")} ${deltaDays > 0 ? "after" : "before"} the chart`;
 }
 
 /** Twilight regime label from topocentric solar altitude in degrees. */
@@ -149,11 +186,12 @@ export function risingWindows(
   engine: Engine, dateIso: string, lat: number, lon: number,
   stepMin = 20, windowStartHour = 0, windowEndHour = 24,
 ): RisingWindow[] {
-  const d = new Date(dateIso.length >= 10 ? dateIso.slice(0, 10) + "T00:00:00Z" : dateIso);
-  const y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, day = d.getUTCDate();
+  const date = parseIso(dateIso);
+  if (!date) return [];
+  const { y, mo, d: day } = date;
   type Sample = { jd: number; sign: number; asc: number; mc: number };
   const samples: Sample[] = [];
-  for (let m = windowStartHour * 60; m <= windowEndHour * 60; m += stepMin) {
+  for (let m = windowStartHour * 60; m < windowEndHour * 60; m += stepMin) {
     const jd = julianDay(y, mo, day, 0, m, 0);
     const c = engine.chartAt(jd, lat, lon, { houseSystem: "whole_sign" });
     samples.push({
@@ -237,10 +275,7 @@ export function playgroundChartParams(
   houseSystem: HouseSystem,
   placeLabel?: string,
 ): PlaygroundChartParams {
-  const iso = isoFromJd(jdUt);
-  const [date, time] = iso.split("T");
-  const [y, mo, d] = date.split("-").map(Number);
-  const [h, mi] = time.split(":").map(Number);
+  const { y, mo, d, h, mi } = parseIso(isoFromJd(jdUt))!;
   return {
     instant: { y, mo, d, h, mi, s: 0 },
     place: { latDeg, lonEastDeg, ...(placeLabel ? { label: placeLabel } : {}) },

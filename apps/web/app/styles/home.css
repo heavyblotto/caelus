@@ -1,0 +1,416 @@
+/* Home (/): the world in the opener, the three ways in, the sky now, the six questions, and the proof. */
+
+/* ---- opener: the scene is taller than it is on Games, beside the words ---- */
+@media (min-width: 1024px) {
+  .home-opener .world-stage__scene {
+    height: 440px;
+  }
+}
+
+.home-opener .world-stage__row {
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 1199px) and (min-width: 1024px) {
+  .home-opener .world-stage__row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---- three ways in: a picture, a name, a sentence, two links ---- */
+.ways {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+}
+
+.way {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.way__picture {
+  width: 100%;
+  height: 264px;
+  margin-bottom: 12px;
+  overflow: clip;
+  background: var(--panel2);
+  border-radius: var(--r-sheet);
+}
+
+.way__picture--world img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.way__picture--wheel {
+  display: grid;
+  place-items: center;
+}
+
+.way__picture--wheel svg {
+  display: block;
+  width: 256px;
+  height: 256px;
+}
+
+.way__picture--code figure {
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.way h3 {
+  margin: 0;
+  font: 500 var(--type-entry) / var(--type-entry-lh) var(--serif);
+}
+
+.way > p {
+  margin: 0;
+  max-width: 24rem;
+  font: 400 var(--type-ui) / var(--type-ui-lh) var(--sans);
+  color: var(--dim);
+}
+
+.way > p code {
+  white-space: nowrap;
+}
+
+.way__links a,
+.home-proof__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 20px;
+  font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  .ways {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .way > p:not(.way__links) {
+    flex: 1;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .way {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 32px;
+  }
+
+  .way__picture {
+    grid-row: 1 / -1;
+    margin: 0;
+  }
+
+  .way > :not(.way__picture) {
+    grid-column: 2;
+  }
+
+  .way h3 {
+    align-self: end;
+  }
+}
+
+/* ---- the sky now ---- */
+.home-sky-now {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+}
+
+.home-sky-now > .key {
+  margin-top: 4px;
+}
+
+.home-sky-now--waiting {
+  min-height: 706px;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-sky-now__under {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-block);
+  margin-top: 8px;
+}
+
+.home-sky-now__answer {
+  margin: 0;
+  min-height: 4.5em;
+  font: 400 var(--type-lead) / var(--type-lead-lh) var(--serif);
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+@media (min-width: 1024px) {
+  .home-sky-now__under {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+}
+
+/* The colour of the sky says how light it is: day, twilight, or night. */
+.sky-panorama {
+  --sky: #c3dbe6;
+  --sky-ink: #17262f;
+  --sky-faint: #3f5866;
+  --sky-ground: #33402f;
+  --sky-sun: #ffcf3f;
+  --sky-figure: 0.16;
+  --sky-stars: 0.3;
+  width: 100%;
+  overflow: clip;
+  background: var(--sky);
+  border-radius: var(--r-sheet);
+}
+
+.sky-panorama[data-sky="dusk"] {
+  --sky: #33476b;
+  --sky-ink: #f6f1e4;
+  --sky-faint: #c3cce0;
+  --sky-ground: #1a2230;
+  --sky-figure: 0.35;
+  --sky-stars: 0.7;
+}
+
+.sky-panorama[data-sky="night"] {
+  --sky: #151e33;
+  --sky-ink: #f6f1e4;
+  --sky-faint: #aab6cf;
+  --sky-ground: #0b101c;
+  --sky-figure: 0.4;
+  --sky-stars: 0.95;
+}
+
+.sky-panorama svg {
+  display: block;
+}
+
+.sky-panorama text {
+  font-family: var(--sans);
+}
+
+.sky-panorama__grid {
+  stroke: var(--sky-ink);
+  stroke-width: 1;
+  opacity: 0.12;
+}
+
+.sky-panorama__small {
+  font-size: 13px;
+  fill: var(--sky-faint);
+}
+
+.sky-panorama__figure {
+  fill: none;
+  stroke: var(--sky-ink);
+  stroke-width: 1;
+  opacity: var(--sky-figure);
+}
+
+.sky-panorama__stars {
+  fill: var(--sky-ink);
+  opacity: var(--sky-stars);
+}
+
+.sky-panorama__ecliptic,
+.sky-panorama__sunpath {
+  fill: none;
+  stroke: var(--sky-ink, var(--text));
+  stroke-width: 1.5;
+}
+
+.sky-panorama__sunpath {
+  stroke-width: 2;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+
+.sky-panorama__sun {
+  fill: var(--sky-sun);
+  stroke: var(--sky-ink);
+  stroke-width: 1.5;
+}
+
+.sky-panorama[data-sky="night"] .sky-panorama__sun {
+  stroke: none;
+}
+
+.sky-panorama__planet,
+.sky-panorama__moon {
+  fill: var(--sky-ink);
+}
+
+.sky-panorama[data-sky="day"] .sky-panorama__moon {
+  fill: #fff;
+}
+
+.sky-panorama__moon-dark {
+  fill: var(--sky);
+  stroke: var(--sky-ink);
+  stroke-width: 1.5;
+}
+
+.sky-panorama__name {
+  font-weight: 600;
+  fill: var(--sky-ink);
+  stroke: var(--sky);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.sky-panorama__ground {
+  fill: var(--sky-ground);
+}
+
+.sky-panorama__compass {
+  font-size: 14px;
+  font-weight: 600;
+  fill: #f6f1e4;
+}
+
+/* ---- the same sky folding into a chart wheel ---- */
+.home-fold {
+  margin-top: 8px;
+}
+
+.home-fold .home-sky {
+  display: grid;
+  gap: var(--gap-group);
+  padding: 8px 0 0;
+}
+
+.home-fold .home-sky__stage {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--r-sheet);
+}
+
+.home-fold .home-sky__stage svg {
+  position: relative;
+  display: block;
+}
+
+.home-fold .home-sky__plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.home-sky__stage [data-over-photo] svg :is(line, path, polyline, circle):not([stroke="none"]) {
+  stroke: #f6f1e4;
+}
+
+.home-sky__stage [data-over-photo] svg text {
+  fill: #f6f1e4;
+  stroke: rgb(8 14 26 / 0.75);
+}
+
+/* ---- six questions ---- */
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.questions li {
+  display: flex;
+  margin: 0;
+}
+
+.questions a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.questions a:hover {
+  background: var(--marker);
+}
+
+.questions__name {
+  font: 500 var(--type-entry) / var(--type-entry-lh) var(--serif);
+  color: var(--text);
+}
+
+.questions__group {
+  font: 600 var(--type-small) / var(--type-small-lh) var(--sans);
+  color: var(--accent);
+}
+
+@media (min-width: 640px) {
+  .questions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .questions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---- proof ---- */
+.home-proof {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.home-proof__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-block);
+}
+
+.home-proof__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-block);
+  min-width: 0;
+}
+
+.home-proof h2 {
+  margin: 0;
+  font: 400 var(--type-section) / var(--type-section-lh) var(--serif);
+}
+
+.home-proof__links {
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .home-proof__body {
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 48px;
+  }
+}

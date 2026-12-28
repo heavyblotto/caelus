@@ -1,9 +1,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import Link from "next/link";
 import ApiMarkdown from "../../components/ApiMarkdown";
-import PageClose from "../../components/PageClose";
-import PageHero from "../../components/PageHero";
-import { Lead, P } from "../../components/Prose";
 import { pageMetadata } from "../../lib/seo";
 
 export const metadata = pageMetadata({
@@ -12,31 +10,54 @@ export const metadata = pageMetadata({
   path: "/changelog",
 });
 
-function loadChangelog(): string | null {
+type Release = { version: string; title: string; date?: string; body: string };
+
+/** CHANGELOG.md as releases: `## v1.2.3 - Title`, then a date in italics, then the notes. */
+function loadReleases(): Release[] {
   const path = join(process.cwd(), "..", "..", "CHANGELOG.md");
-  if (!existsSync(path)) return null;
-  // drop everything before the first release heading: the page already
-  // provides the title and the lockstep/accuracy lead, so the file's own
-  // H1 and intro paragraph would otherwise render a second time.
-  return readFileSync(path, "utf8").replace(/^[\s\S]*?(?=^## )/m, "");
+  if (!existsSync(path)) return [];
+  return readFileSync(path, "utf8")
+    .split(/^## /m)
+    .slice(1)
+    .map((block) => {
+      const end = block.indexOf("\n");
+      const heading = block.slice(0, end).trim();
+      const [version, ...title] = heading.split(/ [-\u2013\u2014] /);
+      const date = block.slice(end).match(/^\s*\*(\d{4}-\d{2}-\d{2})\*\s*$/m);
+      return {
+        version,
+        title: title.join(" - "),
+        date: date?.[1],
+        body: date ? block.slice(end).replace(date[0], "") : block.slice(end),
+      };
+    });
 }
 
+const formatDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
 export default function Changelog() {
-  const content = loadChangelog();
+  const releases = loadReleases();
   return (
-    <main className="container page">
-      <PageHero eyebrow="Changelog" title="Changelog">
-        <Lead>
-          The four core packages (<code>caelus</code>, <code>caelus-mcp</code>,{" "}
-          <code>caelus-birth</code>, and <code>caelus-wheel</code>) share
-          lockstep versions, while <code>caelus-delineations-pd</code> follows
-          its own semver. Metrics below reflect measurements at each release;
-          current figures live in <code>accuracy.json</code> and on{" "}
-          <a href="/validation">Validation</a>.
-        </Lead>
-      </PageHero>
-      {content ? <ApiMarkdown content={content} /> : <P>Changelog unavailable.</P>}
-      <PageClose title="Install the latest" />
-    </main>
+    <>
+      <h1>Changelog</h1>
+      <p>
+        <code>caelus</code>, <code>caelus-mcp</code>, <code>caelus-birth</code>, and <code>caelus-wheel</code> share one
+        version number; <code>caelus-delineations-pd</code> has its own. Figures here were measured at each release.
+        Current ones are on <Link href="/validation">Accuracy</Link>.
+      </p>
+      {releases.length === 0 ? <p>The changelog file was not found.</p> : null}
+      {releases.map((r, i) => (
+        <details key={r.version + i} className="release" open={i === 0}>
+          <summary>
+            <h2 id={r.version.toLowerCase().replace(/[^a-z0-9]+/g, "-")} data-toc={r.version}>
+              <span>{r.version}</span> {r.title}
+            </h2>
+            {r.date ? <time dateTime={r.date}>{formatDate(r.date)}</time> : null}
+          </summary>
+          <ApiMarkdown content={r.body} anchors={false} />
+        </details>
+      ))}
+    </>
   );
 }

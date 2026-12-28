@@ -1,10 +1,12 @@
 import { Engine, astrocartography, ephemeris, julianDay, type BodyId } from "caelus";
 import { embeddedData } from "caelus/data-embedded";
 import { ChartSphere, AstroMap, EphemerisGraph } from "caelus-wheel";
-import { Eyebrow, Lead, P, H2 } from "../../../components/Prose";
+import { P, H2 } from "../../../components/Prose";
+import { DocFigure } from "../../../components/docs/DocFigure";
+import PlotSizes from "../../../components/docs/PlotSizes";
 import CodeBlock from "../../../components/CodeBlock";
 import { UncertaintyWheel } from "../../../components/docs/UncertaintyWheel";
-import { WHEEL_THEME, WHEEL_LINE_COLORS, WHEEL_LINE_MARKS, WHEEL_LINE_WEIGHTS, WHEEL_LINE_DASHES } from "../../../lib/wheelTheme";
+import { WHEEL_THEME_PLOT, wheelThemeAt, WHEEL_LINE_COLORS, WHEEL_LINE_WEIGHTS, WHEEL_LINE_DASHES } from "../../../lib/wheelTheme";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
@@ -23,7 +25,7 @@ const sphereChart = engine.chart(
   SPHERE_DATE.lat, SPHERE_DATE.lon, "placidus",
 );
 
-const MAP_BODIES: BodyId[] = ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn"];
+const MAP_BODIES: BodyId[] = ["sun", "moon", "saturn"];
 const mapJd = julianDay(2026, 6, 13, 12);
 const mapLines = astrocartography(engine, mapJd, MAP_BODIES);
 
@@ -40,10 +42,12 @@ import { embeddedData } from "caelus/data-embedded";
 import { ChartSphere } from "caelus-wheel";
 
 const engine = new Engine(embeddedData);
-const chart = engine.chart(2026, 6, 13, 12, 0, 0, 40.71, -74.01, "placidus");
+const chart = engine.chart(
+  2026, 6, 13, 12, 0, 0, 40.71, -74.01, "placidus",
+);
 
-// The chart's bodies already carry ecliptic latitude, so the sphere can
-// lift each planet off the ecliptic plane (a flat wheel collapses that to 0).
+// The bodies carry ecliptic latitude, so the sphere lifts each
+// planet off the ecliptic plane. A flat wheel draws it at 0.
 export function Sphere() {
   return <ChartSphere chart={chart} size={360} tilt={64} />;
 }`;
@@ -54,10 +58,10 @@ import { AstroMap } from "caelus-wheel";
 
 const engine = new Engine(embeddedData);
 const jd = julianDay(2026, 6, 13, 12); // one instant, UT
-const lines = astrocartography(engine, jd, ["sun", "moon", "venus", "mars", "jupiter"]);
+const lines = astrocartography(engine, jd, ["sun", "moon", "saturn"]);
 
-// MC/IC are meridians; ASC/DSC are the curved rising and setting tracks.
-// The basemap is a graticule; pass coastline paths as children to layer a map.
+// MC and IC are meridians. ASC and DSC are the curved tracks.
+// Pass coastline paths as children to draw a map beneath.
 export function Map() {
   return <AstroMap lines={lines} width={680} height={340} />;
 }`;
@@ -76,15 +80,12 @@ const series = ephemeris(engine, ["mars", "jupiter", "saturn"], {
 
 // wrap=360 splits each line where longitude rolls 360 back to 0.
 export function Graph() {
-  return <EphemerisGraph series={series} width={680} height={340} wrap={360} />;
+  return (
+    <EphemerisGraph
+      series={series} width={680} height={340} wrap={360}
+    />
+  );
 }`;
-
-const figure: React.CSSProperties = {
-  margin: "1rem 0 1.5rem",
-  display: "flex",
-  justifyContent: "center",
-  overflowX: "auto",
-};
 
 const UNCERTAINTY_CODE = `import { Engine, julianDay } from "caelus";
 import { embeddedData } from "caelus/data-embedded";
@@ -104,17 +105,16 @@ export default function Wheel() {
 export default function Visualizations() {
   return (
     <>
-      <Eyebrow>Guides</Eyebrow>
       <h1>Visualizations</h1>
-      <Lead>
-        Beyond the traditional flat chart wheel, <code>caelus-wheel</code>{" "}
-        provides three dependency-free SVG visualizations driven by engine
-        outputs: a 3D celestial sphere, an astrocartography world map, and a
-        graphic ephemeris. Every diagram below is server-rendered directly from
-        the embedded dataset.
-      </Lead>
+      <p>
+        The components in <code>caelus-wheel</code> draw what the engine returns as SVG, with no other
+        dependencies. Every drawing here was rendered on the server from the embedded data.
+      </p>
 
       <H2>3D chart sphere</H2>
+      <DocFigure center caption={<>Bodies above and below the ecliptic at New York on 13 June 2026, 12:00 UT, drawn by <code>ChartSphere</code>.</>}>
+        <div className="chart-fluid"><ChartSphere chart={sphereChart} size={360} tilt={64} theme={wheelThemeAt(290, "sphere")} /></div>
+      </DocFigure>
       <P>
         While a flat wheel projects every planet onto the ecliptic circle,{" "}
         <code>ChartSphere</code> preserves each body&rsquo;s true ecliptic
@@ -125,12 +125,14 @@ export default function Visualizations() {
         differences alone, call <code>angularSeparation3d</code> in{" "}
         <code>caelus</code>.
       </P>
-      <div style={figure}>
-        <ChartSphere chart={sphereChart} size={360} tilt={64} theme={WHEEL_THEME} />
-      </div>
       <CodeBlock lang="tsx" label="ChartSphere.tsx" code={SPHERE_CODE} />
 
       <H2>Astrocartography map</H2>
+      <DocFigure caption={<>Where the Sun, Moon, and Saturn rise, set, and culminate at that same instant, drawn by <code>AstroMap</code>.</>}>
+        <PlotSizes draw={(width, height) => (
+          <AstroMap lines={mapLines} width={width} height={height} theme={{ ...WHEEL_THEME_PLOT, labelScale: 1.4 }} colors={WHEEL_LINE_COLORS} weights={WHEEL_LINE_WEIGHTS} />
+        )} />
+      </DocFigure>
       <P>
         Using each planet&rsquo;s right ascension, declination, and Greenwich
         sidereal time at a given timestamp, <code>astrocartography</code>{" "}
@@ -139,22 +141,20 @@ export default function Visualizations() {
         draws them over an equirectangular coordinate graticule, accepting custom
         continent or border SVG paths as <code>children</code>.
       </P>
-      <div style={figure}>
-        <AstroMap lines={mapLines} width={680} height={340} theme={WHEEL_THEME} colors={WHEEL_LINE_COLORS} weights={WHEEL_LINE_WEIGHTS} endLabels={WHEEL_LINE_MARKS} />
-      </div>
       <CodeBlock lang="tsx" label="AstroMap.tsx" code={MAP_CODE} />
 
       <H2>Graphic ephemeris</H2>
+      <DocFigure caption={<>Longitudes of Mars, Jupiter, and Saturn through 2026 and 2027, drawn by <code>EphemerisGraph</code>.</>}>
+        <PlotSizes draw={(width, height) => (
+          <EphemerisGraph series={graphSeries} width={width} height={height} wrap={360} theme={{ ...WHEEL_THEME_PLOT, labelScale: 1.4 }} colors={WHEEL_LINE_COLORS} dashes={WHEEL_LINE_DASHES} />
+        )} />
+      </DocFigure>
       <P>
         <code>ephemeris</code> samples longitude, latitude, declination, right
         ascension, or speed over time, and <code>EphemerisGraph</code> plots the
         resulting curves while splitting segments cleanly whenever wrapped
-        longitudes roll past 360&deg; back to 0&deg;. Below is a two-year plot
-        of Mars, Jupiter, and Saturn sampled at weekly intervals.
+        longitudes roll past 360&deg; back to 0&deg;.
       </P>
-      <div style={figure}>
-        <EphemerisGraph series={graphSeries} width={680} height={340} wrap={360} theme={WHEEL_THEME} colors={WHEEL_LINE_COLORS} dashes={WHEEL_LINE_DASHES} />
-      </div>
       <CodeBlock lang="tsx" label="EphemerisGraph.tsx" code={GRAPH_CODE} />
 
       <H2>Uncertainty on the wheel</H2>
@@ -166,7 +166,7 @@ export default function Visualizations() {
         square cusp marker whenever a range crosses a sign boundary. Because
         angles move roughly 15&deg; per hour, sample every 30 minutes across
         multi-hour spans. See the{" "}
-        <a href="/docs/uncertain-time">Uncertain Times</a> guide for details.
+        <a href="/docs/uncertain-time">Uncertain times</a> guide for details.
       </P>
       <UncertaintyWheel />
       <CodeBlock lang="tsx" label="ChartWheel.tsx" code={UNCERTAINTY_CODE} />
@@ -188,7 +188,7 @@ export default function Visualizations() {
         coordinates. <code>skyViewSequence</code> steps the camera across time
         for time-lapse sequences, reporting celestial pole position and frame
         rotation per step. Explore interactive overlays and animation controls on
-        the <a href="/ephemeris-engine#playground">playground</a> Sky View tab.
+        the <a href="/ephemeris-engine#playground">Ephemeris Engine</a> page.
       </P>
 
       <H2>Next steps</H2>
@@ -196,8 +196,8 @@ export default function Visualizations() {
         Every component above consumes standard outputs from{" "}
         <code>caelus</code> alongside the flat <code>ChartWheel</code> in{" "}
         <a href="/docs/architecture">Architecture</a>. Continue to{" "}
-        <a href="/docs/recipes">Recipes</a> for <code>when()</code> time queries
-        and event searches, or <a href="/docs/electional">Electional Search</a>{" "}
+        <a href="/docs/recipes">Worked examples</a> for <code>when()</code> time queries
+        and event searches, or <a href="/docs/electional">Electional search</a>{" "}
         for multi-day window ranking.
       </P>
     </>

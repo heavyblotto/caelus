@@ -43,7 +43,7 @@ export default function SiteFooter() {
         </div>
         {FOOTER.map((col) => (
           <div key={col.title} className="site-footer__col">
-            <h4>{col.title}</h4>
+            <h2>{col.title}</h2>
             <ul>
               {col.links.map((link) => (
                 <li key={link.label}>
@@ -58,9 +58,7 @@ export default function SiteFooter() {
         <a href={`${SITE.repo}/blob/main/LICENSE`} target="_blank" rel="noreferrer">
           MIT License
         </a>
-        <span aria-hidden="true">·</span>
         <Link href="/privacy">Privacy</Link>
-        <span aria-hidden="true">·</span>
         <span className="num">v{SITE.version}</span>
         <span className="site-footer__year num" suppressHydrationWarning>
           © {year} ephemengine

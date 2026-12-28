@@ -57,9 +57,21 @@ export interface WheelTheme {
    *  this colour, painted under the fill, so cusp and aspect lines do not cut
    *  through the labels. Use the colour of the surface the wheel sits on. */
   halo?: string;
+  /** Ink for a moment in time, such as the date line of a graph; the accent when left out. */
+  moment?: string;
   /** Optional multiplier for the small labels (house numbers, angle labels,
    *  degree readouts), for a wheel drawn small. Default 1. */
   labelScale?: number;
+  /** Optional glyphs for the twelve signs, Aries first. Add U+FE0E to each to
+   *  keep a browser from drawing them as color pictures. */
+  signGlyphs?: string[];
+}
+
+/** The `labelScale` that keeps the small text of a figure `width` px wide at
+ *  `min` px or more. `share` is that text's size as a share of the width: the
+ *  degree labels of ChartWheel by default. */
+export function labelScaleFor(width: number, share = 0.0162, min = 11.5): number {
+  return Math.max(1, min / (width * share));
 }
 
 export const DARK_THEME: WheelTheme = {
@@ -266,6 +278,10 @@ const SIGN_NAMES = [
 const bodyTitle = (b: string): string =>
   b.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
 
+/** How much small text a wheel carries: everything; house numbers and angles
+ *  with degrees for the active body only; or no small text at all. */
+export type WheelLabels = "full" | "active" | "none";
+
 export interface ChartWheelProps {
   /** The Chart object from caelus, or a caelus-mcp natal_chart /
    *  current_sky tool response, as-is. */
@@ -279,6 +295,9 @@ export interface ChartWheelProps {
   bodies?: string[];
   /** Layers to draw; omitted layers default on. */
   layers?: WheelLayers;
+  /** Small text to draw (default "full"). Use "active" for a wheel drawn
+   *  small beside a table, and "none" for a thumbnail. */
+  labels?: WheelLabels;
   theme?: Partial<WheelTheme>;
   glyphs?: Record<string, string>;
   /**
@@ -379,6 +398,7 @@ export function ChartWheel({
   aspectTypes = ["conjunction", "sextile", "square", "trine", "opposition"],
   bodies,
   layers,
+  labels = "full",
   theme,
   glyphs,
   uncertainty,
@@ -399,6 +419,7 @@ export function ChartWheel({
     planetColors: { ...(DARK_THEME.planetColors ?? {}), ...(theme?.planetColors ?? {}) } };
   const ringMinor = T.ringMinor ?? T.ring;
   const G = { ...GLYPHS, ...glyphs };
+  const signs = T.signGlyphs ?? SIGN_GLYPHS;
   const asc = chart.angles.asc;
   const c = size / 2;
   const R = (size / 2) * 0.96;
@@ -480,7 +501,7 @@ export function ChartWheel({
   if (L.zodiac) {
     for (let s = 0; s < 12; s++) {
       el.push(line(s * 30, 0.84, 1.0, { stroke: T.ring, strokeWidth: 1 }, `sb-${s}`));
-      el.push(text(s * 30 + 15, 0.92, SIGN_GLYPHS[s], size * 0.044, T.signText, `sg-${s}`));
+      el.push(text(s * 30 + 15, 0.92, signs[s], size * 0.044, T.signText, `sg-${s}`));
     }
     for (let d = 0; d < 360; d++) {
       const is10 = d % 10 === 0;
@@ -506,12 +527,14 @@ export function ChartWheel({
       el.push(line(cusps[i], 0.50, 0.84,
         { stroke: ringMinor, strokeWidth: 0.75, opacity: 0.72 }, `cusp-${i}`));
       const arc = mod(cusps[(i + 1) % 12] - cusps[i], 360);
+      if (labels === "none") continue;
       el.push(text(cusps[i] + arc / 2, 0.528, String(i + 1), size * 0.021 * small, T.houseText, `hn-${i}`));
     }
   }
   if (L.axes) {
     for (const [lon, label] of axes) {
       el.push(line(lon, 0.50, 1.0, { stroke: T.axis, strokeWidth: 1.75 }, `axis-${label}`));
+      if (labels === "none") continue;
       el.push(text(lon, 1.048, label, size * 0.026 * small, T.axis, `axl-${label}`, { fontWeight: 600 }));
     }
   }
@@ -608,6 +631,28 @@ export function ChartWheel({
     const placedBoxes: Array<{ x0: number; x1: number; y0: number; y1: number }> = [];
     const tiers = [0.686, 0.630, 0.576];
     const angOffsets = [0, 4, -4, 8, -8];
+    // Enlarged labels reach the glyphs, the house numbers, and the angle
+    // lines, so they keep clear of them all, and one with no free place is left out.
+    const crowded = small > 1;
+    if (crowded) {
+      angOffsets.push(12, -12, 16, -16);
+      const keep = (lon: number, r: number, w: number, h: number) => {
+        const [x, y] = pt(lon, r);
+        placedBoxes.push({ x0: x - w, x1: x + w, y0: y - h, y1: y + h });
+      };
+      for (const d of dispLons) keep(d, rGlyph, size * 0.02, size * 0.02);
+      if (L.axes) {
+        for (const lon of [asc, asc + 180, chart.angles.mc, chart.angles.mc + 180]) {
+          for (let r = 0.54; r < 0.74; r += 0.02) keep(lon, r, size * 0.004, size * 0.004);
+        }
+      }
+      if (L.houses) {
+        for (let i = 0; i < 12; i++) {
+          const w = size * 0.0065 * small * (i > 8 ? 2 : 1);
+          keep(cusps[i] + mod(cusps[(i + 1) % 12] - cusps[i], 360) / 2, 0.528, w, size * 0.0085 * small);
+        }
+      }
+    }
     const bodyInteractive = Boolean(onSelectBody || onHoverBody);
 
     // Order by display longitude so adjacent labels stagger cleanly
@@ -615,7 +660,7 @@ export function ChartWheel({
       .map((b, i) => ({ b, i, disp: dispLons[i] }))
       .sort((u, v) => u.disp - v.disp);
 
-    const labelPos = new Array<{ lon: number; r: number }>(names.length);
+    const labelPos = new Array<{ lon: number; r: number } | null>(names.length);
     for (const { b, i, disp } of drawOrder) {
       const p = chart.bodies[b]!;
       const signDeg = p.signDeg ?? mod(p.lon, 30);
@@ -624,8 +669,8 @@ export function ChartWheel({
       const min = String(Math.floor(mod(signDeg, 1) * 60)).padStart(2, "0");
       const lbl = `${deg}°${min}'${retro ? " ℞" : ""}`;
       // Generous monospace character width + breathing room prevents touching on exact conjunctions
-      const halfW = (lbl.length * labelFs * 0.74) / 2 + 3.5;
-      const halfH = (labelFs * 1.25) / 2 + 2;
+      const halfW = (lbl.length * labelFs * (crowded ? 0.52 : 0.74)) / 2 + (crowded ? 1.5 : 3.5);
+      const halfH = (labelFs * (crowded ? 0.9 : 1.25)) / 2 + (crowded ? 1 : 2);
 
       let chosenLon = disp;
       let chosenR = tiers[0];
@@ -636,6 +681,9 @@ export function ChartWheel({
       for (const dAng of angOffsets) {
         for (const rCand of tiers) {
           const lonCand = disp + dAng;
+          // A label nearer to another glyph would be read as that body's.
+          if (crowded && dispLons.some((d, k) => k !== i
+            && Math.abs(mod(d - lonCand + 180, 360) - 180) <= Math.abs(dAng))) continue;
           const [lx, ly] = pt(lonCand, rCand);
           const box = { x0: lx - halfW, x1: lx + halfW, y0: ly - halfH, y1: ly + halfH };
           const hits = placedBoxes.some((o) =>
@@ -649,6 +697,10 @@ export function ChartWheel({
           }
         }
         if (found) break;
+      }
+      if (!found && crowded) {
+        labelPos[i] = null;
+        continue;
       }
       if (!found) {
         const [lx, ly] = pt(disp, tiers[tiers.length - 1]);
@@ -702,9 +754,13 @@ export function ChartWheel({
       children.push(
         text(disp, rGlyph, G[b] ?? b.slice(0, 2).toUpperCase(),
           size * 0.044, pColor, `pg-${b}`, halo),
-        text(labelPos[i].lon, labelPos[i].r, `${deg}°${min}'${retro ? " ℞" : ""}`,
-          labelFs, T.labelText, `pl-${b}`, halo),
       );
+      const at = labelPos[i] ?? (isSelected || isHovered ? { lon: disp, r: tiers[0] } : null);
+      if (at && (labels === "full" || (labels === "active" && (isSelected || isHovered)))) {
+        children.push(
+          text(at.lon, at.r, `${deg}°${min}'${retro ? " ℞" : ""}`, labelFs, T.labelText, `pl-${b}`, halo),
+        );
+      }
 
       const groupProps = bodyInteractive
         ? {

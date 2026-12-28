@@ -21,7 +21,7 @@ import {
   HOUSE_SYSTEMS, VERSION, type Engine, type HouseSystem,
 } from "caelus";
 import {
-  ChartWheel, GLYPHS, PLATE_THEME, PLATE_TOKENS, type WheelChart, type WheelTheme,
+  ChartWheel, GLYPHS, PLATE_THEME, PLATE_TOKENS, type WheelChart, type WheelLabels, type WheelTheme,
 } from "caelus-wheel";
 import { fmtZodiac } from "./format.js";
 import { wheelPayload } from "./payload.js";
@@ -110,12 +110,13 @@ export interface HouseComparatorFigureProps {
   size?: number;
   /** Wheel theme; defaults to the plate theme. */
   theme?: Partial<WheelTheme>;
+  labels?: WheelLabels;
 }
 
 /** The ordinary wheel with the selected system's cusps: bodies and
  *  angles never move, only the house furniture does. */
 export function HouseComparatorFigure({
-  scene, system, size = 520, theme,
+  scene, system, size = 520, theme, labels,
 }: HouseComparatorFigureProps): ReactElement {
   const id = system ?? scene.params.compare ?? scene.reference;
   const sys = scene.systems.find((s) => s.id === id) ?? scene.systems[0];
@@ -124,6 +125,7 @@ export function HouseComparatorFigure({
       chart={{ ...scene.wheel, cusps: sys.cusps }}
       size={size}
       theme={theme ?? PLATE_THEME}
+      labels={labels}
     />
   );
 }

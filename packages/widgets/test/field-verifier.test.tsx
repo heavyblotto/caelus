@@ -6,6 +6,7 @@
  * modes and presets with inert, non-empty SVGs and zero em-dashes.
  */
 import { renderToStaticMarkup } from "react-dom/server";
+import { shellProblems } from "./shell.js";
 import { Engine, julianDay, type GeolocateResult } from "caelus";
 import { embeddedData } from "caelus/data-embedded";
 import {
@@ -13,7 +14,9 @@ import {
   computeAnalemmaHeatmap,
   FIELD_VERIFIER_MAX_SPAN_DAYS,
   FIELD_VERIFIER_PLACES,
+  FIELD_VERIFIER_EXAMPLES,
   FIELD_VERIFIER_PRESETS,
+  fieldVerifierAnswer,
   fieldVerifierQueryOk,
   fieldVerifierReturned,
   fieldVerifierSource,
@@ -484,47 +487,32 @@ function buildSyntheticExifJpeg(opts: {
   assert(fieldVerifierReturned(null) === "null", "null result formats cleanly");
 }
 
-// -------------------------------------------------- 7. SSR Render via react-dom/server
+// -------------------------------------------------- 7. The answers and the page
 {
-  const htmlVerify = renderToStaticMarkup(<FieldVerifier engine={eng} />);
-  const htmlVerifyAgain = renderToStaticMarkup(<FieldVerifier engine={eng} />);
-  assert(htmlVerify === htmlVerifyAgain, "SSR markup is byte-for-byte deterministic (no hydration #418 timing drift)");
-  assert(!htmlVerify.includes("ms in browser") && htmlVerify.includes("embedded ephemeris"), "SSR renders deterministic ephemeris label before client mount");
-  assert(htmlVerify.includes("telemetry__item") && htmlVerify.includes("fv-verdict fv-verdict--consistent"), "SSR emits .telemetry__item spans and semantic .fv-verdict--consistent class");
-  assert(htmlVerify.includes("Shadow L/H (pred violet, obs peach)"), "SSR emits unclipped ratio bar header");
-  assert(htmlVerify.includes("Instrument I-05") && htmlVerify.includes("<h1>Field verifier</h1>"), "SSR renders Instrument I-05 header and H1");
-  for (const id of ["MODE", "IN", "CAL", "OUT", "CHK", "TS", "RET", "M-1", "M-2", "M-3"]) {
-    assert(htmlVerify.includes(`<b>${id}</b>`), `Verify SSR renders tile ${id}`);
-  }
-  assert(htmlVerify.includes("100% local, never uploaded"), "SSR includes zero-upload privacy badge");
-  assert(htmlVerify.includes("<svg") && htmlVerify.includes("Outer ring L/H = 4.0"), "Verify SSR renders non-empty Compass Dial SVG");
-  assert(!htmlVerify.includes("\u2014"), "Verify SSR contains zero em-dashes");
-  {
-    // the compass north offset is the graduated scale over a native range
-    const m = /<span class="grad-range"[^>]*>(.*?)<\/span>/s.exec(htmlVerify)?.[1] ?? "";
-    assert((htmlVerify.match(/type="range"/g) ?? []).length === 1
-      && /<input type="range" id="fv-north-offset" min="0" max="359" step="1"[^>]* value="\d+"/.test(m),
-      "the north offset keeps its native range input inside the scale");
-    assert((m.match(/<text /g) ?? []).length === 4 && m.includes(">0°</text>") && m.includes(">270°</text>"),
-      "with a label at each quarter turn, in degrees");
-    assert(htmlVerify.includes('class="grad-scale"'), "the ratio bar carries graduated ticks");
-  }
-  assert(!/<script|<animate|<foreignObject|onload=/i.test(htmlVerify), "Verify SSR SVGs are 100% inert");
+  const answer = (id: string, mode: FieldVerifierQuery["mode"] = "verify"): string =>
+    fieldVerifierAnswer(runFieldVerifier(eng, { ...preset(id).query, mode }));
+  const want: Array<[string, string]> = [
+    [answer("nyc-summer-authentic"), "This claim fits the sky"],
+    [answer("tz-shift-spoof"), "This claim does not fit the sky, but one 4 hours later does"],
+    [answer("hemisphere-moon-spoof"), "This claim does not fit the sky, but one from the other hemisphere does"],
+    [answer("night-shadow-impossible"), "This claim is impossible"],
+    [answer("sloped-alpine"), "This claim fits the sky"],
+  ];
+  for (const [got, expected] of want) assert(got === expected, `${got} | ${expected}`);
+  assert(/^7 times fit from .+, best at .+ UT$/.test(answer("nyc-summer-authentic", "chronolocate")), answer("nyc-summer-authentic", "chronolocate"));
+  assert(/^1 area fits, best near 40\.8°N 73\.9°W$/.test(answer("nyc-summer-authentic", "geolocate")), answer("nyc-summer-authentic", "geolocate"));
 
-  const htmlSpoof = renderToStaticMarkup(<FieldVerifier engine={eng} initialPreset="tz-shift-spoof" />);
-  assert(htmlSpoof.includes("<b>CF</b>") && htmlSpoof.includes("Apply counterfactual"), "Spoof preset SSR renders Counterfactual Diagnostics card with Apply counterfactual button");
-  assert(!htmlSpoof.includes("\u2014"), "Spoof SSR contains zero em-dashes");
-
-  const htmlChrono = renderToStaticMarkup(<FieldVerifier engine={eng} initialMode="chronolocate" />);
-  assert(htmlChrono.includes("<b>ANL</b>") && htmlChrono.includes("fv-heatmap") && htmlChrono.includes("fv-timeline"), "Chronolocate SSR renders 12x24 Analemma Heatmap and Timeline Track SVGs");
-  assert(!htmlChrono.includes("\u2014"), "Chronolocate SSR contains zero em-dashes");
-  assert((htmlChrono.match(/class="grad-scale"/g) ?? []).length === 2 && htmlChrono.includes(">21h</text>") && !htmlChrono.includes(">23h</text>"),
-    "the hour axis and the timeline axis are graduated scales, labelled every 3 hours");
-
-  const htmlGeo = renderToStaticMarkup(<FieldVerifier engine={eng} initialMode="geolocate" />);
-  assert(htmlGeo.includes("fv-map") && htmlGeo.includes("Sub-solar") && htmlGeo.includes("Fix #1"), "Geolocate SSR renders Equirectangular Global Fix Plot SVG");
-  assert(!htmlGeo.includes("\u2014"), "Geolocate SSR contains zero em-dashes");
-  assert((htmlGeo.match(/class="grad-scale"/g) ?? []).length === 2, "the map's two axes are graduated scales");
+  const initial = runFieldVerifier(eng, FIELD_VERIFIER_EXAMPLES[0].query);
+  const html = renderToStaticMarkup(<FieldVerifier engine={eng} initial={initial} />);
+  assert(html === renderToStaticMarkup(<FieldVerifier engine={eng} initial={{ ...initial, elapsedMs: 9 }} />), "the markup does not depend on the time a run took");
+  const problems = shellProblems(html, {
+    title: "Field Verifier", question: "Does this shadow match the claim?", answer: "This claim fits the sky",
+  });
+  assert(problems.length === 0, `the shell: ${problems.join("; ")}`);
+  for (const mode of ["Check claim", "Find time", "Find place"]) assert(html.includes(`>${mode}</button>`), `the mode ${mode} is on show`);
+  assert(html.includes('aria-pressed="true">Check claim</button>'), "and the one in use is marked");
+  assert(html.includes("A photo stays on this device."), "the photo's privacy is stated beside its button");
+  assert(!/<script|<animate|<foreignObject|onload=/i.test(html), "the drawings are inert");
 }
 
 console.log(`\n${checks} checks, ${failures} failures`);

@@ -113,7 +113,7 @@ function describe(state: RunState): { label: string; text: string } | null {
       return { label: "Error", text: [...state.logs, state.error].join("\n") };
     case "done": {
       const value = state.result ?? "No value: the block ends in a declaration, not an expression.";
-      return { label: `Result · ${state.ms} ms`, text: [...state.logs, value].join("\n") };
+      return { label: `Result, ${state.ms} ms`, text: [...state.logs, value].join("\n") };
     }
   }
 }

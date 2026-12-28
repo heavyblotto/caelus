@@ -1,20 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import Workspace from "../workspace/Workspace";
 
-const EngineOpener = dynamic(() => import("./EngineOpener"), {
-  ssr: false,
-  loading: () => (
-    <div className="engine-opener">
-      <div className="sheet engine-form">
-        <h2>Moment and place</h2>
-        <p className="engine-form__foot">Loading the engine in your browser.</p>
-      </div>
-    </div>
-  ),
-});
-
-/** The Ephemeris Engine page's opener, rendered only in the browser. */
+/**
+ * The chart tool on Ephemeris Engine. Imported directly, not through
+ * next/dynamic, so the page arrives with its first chart drawn.
+ */
 export default function EngineOpenerIsland() {
-  return <EngineOpener />;
+  return <Workspace />;
 }

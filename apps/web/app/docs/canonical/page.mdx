@@ -1,14 +1,12 @@
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Canonical Mode",
+  title: "Canonical mode",
   description: "Integer-quantized, hashable chart output across runtimes and languages: quantization grids, SHA-256 digests, and lossless remainder sidecars.",
   path: "/docs/canonical",
 });
 
-<div className="eyebrow" style={{ marginBottom: "0.6rem" }}>Guides</div>
-
-# Canonical Mode
+# Canonical mode
 
 Canonical mode serializes chart payloads as exact integers on a declared grid
 so that identical inputs yield byte-identical JSON and SHA-256 hashes across
@@ -112,4 +110,4 @@ generating `chart` so the recomputed aspect list matches your settings.
 `output: "canonical"` (plus `grid` for chart tools), returning the integer
 payload alongside its `digest`. Pass
 `remainders: "auto" | "arcsec" | "milliarcsec"` to include the precision
-sidecar. See [MCP Setup](/docs/mcp).
+sidecar. See [MCP setup](/docs/mcp).

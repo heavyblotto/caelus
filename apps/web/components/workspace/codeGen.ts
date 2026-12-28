@@ -1,5 +1,6 @@
 import type { Constraint, HouseSystem, Zodiac } from "caelus";
-import type { DocKind, FigureView, RailId } from "./util";
+import { isoZ, parseIso, type DocKind, type FigureView, type RailId } from "./util";
+import type { BirthShare } from "../../lib/share";
 import type { Tradition } from "../../lib/share";
 
 export interface CodeCallParams {
@@ -12,10 +13,12 @@ export interface CodeCallParams {
   zodiac: Zodiac;
   tradition: Tradition;
   figure: FigureView;
+  /** The saved chart this one is compared with. */
+  other?: BirthShare;
   rail: RailId;
-  advanced: boolean;
   topocentric: boolean;
   spatial: boolean;
+  extras: boolean;
   orbOverride: string;
   harmonicN: number;
   selectedBody: string | null;
@@ -28,15 +31,14 @@ export interface GeneratedCode {
   mcp: string;
 }
 
+const FALLBACK = "2000-08-22T12:00";
+
 function parseIsoParts(iso: string) {
-  const safe = iso && iso.length >= 16 ? iso : "2000-08-22T12:00";
-  const [date, time] = safe.split("T");
-  const [y, mo, d] = date.split("-").map((x) => Number(x) || 0);
-  const [h, mi] = time.split(":").map((x) => Number(x) || 0);
-  return { y, mo, d, h, mi, isoZ: `${safe}:00Z` };
+  const text = parseIso(iso) ? iso : FALLBACK;
+  return { ...parseIso(text)!, isoZ: isoZ(text) };
 }
 
-/** Generate exact reproducible TS, Python, and MCP calls for the current Playground state. */
+/** Generate exact reproducible TS, Python, and MCP calls for the current chart. */
 export function buildPlaygroundCode(p: CodeCallParams): GeneratedCode {
   const lat = Number.isFinite(p.lat) ? Number(p.lat.toFixed(4)) : 0;
   const lon = Number.isFinite(p.lon) ? Number(p.lon.toFixed(4)) : 0;
@@ -56,14 +58,7 @@ export function buildPlaygroundCode(p: CodeCallParams): GeneratedCode {
         `result = compile_form(${jsonConstraints})`,
         `print(result["longitudes"], result["residual"])`,
       ].join("\n"),
-      mcp: JSON.stringify(
-        {
-          tool: "compile_form",
-          arguments: { constraints: p.constraints },
-        },
-        null,
-        2,
-      ),
+      mcp: "The MCP server has no tool for archetypal forms. Use compileForm in TypeScript or compile_form in Python.",
     };
   }
 
@@ -73,15 +68,15 @@ export function buildPlaygroundCode(p: CodeCallParams): GeneratedCode {
     `houseSystem: "${p.sys}"`,
     `zodiac: "${p.zodiac}"`,
   ];
-  if (p.advanced && p.topocentric) {
+  if (p.topocentric) {
     optsParts.push(`topocentric: true`);
     optsParts.push(`observer: { lat: ${lat}, lonEast: ${lon} }`);
   }
-  if (p.advanced && p.spatial) {
+  if (p.spatial) {
     optsParts.push(`separation: "spatial"`);
   }
   const orbN = Number(p.orbOverride);
-  if (p.advanced && Number.isFinite(orbN) && orbN > 0) {
+  if (Number.isFinite(orbN) && orbN > 0) {
     optsParts.push(
       `orbs: { conjunction: ${orbN}, sextile: ${orbN}, square: ${orbN}, trine: ${orbN}, opposition: ${orbN} }`,
     );
@@ -90,11 +85,14 @@ export function buildPlaygroundCode(p: CodeCallParams): GeneratedCode {
   const tsImports = new Set<string>(["Engine"]);
   const tsTail: string[] = [];
 
+  if (p.extras) {
+    tsTail.push(``, `// Asteroids and Uranian points need the optional packs: ephemengine.com/docs/data-tiers`);
+  }
+
   if (p.selectedBody) {
-    tsImports.add("dignityScore");
     tsTail.push(
       ``,
-      `// Focused body: ${p.selectedBody}`,
+      `// The selected body`,
       `const body = chart.bodies.${p.selectedBody};`,
       `const bodyAspects = chart.aspects.filter((a) => a.a === "${p.selectedBody}" || a.b === "${p.selectedBody}");`,
     );
@@ -108,11 +106,34 @@ export function buildPlaygroundCode(p: CodeCallParams): GeneratedCode {
       `const targetJd = julianDay(${target.y}, ${target.mo}, ${target.d}, ${target.h}, ${target.mi}, 0);`,
       `const transits = transitAspects(chart, engine, targetJd, { zodiac: "${p.zodiac}" });`,
     );
+  } else if (p.other && (p.figure === "compare" || p.rail === "compare")) {
+    const o = parseIso(p.other.t);
+    if (o) {
+      tsImports.add("synastryAspects");
+      tsTail.push(
+        ``,
+        `const other = engine.chart(${o.y}, ${o.mo}, ${o.d}, ${o.h}, ${o.mi}, 0, ${Number(p.other.la)}, ${Number(p.other.lo)});`,
+        `const between = synastryAspects(chart, other);`,
+      );
+    }
+  } else if (p.figure === "heliocentric") {
+    tsTail.push(``, `const mars = engine.heliocentric("mars", chart.jdUt); // { lon, lat, dist }`);
+  } else if (p.figure === "ephemeris") {
+    tsImports.add("ephemeris");
+    tsTail.push(
+      ``,
+      `const series = ephemeris(engine, ["sun", "mercury", "venus", "mars"], {`,
+      `  start: chart.jdUt - 45, end: chart.jdUt + 45, step: 2, zodiac: "${p.zodiac}",`,
+      `});`,
+    );
+  } else if (p.figure === "antiscia") {
+    tsImports.add("antiscion");
+    tsTail.push(``, `const sunAntiscion = antiscion(chart.bodies.sun.lon);`);
   } else if (p.figure === "map") {
     tsImports.add("astrocartography");
     tsTail.push(
       ``,
-      `const acgLines = astrocartography(engine, chart.jdUt);`,
+      `const lines = astrocartography(engine, chart.jdUt, ["sun", "moon", "venus", "jupiter"]);`,
     );
   } else if (p.rail === "sky") {
     tsImports.add("skyView");
@@ -139,9 +160,10 @@ export function buildPlaygroundCode(p: CodeCallParams): GeneratedCode {
     );
   } else if (p.figure === "harmonic") {
     tsImports.add("harmonicChart");
+    tsImports.add("BODIES");
     tsTail.push(
       ``,
-      `const harmonic = harmonicChart(engine, chart.jdUt, undefined, ${p.harmonicN}, "${p.zodiac}");`,
+      `const harmonic = harmonicChart(engine, chart.jdUt, [...BODIES], ${p.harmonicN}, "${p.zodiac}");`,
     );
   }
 
@@ -167,6 +189,8 @@ export function buildPlaygroundCode(p: CodeCallParams): GeneratedCode {
     `    ${lat}, ${lon},`,
     `    house_system="${p.sys}",`,
     `    zodiac="${p.zodiac}",`,
+    ...(p.topocentric ? [`    topocentric=True,`] : []),
+    ...(p.spatial ? [`    separation="spatial",`] : []),
     `)`,
   ];
   if (p.selectedBody) {
@@ -179,8 +203,14 @@ export function buildPlaygroundCode(p: CodeCallParams): GeneratedCode {
     );
   } else if (p.rail === "sky") {
     pyLines.push(
-      `from astroengine.skyview import sky_view`,
-      `frame = sky_view(engine, chart["jd_ut"], {"lat": ${lat}, "lon_east": ${lon}})`,
+      `from astroengine.core import julian_day`,
+      `from astroengine.skyview import sky_bodies`,
+      `frame = sky_bodies(engine, julian_day(${target.y}, ${target.mo}, ${target.d}, ${target.h}, ${target.mi}), {`,
+      `    "observer": {"lat": ${lat}, "lon_east": ${lon}},`,
+      `    "aim": {"azimuth": "W", "altitude": 5},`,
+      `    "lens": "normal",`,
+      `    "image": {"width": 1024, "height": 683},`,
+      `})`,
     );
   }
 
@@ -203,10 +233,11 @@ export function buildPlaygroundCode(p: CodeCallParams): GeneratedCode {
     mcpObj = {
       tool: "transits",
       arguments: {
-        natal_date: natal.isoZ,
-        natal_lat: lat,
-        natal_lon: lon,
+        date: natal.isoZ,
+        lat,
+        lon,
         transit_date: target.isoZ,
+        house_system: p.sys,
         zodiac: p.zodiac,
       },
     };
@@ -229,7 +260,7 @@ export function buildPlaygroundCode(p: CodeCallParams): GeneratedCode {
         lon,
         house_system: p.sys,
         zodiac: p.zodiac,
-        ...(p.advanced && p.spatial ? { separation: "spatial" } : {}),
+        ...(p.spatial ? { separation: "spatial" } : {}),
       },
     };
   }

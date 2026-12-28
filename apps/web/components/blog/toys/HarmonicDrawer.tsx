@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { J2000 } from "caelus";
-import GraduatedRange from "../../motifs/GraduatedRange";
+import { Measured } from "caelus-widgets/measured";
 import type { BlogToyInnerProps } from "../BlogToy";
+import { Toy, ToyChoice, ToyKey, ToyRange } from "./kit";
 
 const RAD = Math.PI / 180;
 
@@ -35,7 +36,6 @@ const LUNAR_TERMS: ReadonlyArray<
 // Same four-term peak used in apps/web/lib/summed-line.ts to anchor the axis.
 const FULL_PEAK_DEG = LUNAR_TERMS.reduce((acc, t) => acc + Math.abs(t[0]), 0);
 const SAMPLES = 180;
-const W = 680;
 const H = 200;
 const PAD_L = 44;
 const PAD_R = 16;
@@ -116,270 +116,99 @@ export default function HarmonicDrawer({
     return { partial, residuals, maxAbsRes, rmsRes };
   }, [series, terms]);
 
-  const plotW = W - PAD_L - PAD_R;
-  const plotH = H - PAD_T - PAD_B;
-  const midY = PAD_T + plotH / 2;
-  const xAt = (day: number) => PAD_L + (day / days) * plotW;
-
-  const yScale =
-    view === "curve"
-      ? (plotH / 2 - 4) / FULL_PEAK_DEG
-      : (plotH / 2 - 8) / Math.max(0.25, Math.min(2.2, stats.maxAbsRes * 1.15 || 0.25));
-  const yAt = (deg: number) => midY - deg * yScale;
-
-  const xs = series.map((s) => xAt(s.day));
-  const fullPath = toPath(xs, series.map((s) => yAt(s.fullSum)));
-  const partialPath = toPath(xs, stats.partial.map((v) => yAt(v)));
-  const activeTerm = LUNAR_TERMS[terms - 1];
-  const residualAxisMax =
-    view === "residual" ? Math.max(0.25, Math.min(2.2, stats.maxAbsRes * 1.15 || 0.25)) : FULL_PEAK_DEG;
-
-  const segBtn = (active: boolean) => ({
-    minHeight: "34px",
-    padding: "0 14px",
-    borderRadius: "var(--r-pill, 999px)",
-    border: active ? "1px solid var(--line2, #A9B4AB)" : "1px solid transparent",
-    background: active ? "var(--panel, #FCFCF9)" : "transparent",
-    color: active ? "var(--text, #1C2530)" : "var(--dim, #46505C)",
-    fontFamily: "var(--sans, system-ui, sans-serif)",
-    fontSize: "13px",
-    fontWeight: active ? 600 : 500,
-    cursor: "pointer" as const,
-  });
+  const [amplitude, , , , , termName] = LUNAR_TERMS[terms - 1];
+  const residualAxis = Math.max(0.25, Math.min(2.2, stats.maxAbsRes * 1.15 || 0.25));
+  const axisMax = view === "curve" ? FULL_PEAK_DEG : residualAxis;
 
   return (
-    <div className="blog-toy__body" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "12px",
+    <Toy
+      answer={
+        terms === LUNAR_TERMS.length
+          ? "All 12 waves together make the full line."
+          : `With ${terms} of 12 waves, the Moon is off by up to ${stats.maxAbsRes.toFixed(2)}°.`
+      }
+      detail={
+        <>
+          {terms === 1 ? "The only wave" : "The last wave added"} is the {termName.toLowerCase()}, {Math.abs(amplitude).toFixed(3)}°
+          high. The RMS error is {stats.rmsRes.toFixed(3)}°.
+        </>
+      }
+    >
+      <ToyChoice
+        legend="Show"
+        options={[["curve", "The waves and their sum"], ["residual", "The error left over"]]}
+        value={view}
+        onChange={setView}
+      />
+      <Measured className="toy__stage" max={720}>
+        {(W) => {
+          const plotH = H - PAD_T - PAD_B;
+          const midY = PAD_T + plotH / 2;
+          const xAt = (day: number) => PAD_L + (day / days) * (W - PAD_L - PAD_R);
+          const yAt = (deg: number) => midY - (deg * (plotH / 2 - 6)) / axisMax;
+          const xs = series.map((s) => xAt(s.day));
+          return (
+            <svg
+              viewBox={`0 0 ${W} ${H}`}
+              role="img"
+              aria-label={
+                view === "curve"
+                  ? `The Moon's distance from its mean longitude over ${days} days: ${terms} waves summed, against all 12`
+                  : `The error in degrees left after summing ${terms} of 12 waves`
+              }
+            >
+              <line x1={PAD_L} y1={midY} x2={W - PAD_R} y2={midY} stroke="var(--line2)" />
+              <text x={PAD_L - 6} y={PAD_T + 8} textAnchor="end">+{axisMax.toFixed(1)}°</text>
+              <text x={PAD_L - 6} y={midY + 4} textAnchor="end">0°</text>
+              <text x={PAD_L - 6} y={H - PAD_B} textAnchor="end">−{axisMax.toFixed(1)}°</text>
+              {[0, 15, 30, 45, 60].filter((d) => d <= days).map((d) => (
+                <g key={d}>
+                  <line x1={xAt(d)} y1={H - PAD_B} x2={xAt(d)} y2={H - PAD_B + 5} stroke="var(--line2)" />
+                  <text x={xAt(d)} y={H - 8} textAnchor={d === 0 ? "start" : d === days ? "end" : "middle"}>Day {d}</text>
+                </g>
+              ))}
+              {view === "curve" ? (
+                <>
+                  {Array.from({ length: terms }, (_, i) => (
+                    <path
+                      key={i}
+                      d={toPath(xs, series.map((s) => yAt(s.parts[i])))}
+                      fill="none"
+                      stroke={i === terms - 1 ? "var(--ok)" : "var(--line2)"}
+                      strokeWidth={i === terms - 1 ? 1.75 : 1}
+                    />
+                  ))}
+                  <path d={toPath(xs, stats.partial.map(yAt))} fill="none" stroke="var(--accent)" strokeWidth={2.25} />
+                  <path d={toPath(xs, series.map((s) => yAt(s.fullSum)))} fill="none" stroke="var(--text)" strokeWidth={1.25} strokeDasharray="4 4" />
+                </>
+              ) : (
+                <path d={toPath(xs, stats.residuals.map(yAt))} fill="none" stroke="var(--accent)" strokeWidth={2} />
+              )}
+            </svg>
+          );
         }}
-      >
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "baseline",
-            gap: "10px 18px",
-            fontFamily: "var(--sans, system-ui, sans-serif)",
-            fontVariantNumeric: "tabular-nums",
-          }}
-        >
-          <span style={{ fontSize: "15px", fontWeight: 600, color: "var(--text, #1C2530)" }}>
-            {terms} of {LUNAR_TERMS.length} terms
-          </span>
-          <span style={{ fontSize: "13px", color: "var(--dim, #46505C)" }}>
-            Added: {activeTerm[5]} ({Math.abs(activeTerm[0]).toFixed(3)}°)
-          </span>
-          <span
-            style={{
-              fontSize: "13px",
-              color: stats.maxAbsRes < 0.05 ? "var(--ok, #4F7355)" : "var(--warm, #B23A22)",
-              fontWeight: 600,
-            }}
-          >
-            Max residual {stats.maxAbsRes.toFixed(3)}° ({(stats.maxAbsRes * 60).toFixed(1)}′)
-          </span>
-        </div>
-
-        <div
-          role="group"
-          aria-label="View mode"
-          style={{
-            display: "inline-flex",
-            padding: "3px",
-            borderRadius: "var(--r-pill, 999px)",
-            background: "var(--panel2, #F4F6F1)",
-            border: "1px solid var(--line, #D5DCD3)",
-          }}
-        >
-          <button
-            type="button"
-            aria-pressed={view === "curve"}
-            onClick={() => setView("curve")}
-            style={segBtn(view === "curve")}
-          >
-            Curve
-          </button>
-          <button
-            type="button"
-            aria-pressed={view === "residual"}
-            onClick={() => setView("residual")}
-            style={segBtn(view === "residual")}
-          >
-            Residual
-          </button>
-        </div>
-      </div>
-
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        role="img"
-        aria-label={
-          view === "curve"
-            ? `Lunar longitude anomaly from ${terms} periodic terms versus the 12-term reference curve over ${days} days`
-            : `Residual error in degrees left after summing ${terms} of 12 lunar periodic terms`
-        }
-        style={{
-          width: "100%",
-          height: "auto",
-          display: "block",
-          background: "var(--panel2, #F4F6F1)",
-          border: "1px solid var(--line, #D5DCD3)",
-          borderRadius: "var(--r-fig, 10px)",
-        }}
-      >
-        <line x1={PAD_L} y1={midY} x2={W - PAD_R} y2={midY} stroke="var(--line2, #A9B4AB)" strokeWidth={1} />
-        <line x1={PAD_L} y1={PAD_T} x2={PAD_L} y2={H - PAD_B} stroke="var(--line, #D5DCD3)" strokeWidth={1} />
-
-        <text
-          x={PAD_L - 6}
-          y={PAD_T + 8}
-          textAnchor="end"
-          fill="var(--faint, #5E6873)"
-          fontSize={11}
-          fontFamily="var(--sans, system-ui, sans-serif)"
-        >
-          +{residualAxisMax.toFixed(1)}°
-        </text>
-        <text
-          x={PAD_L - 6}
-          y={midY + 4}
-          textAnchor="end"
-          fill="var(--faint, #5E6873)"
-          fontSize={11}
-          fontFamily="var(--sans, system-ui, sans-serif)"
-        >
-          0°
-        </text>
-        <text
-          x={PAD_L - 6}
-          y={H - PAD_B}
-          textAnchor="end"
-          fill="var(--faint, #5E6873)"
-          fontSize={11}
-          fontFamily="var(--sans, system-ui, sans-serif)"
-        >
-          −{residualAxisMax.toFixed(1)}°
-        </text>
-
-        {[0, 15, 30, 45, 60]
-          .filter((d) => d <= days)
-          .map((d) => (
-            <g key={d}>
-              <line
-                x1={xAt(d)}
-                y1={H - PAD_B}
-                x2={xAt(d)}
-                y2={H - PAD_B + 5}
-                stroke="var(--line2, #A9B4AB)"
-                strokeWidth={1}
-              />
-              <text
-                x={xAt(d)}
-                y={H - 8}
-                textAnchor={d === 0 ? "start" : d === days ? "end" : "middle"}
-                fill="var(--faint, #5E6873)"
-                fontSize={11}
-                fontFamily="var(--sans, system-ui, sans-serif)"
-              >
-                {d === 0 ? "Day 0" : `${d} d`}
-              </text>
-            </g>
-          ))}
-
-        {view === "curve" ? (
-          <>
-            {Array.from({ length: terms }, (_, idx) => (
-              <path
-                key={idx}
-                d={toPath(xs, series.map((s) => yAt(s.parts[idx])))}
-                fill="none"
-                stroke={idx === terms - 1 ? "var(--ok, #4F7355)" : "var(--line2, #A9B4AB)"}
-                strokeWidth={idx === terms - 1 ? 1.5 : 0.9}
-                strokeOpacity={idx === terms - 1 ? 0.85 : 0.55}
-              />
-            ))}
-            <path
-              d={fullPath}
-              fill="none"
-              stroke="var(--warm, #B23A22)"
-              strokeWidth={1.3}
-              strokeDasharray="4 4"
-            />
-            <path
-              d={partialPath}
-              fill="none"
-              stroke="var(--accent, #2F4A8A)"
-              strokeWidth={2.2}
-            />
-          </>
-        ) : (
-          <>
-            {series.map((s, i) => {
-              if (i % 3 !== 0) return null;
-              const r = stats.residuals[i];
-              return (
-                <line
-                  key={i}
-                  x1={xs[i]}
-                  y1={midY}
-                  x2={xs[i]}
-                  y2={yAt(r)}
-                  stroke="var(--warm, #B23A22)"
-                  strokeWidth={1.6}
-                  strokeOpacity={0.75}
-                />
-              );
-            })}
-            <path
-              d={toPath(xs, stats.residuals.map((r) => yAt(r)))}
-              fill="none"
-              stroke="var(--accent, #2F4A8A)"
-              strokeWidth={1.8}
-            />
-          </>
-        )}
-      </svg>
-
-      <label
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "4px",
-          fontFamily: "var(--sans, system-ui, sans-serif)",
-        }}
-      >
-        <span
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            fontSize: "13px",
-            fontWeight: 600,
-            color: "var(--text, #1C2530)",
-            fontVariantNumeric: "tabular-nums",
-          }}
-        >
-          <span>Terms included</span>
-          <span style={{ fontWeight: 400, color: "var(--faint, #5E6873)" }}>
-            RMS error {stats.rmsRes.toFixed(3)}° · Dashed line = 12-term reference
-          </span>
-        </span>
-        <GraduatedRange
-          min={1}
-          max={LUNAR_TERMS.length}
-          step={1}
-          value={terms}
-          divisions={11}
-          major={11}
-          labels={["1 term", "12 terms"]}
-          aria-label="Number of lunar periodic terms included"
-          onChange={(e) => setTerms(Number(e.target.value))}
+      </Measured>
+      {view === "curve" ? (
+        <ToyKey
+          items={[
+            [<line key="a" x1="1" y1="5" x2="23" y2="5" stroke="var(--accent)" strokeWidth="2.25" />, "Sum so far"],
+            [<line key="b" x1="1" y1="5" x2="23" y2="5" stroke="var(--text)" strokeWidth="1.25" strokeDasharray="4 4" />, "All 12 waves"],
+            [<line key="c" x1="1" y1="5" x2="23" y2="5" stroke="var(--ok)" strokeWidth="1.75" />, "Last wave added"],
+          ]}
         />
-      </label>
-    </div>
+      ) : null}
+      <ToyRange
+        label={`Waves added: ${terms}`}
+        name="Number of waves added"
+        min={1}
+        max={LUNAR_TERMS.length}
+        step={1}
+        value={terms}
+        divisions={11}
+        major={11}
+        labels={["1", "12"]}
+        onChange={(e) => setTerms(Number(e.target.value))}
+      />
+    </Toy>
   );
 }

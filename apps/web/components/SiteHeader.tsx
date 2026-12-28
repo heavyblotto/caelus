@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV, SITE, formatGoldenChecks } from "../lib/site";
+import { NAV, SITE, formatGoldenChecks, navOwner } from "../lib/site";
 
 /**
  * The site navigation (apps/web/DESIGN.md): wordmark, primary navigation,
@@ -15,8 +15,11 @@ export default function SiteHeader() {
   // Phone only: the links live in a sheet opened by a Menu button.
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  // "page" on the item's own page; "true" on a page the item only owns, such as
+  // an instrument under Ephemeris Engine or Accuracy under Docs.
+  const owner = navOwner(pathname);
+  const current = (href: string) =>
+    pathname === href ? "page" : owner === href ? "true" : undefined;
 
   return (
     <header className="bar">
@@ -38,7 +41,7 @@ export default function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
+              aria-current={current(item.href)}
             >
               {item.label}
             </Link>
@@ -53,7 +56,7 @@ export default function SiteHeader() {
           {formatGoldenChecks()} checks
         </Link>
         <span className="bar__cell bar__ver" aria-label="Current version and licence">
-          v{SITE.version} · MIT
+          <span>v{SITE.version}</span> <span>MIT</span>
         </span>
         <a href={SITE.repo} className="btn btn-secondary bar__github" target="_blank" rel="noreferrer">
           GitHub

@@ -13,8 +13,9 @@ import {
 } from "caelus";
 import { getSharedEngine } from "../../../lib/shared-engine";
 import { computeSunEclipseFraction } from "../../../lib/astrobotany-worlds";
-import GraduatedRange from "../../motifs/GraduatedRange";
+import { Measured } from "caelus-widgets/measured";
 import type { BlogToyInnerProps } from "../BlogToy";
+import { Toy, ToyKey, ToyRange, ToyStatus } from "./kit";
 
 // Matches Preset 1 (Red dwarf jungle) from apps/web/lib/astrobotany-worlds.ts.
 const RED_DWARF_GM = 3.3e10;
@@ -99,9 +100,8 @@ const STEP_MINUTES = [2, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 360, 720]
 const WIN_START_OFFSET = 8.85;
 const WIN_HOURS = 12;
 const WIN_END_OFFSET = WIN_START_OFFSET + WIN_HOURS / 24;
-const W = 680;
 const H = 190;
-const PAD_L = 46;
+const PAD_L = 44;
 const PAD_R = 20;
 const PAD_T = 28;
 const PAD_B = 34;
@@ -198,265 +198,98 @@ export default function NyquistTrap({
     return pts;
   }, [data, stepMin]);
 
-  if (error) {
-    return (
-      <p style={{ margin: 0, color: "var(--warm, #B23A22)", fontFamily: "var(--sans, sans-serif)" }}>
-        Could not compute eclipse window: {error}
-      </p>
-    );
-  }
-
-  if (!data) {
-    return (
-      <div
-        style={{
-          minHeight: "220px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "var(--panel2, #F4F6F1)",
-          border: "1px solid var(--line, #D5DCD3)",
-          borderRadius: "var(--r-fig, 10px)",
-          color: "var(--faint, #5E6873)",
-          fontFamily: "var(--sans, system-ui, sans-serif)",
-          fontSize: "14px",
-        }}
-      >
-        Computing Red dwarf eclipse curve with Caelus...
-      </div>
-    );
-  }
+  if (error || !data) return <ToyStatus error={error}>Computing the eclipse</ToyStatus>;
 
   const hits = pollDots.filter((p) => p.hit).length;
-  const missed = hits === 0;
-  const plotW = W - PAD_L - PAD_R;
-  const plotH = H - PAD_T - PAD_B;
-  const xAt = (jd: number) => PAD_L + ((jd - data.startJd) / (data.endJd - data.startJd)) * plotW;
-  const yAt = (frac: number) => PAD_T + frac * (plotH - 8);
-
-  const curvePath = data.curve
-    .map((p, i) => `${i === 0 ? "M" : "L"}${xAt(p.jd).toFixed(1)} ${yAt(p.frac).toFixed(1)}`)
-    .join(" ");
-
-  const xE1 = xAt(data.eclipseStart);
-  const xE2 = xAt(data.eclipseEnd);
+  const minutes = data.durationMin.toFixed(0);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "10px",
-          fontFamily: "var(--sans, system-ui, sans-serif)",
-          fontVariantNumeric: "tabular-nums",
-        }}
-      >
-        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px 14px" }}>
-          <span style={{ fontSize: "15px", fontWeight: 600, color: "var(--text, #1C2530)" }}>
-            Polling step: {formatStep(stepMin)}
-          </span>
-          <span
-            style={{
-              padding: "3px 10px",
-              borderRadius: "var(--r-pill, 999px)",
-              background: missed ? "var(--marker, #F6E9B0)" : "var(--panel2, #F4F6F1)",
-              border: `1px solid ${missed ? "var(--warm, #B23A22)" : "var(--ok, #4F7355)"}`,
-              color: missed ? "var(--warm, #B23A22)" : "var(--ok, #4F7355)",
-              fontSize: "13px",
-              fontWeight: 600,
-            }}
-          >
-            {missed
-              ? `Missed entire ${data.durationMin.toFixed(0)} min eclipse`
-              : `Caught ${hits} of ${pollDots.length} polls`}
-          </span>
-        </div>
-
-        <button
-          type="button"
-          aria-pressed={showWhen}
-          onClick={() => setShowWhen((v) => !v)}
-          style={{
-            minHeight: "34px",
-            padding: "0 12px",
-            borderRadius: "var(--r-ctl, 8px)",
-            border: showWhen
-              ? "1px solid var(--ok, #4F7355)"
-              : "1px solid var(--line2, #A9B4AB)",
-            background: showWhen ? "var(--panel2, #F4F6F1)" : "var(--panel, #FCFCF9)",
-            color: showWhen ? "var(--ok, #4F7355)" : "var(--text, #1C2530)",
-            fontFamily: "var(--sans, system-ui, sans-serif)",
-            fontSize: "13px",
-            fontWeight: 600,
-            cursor: "pointer",
-          }}
-        >
-          {showWhen ? "when() bracket: on" : "Show when() bracket"}
-        </button>
-      </div>
-
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        role="img"
-        aria-label={`Red dwarf solar flux over ${WIN_HOURS} hours showing a ${data.durationMin.toFixed(0)}-minute eclipse and polling samples every ${formatStep(stepMin)}`}
-        style={{
-          width: "100%",
-          height: "auto",
-          display: "block",
-          background: "var(--panel2, #F4F6F1)",
-          border: "1px solid var(--line, #D5DCD3)",
-          borderRadius: "var(--r-fig, 10px)",
-        }}
-      >
-        {showWhen ? (
-          <g>
-            <rect
-              x={xE1}
-              y={PAD_T - 6}
-              width={Math.max(4, xE2 - xE1)}
-              height={plotH + 6}
-              fill="var(--ok, #4F7355)"
-              fillOpacity={0.14}
-            />
-            <line
-              x1={xE1}
-              y1={PAD_T - 8}
-              x2={xE1}
-              y2={PAD_T + plotH}
-              stroke="var(--ok, #4F7355)"
-              strokeWidth={1.6}
-            />
-            <line
-              x1={xE2}
-              y1={PAD_T - 8}
-              x2={xE2}
-              y2={PAD_T + plotH}
-              stroke="var(--ok, #4F7355)"
-              strokeWidth={1.6}
-            />
-            <text
-              x={(xE1 + xE2) / 2}
-              y={PAD_T - 12}
-              textAnchor="middle"
-              fill="var(--ok, #4F7355)"
-              fontSize={11.5}
-              fontWeight={600}
-              fontFamily="var(--sans, system-ui, sans-serif)"
-            >
-              when(): {data.durationMin.toFixed(1)} min
-            </text>
-          </g>
-        ) : null}
-
-        <line
-          x1={PAD_L}
-          y1={PAD_T}
-          x2={W - PAD_R}
-          y2={PAD_T}
-          stroke="var(--line, #D5DCD3)"
-          strokeWidth={1}
-        />
-        <line
-          x1={PAD_L}
-          y1={PAD_T + plotH}
-          x2={W - PAD_R}
-          y2={PAD_T + plotH}
-          stroke="var(--line2, #A9B4AB)"
-          strokeWidth={1}
-        />
-
-        <text
-          x={PAD_L - 8}
-          y={PAD_T + 4}
-          textAnchor="end"
-          fill="var(--faint, #5E6873)"
-          fontSize={11}
-          fontFamily="var(--sans, system-ui, sans-serif)"
-        >
-          100%
-        </text>
-        <text
-          x={PAD_L - 8}
-          y={PAD_T + plotH}
-          textAnchor="end"
-          fill="var(--faint, #5E6873)"
-          fontSize={11}
-          fontFamily="var(--sans, system-ui, sans-serif)"
-        >
-          0%
-        </text>
-
-        {[0, 3, 6, 9, 12].map((hr) => {
-          const x = PAD_L + (hr / WIN_HOURS) * plotW;
+    <Toy
+      answer={
+        hits === 0
+          ? `Checking every ${formatStep(stepMin)} misses the ${minutes}-minute eclipse.`
+          : `Checking every ${formatStep(stepMin)} catches the eclipse ${hits === 1 ? "once" : `${hits} times`} in ${pollDots.length} checks.`
+      }
+    >
+      <Measured className="toy__stage" max={720}>
+        {(W) => {
+          const plotW = W - PAD_L - PAD_R;
+          const plotH = H - PAD_T - PAD_B;
+          const xAt = (jd: number) => PAD_L + ((jd - data.startJd) / (data.endJd - data.startJd)) * plotW;
+          const yAt = (frac: number) => PAD_T + frac * (plotH - 8);
+          const from = xAt(data.eclipseStart);
+          const to = xAt(data.eclipseEnd);
           return (
-            <g key={hr}>
-              <line x1={x} y1={PAD_T + plotH} x2={x} y2={PAD_T + plotH + 5} stroke="var(--line2, #A9B4AB)" />
-              <text
-                x={x}
-                y={H - 10}
-                textAnchor={hr === 0 ? "start" : hr === WIN_HOURS ? "end" : "middle"}
-                fill="var(--faint, #5E6873)"
-                fontSize={11}
-                fontFamily="var(--sans, system-ui, sans-serif)"
-              >
-                {hr === 0 ? "0 h" : `+${hr} h`}
-              </text>
-            </g>
+            <svg
+              viewBox={`0 0 ${W} ${H}`}
+              role="img"
+              aria-label={`Light from the star over ${WIN_HOURS} hours, with a ${minutes}-minute eclipse and one check every ${formatStep(stepMin)}`}
+            >
+              {showWhen ? (
+                <>
+                  <rect x={from} y={PAD_T - 6} width={Math.max(4, to - from)} height={plotH + 6} fill="var(--ok)" fillOpacity={0.18} />
+                  <text x={(from + to) / 2} y={PAD_T - 12} textAnchor="middle" className="toy__name">
+                    Found by when()
+                  </text>
+                </>
+              ) : null}
+              <line x1={PAD_L} y1={PAD_T + plotH} x2={W - PAD_R} y2={PAD_T + plotH} stroke="var(--line2)" />
+              <text x={PAD_L - 8} y={PAD_T + 4} textAnchor="end">100%</text>
+              <text x={PAD_L - 8} y={PAD_T + plotH} textAnchor="end">0%</text>
+              {[0, 3, 6, 9, 12].map((hr) => {
+                const x = PAD_L + (hr / WIN_HOURS) * plotW;
+                return (
+                  <g key={hr}>
+                    <line x1={x} y1={PAD_T + plotH} x2={x} y2={PAD_T + plotH + 5} stroke="var(--line2)" />
+                    <text x={x} y={H - 10} textAnchor={hr === 0 ? "start" : hr === WIN_HOURS ? "end" : "middle"}>{hr} h</text>
+                  </g>
+                );
+              })}
+              <path
+                d={data.curve.map((p, i) => `${i ? "L" : "M"}${xAt(p.jd).toFixed(1)} ${yAt(p.frac).toFixed(1)}`).join(" ")}
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth={2}
+              />
+              {pollDots.map((p, i) => (
+                <circle
+                  key={i}
+                  cx={xAt(p.jd)}
+                  cy={yAt(p.frac)}
+                  r={p.hit ? 4.5 : 3}
+                  fill={p.hit ? "var(--text)" : "var(--panel)"}
+                  stroke={p.hit ? "var(--text)" : "var(--faint)"}
+                  strokeWidth={1.5}
+                />
+              ))}
+            </svg>
           );
-        })}
-
-        <path d={curvePath} fill="none" stroke="var(--accent, #2F4A8A)" strokeWidth={2} />
-
-        {pollDots.map((p, idx) => (
-          <circle
-            key={idx}
-            cx={xAt(p.jd)}
-            cy={yAt(p.frac)}
-            r={p.hit ? 4.5 : 3.2}
-            fill={p.hit ? "var(--warm, #B23A22)" : "var(--panel, #FCFCF9)"}
-            stroke={p.hit ? "var(--warm, #B23A22)" : "var(--faint, #5E6873)"}
-            strokeWidth={1.6}
-          />
-        ))}
-      </svg>
-
-      <label
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "4px",
-          fontFamily: "var(--sans, system-ui, sans-serif)",
         }}
-      >
-        <span
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            fontSize: "13px",
-            fontWeight: 600,
-            color: "var(--text, #1C2530)",
-          }}
-        >
-          <span>Fixed polling interval</span>
-          <span style={{ fontWeight: 400, color: "var(--faint, #5E6873)" }}>
-            Eclipse lasts {data.durationMin.toFixed(1)} min · Hollow dot = Sun looks full
-          </span>
-        </span>
-        <GraduatedRange
-          min={0}
-          max={STEP_MINUTES.length - 1}
-          step={1}
-          value={stepIdx}
-          divisions={STEP_MINUTES.length - 1}
-          major={STEP_MINUTES.length - 1}
-          labels={["2 min", "12 h"]}
-          aria-label="Fixed polling interval"
-          onChange={(e) => setStepIdx(Number(e.target.value))}
-        />
+      </Measured>
+      <ToyKey
+        items={[
+          [<line key="l" x1="2" y1="5" x2="22" y2="5" stroke="var(--accent)" strokeWidth="2" />, "Light from the star"],
+          [<circle key="c" cx="12" cy="5" r="3" fill="var(--panel)" stroke="var(--faint)" strokeWidth="1.5" />, "Check in full light"],
+          [<circle key="d" cx="12" cy="5" r="4" fill="var(--text)" />, "Check during the eclipse"],
+        ]}
+      />
+      <ToyRange
+        label={`Check every ${formatStep(stepMin)}`}
+        name="Time between checks"
+        min={0}
+        max={STEP_MINUTES.length - 1}
+        step={1}
+        value={stepIdx}
+        divisions={STEP_MINUTES.length - 1}
+        major={STEP_MINUTES.length - 1}
+        labels={["2 min", "12 h"]}
+        aria-valuetext={formatStep(stepMin)}
+        onChange={(e) => setStepIdx(Number(e.target.value))}
+      />
+      <label className="check">
+        <input type="checkbox" checked={showWhen} onChange={(e) => setShowWhen(e.target.checked)} />
+        Show the interval when() finds
       </label>
-    </div>
+    </Toy>
   );
 }

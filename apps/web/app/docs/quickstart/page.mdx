@@ -6,8 +6,6 @@ export const metadata = pageMetadata({
   path: "/docs/quickstart",
 });
 
-<div className="eyebrow" style={{ marginBottom: "0.6rem" }}>Getting Started</div>
-
 # Quickstart
 
 Caelus calculates astrological charts from a Universal Time (UT) timestamp
@@ -48,7 +46,7 @@ first run, and computation happens locally without calling a server.
   <code>engine.chart()</code> expects timestamps in Universal Time (UT). A
   four-hour timezone offset shifts the Ascendant by roughly 60°. Use{" "}
   <code>caelus-birth</code> to convert local civil time from coordinates; see{" "}
-  <a href="/docs/charts">Computing Charts</a>.
+  <a href="/docs/charts">Computing charts</a>.
 </Note>
 
 ## Returned chart structure
@@ -56,7 +54,7 @@ first run, and computation happens locally without calling a server.
 Each returned chart object includes every calculated body (longitude, speed,
 retrograde flag, zodiac sign, and equatorial coordinates), the chart angles,
 all twelve house cusps, and active aspects. See{" "}
-<a href="/docs/charts">Computing Charts</a> for the complete field layout.
+<a href="/docs/charts">Computing charts</a> for the complete field layout.
 
 <Note>
   If you want a ready-made application instead of building from primitives,
@@ -69,8 +67,8 @@ all twelve house cusps, and active aspects. See{" "}
 
 ## Next steps
 
-- <a href="/docs/charts">Computing Charts</a>: full `Chart` object shape and local-to-UT time conversion.
-- <a href="/docs/houses-and-zodiacs">Houses & Zodiacs</a>: twelve house systems and tropical/sidereal zodiac modes.
-- <a href="/docs/mcp">MCP Setup</a>: expose the engine to AI assistants over MCP.
+- <a href="/docs/charts">Computing charts</a>: full `Chart` object shape and local-to-UT time conversion.
+- <a href="/docs/houses-and-zodiacs">Houses and zodiacs</a>: twelve house systems and tropical/sidereal zodiac modes.
+- <a href="/docs/mcp">MCP setup</a>: expose the engine to AI assistants over MCP.
 - <a href="https://github.com/heavyblotto/caelus-starter">caelus-starter</a>: clone the complete Next.js starter template.
-- <a href="/ephemeris-engine#playground">Playground</a>: test charts and wheel rendering live in the browser.
+- <a href="/ephemeris-engine#playground">Ephemeris Engine</a>: test charts and wheel rendering live in the browser.

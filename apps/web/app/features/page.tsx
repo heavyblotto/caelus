@@ -1,513 +1,297 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Engine, ephemeris, julianDay, type BodyId } from "caelus";
-import { embeddedData } from "caelus/data-embedded";
-import { ChartWheel, ChartSphere, EphemerisGraph } from "caelus-wheel";
-import { A, P } from "../../components/Prose";
-import PageClose from "../../components/PageClose";
-import PageHero from "../../components/PageHero";
+import { A } from "../../components/Prose";
+import Caption from "../../components/Caption";
+import EntryList from "../../components/EntryList";
+import Opener from "../../components/Opener";
+import Section from "../../components/Section";
 import {
-  FACTS,
-  formatCountProse,
-  formatGoldenChecks,
-  formatHouseSystemsProse,
-  formatMcpToolsProse,
-  formatSiderealProse,
-  formatWorstNano,
-} from "../../lib/facts";
-import { WHEEL_THEME, WHEEL_LINE_COLORS, WHEEL_LINE_DASHES } from "../../lib/wheelTheme";
-import { pageMetadata } from "../../lib/seo";
+  ConditionBars, EclipseDiscs, EphemerisDrawing, ShadowFan, TwinSunsDrawing, WheelDrawing,
+} from "../../components/docs/GuideFigures";
+import { CAPABILITY_GROUPS, RUNTIMES, type CapabilityGroupId } from "../../lib/capabilities";
+import { FACTS, formatGoldenChecks, formatWorstNano } from "../../lib/facts";
 import { INSTRUMENTS } from "../../lib/instruments";
-
-const MCP_TOOLS_PROSE = formatMcpToolsProse();
+import { pageMetadata } from "../../lib/seo";
 
 export const metadata = pageMetadata({
   title: "Features",
   description:
-    "Full capability matrix for Caelus: planetary positions, 12 house systems, 7 sidereal ayanamsas, eclipses, physical observation forensics, Hellenistic and Vedic timing, query search, MCP tools, and a library comparison.",
+    `Everything Caelus computes, by group: charts with ${FACTS.houseSystems} house systems, eclipses and visibility, time searches, shadows, custom worlds, and output, with a comparison of ephemeris and astrology libraries.`,
   path: "/features",
 });
 
-// Live engine renders for the figures below; deterministic at build time.
-const engine = new Engine(embeddedData);
-const wheelChart = engine.chart(1990, 6, 10, 14, 30, 0, 27.95, -82.46, "placidus");
-const sphereChart = engine.chart(2026, 6, 13, 12, 0, 0, 40.71, -74.01, "placidus");
-const GRAPH_BODIES: BodyId[] = ["mars", "jupiter", "saturn"];
-const graphSeries = ephemeris(engine, GRAPH_BODIES, {
-  start: julianDay(2026, 1, 1),
-  end: julianDay(2028, 1, 1),
-  step: 7,
-  value: "longitude",
-});
+const DRAWINGS: Record<CapabilityGroupId, ReactNode> = {
+  charts: <WheelDrawing />,
+  events: <EclipseDiscs />,
+  "finding-times": <ConditionBars />,
+  observation: <ShadowFan />,
+  worlds: <TwinSunsDrawing />,
+  output: <EphemerisDrawing />,
+};
 
-type Stat = { num: string; label: string; src: string; href: string };
+/** The named methods, functions, and ranges behind each group's list. */
+const DETAILS: Record<CapabilityGroupId, Array<[term: string, text: ReactNode]>> = {
+  charts: [
+    ["Default bodies", "Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, Chiron, and the mean and true lunar node."],
+    ["House systems", "Placidus, Koch, Porphyry, Equal, Whole-sign, Regiomontanus, Campanus, Alcabitius, Morinus, Meridian, Polich-Page, and Vehlow. Above the polar circles the engine falls back to whole signs and says so."],
+    ["Star catalog", <>319 fixed stars, listed by <code>starNames</code>, in the embedded data.</>],
+    ["Ayanamsas", "Lahiri, Fagan/Bradley, Krishnamurti, Raman, Yukteshwar, Galactic Center, and Spica."],
+    ["Coordinates", "Apparent geocentric or topocentric positions with light-time, annual aberration, IAU 1980 nutation, and Vondrák 2011 precession. Aspects can use great-circle separation."],
+    ["Derived charts", "Solar and lunar returns, secondary progressions, solar arc directions, composite and Davison charts, harmonics, draconic charts, antiscia and contra-antiscia, declination parallels, and out-of-bounds status. Dignities include Lilly's weighted score with the degree almuten."],
+    ["Hellenistic methods", "The seven sect-aware Hermetic lots, annual and monthly profections with the lord of the year, 75-year firdaria, four levels of zodiacal releasing with the loosing of the bond, and primary directions with Ptolemy or Naibod keys."],
+    ["Vedic methods", "Nakshatras with padas and lords; Vimshottari (120-year), Yogini (36-year), and Ashtottari (108-year) dashas; divisional charts D1, D2, D3, D9, D10, D12, and D30; Ashtakavarga; and classical yogas tested against documented conventions."],
+    ["Patterns", <><code>detectPatterns</code> also finds mystic rectangles, and <code>chartSignature</code> counts elements and modalities.</>],
+    ["Years covered", "The Sun, Moon, major planets, and Pluto are validated against JPL Horizons for AD 1000–3000, and asteroids and Chiron for 1600–2484. Era packs reach 3000 BC."],
+  ],
+  events: [
+    ["Eclipse results", "The place of greatest eclipse, central paths, and for any location the magnitude, obscuration, and contact times."],
+    ["Visibility events", "Heliacal risings and settings, inner-planet apparitions, and first lunar crescents, for any place and a range of air clarity."],
+    ["Dates before 1582", <><code>julianDay</code> and <code>calendarDate</code> read Julian calendar dates. Before 1948, ΔT follows the Morrison, Stephenson, Hohenkerk, and Zawilski spline back to 720 BC, with its uncertainty stated.</>],
+  ],
+  "finding-times": [
+    ["Long searches", "The turbo tier evaluates segmented Chebyshev polynomials, so a scan over decades runs in milliseconds."],
+    ["Scoring", <><code>rankMoments</code> scores candidate windows, and <code>compileForm</code> solves weighted placement constraints.</>],
+    ["Sky dating conditions", "Sign placements, longitudes with an orb, arcs, lunar phases, and visibility events."],
+    ["Uncertain time results", <><code>chartStability</code> reports angle signs, sect, planet signs, houses, directions, and aspects, with each change timed to about one second.</>],
+    ["Electional factors", "Applying and separating aspects, cazimi, combust, and under the beams, planetary hours, void-of-course windows, and angular houses."],
+  ],
+  observation: [
+    ["Scene geometry", <><code>sceneGeometry</code> returns refracted altitude and azimuth, shadow direction and length on flat or sloped ground, camera glare angles, and the tilt of the Moon&apos;s lit edge.</>],
+    ["Checking and solving", <><code>verifyObservation</code> tests a stated time and place and says what would have matched. <code>chronolocate</code> finds the times, and <code>geolocate</code> the locations, that fit what was seen.</>],
+  ],
+  worlds: [
+    ["Definition checks", <><code>diagnoseSyntheticSystem</code> finds broken hierarchies, Roche limit breaches, Hill sphere escapes, and orbits that break Kepler&apos;s third law. <code>validateWorldFrame</code> checks the world itself.</>],
+    ["Built-in worlds", "Earth and Mars frames ship with the package."],
+    ["Bodies in Earth's sky", <><code>registerSyntheticSystem</code> places invented bodies in the real sky, so returns, transits, and the sky view include them.</>],
+    ["What it leaves out", "World light is sky geometry. Weather, clouds, and ecology are not modelled."],
+  ],
+  output: [
+    ["Drawing", <>The <code>caelus-wheel</code> components return SVG from the server or in the browser. The sky view gives pixel positions and an image prompt with magnitudes, Moon phase, twilight, and the Milky Way.</>],
+    ["Cited facts", <><code>interpretationContext</code> ranks the facts of a chart, and <code>auditCitations</code> checks that a text cites only those ids.</>],
+    ["Origin labels", <><code>Realm</code>, <code>TemporalAnchor</code>, and <code>SpatialAnchor</code>.</>],
+    ["Canonical output", <><code>canonicalChart</code> and <code>chartDigest</code>.</>],
+  ],
+};
 
-const STATS: Stat[] = [
-  { num: String(FACTS.defaultBodies), label: "Bodies in default chart", src: "accuracy.json", href: "/validation" },
-  { num: String(FACTS.houseSystems), label: "House systems", src: "Houses guide", href: "/docs/houses-and-zodiacs" },
-  { num: String(FACTS.zodiacModes), label: `Zodiacs (tropical + ${formatSiderealProse()} sidereal)`, src: "Houses guide", href: "/docs/houses-and-zodiacs" },
-  { num: String(FACTS.mcpTools), label: "MCP tools for AI clients", src: "caelus-mcp", href: "/docs/mcp" },
-  { num: formatGoldenChecks(), label: "Golden checks in CI", src: `${formatWorstNano()} nas max`, href: "/validation" },
-  { num: "0", label: "Runtime dependencies", src: "MIT licensed", href: "/docs/data-tiers" },
-];
+const instrumentName = (href: string) => INSTRUMENTS.find((i) => i.href === href)?.title;
 
-const JUMP_LINKS: Array<{ href: string; label: string }> = [
-  { href: "#positions", label: "Positions & Houses" },
-  { href: "#techniques", label: "Timing & Traditions" },
-  { href: "#search", label: "Search & Forensics" },
-  { href: "#delivery", label: "Visuals, MCP & Packages" },
-  { href: "#compare", label: "Library Comparison" },
-];
+// ---- comparison ----------------------------------------------------------------
+// Taken from each project's own documentation and license, linked in the table.
 
-function Feature({
-  title,
-  tag,
-  href,
-  hrefLabel,
-  children,
-}: {
-  title: string;
-  tag?: string;
+type Library = {
+  name: string;
   href?: string;
-  hrefLabel?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="card feature-card">
-      {tag ? <div className="lab">{tag}</div> : null}
-      <h3>{title}</h3>
-      <p>{children}</p>
-      {href && hrefLabel ? (
-        <p className="small">
-          <A href={href}>{hrefLabel} →</A>
-        </p>
-      ) : null}
-    </div>
-  );
-}
+  license: string;
+  runs: string;
+  data: string;
+  accuracy: string;
+  astrology: string;
+};
 
-function Group({
-  id,
-  label,
-  lead,
-  children,
-}: {
-  id: string;
-  label: string;
-  lead?: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <section id={id} className="feature-group">
-      <h2 className="feature-group__label">{label}</h2>
-      {lead}
-      <div className="feature-grid">{children}</div>
-    </section>
-  );
-}
-
-// ---- comparison data ---------------------------------------------------------
-// Subjects are developer-facing engines and libraries. Facts are taken from each
-// project's own docs and license (linked under the tables). A check marks the
-// developer-friendly answer; "–" means the capability is outside scope.
-
-const TOOLS = [
-  "Caelus",
-  "Swiss Ephemeris",
-  "Kerykeion",
-  "Immanuel",
-  "Circular Natal JS",
-  "Astronomy Engine",
+const LIBRARIES: Library[] = [
+  { name: "Caelus", license: "MIT", runs: "TypeScript and Python; browser, edge, and Node.js",
+    data: "None needed; about 162 KB gzipped with embedded data", accuracy: "Within 1″ for the Sun to Saturn",
+    astrology: `${FACTS.houseSystems} house systems, Chiron, nodes` },
+  { name: "Swiss Ephemeris", href: "https://www.astro.com/swisseph/swephinfo_e.htm", license: "AGPL-3.0, or 700 CHF",
+    runs: "C; native Node.js and WASM ports", data: "Data files for full precision; ports are 250 KB to 1.7 MB",
+    accuracy: "0.001″", astrology: "Many house systems, Chiron, nodes" },
+  { name: "Kerykeion", href: "https://kerykeion.net/", license: "AGPL", runs: "Python",
+    data: "JPL DE440s by default", accuracy: "Depends on backend", astrology: "Several house systems" },
+  { name: "Immanuel", href: "https://github.com/theriftlab/immanuel-python", license: "AGPL", runs: "Python",
+    data: "Swiss Ephemeris files", accuracy: "That of Swiss Ephemeris", astrology: "Several house systems" },
+  { name: "celestine", href: "https://github.com/Anonyfox/celestine", license: "MIT", runs: "JavaScript",
+    data: "None needed; 59 KB gzipped", accuracy: "Sub-arcsecond (claimed)", astrology: "Houses in 7 systems, Chiron, nodes" },
+  { name: "Circular Natal JS", href: "https://github.com/0xStarcat/CircularNatalHoroscopeJS", license: "Unlicense",
+    runs: "JavaScript, in the browser", data: "None needed", accuracy: "Not published", astrology: "Houses in 7 systems" },
+  { name: "Astronomy Engine", href: "https://github.com/cosinekitty/astronomy", license: "MIT",
+    runs: "TypeScript and other languages; browser and edge", data: "None needed; 41 KB gzipped", accuracy: "±60″",
+    astrology: "None" },
+  { name: "astronomia", href: "https://www.npmjs.com/package/astronomia", license: "MIT", runs: "JavaScript",
+    data: "48 KB gzipped plus VSOP data", accuracy: "Sub-arcsecond planets", astrology: "None" },
+  { name: "ephemeris", href: "https://www.npmjs.com/package/ephemeris", license: "GPL-3.0",
+    runs: "JavaScript; not updated since about 2020", data: "235 KB minified", accuracy: "Under 0.1″ planets, about 3″ Moon",
+    astrology: "No houses" },
+  { name: "Skyfield", href: "https://rhodesmill.org/skyfield/", license: "MIT", runs: "Python",
+    data: "JPL files, 32 MB to 3.1 GB", accuracy: "Milliarcsecond (JPL)", astrology: "None" },
 ];
 
-type Row = { label: string; cells: string[] };
+const COMPUTED = ["Caelus", "Swiss Ephemeris", "Kerykeion", "Immanuel", "Circular Natal JS", "Astronomy Engine"];
 
-const PLATFORM_ROWS: Row[] = [
-  { label: "License\u00b9", cells: ["MIT", "AGPL / paid", "AGPL", "AGPL", "Unlicense", "MIT"] },
-  { label: "Languages", cells: ["TS + Python", "C", "Python", "Python", "JavaScript", "TS / multi"] },
-  { label: "Runs in the browser", cells: ["yes", "no", "no", "no", "yes", "yes"] },
-  { label: "Ships without ephemeris files\u00b2", cells: ["yes", "no", "no", "no", "yes", "yes"] },
-  { label: "Independent of Swiss Ephemeris\u2074", cells: ["yes", "—", "optional backend", "no", "yes", "yes"] },
-  { label: "MCP server for AI clients\u00b3", cells: ["yes", "no", "no", "no", "no", "no"] },
+const ROWS: Array<[label: string, cells: string[]]> = [
+  ["Positions and aspects", ["yes", "yes", "yes", "yes", "yes", "positions only"]],
+  ["Sidereal zodiacs", [`${FACTS.siderealAyanamsas} ayanamsas`, "yes", "yes", "yes", "yes", "no"]],
+  ["Eclipses, rise and set, stations", ["yes", "yes", "yes", "no", "no", "yes"]],
+  ["Shadows and checking a claimed time", ["yes", "no", "no", "no", "no", "no"]],
+  ["Returns and progressions", ["yes", "no", "yes", "yes", "no", "no"]],
+  ["Hellenistic lots, profections, releasing", ["yes", "no", "yes", "no", "no", "no"]],
+  ["Vedic dashas, divisional charts, yogas", ["yes", "no", "no", "no", "no", "no"]],
+  ["Aspect patterns", ["yes", "no", "no", "no", "no", "no"]],
+  ["Sky dating", ["yes", "no", "no", "no", "no", "no"]],
+  ["Uncertain birth times", ["yes", "no", "no", "no", "no", "no"]],
+  ["Chart digests", ["yes", "no", "no", "no", "no", "no"]],
+  ["MCP server", ["yes", "no", "no", "no", "no", "no"]],
+  ["Independent of Swiss Ephemeris", ["yes", "is the source", "optional backend", "no", "yes", "yes"]],
+  ["Accuracy published and tested", ["yes", "reference", "depends on backend", "via Swiss Ephemeris", "no", "yes"]],
 ];
 
-const CAPABILITY_ROWS: Row[] = [
-  { label: "Positions & aspects", cells: ["yes", "yes", "yes", "yes", "yes", "positions only"] },
-  { label: "House systems", cells: ["12", "many", "several", "several", "7", "—"] },
-  { label: "Sidereal zodiacs", cells: ["7 ayanamsas", "yes", "yes", "yes", "yes", "—"] },
-  { label: "Eclipses, rise/set, stations", cells: ["yes", "yes", "yes", "—", "—", "yes"] },
-  { label: "Physical shadow & observation forensics", cells: ["yes", "—", "—", "—", "—", "—"] },
-  { label: "Derived charts (returns, progressions)", cells: ["yes", "—", "yes", "yes", "—", "—"] },
-  { label: "Hellenistic time-lords (lots, profections, releasing)", cells: ["yes", "—", "yes", "—", "—", "—"] },
-  { label: "Vedic / Jyotish (dashas, vargas, yogas)", cells: ["yes", "—", "—", "—", "—", "—"] },
-  { label: "Pattern detection (T-square, grand trine, yod)", cells: ["yes", "—", "—", "—", "—", "—"] },
-  { label: "Sky dating & inverse search", cells: ["yes", "—", "—", "—", "—", "—"] },
-  { label: "Uncertain birth-time stability analysis", cells: ["yes", "—", "—", "—", "—", "—"] },
-  { label: "Canonical SHA-256 chart digests", cells: ["yes", "—", "—", "—", "—", "—"] },
-  { label: "Accuracy published & CI-pinned", cells: ["yes", "reference", "depends on backend", "via Swiss Eph", "—", "yes"] },
-];
-
-function Cmp({ v, me }: { v: string; me: boolean }) {
-  const cls = me ? "cmp-c cmp-c--me" : "cmp-c";
-  if (v === "yes") {
+function Cell({ value }: { value: string }) {
+  if (value === "yes") {
     return (
-      <td className={cls}>
-        <span className="cmp-yes" aria-label="Yes">✓</span>
+      <td>
+        <svg className="tick" viewBox="0 0 16 16" role="img" aria-label="Yes">
+          <path d="M3 8.5l3.5 3.5L13 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
       </td>
     );
   }
-  if (v === "no" || v === "—") {
+  if (value === "no") {
     return (
-      <td className={cls}>
-        <span className="cmp-no" aria-label={v === "no" ? "No" : "Not built in"}>
-          –
-        </span>
+      <td className="cross">
+        <span aria-hidden="true">–</span>
+        <span className="visually-hidden">Not built in</span>
       </td>
     );
   }
-  return <td className={cls}>{v}</td>;
-}
-
-function ComparisonTable({ caption, rows }: { caption: string; rows: Row[] }) {
-  return (
-    <div className="cmp-block">
-      <p className="cmp-caption">{caption}</p>
-      <div className="table-scroll" tabIndex={0}>
-        <table className="cmp-table">
-          <thead>
-            <tr>
-              <th scope="col" />
-              {TOOLS.map((t, i) => (
-                <th scope="col" key={t} className={i === 0 ? "cmp-me" : undefined}>
-                  {t}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.label}>
-                <th scope="row">{r.label}</th>
-                {r.cells.map((c, i) => (
-                  <Cmp key={TOOLS[i]} v={c} me={i === 0} />
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
+  return <td>{value}</td>;
 }
 
 export default function Features() {
   return (
-    <main className="container page page--bench">
-      <PageHero
-        eyebrow="Validated · MIT · TypeScript, Python & MCP"
-        title="Features"
-        cta="compact"
-        after={
-          <nav className="preset-bar" aria-label="Feature sections">
-            {JUMP_LINKS.map((j) => (
-              <a key={j.href} href={j.href} className="chip">
-                {j.label}
-              </a>
-            ))}
-          </nav>
-        }
-      >
-        <P>
-          This page inventories every astronomical, astrological, and physical
-          observation module built into Caelus. Package counts are read from
-          build artifacts so documentation stays synchronized with releases.
-          Planetary positions are verified against Swiss Ephemeris and JPL
-          Horizons using the workflow in <A href="/methods">Methods</A>, with
-          per-body bounds published on <A href="/validation">Validation</A>.
-        </P>
-      </PageHero>
+    <main>
+      <div className="landing features">
+        <Opener
+          layout="wide"
+          title="Features"
+          lead="Everything Caelus computes, sorted by the question it answers. Each entry links to the guide that teaches it."
+          figure={
+            <ul className="group-panels">
+              {CAPABILITY_GROUPS.map((g) => (
+                <li key={g.id}>
+                  <a href={`#${g.id}`} className="card-link">
+                    <span className="card-link__drawing">{DRAWINGS[g.id]}</span>
+                    <span className="card-link__question">{g.title}</span>
+                    <span className="card-link__result">{g.question}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          }
+          caption="Each drawing is computed when this page is built: a birth chart from 1990, the August 2026 eclipse from Madrid, three conditions tested through 2026, a stick's shadow on the June solstice, two suns over an invented moon, and two years of planet longitudes."
+        />
 
-      <div className="feature-stats">
-        {STATS.map((s) => (
-          <Link key={s.label} href={s.href} className="card stat">
-            <span className="stat__num num">{s.num}</span>
-            <span className="stat__label">{s.label}</span>
-            <span className="lab">{s.src}</span>
-          </Link>
+        {CAPABILITY_GROUPS.map((g) => (
+          <Section key={g.id} id={g.id} title={g.title} lead={g.question}>
+            <div className="capabilities-wrap">
+              <ul className="entries entries--2 capabilities">
+                {g.capabilities.map((c) => {
+                  const instrument = c.instrument ? instrumentName(c.instrument) : undefined;
+                  return (
+                    <li key={c.title} className="capability">
+                      <h3 className="entry__title">
+                        <Link href={c.guide}>{c.title}</Link>
+                      </h3>
+                      <p className="entry__line">{c.line}</p>
+                      {c.instrument && instrument ? (
+                        <Link href={c.instrument} className="capability__try">
+                          Try it in {instrument}
+                        </Link>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+              <details className="more">
+                <summary>Methods and names in {g.title}</summary>
+                <dl>
+                  {DETAILS[g.id].map(([term, text]) => (
+                    <div key={term}>
+                      <dt>{term}</dt>
+                      <dd>{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            </div>
+          </Section>
         ))}
-      </div>
 
-      <Group
-        id="positions"
-        label="Charts and planetary positions"
-        lead={
-          <figure className="feature-figure">
-            <div className="chart-fluid">
-              <ChartWheel chart={wheelChart} size={340} theme={WHEEL_THEME} />
+        <Section
+          id="runtimes"
+          title="Ways to run it"
+          lead={`MIT licensed, with no runtime dependencies. ${formatGoldenChecks()} checks compare TypeScript with Python on every change; they agree to ${formatWorstNano()} nano-arcseconds or better.`}
+        >
+          <EntryList columns={2} headingLevel={3} entries={RUNTIMES.map((r) => ({ href: r.href, title: r.title, line: r.line }))} />
+        </Section>
+
+        <Section
+          id="compare"
+          title="Compared with other libraries"
+          lead="Facts come from each project's documentation and license, reviewed between February and June 2026."
+        >
+          <figure className="figure">
+            <div className="table-scroll">
+              <table className="rd stack-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Library</th>
+                    <th scope="col">License</th>
+                    <th scope="col">Runs in</th>
+                    <th scope="col">Data and size</th>
+                    <th scope="col">Stated accuracy</th>
+                    <th scope="col">Astrology</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {LIBRARIES.map((l) => (
+                    <tr key={l.name}>
+                      <th scope="row">{l.href ? <A href={l.href}>{l.name}</A> : l.name}</th>
+                      <td data-label="License">{l.license}</td>
+                      <td data-label="Runs in">{l.runs}</td>
+                      <td data-label="Data and size">{l.data}</td>
+                      <td data-label="Stated accuracy">{l.accuracy}</td>
+                      <td data-label="Astrology">{l.astrology}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <figcaption>
-              Natal wheel rendered by <code>caelus-wheel</code> for 1990-06-10 14:30 UT in
-              Tampa, showing bodies, houses, angles, and aspects.
-            </figcaption>
+            <Caption>
+              Swiss Ephemeris is dual-licensed: AGPL-3.0, or a paid Professional License from Astrodienst. Its built-in
+              Moshier mode runs without data files at lower precision. Kerykeion 6.1 uses libephemeris by default and
+              offers Swiss Ephemeris as an option. celestine is the closest match to Caelus under an MIT license; the
+              version reviewed is 0.2.1, from January 2026.
+            </Caption>
           </figure>
-        }
-      >
-        <Feature title="Bodies and fixed stars" tag="≤ 1″ Sun–Saturn" href="/docs/charts" hrefLabel="Computing Charts">
-          {formatCountProse(FACTS.defaultBodies).charAt(0).toUpperCase()}
-          {formatCountProse(FACTS.defaultBodies).slice(1)} bodies are included in the default chart: Sun, Moon, Mercury, Venus, Mars,
-          Jupiter, Saturn, Uranus, Neptune, Pluto, Chiron, and the mean and true
-          lunar node. Optional bodies include mean and true Lilith (lunar apogee), five
-          asteroids (Ceres, Pallas, Juno, Vesta, Pholus), the Uranian/Hamburg
-          points, minted asteroid packs, and a 319-star fixed catalog.
-        </Feature>
-        <Feature title="Houses, angles, and zodiacs" tag="12 systems · 7 ayanamsas" href="/docs/houses-and-zodiacs" hrefLabel="Houses & Zodiacs">
-          Caelus supports {formatHouseSystemsProse()} house systems: Placidus, Koch, Porphyry, Equal, Whole-sign,
-          Regiomontanus, Campanus, Alcabitius, Morinus, Meridian, Polich-Page,
-          and Vehlow, with an explicit whole-sign fallback above the polar
-          circles. Angles include Ascendant, Midheaven, vertex, and east point.
-          Zodiac modes cover tropical and {formatSiderealProse()} sidereal
-          ayanamsas (Lahiri, Fagan/Bradley, Krishnamurti, Raman, Yukteshwar,
-          Galactic Center, and Spica).
-        </Feature>
-        <Feature title="Aspects and coordinate frames" tag="Apparent · Topocentric" href="/docs/charts" hrefLabel="Chart structure">
-          Compute major and minor aspects with configurable orbs alongside 3D
-          great-circle angular separations. Positions are available in apparent
-          geocentric or topocentric ecliptic coordinates and equatorial right
-          ascension and declination, including light-time, annual aberration,
-          IAU 1980 nutation, and Vondrák 2011 precession.
-        </Feature>
-        <Feature title="Events and eclipses" tag="≤ 0.5 s rise/set" href="/docs/eclipses" hrefLabel="Eclipses & Events">
-          Calculate rise, set, and meridian transit times, longitude crossings,
-          lunar phases, planetary stations, Gauquelin sectors, and parans
-          (co-angular bodies). Solar and lunar eclipse calculations return
-          greatest-eclipse coordinates, central totality paths, local magnitude,
-          obscuration, and contact times.
-        </Feature>
-      </Group>
 
-      <Group id="techniques" label="Timing and traditions">
-        <Feature title="Derived charts and dignities" tag="Returns · Progressions" href="/docs/derived" hrefLabel="Derived Charts">
-          Generate solar and lunar returns, secondary progressions, solar arc
-          directions, composite and Davison charts, harmonics, draconic
-          transforms, antiscia and contra-antiscia, declination parallels, and
-          out-of-bounds status. Also includes sect and essential dignities
-          (qualitative and Lilly&apos;s five-fold weighted score with degree
-          almuten).
-        </Feature>
-        <Feature title="Hellenistic time-lords" tag="Traditional" href="/docs/hellenistic" hrefLabel="Hellenistic Time-Lords">
-          Compute traditional timing methods deterministically from validated
-          positions, including the seven sect-aware Hermetic lots (Fortune,
-          Spirit, and five others), annual and monthly profections with lord of
-          the year, 75-year firdaria periods, four-level zodiacal releasing with
-          loosing of the bond, and primary directions using Ptolemy or Naibod
-          keys.
-        </Feature>
-        <Feature title="Vedic and Jyotish" tag="Sidereal" href="/docs/vedic" hrefLabel="Vedic & Jyotish">
-          Run sidereal calculations for nakshatras with padas and ruling lords,
-          Vimshottari (120-year), Yogini (36-year), and Ashtottari (108-year)
-          dashas with sub-periods, Parashari divisional charts (vargas) D1, D2,
-          D3, D9, D10, D12, and D30, Ashtakavarga, and classical yogas tested
-          against documented authority conventions.
-        </Feature>
-        <Feature title="Electional and patterns" tag="Configuration search" href="/docs/electional" hrefLabel="Electional Search">
-          Evaluate applying and separating aspects, solar phase (cazimi,
-          combust, under the beams), planetary hours, void-of-course Moon
-          windows, and angular house placements. <code>detectPatterns</code>{" "}
-          finds T-squares, grand trines, grand crosses, yods, kites, mystic
-          rectangles, and stelliums, while <code>chartSignature</code>{" "}
-          summarizes element and modality distributions.
-        </Feature>
-      </Group>
-
-      <Group
-        id="search"
-        label="Search, forensics, and reproducibility"
-        lead={
-          <figure className="feature-figure feature-figure--wide">
-            <EphemerisGraph
-              series={graphSeries}
-              width={760}
-              height={260}
-              wrap={360}
-              theme={WHEEL_THEME}
-              colors={WHEEL_LINE_COLORS} dashes={WHEEL_LINE_DASHES}
-            />
-            <figcaption>
-              A graphic ephemeris plotting the longitudes of Mars, Jupiter, and
-              Saturn over two years. The query engine and Chebyshev turbo tier
-              scan trajectories like these to bisect exact entry and exit windows.
-            </figcaption>
-          </figure>
-        }
-      >
-        <Feature title="Physical observation and forensics" tag="Scene · Verify · Locate" href="/docs/observation" hrefLabel="Physical Observation">
-          <code>sceneGeometry</code> computes refracted Sun and Moon altitude
-          and azimuth, flat or sloped-ground 3D shadow vectors, camera glare
-          angles, zenith-frame lunar bright-limb tilt, and compact diurnal{" "}
-          <code>chronosense</code> headers. <code>verifyObservation</code> checks
-          claimed timestamps and coordinates with counterfactual diagnostics,
-          while <code>chronolocate</code> and <code>geolocate</code> invert
-          physical cues back to UTC windows or Earth coordinates.
-        </Feature>
-        <Feature title="Query, turbo, and search" tag="Declarative when()" href="/docs/time-queries" hrefLabel="Time Queries">
-          A declarative <code>when()</code> API locates time intervals where
-          celestial predicates hold using <code>allOf</code>, <code>anyOf</code>,
-          and <code>notOf</code> combinators with bisected boundaries. For
-          multi-decade scans, the turbo tier evaluates segmented Chebyshev
-          polynomials, while <code>rankMoments</code> scores candidate windows
-          and <code>compileForm</code> solves weighted placement constraints.
-        </Feature>
-        <Feature title="Sky dating" tag="Instrument I-01" href="/instruments/sky-dating" hrefLabel="Open Sky Dating">
-          <code>dateSky</code> searches a date range for intervals matching a set
-          of planetary constraints (sign placements, longitude orbs, arcs, lunar
-          phases, or visibility rules) and returns every matching window
-          alongside a filter funnel showing which constraints narrowed the
-          candidates.
-        </Feature>
-        <Feature title="Uncertain times" tag="Instrument I-02" href="/instruments/uncertain-time" hrefLabel="Open Uncertain Time">
-          <code>chartStability</code> sweeps a birth-time window around a nominal
-          chart and reports which placements stay invariant across the full range
-          (angle signs, sect, planet signs, houses, directions, and aspects),
-          along with stability percentages and transition timestamps resolved to
-          roughly one second.
-        </Feature>
-        <Feature title="First and last visibility" tag="Instrument I-04" href="/instruments/first-visibility" hrefLabel="Open First Visibility">
-          Compute heliacal risings and settings, inner-planet apparitions, and
-          first lunar crescents for any observer coordinates across atmospheric
-          clarity bounds, returning visibility windows instead of a single point
-          date.
-        </Feature>
-        <Feature title="Historical deep time" tag="3000 BC – AD 3000" href="/docs/deep-time" hrefLabel="Deep Time">
-          <code>julianDay</code> and <code>calendarDate</code> support Julian
-          calendar dates prior to October 15, 1582. For UT inputs before 1948,
-          ΔT follows the Morrison, Stephenson, Hohenkerk, and Zawilski spline
-          back to 720 BC, with explicit uncertainty bounds propagated alongside
-          ephemeris errors.
-        </Feature>
-        <Feature title="Interpretation and provenance" tag="Citable facts" href="/docs/interpretation" hrefLabel="Interpretation Layer">
-          <code>interpretationContext</code> projects charts into ranked,
-          citable fact atoms, and <code>auditCitations</code> verifies that LLM
-          briefs reference only computed IDs. <code>Realm</code>,{" "}
-          <code>TemporalAnchor</code>, and <code>SpatialAnchor</code> track
-          whether a chart is observed, forecast, mythic, or synthetic.
-        </Feature>
-        <Feature title="Canonical mode and synthetic orbits" tag="SHA-256 · Kepler" href="/docs/canonical" hrefLabel="Canonical Mode">
-          <code>canonicalChart</code> and <code>chartDigest</code> emit
-          quantized, content-addressable JSON with SHA-256 hashes and boundary
-          flip warnings. For worldbuilding or custom rhythms,{" "}
-          <code>synthetic.ts</code> registers authored periodic or 3D Keplerian
-          bodies straight into the real sky engine, and minted CPK1 packs add
-          any numbered JPL asteroid with SHA-256 verification.
-        </Feature>
-      </Group>
-
-      <Group
-        id="delivery"
-        label="Visualization, MCP, and delivery"
-        lead={
-          <figure className="feature-figure">
-            <div className="chart-fluid">
-              <ChartSphere chart={sphereChart} size={320} tilt={64} theme={WHEEL_THEME} />
+          <figure className="figure">
+            <div className="table-scroll" tabIndex={0} role="region" aria-label="What each library computes">
+              <table className="rd check-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Built in</th>
+                    {COMPUTED.map((name) => (
+                      <th scope="col" key={name}>{name}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {ROWS.map(([label, cells]) => (
+                    <tr key={label}>
+                      <th scope="row">{label}</th>
+                      {cells.map((v, i) => <Cell key={COMPUTED[i]} value={v} />)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <figcaption>
-              A tilted 3D celestial sphere showing each body at its ecliptic
-              latitude. Wheels, spheres, kundlis, maps, and ephemeris plots all
-              render as SSR-safe SVG. See{" "}
-              <A href="/docs/visualizations">Visualizations</A>.
-            </figcaption>
+            <Caption>
+              A tick means built in; a dash means outside that library&apos;s scope. Kerykeion writes charts as XML for
+              language models and has no MCP server. Caelus publishes its error for every body on{" "}
+              <A href="/validation">Accuracy</A>.
+            </Caption>
           </figure>
-        }
-      >
-        <Feature title="SSR-safe SVG visualizations" tag="caelus-wheel" href="/docs/visualizations" hrefLabel="Visualizations">
-          Render charts as a traditional 2D wheel, a tilted 3D celestial sphere,
-          North or South Indian kundlis, an astrocartography world map of angle
-          lines, or a graphic ephemeris plot. Sky View emits structured sky
-          coordinates and image-generation prompts including magnitudes, Moon
-          phase, twilight, and Milky Way geometry.
-        </Feature>
-        <Feature title="Interactive instruments" tag={`${INSTRUMENTS.length} live tools`} href="/ephemeris-engine#instruments" hrefLabel="Browse Instruments">
-          {INSTRUMENTS.length} focused browser tools run directly on embedded
-          ephemeris data and show the TypeScript call used for each result:{" "}
-          {INSTRUMENTS.map((inst, i) => (
-            <span key={inst.id}>
-              {i > 0 ? (i === INSTRUMENTS.length - 1 ? ", and " : ", ") : ""}
-              <A href={inst.href}>{inst.title}</A>
-            </span>
-          ))}
-          .
-        </Feature>
-        <Feature title="MCP and edge APIs" tag={`${FACTS.mcpTools} MCP tools`} href="/docs/mcp" hrefLabel="MCP Setup">
-          <code>caelus-mcp</code> exposes {MCP_TOOLS_PROSE} chart and physical
-          observation tools over stdio and Streamable HTTP at{" "}
-          <A href="/api/mcp">/api/mcp</A>, alongside a REST endpoint at{" "}
-          <A href="/api/chart?lat=27.94&lon=-82.46">/api/chart</A>. Because the
-          engine performs no filesystem or network I/O by default, it runs
-          identically in browsers, edge workers, and Node.js.
-        </Feature>
-        <Feature title="Packages, range, and license" tag="MIT · AD 1000–3000" href="/provenance" hrefLabel="Provenance">
-          Caelus ships as five npm packages (<code>caelus</code>,{" "}
-          <code>caelus-birth</code>, <code>caelus-wheel</code>,{" "}
-          <code>caelus-mcp</code>, <code>caelus-delineations-pd</code>) plus{" "}
-          <A href="https://pypi.org/project/caelus-engine/">caelus-engine</A> on
-          PyPI. Positions are validated across AD 1000&ndash;3000 for the Sun,
-          Moon, major planets, and Pluto against JPL Horizons, and
-          1600&ndash;2484 for asteroids and Chiron, under the MIT license with
-          no AGPL restrictions.
-        </Feature>
-      </Group>
-
-      <section id="compare" className="feature-group">
-        <h2 className="feature-group__label">Library comparison</h2>
-        <P>
-          The comparison below covers developer-facing ephemeris and astrology
-          libraries using facts from each project&apos;s documentation and
-          license. Swiss Ephemeris and Astronomy Engine compute planetary
-          positions and astronomical events without built-in house, zodiac, or
-          timing calculations. A checkmark indicates built-in support, while a
-          dash marks capabilities outside that library&apos;s scope.
-        </P>
-      </section>
-
-      <div className="feature-compare">
-        <div className="feature-compare__inner">
-          <ComparisonTable caption="License and platform" rows={PLATFORM_ROWS} />
-          <ComparisonTable caption="What it computes" rows={CAPABILITY_ROWS} />
-          <ol className="cmp-notes">
-            <li>
-              <sup>1</sup> Swiss Ephemeris is dual-licensed: AGPL-3.0, or a paid
-              Professional License from Astrodienst.
-            </li>
-            <li>
-              <sup>2</sup> Swiss Ephemeris uses <code>.se1</code> data files for
-              full precision (a built-in Moshier mode runs without them at lower
-              precision). Immanuel builds on it. Kerykeion&apos;s default tier
-              uses JPL DE440s.
-            </li>
-            <li>
-              <sup>3</sup> <code>caelus-mcp</code> exposes {MCP_TOOLS_PROSE} tools over
-              the Model Context Protocol. Kerykeion serializes charts to XML for
-              LLM prompts without shipping an MCP server.
-            </li>
-            <li>
-              <sup>4</sup> Kerykeion 6.1 uses libephemeris as its default
-              backend and offers Swiss Ephemeris as an optional one.
-            </li>
-          </ol>
-          <P dim>
-            Sources:{" "}
-            <A href="https://www.astro.com/swisseph/">Swiss Ephemeris</A>,{" "}
-            <A href="https://kerykeion.net/">Kerykeion</A>,{" "}
-            <A href="https://github.com/theriftlab/immanuel-python">Immanuel</A>,{" "}
-            <A href="https://github.com/0xStarcat/CircularNatalHoroscopeJS">
-              circular-natal-horoscope-js
-            </A>
-            , and{" "}
-            <A href="https://github.com/cosinekitty/astronomy">Astronomy Engine</A>.
-          </P>
-        </div>
+        </Section>
       </div>
-
-      <PageClose />
     </main>
   );
 }

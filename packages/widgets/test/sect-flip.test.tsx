@@ -13,7 +13,8 @@ import { loadNodeData } from "caelus/node";
 import {
   deriveSect, restMode, sectDatum, SectFlipFigure, SectTable,
 } from "../src/sect-flip.js";
-import { SectFlip } from "../src/sect-flip-widget.js";
+import { inSign } from "../src/names.js";
+import { sectRule, sectSentence, SectFlip } from "../src/sect-flip-widget.js";
 import type { SectFlipSpec } from "../src/spec.js";
 
 let checks = 0;
@@ -99,15 +100,25 @@ const mod360 = (x: number): number => ((x % 360) + 360) % 360;
 // ------------------------------------------------------------- widget
 {
   const html = renderToStaticMarkup(<SectFlip scene={scene} />);
-  assert(html.includes(">day</button>") && html.includes(">night</button>"),
-    "the picker lists both modes");
+  assert(html.includes('aria-pressed="true">Day chart</button>') && html.includes('aria-pressed="false">Night chart</button>'),
+    "the choice lists both modes and rests on the chart's own");
   const datum = sectDatum(scene, "day");
   assert(datum.includes("ASC+☽−☉"), "the datum carries the day formula");
   assert(sectDatum(scene, "night").includes("counterfactual"),
     "the counterfactual mode says so");
   assert(!sectDatum(scene, "day").includes("counterfactual"),
     "the chart's own mode does not");
-  assert(html.includes("⊕"), "the datum carries the lot glyphs");
+  const day = sectSentence(scene, "day");
+  const night = sectSentence(scene, "night");
+  assert(html.includes(day), "the sentence is on the page");
+  assert(day.includes(inSign(scene.lots.day.fortune)) && day.includes(inSign(scene.lots.day.spirit)),
+    "it places both lots");
+  assert(html.includes(sectRule("day")) && sectRule("day").includes("Ascendant plus the Moon minus the Sun") && sectRule("night").includes("Ascendant plus the Sun minus the Moon"),
+    "it gives each mode's formula");
+  assert(night.includes("as if it were a night chart") && !day.includes("as if"),
+    "only the counterfactual mode is called one");
+  assert(html.includes("⊕") && html.includes("⊗"), "both lots are on the wheel");
+  assert((html.match(/<th scope="row">/g) ?? []).length === 7, "seven classical bodies");
 }
 
 console.log(`\n${checks} checks, ${failures} failures`);

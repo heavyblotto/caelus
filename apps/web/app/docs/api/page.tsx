@@ -1,12 +1,12 @@
 import Link from "next/link";
-import ApiMarkdown from "../../../components/ApiMarkdown";
-import { Eyebrow, P } from "../../../components/Prose";
+import ApiFilter, { type ApiGroup } from "../../../components/docs/ApiFilter";
+import { P } from "../../../components/Prose";
 import { readApiDoc } from "../../../lib/api-docs";
 import { SITE } from "../../../lib/site";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "API Reference",
+  title: "API reference",
   description: "Generated TypeScript API reference for the caelus package surface, grouped into recommended, advanced, and internal tiers.",
   path: "/docs/api",
 });
@@ -42,7 +42,7 @@ const TIERS: ReadonlyArray<{
   {
     title: "Advanced",
     blurb:
-      "Stable but specialized: reach for these when the recommended surface does not cover the case. The Engine already calls most of them for you.",
+      "Stable and specialized. The Engine already calls most of them for you.",
     refs: [
       ["Turbo", "Class.Turbo"],
       ["housesPlacidus", "Function.housesPlacidus"],
@@ -63,9 +63,9 @@ const TIERS: ReadonlyArray<{
     ],
   },
   {
-    title: "Internal / unstable",
+    title: "Internal",
     blurb:
-      "Low-level astronomical routines (series evaluators, apparent-position builders, and physical constants) exported for tests and inspection rather than direct application use.",
+      "Low-level routines that may change (series evaluators, apparent-position builders, and physical constants) exported for tests and inspection rather than direct application use.",
     refs: [
       ["vsopHeliocentric", "Function.vsopHeliocentric"],
       ["moonGeometric", "Function.moonGeometric"],
@@ -98,7 +98,7 @@ const ENGINE_METHODS: ReadonlyArray<{
     ],
   },
   {
-    group: "Fixed stars & introspection",
+    group: "Fixed stars and registration",
     methods: [
       ["fixedStar()", "fixedstar", "Apparent place of a catalog star: lon/lat/ra/dec, sign, magnitude."],
       ["starNames()", "starnames", "Names in the loaded fixed-star catalog."],
@@ -111,7 +111,7 @@ const ENGINE_METHODS: ReadonlyArray<{
     ],
   },
   {
-    group: "Synthetic ephemeris",
+    group: "Custom worlds",
     methods: [
       ["syntheticPositions()", "syntheticpositions", "World-frame positions for every body in an authored system at one instant."],
       ["syntheticEphemeris()", "syntheticephemeris", "Reusable position source with speed, retrograde, and validation diagnosis."],
@@ -121,84 +121,79 @@ const ENGINE_METHODS: ReadonlyArray<{
   },
 ];
 
+/** The rows of TypeDoc's index, one group per kind, as plain text. */
+function readIndex(content: string): ApiGroup[] {
+  const plain = (md: string) =>
+    md === "-" ? "" : md.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*|`/g, "").replace(/\\([|<>*_])/g, "$1");
+  return content
+    .split(/^## /m)
+    .slice(1)
+    .map((block) => ({
+      kind: block.slice(0, block.indexOf("\n")).trim().replace("Aliases", "aliases"),
+      items: [...block.matchAll(/^\| \[(.+?)\]\((.+?)\.md\) \| (.*?) \|$/gm)].map(([, name, slug, line]) => ({
+        name,
+        slug,
+        line: plain(line),
+      })),
+    }))
+    .filter((g) => g.items.length > 0);
+}
+
+/** Functions and classes first: they are what a reader calls. */
+const KIND_ORDER = ["Functions", "Classes", "Interfaces", "Type aliases", "Variables"];
+
 export default function ApiIndex() {
   const content = readApiDoc("index");
+  const groups = content
+    ? readIndex(content).sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind))
+    : [];
   return (
     <>
-      <Eyebrow>Reference · v{SITE.version}</Eyebrow>
-      <h1>API Reference</h1>
-      <P dim>
-        Generated from the <code>caelus</code> package with TypeDoc. Regenerate with{" "}
-        <code>npm run docs:api</code>. The tiers below mark what to build against;
-        the full alphabetical index follows. See{" "}
-        <Link href="/docs/edge-cases">Edge Cases &amp; Stability</Link> for the
-        versioning contract.
-      </P>
+      <h1>API reference</h1>
+      <p>
+        Every name the <code>caelus</code> package exports in version {SITE.version}, generated with TypeDoc.{" "}
+        <Link href="/docs/edge-cases">Edge cases and stability</Link> says what stays the same between versions.
+      </p>
 
-      <div className="grid" style={{ marginTop: "1.5rem", marginBottom: "1rem" }}>
-        {TIERS.map((tier) => (
-          <div key={tier.title} className="card">
-            <strong>{tier.title}</strong>
-            <p className="dim small" style={{ margin: "0.4rem 0 0.7rem" }}>{tier.blurb}</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-              {tier.refs.map(([label, slug]) => (
-                <Link
-                  key={slug}
-                  href={`/docs/api/${slug}`}
-                  className="mono small"
-                  style={{
-                    background: "var(--surface-2)",
-                    border: "1px solid var(--border)",
-                    padding: "0.15rem 0.5rem",
-                  }}
-                >
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <h2>The Engine</h2>
-      <P dim>
-        Instantiate <Link href="/docs/api/Class.Engine">Engine</Link> once with
-        your dataset, then call these methods to compute charts, positions,
-        fixed stars, or synthetic systems.
-      </P>
-      <div className="card" style={{ marginTop: "1rem", marginBottom: "2rem" }}>
-        {ENGINE_METHODS.map((g) => (
-          <div key={g.group} style={{ marginBottom: "0.9rem" }}>
-            <div className="dim small" style={{ textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.4rem" }}>
-              {g.group}
-            </div>
-            {g.methods.map(([name, anchor, blurb]) => (
-              <div
-                key={anchor}
-                style={{ display: "flex", gap: "0.75rem", alignItems: "baseline", padding: "0.2rem 0" }}
-              >
-                <Link
-                  href={`/docs/api/Class.Engine#${anchor}`}
-                  className="mono small"
-                  style={{ flex: "0 0 8.5rem", whiteSpace: "nowrap" }}
-                >
-                  {name}
-                </Link>
-                <span className="dim small">{blurb}</span>
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
-
-      {content ? (
-        <>
-          <h2>Full index</h2>
-          <ApiMarkdown content={content} />
-        </>
+      {groups.length > 0 ? (
+        <ApiFilter groups={groups} />
       ) : (
         <P>Run <code>npm run docs:api</code> to generate the reference.</P>
       )}
+
+      {TIERS.map((tier) => (
+        <section key={tier.title}>
+          <h2>{tier.title}</h2>
+          <p>{tier.blurb}</p>
+          <ul className="api-refs">
+            {tier.refs.map(([label, slug]) => (
+              <li key={slug}>
+                <Link href={`/docs/api/${slug}`}><code>{label}</code></Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <h2>Engine methods</h2>
+      <p>
+        Create one <Link href="/docs/api/Class.Engine">Engine</Link> with your data, then call these.
+      </p>
+      {ENGINE_METHODS.map((g) => (
+        <section key={g.group}>
+          <h3>{g.group}</h3>
+          <ul className="api-names">
+            {g.methods.map(([name, anchor, blurb]) => (
+              <li key={anchor}>
+                <Link href={`/docs/api/Class.Engine#${anchor}`}>
+                  <code>{name}</code>
+                  <span>{blurb}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </>
   );
 }

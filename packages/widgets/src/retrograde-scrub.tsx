@@ -27,6 +27,7 @@ import {
   type WheelTheme,
 } from "caelus-wheel";
 import { fmtDate, fmtZodiac } from "./format.js";
+import { theName } from "./names.js";
 import type { RetrogradeScrubParams } from "./spec.js";
 
 const MONO =
@@ -229,6 +230,11 @@ export function retroState(speed: number): string {
   return speed < 0 ? "retrograde" : "direct";
 }
 
+/** Longitude, wrapped to a turn, and speed in degrees a day at a moment. */
+export function retroAt(scene: RetrogradeScene, cursor: number): { lon: number; speed: number } {
+  return { lon: mod360(interp(scene.lon, cursor)), speed: interp(scene.speed, cursor) };
+}
+
 /** The console datum: `1990-05-01 · λ 14°52′ ♉ · −0.31°/day · retrograde`. */
 export function retroDatum(scene: RetrogradeScene, cursor: number): string {
   const g = GLYPHS[scene.body] ?? scene.body;
@@ -249,6 +255,8 @@ export interface RetrogradeFigureProps {
   /** Figure width in px. */
   size?: number;
   theme?: Partial<WheelTheme>;
+  /** With a theme, draw one half alone, so a control can stand between them. */
+  part?: "graph" | "orbits";
 }
 
 const clamp = (x: number, lo: number, hi: number): number =>
@@ -264,8 +272,14 @@ export function restCursor(scene: RetrogradeScene): number {
  *  orbit circles, the sight line from Earth through the body to the
  *  zodiac ring — the oxblood tick is the geocentric longitude. */
 export function HelioInset({
-  scene, cursor, size,
-}: { scene: RetrogradeScene; cursor: number; size: number }): ReactElement {
+  scene, cursor, size, theme,
+}: { scene: RetrogradeScene; cursor: number; size: number; theme?: Partial<WheelTheme> }): ReactElement {
+  const ink = theme?.planetText ?? PLATE_TOKENS.ink;
+  const mutedInk = theme?.labelText ?? PLATE_TOKENS.mutedInk;
+  const faintInk = theme?.houseText ?? PLATE_TOKENS.faintInk;
+  const rule = theme?.ring ?? PLATE_TOKENS.rule;
+  const accent = theme?.moment ?? PLATE_TOKENS.accent;
+  const paper = theme?.halo ? { stroke: theme.halo, strokeWidth: 5, paintOrder: "stroke" } : {};
   const DEG = Math.PI / 180;
   const fix = (v: number): number => Math.round(v * 100) / 100;
   const c = size / 2;
@@ -293,35 +307,35 @@ export function HelioInset({
 
   const els: ReactElement[] = [];
   els.push(<circle key="ring" cx={c} cy={c} r={ring} fill="none"
-    stroke={PLATE_TOKENS.ink} strokeWidth={1} />);
+    stroke={ink} strokeWidth={1} />);
   for (let k = 0; k < 12; k++) {
     const [x1, y1] = pt(k * 30, ring - 3);
     const [x2, y2] = pt(k * 30, ring + 3);
     els.push(<line key={`sign-${k}`} x1={x1} y1={y1} x2={x2} y2={y2}
-      stroke={PLATE_TOKENS.faintInk} strokeWidth={0.75} />);
+      stroke={faintInk} strokeWidth={0.75} />);
   }
   for (const [id, r] of [["earth", scene.meanR.earth],
     ["body", scene.meanR.body]] as const) {
     els.push(<circle key={`orbit-${id}`} cx={c} cy={c} r={fix(r * scale)}
-      fill="none" stroke={PLATE_TOKENS.rule} strokeWidth={0.75} />);
+      fill="none" stroke={rule} strokeWidth={0.75} />);
   }
   els.push(<line key="sight" x1={earth[0]} y1={earth[1]}
     x2={sight[0]} y2={sight[1]}
-    stroke={PLATE_TOKENS.mutedInk} strokeWidth={0.75} />);
+    stroke={mutedInk} strokeWidth={0.75} />);
   els.push(<line key="sight-tick" x1={sight[0]} y1={sight[1]}
     x2={fix(sight[0] + (c - sight[0]) * 0.06)}
     y2={fix(sight[1] + (c - sight[1]) * 0.06)}
-    stroke={PLATE_TOKENS.accent} strokeWidth={2} />);
+    stroke={accent} strokeWidth={2} />);
   const [sx, sy] = pt(0, 0);
   els.push(<text key="sun" x={sx} y={sy} textAnchor="middle"
     dominantBaseline="central" fontSize={size * 0.075}
-    fill={PLATE_TOKENS.ink}>☉</text>);
+    fill={ink} {...paper}>☉</text>);
   els.push(<text key="earth" x={earth[0]} y={earth[1]} textAnchor="middle"
     dominantBaseline="central" fontSize={size * 0.06}
-    fill={PLATE_TOKENS.ink}>♁</text>);
+    fill={ink} {...paper}>♁</text>);
   els.push(<text key="body" x={body[0]} y={body[1]} textAnchor="middle"
     dominantBaseline="central" fontSize={size * 0.06}
-    fill={PLATE_TOKENS.ink}>{GLYPHS[scene.body] ?? scene.body}</text>);
+    fill={ink} {...paper}>{GLYPHS[scene.body] ?? scene.body}</text>);
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}
       style={{ background: "transparent" }}>
@@ -333,10 +347,10 @@ export function HelioInset({
 /** The figure: the ephemeris graph through the loop, then the inset
  *  and the loop's apparatus row beneath. */
 export function RetrogradeFigure({
-  scene, cursor, size = 520, theme,
+  scene, cursor, size = 520, theme, part,
 }: RetrogradeFigureProps): ReactElement {
   const cur = cursor ?? restCursor(scene);
-  const gH = Math.round(size * 0.56);
+  const gH = Math.round(theme ? Math.max(260, size * 0.4) : size * 0.56);
   const inset = Math.round(size * 0.4);
   const span = Math.max(...scene.lon.map((p) => p.value))
     - Math.min(...scene.lon.map((p) => p.value));
@@ -344,23 +358,39 @@ export function RetrogradeFigure({
     interp(scene.lon, scene.loop.sd) - interp(scene.lon, scene.loop.sr));
   const loopDays = Math.round(scene.loop.sd - scene.loop.sr);
 
-  return (
-    <div>
+  const graph = (
       <EphemerisGraph
         series={{ [scene.body]: scene.lon }}
         width={size}
         height={gH}
         gridStep={span <= 60 ? 10 : 30}
-        colors={{ [scene.body]: PLATE_BODY_INKS[scene.body] ?? PLATE_TOKENS.ink }}
+        colors={{ [scene.body]: theme?.axis ?? PLATE_BODY_INKS[scene.body] ?? PLATE_TOKENS.ink }}
         theme={theme ?? PLATE_THEME}
         band={{ from: scene.loop.sr, to: scene.loop.sd }}
         marks={scene.stations.map((s) => ({
           jd: s.jdUt,
-          label: s.kind === "retrograde" ? "SR" : "SD",
+          label: theme
+            ? (s.kind === "retrograde" ? "Turns retrograde" : "Turns direct")
+            : (s.kind === "retrograde" ? "SR" : "SD"),
         }))}
         cursor={cur}
-        accent={PLATE_TOKENS.accent}
+        accent={theme?.moment ?? PLATE_TOKENS.accent}
+        yUnit={theme ? "°" : undefined}
       />
+  );
+  if (part === "graph") return graph;
+  return (
+    <div>
+      {part ? null : graph}
+      {theme ? (
+        <div className="lens__orbits">
+          <HelioInset scene={scene} cursor={cur} size={Math.min(size, 300)} theme={theme} />
+          <p>
+            The view from above. The line runs from Earth through {theName(scene.body)} to the point of the
+            zodiac where we see it. The loop lasts {loopDays} days and runs back {loopDeg.toFixed(1)}°.
+          </p>
+        </div>
+      ) : (
       <div style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
         <HelioInset scene={scene} cursor={cur} size={inset} />
         <div
@@ -379,6 +409,7 @@ export function RetrogradeFigure({
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 }

@@ -20,6 +20,7 @@ import {
   type Engine, type LunarEclipse, type SolarEclipse, type SolarLocal,
 } from "caelus";
 import { jdOfYear, stampOf } from "./sky-dating.js";
+import { mcpCall, readPlace, yearIso, type CodeBundle, type ToolExample } from "./tool-core.js";
 
 /** Preset places for the form. East longitude is positive. */
 export const ECLIPSE_PLACES = [
@@ -28,6 +29,8 @@ export const ECLIPSE_PLACES = [
   { id: "new_york", label: "New York", lat: 40.71, lonEast: -74.01 },
   { id: "delhi", label: "Delhi", lat: 28.61, lonEast: 77.21 },
   { id: "sydney", label: "Sydney", lat: -33.87, lonEast: 151.21 },
+  { id: "luxor", label: "Luxor", lat: 25.69, lonEast: 32.64 },
+  { id: "durban", label: "Durban", lat: -29.86, lonEast: 31.02 },
 ] as const;
 
 export type EclipseKinds = "both" | "solar" | "lunar";
@@ -50,6 +53,34 @@ export function defaultEclipseQuery(year: number): EclipseQuery {
     startYear: year, endYear: year + 2, kinds: "both",
     place: { lat: ECLIPSE_PLACES[0].lat, lonEast: ECLIPSE_PLACES[0].lonEast },
   };
+}
+
+const spanFrom = (startYear: number, placeId: (typeof ECLIPSE_PLACES)[number]["id"]): EclipseQuery => {
+  const p = ECLIPSE_PLACES.find((x) => x.id === placeId)!;
+  return { ...defaultEclipseQuery(startYear), place: { lat: p.lat, lonEast: p.lonEast } };
+};
+
+/** The examples: three years each, from a place in or beside the path of a
+ *  total solar eclipse. The ids are the ones older links carry. */
+export const ECLIPSE_EXAMPLES: Array<ToolExample<EclipseQuery>> = [
+  { id: "2026", label: "Madrid from 2026", query: spanFrom(2026, "madrid") },
+  { id: "2024", label: "Dallas from 2024", query: spanFrom(2024, "dallas") },
+  { id: "2027", label: "Luxor from 2027", query: spanFrom(2027, "luxor") },
+  { id: "2030", label: "Durban from 2030", query: spanFrom(2030, "durban") },
+];
+
+/** The longest span, in years, that is searched again on every edit. A
+ *  longer one takes seconds, so it waits for the reader to ask. */
+export const ECLIPSE_LIVE_YEARS = 15;
+
+/** A query from an untrusted value, such as a shared link, or null. */
+export function readEclipseQuery(v: unknown): EclipseQuery | null {
+  if (!v || typeof v !== "object") return null;
+  const o = v as Record<string, unknown>;
+  const place = readPlace(o.place);
+  if (!place || (o.kinds !== "both" && o.kinds !== "solar" && o.kinds !== "lunar")) return null;
+  const q = { startYear: o.startYear, endYear: o.endYear, kinds: o.kinds, place } as EclipseQuery;
+  return eclipseQueryOk(q) ? q : null;
 }
 
 /** Whether a query can be run. */
@@ -215,6 +246,26 @@ export function seenCount(rows: EclipseRow[]): number {
   return rows.filter((r) => r.local.seen === "seen" || r.local.seen === "partly").length;
 }
 
+/** A stable name for a row, for keys and shared links. */
+export const eclipseId = (r: { kind: string; tMax: number }): string => `${r.kind}-${r.tMax.toFixed(2)}`;
+
+/** The eclipse a result opens on: the first total solar eclipse the place
+ *  sees, or failing that the nearest thing to one. */
+export function firstChoice(rows: EclipseRow[]): EclipseRow | null {
+  const seen = (r: EclipseRow): boolean => r.local.seen === "seen" || r.local.seen === "partly";
+  const total = (r: EclipseRow): boolean => r.kind === "solar" && r.type === "total";
+  const central = (r: EclipseRow): boolean => r.kind === "solar" && r.type !== "partial";
+  return rows.find((r) => total(r) && seen(r)) ?? rows.find((r) => central(r) && seen(r))
+    ?? rows.find(total) ?? rows.find(central) ?? rows.find(seen) ?? rows[0] ?? null;
+}
+
+/** The answer in one sentence: `14 eclipses, 9 seen from Madrid`. */
+export function eclipseAnswer(rows: EclipseRow[], q: EclipseQuery, where: string): string {
+  const noun = q.kinds === "both" ? "eclipse" : `${q.kinds} eclipse`;
+  if (rows.length === 0) return `No ${noun} in these years`;
+  return `${rows.length} ${noun}${rows.length === 1 ? "" : "s"}, ${seenCount(rows)} seen from ${where}`;
+}
+
 const pad2 = (n: number): string => String(n).padStart(2, "0");
 
 /** A Julian Day as UT clock time, cut to the second as the eclipses guide
@@ -292,7 +343,7 @@ export interface PathTrace {
  * central eclipse exists. Returns null for an eclipse that is partial
  * everywhere, which has no central path.
  */
-export function tracePath(engine: Engine, e: SolarEclipse, samples = 120): PathTrace | null {
+export function tracePath(engine: Engine, e: SolarEclipse, samples = 200): PathTrace | null {
   const points: PathPoint[] = [];
   let ref: number | null = null;
   const unwrap = (lon: number): number => {
@@ -330,25 +381,45 @@ export function tracePath(engine: Engine, e: SolarEclipse, samples = 120): PathT
   return { points, widthAtMaxKm: atMax?.widthKm ?? null, greatest };
 }
 
-/** Plot geometry for a path: everything an SVG needs, in view-box units. */
-export interface PathPlot {
+/** Cities a reader can find their way by, on a map with no coastlines. */
+const CITIES: Array<[string, number, number]> = [
+  ["London", 51.51, -0.13], ["Reykjavik", 64.15, -21.94], ["Madrid", 40.42, -3.7],
+  ["Cairo", 30.04, 31.24], ["Lagos", 6.52, 3.38], ["Nairobi", -1.29, 36.82],
+  ["Cape Town", -33.92, 18.42], ["Moscow", 55.76, 37.62], ["Delhi", 28.61, 77.21],
+  ["Beijing", 39.9, 116.41], ["Tokyo", 35.68, 139.65], ["Singapore", 1.35, 103.82],
+  ["Perth", -31.95, 115.86], ["Sydney", -33.87, 151.21], ["Auckland", -36.85, 174.76],
+  ["Honolulu", 21.31, -157.86], ["Anchorage", 61.22, -149.9], ["Los Angeles", 34.05, -118.24],
+  ["New York", 40.71, -74.01], ["Mexico City", 19.43, -99.13], ["Lima", -12.05, -77.04],
+  ["Rio de Janeiro", -22.91, -43.17], ["Buenos Aires", -34.6, -58.38],
+  ["Nuuk", 64.18, -51.69], ["Novosibirsk", 55.03, 82.92],
+];
+
+/** A labelled point on a map. */
+export interface MapPoint { x: number; y: number; label: string; end: boolean }
+
+/** A plain latitude and longitude map in view-box units. */
+export interface MapPlot {
   width: number;
   height: number;
+  meridians: Array<{ x: number; label: string }>;
+  parallels: Array<{ y: number; label: string }>;
+  /** The chosen place, when it falls inside the map. */
+  place: [number, number] | null;
+  cities: MapPoint[];
+}
+
+/** Plot geometry for a path: everything an SVG needs, in view-box units. */
+export interface PathPlot extends MapPlot {
   /** Polyline point strings. */
   center: string;
   north: string;
   south: string;
   /** The band between the limits, as a polygon point string. */
   band: string;
-  /** Graticule lines with their labels. */
-  meridians: Array<{ x: number; label: string }>;
-  parallels: Array<{ y: number; label: string }>;
   /** Where greatest eclipse and the two ends of the path fall. */
   greatest: [number, number];
   first: [number, number];
   last: [number, number];
-  /** The chosen place, when it falls inside the plot. */
-  place: [number, number] | null;
 }
 
 const lonLabel = (lon: number): string => {
@@ -359,15 +430,83 @@ const lonLabel = (lon: number): string => {
 const latLabel = (lat: number): string =>
   Math.abs(lat) < 1e-9 ? "0°" : `${Math.abs(Math.round(lat))}°${lat < 0 ? "S" : "N"}`;
 
+type LonLat = [number, number];
+const tenth = (v: number): number => Math.round(v * 10) / 10;
+
+/** A map of a longitude and latitude window. `xy` places a point on it. */
+function mapOf(
+  [lon0, lon1, lat0, lat1]: [number, number, number, number],
+  width: number, height: number, place: { lat: number; lonEast: number } | null, taken: Array<[number, number]> = [],
+): { plot: MapPlot; xy: (p: LonLat) => [number, number] } {
+  // To a tenth, so a server and a browser print the same digits.
+  const xy = (p: LonLat): [number, number] =>
+    [tenth(((p[0] - lon0) / (lon1 - lon0)) * width), tenth(((lat1 - p[1]) / (lat1 - lat0)) * height)];
+  const step = (range: number, most: number): number => {
+    for (const s of [1, 2, 5, 10, 15, 30, 45]) if (range / s <= most) return s;
+    return 60;
+  };
+  const meridians: MapPlot["meridians"] = [];
+  const ls = step(lon1 - lon0, Math.max(3, width / 90));
+  for (let l = Math.ceil(lon0 / ls) * ls; l <= lon1; l += ls) {
+    const x = xy([l, 0])[0];
+    // no label where it would run off either end
+    meridians.push({ x, label: x < 18 || x > width - 18 ? "" : lonLabel(l) });
+  }
+  const parallels: MapPlot["parallels"] = [];
+  const ps = step(lat1 - lat0, Math.max(3, height / 50));
+  for (let l = Math.ceil(lat0 / ps) * ps; l <= lat1; l += ps) {
+    parallels.push({ y: xy([0, l])[1], label: Math.abs(l) === 90 ? "" : latLabel(l) });
+  }
+  const inside = (lat: number, lonEast: number): [number, number] | null => {
+    let lon = lonEast;
+    const mid = (lon0 + lon1) / 2;
+    while (lon - mid > 180) lon -= 360;
+    while (lon - mid < -180) lon += 360;
+    return lon >= lon0 && lon <= lon1 && lat >= lat0 && lat <= lat1 ? xy([lon, lat]) : null;
+  };
+  const at = place ? inside(place.lat, place.lonEast) : null;
+  // Name the cities that have room, first come first served.
+  const boxes: Array<[number, number, number, number]> = [];
+  const room = (b: [number, number, number, number]): boolean =>
+    boxes.every((o) => b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]);
+  if (at) boxes.push([at[0] - 80, at[1] - 16, at[0] + 90, at[1] + 16]);
+  for (const p of parallels) boxes.push([0, p.y - 18, 48, p.y]);
+  for (const t of taken) boxes.push([t[0] - 10, t[1] - 10, t[0] + 10, t[1] + 10]);
+  const cities: MapPoint[] = [];
+  for (const [label, lat, lon] of CITIES) {
+    const p = inside(lat, lon);
+    if (!p) continue;
+    const w = label.length * 7 + 12;
+    const end = p[0] + w > width;
+    const box: [number, number, number, number] = end
+      ? [p[0] - w, p[1] - 9, p[0] + 4, p[1] + 9] : [p[0] - 4, p[1] - 9, p[0] + w, p[1] + 9];
+    if (p[1] < 10 || p[1] > height - 10 || !room(box)) continue;
+    boxes.push(box);
+    cities.push({ x: p[0], y: p[1], label, end });
+  }
+  return { plot: { width, height, meridians, parallels, place: at, cities }, xy };
+}
+
+const points = (pts: Array<[number, number]>): string =>
+  pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+
+/** The whole world on one map. */
+export function plotWorld(
+  place: { lat: number; lonEast: number } | null, width = 720, height = 360,
+): MapPlot {
+  return mapOf([-180, 180, -90, 90], width, height, place).plot;
+}
+
 /**
- * Lay a traced path out as a plain latitude and longitude plot. Longitude
- * runs left to right and is scaled by the cosine of the middle latitude, so
- * the path keeps roughly its true proportions; nothing else is projected.
+ * Lay a traced path out as a plain latitude and longitude map. Longitude is
+ * scaled by the cosine of the middle latitude, so the path keeps roughly its
+ * true proportions; nothing else is projected. With a height given, the
+ * window grows until it fills it, so every path is drawn at the same size.
  */
 export function plotPath(
-  trace: PathTrace, place: { lat: number; lonEast: number } | null, width = 640,
+  trace: PathTrace, place: { lat: number; lonEast: number } | null, width = 640, height?: number,
 ): PathPlot {
-  const all: Array<[number, number]> = [];
+  const all: LonLat[] = [];
   for (const p of trace.points) {
     all.push(p.center);
     if (p.north) all.push(p.north);
@@ -382,50 +521,71 @@ export function plotPath(
   lon0 -= padLon; lon1 += padLon;
   lat0 = Math.max(-90, lat0 - padLat); lat1 = Math.min(90, lat1 + padLat);
   const k = Math.max(0.2, Math.cos(((lat0 + lat1) / 2) * DEG));
-  const scale = width / ((lon1 - lon0) * k);
-  const height = Math.round(Math.min(width, Math.max(width * 0.3, (lat1 - lat0) * scale)));
-  const sy = height / (lat1 - lat0);
-  const xy = (p: [number, number]): [number, number] =>
-    [(p[0] - lon0) * k * scale, (lat1 - p[1]) * sy];
-  const str = (pts: Array<[number, number]>): string =>
-    pts.map((p) => { const [x, y] = xy(p); return `${x.toFixed(1)},${y.toFixed(1)}`; }).join(" ");
+  let h = height;
+  if (h === undefined) {
+    const scale = width / ((lon1 - lon0) * k);
+    h = Math.round(Math.min(width, Math.max(width * 0.3, (lat1 - lat0) * scale)));
+  } else {
+    const scale = Math.min(width / ((lon1 - lon0) * k), h / (lat1 - lat0));
+    const growLon = Math.max(0, Math.min(360, width / (scale * k)) - (lon1 - lon0)) / 2;
+    lon0 -= growLon; lon1 += growLon;
+    const span = Math.min(180, Math.max(lat1 - lat0, h / scale));
+    const mid = (lat0 + lat1) / 2;
+    lat0 = Math.max(-90, Math.min(90 - span, mid - span / 2));
+    lat1 = lat0 + span;
+  }
+  const probe = mapOf([lon0, lon1, lat0, lat1], width, h, null);
+  const greatest = probe.xy(trace.greatest.center);
+  const { plot, xy } = mapOf([lon0, lon1, lat0, lat1], width, h, place, [greatest]);
+  const line = (pts: LonLat[]): string => points(pts.map(xy));
   const norths = trace.points.filter((p) => p.north).map((p) => p.north!);
   const souths = trace.points.filter((p) => p.south).map((p) => p.south!);
-
-  const step = (range: number): number => {
-    for (const s of [1, 2, 5, 10, 15, 30, 45]) if (range / s <= 7) return s;
-    return 60;
-  };
-  const meridians: PathPlot["meridians"] = [];
-  const ls = step(lon1 - lon0);
-  for (let l = Math.ceil(lon0 / ls) * ls; l <= lon1; l += ls) {
-    meridians.push({ x: (l - lon0) * k * scale, label: lonLabel(l) });
-  }
-  const parallels: PathPlot["parallels"] = [];
-  const ps = step(lat1 - lat0);
-  for (let l = Math.ceil(lat0 / ps) * ps; l <= lat1; l += ps) {
-    parallels.push({ y: (lat1 - l) * sy, label: latLabel(l) });
-  }
-
-  let placeXY: [number, number] | null = null;
-  if (place) {
-    let lon = place.lonEast;
-    const mid = (lon0 + lon1) / 2;
-    while (lon - mid > 180) lon -= 360;
-    while (lon - mid < -180) lon += 360;
-    if (lon >= lon0 && lon <= lon1 && place.lat >= lat0 && place.lat <= lat1) placeXY = xy([lon, place.lat]);
-  }
   return {
-    width, height,
-    center: str(trace.points.map((p) => p.center)),
-    north: str(norths), south: str(souths),
-    band: str([...norths, ...[...souths].reverse()]),
-    meridians, parallels,
-    greatest: xy(trace.greatest.center),
+    ...plot,
+    center: line(trace.points.map((p) => p.center)),
+    north: line(norths), south: line(souths),
+    band: line([...norths, ...[...souths].reverse()]),
+    greatest,
     first: xy(trace.points[0].center),
     last: xy(trace.points[trace.points.length - 1].center),
-    place: placeXY,
   };
+}
+
+/**
+ * Where on Earth the Moon is above the horizon at an instant: the edge of
+ * that half of the globe, west to east, and which side of it is up. Each
+ * meridian crosses the edge once, so the crossing is found by halving.
+ */
+export function moonUpEdge(engine: Engine, jd: number, stepDeg = 6): { edge: LonLat[]; north: boolean } {
+  const up = (lat: number, lon: number): boolean => lunarEclipseLocal(engine, jd, lat, lon).visible;
+  const north = up(90, 0);
+  const edge: LonLat[] = [];
+  for (let lon = -180; lon <= 180; lon += stepDeg) {
+    let lo = -90;
+    let hi = 90;
+    if (up(lo, lon) === up(hi, lon)) {
+      edge.push([lon, up(lo, lon) === north ? -90 : 90]);
+      continue;
+    }
+    while (hi - lo > 0.5) {
+      const mid = (lo + hi) / 2;
+      if (up(mid, lon) === north) hi = mid;
+      else lo = mid;
+    }
+    edge.push([lon, (lo + hi) / 2]);
+  }
+  return { edge, north };
+}
+
+/** The region of {@link moonUpEdge} on a world map of this size, as polygon
+ *  and polyline point strings. */
+export function plotMoonUp(
+  up: { edge: LonLat[]; north: boolean }, width = 720, height = 360,
+): { region: string; edge: string } {
+  const line = up.edge.map(([lon, lat]): [number, number] =>
+    [((lon + 180) / 360) * width, ((90 - lat) / 180) * height]);
+  const y = up.north ? 0 : height;
+  return { region: points([[0, y], ...line, [width, y]]), edge: points(line) };
 }
 
 /** The calls that reproduce a query, as source text for the code tile. */
@@ -464,35 +624,57 @@ export function eclipseSource(q: EclipseQuery): string {
   return lines.join("\n");
 }
 
-/** The shape the search returns, abridged, as source text for the code tile. */
-export function eclipseReturned(rows: EclipseRow[]): string {
-  const solar = rows.find((r) => r.kind === "solar");
-  const lunar = rows.find((r) => r.kind === "lunar");
-  const lines: string[] = [];
-  if (solar && solar.kind === "solar") {
-    const e = solar.eclipse;
-    lines.push(
-      "// solarEclipses, first of " + rows.filter((r) => r.kind === "solar").length,
-      `{ tMax: ${e.tMax.toFixed(5)}, type: "${e.type}",`,
-      `  gamma: ${e.gamma.toFixed(4)},`,
-      `  begin: ${e.begin.toFixed(5)}, end: ${e.end.toFixed(5)} }`,
-      "// solarEclipseLocal",
-      `{ type: "${solar.local.type}", magnitude: ${solar.local.magnitude.toFixed(3)},`,
-      `  obscuration: ${solar.local.obscuration.toFixed(3)},`,
-      `  maxTime: ${solar.local.maxTime === null ? "null" : solar.local.maxTime.toFixed(5)}, c1, c2, c3, c4 }`,
-    );
-  }
-  if (lunar && lunar.kind === "lunar") {
-    const e = lunar.eclipse;
-    if (lines.length) lines.push("");
-    lines.push(
-      "// lunarEclipses, first of " + rows.filter((r) => r.kind === "lunar").length,
-      `{ tMax: ${e.tMax.toFixed(5)}, type: "${e.type}",`,
-      `  magUmbral: ${e.magUmbral.toFixed(3)}, magPenumbral: ${e.magPenumbral.toFixed(3)},`,
-      "  penumbralBegin, penumbralEnd, partialBegin, ... }",
-      "// lunarEclipseLocal",
-      `{ altitude: ${lunar.local.altitude.toFixed(1)}, visible: ${lunar.local.altitude > 0} }`,
-    );
-  }
-  return lines.length ? lines.join("\n") : "[]";
+/** The code for the present inputs. The server's search covers at most 370
+ *  days, so its call asks for one year: that of the selected eclipse. */
+export function eclipseCode(q: EclipseQuery, rows: EclipseRow[], picked: EclipseRow | null): CodeBundle {
+  const { lat, lonEast } = q.place;
+  const py = (y: number): string => `julian_day(${y}, 1, 1${y < 1583 ? ", calendar=\"julian\"" : ""})`;
+  const solar = q.kinds !== "lunar";
+  const lunar = q.kinds !== "solar";
+  const names = [
+    ...(solar ? ["solar_eclipses", "solar_eclipse_local"] : []),
+    ...(lunar ? ["lunar_eclipses", "lunar_eclipse_local"] : []),
+  ];
+  const year = picked ? stampOf(picked.tMax).year : q.startYear;
+  const r = (v: number | null, d: number): number | null => (v === null ? null : Number(v.toFixed(d)));
+  return {
+    ts: eclipseSource(q),
+    python: [
+      "from astroengine import Engine",
+      "from astroengine.core import julian_day",
+      `from astroengine.eclipses import (\n    ${names.join(", ")},\n)`,
+      "",
+      "engine = Engine()",
+      `start = ${py(q.startYear)}`,
+      `end = ${py(q.endYear + 1)}`,
+      ...(solar ? [
+        "", "for e in solar_eclipses(engine, start, end):",
+        `    print(e["type"], e["t_max"], solar_eclipse_local(engine, e["t_max"], ${lat}, ${lonEast}))`,
+      ] : []),
+      ...(lunar ? [
+        "", "for e in lunar_eclipses(engine, start, end):",
+        `    print(e["type"], e["t_max"], lunar_eclipse_local(engine, e["t_max"], ${lat}, ${lonEast}))`,
+      ] : []),
+    ].join("\n"),
+    mcp: mcpCall("sky_events", {
+      start: yearIso(year), end: yearIso(year + 1),
+      kinds: [...(solar ? ["solar_eclipse"] : []), ...(lunar ? ["lunar_eclipse"] : [])],
+      lat, lon: lonEast,
+    }),
+    json: {
+      startYear: q.startYear, endYear: q.endYear, place: q.place,
+      solarCount: rows.filter((x) => x.kind === "solar").length,
+      lunarCount: rows.filter((x) => x.kind === "lunar").length,
+      seenCount: seenCount(rows),
+      eclipses: rows.map((x) => (x.kind === "solar"
+        ? {
+          kind: "solar", type: x.type, tMax: r(x.tMax, 5), gamma: r(x.eclipse.gamma, 4),
+          local: { seen: x.local.seen, type: x.local.type, magnitude: r(x.local.magnitude, 3) },
+        }
+        : {
+          kind: "lunar", type: x.type, tMax: r(x.tMax, 5), magUmbral: r(x.eclipse.magUmbral, 3),
+          local: { seen: x.local.seen, altitude: r(x.local.altitude, 1) },
+        })),
+    },
+  };
 }

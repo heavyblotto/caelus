@@ -1,7 +1,4 @@
-import { Engine, astrocartography, julianDay } from "caelus";
-import { embeddedData } from "caelus/data-embedded";
-import { AstroMap } from "caelus-wheel";
-import { WHEEL_THEME, WHEEL_LINE_COLORS } from "../../../lib/wheelTheme";
+import LinesMap from "../../../components/docs/LinesMap";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
@@ -9,8 +6,6 @@ export const metadata = pageMetadata({
   description: "Compute rising, setting, upper culmination, and lower culmination lines worldwide with astrocartography and planetLines, and render them with AstroMap.",
   path: "/docs/astrocartography",
 });
-
-<div className="eyebrow" style={{ marginBottom: "0.6rem" }}>Guides</div>
 
 # Astrocartography
 
@@ -60,15 +55,7 @@ east-positive coordinates from −180° to +180°.
 At this chosen timestamp, Saturn's meridian lines align within a hundredth of
 a degree with the antimeridian and prime meridian.
 
-<div style={{ margin: "1rem 0 1.5rem", display: "flex", justifyContent: "center", overflowX: "auto" }}>
-  <AstroMap
-    lines={astrocartography(new Engine(embeddedData), julianDay(1990, 6, 10, 14, 30), ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn"])}
-    width={680}
-    height={340}
-    theme={WHEEL_THEME}
-    colors={WHEEL_LINE_COLORS}
-  />
-</div>
+<LinesMap />
 
 Rendered with `AstroMap`, vertical lines mark the MC and IC meridians while the
 curves show the rising and setting tracks.
@@ -187,7 +174,7 @@ projection via `children` so they render underneath the lines.
 Equatorial right ascension and declination hold within 2.6″ of Swiss Ephemeris
 from 1850 to 2150 (worst case on the Moon, where 2.6″ shifts an equatorial
 meridian line by roughly 80 m). Full error bounds are published on
-[Validation](/validation).
+[Accuracy](/validation).
 
 TypeScript geometry routines match the Python reference across 392 checks at
 a tolerance of 1e-7°. Near a rising or setting track's polar limit, small

@@ -1,0 +1,314 @@
+/* Games (/games): the Worlds stage and its controls, the query table, the world definition, and what is
+   inside a world. The stage (.world-stage, app/worlds/WorldStage.tsx) is also the opener of Home. */
+
+.world-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  min-width: 0;
+}
+
+.world-stage__scene {
+  position: relative;
+  isolation: isolate;
+  height: 520px;
+  overflow: clip;
+  background: var(--panel2);
+  border-radius: var(--r-sheet);
+}
+
+/* The scene takes no pointer until it is clicked: the wheel and a swipe scroll the page. */
+.world-stage__canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.world-stage__canvas > canvas {
+  display: block;
+}
+
+.world-stage__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+  transition: opacity 700ms ease-out;
+}
+
+.world-stage[data-live] .world-stage__still {
+  opacity: 0;
+}
+
+.world-stage__grab {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  cursor: grab;
+}
+
+.world-stage__grab:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.world-stage__scene[data-active] .world-stage__canvas {
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.world-stage__scene[data-active] .world-stage__grab {
+  pointer-events: none;
+}
+
+.world-stage__scene[data-active] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.world-stage__label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  margin: 0;
+  padding: 4px 10px;
+  font: 600 var(--type-small) / var(--type-small-lh) var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: var(--panel);
+  border-radius: var(--r-in);
+  pointer-events: none;
+}
+
+.world-stage__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.world-stage__run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Room for the longest of its three labels, so the row holds still. */
+.world-stage__play {
+  min-width: 116px;
+}
+
+@media (max-width: 1023px) {
+  .world-stage__scene {
+    height: 420px;
+  }
+}
+
+@media (max-width: 639px) {
+  .world-stage__scene {
+    height: 248px;
+  }
+
+  .world-stage__row {
+    display: block;
+  }
+
+  .world-stage__run {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    margin-top: 12px;
+  }
+
+  .world-stage__run > .seg {
+    order: 1;
+    grid-column: 1 / -1;
+  }
+
+  .world-stage__run > .seg > button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-stage__still {
+    transition: none;
+  }
+}
+
+/* ---- what Caelus computes: the calls behind each entry ---- */
+.games-calls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+}
+
+.games-calls code {
+  padding: 0;
+  font-size: var(--type-code);
+  background: none;
+  border: 0;
+}
+
+/* ---- the listing shows its first 20 lines until asked for the rest ---- */
+.games-listing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-group);
+  min-width: 0;
+}
+
+.games-listing > figure {
+  width: 100%;
+  margin: 0;
+}
+
+.games-listing__switch {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.games-listing__switch:not(:checked) ~ figure [data-run-code] {
+  max-height: 452px;
+  overflow-y: hidden;
+}
+
+.games-listing__switch:focus-visible ~ .games-listing__more {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.games-listing__switch:checked ~ .games-listing__more .games-listing__show,
+.games-listing__switch:not(:checked) ~ .games-listing__more .games-listing__hide {
+  display: none;
+}
+
+/* ---- inside this world: closed rows that open in place ---- */
+.world-inside {
+  border-bottom: 1px solid var(--line);
+}
+
+.world-inside__now {
+  max-width: var(--measure);
+  margin: 0 0 var(--gap-block);
+}
+
+.world-part {
+  border-top: 1px solid var(--line);
+}
+
+.world-part > summary {
+  display: grid;
+  grid-template-columns: 11px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 10px;
+  padding: 12px 0;
+}
+
+.world-part > summary:hover {
+  background: var(--marker);
+}
+
+.world-part__title {
+  color: var(--text);
+  font: 500 var(--type-entry) / var(--type-entry-lh) var(--serif);
+}
+
+.world-part__line {
+  grid-column: 2;
+  font: 400 var(--type-ui) / var(--type-ui-lh) var(--sans);
+  color: var(--dim);
+}
+
+.world-part__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-block);
+  padding: 12px 0 32px;
+}
+
+.world-part__body p {
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.world-site {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-block) 48px;
+}
+
+@media (min-width: 1024px) {
+  .world-site {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .world-site > :is(.field:first-child, .btn-row, .help) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- the exports in the game integration guide ---- */
+.world-kit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-group);
+  min-width: 0;
+}
+
+.world-kit > h3 {
+  margin: 20px 0 0;
+}
+
+.world-kit > p {
+  margin: 0;
+}
+
+/* ---- tables of calls: code in the row, without a box round it ---- */
+.games td code,
+.world-stage code {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.games :is(th, td) {
+  vertical-align: baseline;
+}
+
+/* The first column stays put when a table scrolls sideways; here it sits on the ground, not on a sheet. */
+.games :is(th, td):first-child {
+  background: var(--bg);
+}
+
+.world-kit--adapter {
+  margin-block: var(--gap-block);
+}
+
+.world-stage__scene[data-active] .world-stage__grab:focus-visible {
+  outline: 0;
+}
+
+@media (max-width: 639px) {
+  .games .ev-stack > table td[data-label] {
+    display: block;
+    margin: 4px 0 0;
+  }
+
+  .games .ev-stack > table td[data-label]::before {
+    content: attr(data-label) ": ";
+  }
+}

@@ -12,26 +12,28 @@ import { embeddedData } from "caelus/data-embedded";
 import { toUT, type UTResult } from "caelus-birth";
 import type { SynContact } from "../BiWheel";
 import Aspectarian from "../Aspectarian";
-import { crossAspect } from "../../lib/chart-display";
+import { crossAspect, PATTERN_LABEL } from "../../lib/chart-display";
 import {
-  type Share, type Tradition, type KundliStyle,
-  b64urlEncode, readUrlState, isBirthShare, isFormShare,
+  type Share, type Tradition, type KundliStyle, type ViewState,
+  b64urlEncode, readUrlState, readViewState, writeFragment, isBirthShare, isFormShare,
 } from "../../lib/share";
 import {
-  fmtIso, isoFromJd, jdFromIso, birthShareOf, formShareOf, formAsWheel,
-  directedChart, risingWindows, DEFAULT_FORM, extraBodyIds,
+  bodyName, fmtIso, houseSystemName, isoFromJd, jdFromIso, parseIso, readableIso,
+  birthShareOf, formShareOf, formAsWheel, directedChart, risingWindows, DEFAULT_FORM, extraBodyIds,
   playgroundChartParams,
   type CompanionView, type DocKind, type FigureView, type ProgressMethod, type RailId,
 } from "./util";
 import {
   PlacementsPanel, VedicPanel, TimingPanel, ComposePanel, RectifyPanel,
-  ComparePanel, ElectionalPanel, SyntheticPanel, JsonPanel,
+  ComparePanel, ElectionalPanel, SyntheticPanel,
   harmonicWheel, antisciaWheel, heliocentricWheel,
 } from "./RailPanels";
 import { DEFAULT_PRESET_ID, PLAYGROUND_PRESETS, type PlaygroundPreset } from "./presets";
 import { buildPlaygroundCode } from "./codeGen";
 import { InteractiveSkyViewTab } from "./VizBridge";
 import WorkspaceControls from "./WorkspaceControls";
+import Positions from "./Positions";
+import Examples from "./Examples";
 import VizStage from "./VizStage";
 import TimeScrubber from "./TimeScrubber";
 import CodeCallDrawer from "./CodeCallDrawer";
@@ -39,71 +41,103 @@ import { loadDeepStars, loadExtraPacks } from "../../lib/loadExtraData";
 
 const ReadingTab = dynamic(() => import("../ReadingTab"), {
   ssr: false,
-  loading: () => <p className="dim small">Reading the chart...</p>,
+  loading: () => <p className="help">Loading the reading.</p>,
 });
 
-const PATTERN_LABEL: Record<string, string> = {
-  grand_cross: "Grand cross", mystic_rectangle: "Mystic rectangle", kite: "Kite",
-  t_square: "T-square", grand_trine: "Grand trine", yod: "Yod",
-  stellium_sign: "Stellium (sign)", stellium_house: "Stellium (house)",
+const DETAIL_LABEL: Record<RailId, string> = {
+  reading: "Reading", placements: "Placements", aspects: "Aspects", sky: "Sky",
+  vedic: "Vedic", rectify: "Birth time", compare: "Compare charts", timing: "Timing",
+  compose: "Compose a chart", electional: "Find a good time", synthetic: "Add a custom body",
+};
+const DETAILS = Object.keys(DETAIL_LABEL) as RailId[];
+const FORM_DETAILS: RailId[] = ["compose"];
+
+const VIEW_LABEL: Record<FigureView, string> = {
+  natal: "Wheel", transits: "Transits", sphere: "Sphere", houses: "Houses",
+  strip: "Longitude strip", derive: "Sky to wheel", sect: "Sect", tri: "Tri-wheel", map: "Map",
+  ephemeris: "Ephemeris graph", harmonic: "Harmonic", antiscia: "Antiscia",
+  heliocentric: "Heliocentric", retrograde: "Retrograde", dial: "Aspect dial",
+  compare: "Two charts",
+};
+const VIEWS = Object.keys(VIEW_LABEL) as FigureView[];
+const COMPANIONS: CompanionView[] = ["sphere", "sky", "map", "ephemeris"];
+
+/** Views that need the whole width: the positions go under them. */
+const WIDE_VIEWS: FigureView[] = ["map", "ephemeris", "strip", "houses", "derive", "sect", "retrograde", "dial"];
+/** Views and tabs that read the comparison date. */
+const DATED_VIEWS: FigureView[] = ["transits", "tri", "ephemeris"];
+const DATED_DETAILS: RailId[] = ["sky", "timing", "vedic", "electional"];
+/** Tabs with a longer version. */
+const DEEP_DETAILS: RailId[] = ["reading", "vedic", "timing", "rectify", "compare"];
+
+const defaultHouses = (t: Tradition): HouseSystem => (t === "vedic" ? "whole_sign" : "placidus");
+const defaultZodiac = (t: Tradition): Zodiac => (t === "vedic" ? "sidereal:lahiri" : "tropical");
+const nowIsoMinute = () => new Date().toISOString().slice(0, 16);
+
+type Computed = {
+  chart: Chart | null;
+  error: string | null;
+  utIso: string;
+  tzStatus: UTResult["status"] | "";
+  natalJd: number | null;
+  la: number;
+  lo: number;
 };
 
-const RAIL_LABEL: Record<RailId, string> = {
-  reading: "Reading", placements: "Placements", aspects: "Aspects",
-  timing: "Timing", compare: "Compare", compose: "Compose",
-  sky: "Sky", rectify: "Rectify", vedic: "Vedic", json: "JSON",
-  electional: "Electional", synthetic: "Synthetic",
-};
-
+/**
+ * The one chart tool on /ephemeris-engine: date and place, the figure, and the
+ * positions in one row; examples, details, and the call under it. Everything is
+ * computed in the browser, and the inputs live in the address after the #, which
+ * browsers never send. The default chart is fixed, so the server draws it too.
+ */
 export default function Workspace() {
   const engineRef = useRef<Engine | null>(null);
-  const benchRef = useRef<HTMLDivElement | null>(null);
-  const railTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const railBaseId = useId();
+  const toolRef = useRef<HTMLDivElement | null>(null);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const baseId = useId();
 
-  const defaultPreset = PLAYGROUND_PRESETS.find((p) => p.id === DEFAULT_PRESET_ID) ?? PLAYGROUND_PRESETS[0];
+  const first = PLAYGROUND_PRESETS.find((p) => p.id === DEFAULT_PRESET_ID) ?? PLAYGROUND_PRESETS[0];
 
-  const [activePreset, setActivePreset] = useState<string | null>(defaultPreset.id);
-  const [iso, setIso] = useState(defaultPreset.iso);
-  const [lat, setLat] = useState(defaultPreset.lat);
-  const [lon, setLon] = useState(defaultPreset.lon);
-  const [sys, setSys] = useState<HouseSystem>(defaultPreset.sys);
-  const [zodiac, setZodiac] = useState<Zodiac>(defaultPreset.zodiac);
-  const [userHouses, setUserHouses] = useState(false);
-  const [userZodiac, setUserZodiac] = useState(false);
+  const [activePreset, setActivePreset] = useState<string | null>(first.id);
+  const [iso, setIso] = useState(first.iso);
+  const [lat, setLat] = useState(first.lat);
+  const [lon, setLon] = useState(first.lon);
+  const [sys, setSys] = useState<HouseSystem>(first.sys);
+  const [zodiac, setZodiac] = useState<Zodiac>(first.zodiac);
   const [tzMode, setTzMode] = useState<"utc" | "local">("utc");
-  const [place, setPlace] = useState(defaultPreset.place);
-  const [label, setLabel] = useState(defaultPreset.label);
+  const [place, setPlace] = useState(first.place);
+  const [label, setLabel] = useState("");
   const [docKind, setDocKind] = useState<DocKind>("birth");
-  const [tradition, setTradition] = useState<Tradition>(defaultPreset.tradition);
-  const [advanced, setAdvanced] = useState(false);
+  const [tradition, setTradition] = useState<Tradition>(first.tradition);
   const [timeUnknown, setTimeUnknown] = useState(false);
   const [kundliStyle, setKundliStyle] = useState<KundliStyle>("north");
   const [topocentric, setTopocentric] = useState(false);
   const [extras, setExtras] = useState(false);
   const [spatial, setSpatial] = useState(false);
   const [orbOverride, setOrbOverride] = useState("");
-  const [relocated, setRelocated] = useState(false);
   const [engineTick, setEngineTick] = useState(0);
   const extraDataRef = useRef<Partial<EngineData>>({});
 
-  const [rail, setRail] = useState<RailId>(defaultPreset.rail ?? "reading");
-  const [figure, setFigure] = useState<FigureView>(defaultPreset.figure ?? "natal");
-  const [paired, setPaired] = useState(false);
-  const [companion, setCompanion] = useState<CompanionView>("sphere");
+  const [rail, setRail] = useState<RailId>("reading");
+  const [deep, setDeep] = useState(false);
+  const [figure, setFigure] = useState<FigureView>("natal");
+  /** Which saved chart this one is compared with. */
+  const [compareIdx, setCompareIdx] = useState(0);
+  const [beside, setBeside] = useState<CompanionView | null>(null);
   const [focus, setFocus] = useState<{ key: string; bodies: string[] } | null>(null);
   const [selectedBody, setSelectedBody] = useState<string | null>(null);
   const [hoveredBody, setHoveredBody] = useState<string | null>(null);
 
-  const [copied, setCopied] = useState(false);
-  const [jsonCopied, setJsonCopied] = useState(false);
-  const [collectionCopied, setCollectionCopied] = useState(false);
-  const [codeOpen, setCodeOpen] = useState(false);
+  const [copied, setCopied] = useState<"chart" | "set" | null>(null);
+  const [saved, setSaved] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
   const [set, setSet] = useState<Share[]>([]);
-  const [ready, setReady] = useState(false);
+  // False on the server and in the first render, which must match it.
+  const [mounted, setMounted] = useState(false);
   const [constraints, setConstraints] = useState<Constraint[]>(DEFAULT_FORM);
   const [targetIso, setTargetIso] = useState("");
+  // Written to the address only when the reader chose the date.
+  const [targetChosen, setTargetChosen] = useState(false);
   const [method, setMethod] = useState<ProgressMethod>("secondary");
   const [harmonicN, setHarmonicN] = useState(5);
   const [previewJd, setPreviewJd] = useState<number | null>(null);
@@ -115,13 +149,6 @@ export default function Workspace() {
   const [syntheticId, setSyntheticId] = useState<string | null>(null);
 
   const engine = () => (engineRef.current ??= new Engine(embeddedData));
-
-  const announce = useCallback((msg: string) => {
-    setStatusMessage(msg);
-    window.setTimeout(() => {
-      setStatusMessage((cur) => (cur === msg ? "" : cur));
-    }, 2600);
-  }, []);
 
   const rebuildEngine = useCallback(() => {
     engineRef.current = new Engine({
@@ -149,7 +176,7 @@ export default function Workspace() {
   }, [extras, rebuildEngine]);
 
   useEffect(() => {
-    if (rail !== "sky" && !(paired && companion === "sky")) return;
+    if (rail !== "sky" && !(beside === "sky")) return;
     if (extraDataRef.current.deepStars) return;
     let cancelled = false;
     loadDeepStars().then((deepStars) => {
@@ -158,196 +185,188 @@ export default function Workspace() {
       rebuildEngine();
     }).catch(() => { /* deep field optional */ });
     return () => { cancelled = true; };
-  }, [rail, paired, companion, rebuildEngine]);
+  }, [rail, beside, rebuildEngine]);
 
-  const setSysTracked = useCallback((v: HouseSystem) => {
-    setUserHouses(true);
-    setSys(v);
-    setActivePreset(null);
+  const chooseTarget = useCallback((v: string) => {
+    setTargetIso(v);
+    setTargetChosen(true);
   }, []);
 
-  const setZodiacTracked = useCallback((v: Zodiac) => {
-    setUserZodiac(true);
-    setZodiac(v);
-    setActivePreset(null);
-  }, []);
-
-  const switchTradition = useCallback((t: Tradition) => {
+  const switchTradition = (t: Tradition) => {
+    if (sys === defaultHouses(tradition)) setSys(defaultHouses(t));
+    if (zodiac === defaultZodiac(tradition)) setZodiac(defaultZodiac(t));
     setTradition(t);
-    if (!userHouses) setSys(t === "vedic" ? "whole_sign" : "placidus");
-    if (!userZodiac) setZodiac(t === "vedic" ? "sidereal:lahiri" : "tropical");
     if (t === "vedic") setRail("vedic");
+    else if (rail === "vedic") setRail("reading");
     setActivePreset(null);
-  }, [userHouses, userZodiac]);
+  };
 
-  const applyPreset = useCallback((p: PlaygroundPreset) => {
-    const nowIso = new Date().toISOString().slice(0, 16);
-    setActivePreset(p.id);
-    setDocKind("birth");
-    setIso(p.liveNow ? nowIso : p.iso);
-    setLat(p.lat);
-    setLon(p.lon);
-    setPlace(p.place);
-    setLabel(p.label);
-    setSys(p.sys);
-    setZodiac(p.zodiac);
-    setTradition(p.tradition);
-    setUserHouses(false);
-    setUserZodiac(false);
-    setTzMode("utc");
-    setRelocated(false);
-    setPreviewJd(null);
-    setTimeUnknown(Boolean(p.timeUnknown));
-    if (p.kundliStyle) setKundliStyle(p.kundliStyle);
-    if (p.advanced !== undefined) setAdvanced(p.advanced);
-    if (p.figure) setFigure(p.figure);
-    setPaired(Boolean(p.paired));
-    if (p.companion) setCompanion(p.companion);
-    if (p.rail) setRail(p.rail);
-    if (p.seedSet) setSet(p.seedSet);
-    setTargetIso(p.targetIso ?? nowIso);
+  const clearSelection = () => {
     setSelectedBody(null);
     setHoveredBody(null);
     setFocus(null);
-    announce(`Loaded preset: ${p.label}.`);
-  }, [announce]);
+  };
 
-  const jumpNow = useCallback(() => {
-    const nowIso = new Date().toISOString().slice(0, 16);
-    setActivePreset("now");
+  const applyPreset = (p: PlaygroundPreset) => {
+    setActivePreset(p.id);
     setDocKind("birth");
-    setIso(nowIso);
-    setTargetIso(nowIso);
+    setIso(p.iso);
+    setLat(p.lat);
+    setLon(p.lon);
+    setPlace(p.place);
+    setLabel("");
+    setSys(p.sys);
+    setZodiac(p.zodiac);
+    setTradition(p.tradition);
+    setTzMode("utc");
+    setPreviewJd(null);
+    setTimeUnknown(Boolean(p.timeUnknown));
+    if (p.kundliStyle) setKundliStyle(p.kundliStyle);
+    setFigure(p.figure ?? "natal");
+    setBeside(null);
+    setRail(p.rail ?? "reading");
+    if (p.seedSet) { setSet(p.seedSet); setCompareIdx(0); }
+    setTargetIso(p.targetIso ?? nowIsoMinute());
+    setTargetChosen(Boolean(p.targetIso));
+    clearSelection();
+  };
+
+  const useNow = () => {
+    setActivePreset(null);
+    setIso(nowIsoMinute());
     setTzMode("utc");
     setTimeUnknown(false);
     setPreviewJd(null);
-    setLabel("Live sky");
-    announce("Jumped to live UTC sky.");
-  }, [announce]);
+  };
 
-  const loadShare = useCallback((s: Share) => {
+  const loadShare = useCallback((s: Share, view: ViewState = {}) => {
     setActivePreset(null);
+    setSelectedBody(null);
+    setHoveredBody(null);
+    setFocus(null);
+    setLabel(s.n ?? "");
+    setPreviewJd(null);
     if (isFormShare(s)) {
       setDocKind("form");
       setConstraints(s.constraints);
-      setLabel(s.n ?? "");
+      setFigure("natal");
+      setBeside(null);
       setRail("compose");
-      setAdvanced(true);
       return;
     }
     if (!isBirthShare(s)) return;
-    setDocKind("birth");
-    setIso(s.t);
-    setLat(s.la);
-    setLon(s.lo);
     const trad = s.trad ?? "western";
+    const unknown = s.time === "unknown";
+    setDocKind("birth");
+    setLat(String(s.la));
+    setLon(String(s.lo));
     setTradition(trad);
-    if (s.h) setSys(s.h);
-    else setSys(trad === "vedic" ? "whole_sign" : "placidus");
-    if (s.z) setZodiac(s.z);
-    else setZodiac(trad === "vedic" ? "sidereal:lahiri" : "tropical");
-    const defaultH = trad === "vedic" ? "whole_sign" : "placidus";
-    const defaultZ = trad === "vedic" ? "sidereal:lahiri" : "tropical";
-    setUserHouses(!!s.h && s.h !== defaultH);
-    setUserZodiac(!!s.z && s.z !== defaultZ);
-    setLabel(s.n ?? "");
-    setPlace("");
-    setTzMode("utc");
-    setTimeUnknown(s.time === "unknown");
-    setRelocated(false);
+    setSys(s.h ?? defaultHouses(trad));
+    setZodiac(s.z ?? defaultZodiac(trad));
     if (s.kundli) setKundliStyle(s.kundli);
-    setAdvanced(false);
-    setRail(s.time === "unknown" ? "rectify" : "reading");
-    setSelectedBody(null);
-    setFocus(null);
+    setTimeUnknown(unknown);
+    setPlace(view.place ?? "");
+    // The link holds the UT instant. Local time is shown only if it still gives that instant.
+    let local = false;
+    const p = view.local ? parseIso(view.local) : null;
+    if (p) {
+      try {
+        const { utc } = toUT({ year: p.y, month: p.mo, day: p.d, hour: p.h, minute: p.mi, lat: Number(s.la), lon: Number(s.lo) });
+        local = fmtIso(utc.year, utc.month, utc.day, utc.hour, utc.minute) === s.t.slice(0, 16);
+      } catch { /* the link's UT stands */ }
+    }
+    setIso(local ? view.local! : s.t);
+    setTzMode(local ? "local" : "utc");
+
+    setFigure(VIEWS.find((v) => v === view.view) ?? "natal");
+    setBeside(COMPANIONS.find((v) => v === view.beside) ?? null);
+    setRail(DETAILS.find((v) => v === view.detail) ?? (unknown ? "rectify" : trad === "vedic" ? "vedic" : "reading"));
+    setOrbOverride(view.orb && Number(view.orb) > 0 ? view.orb : "");
+    setHarmonicN(Number(view.n) >= 2 ? Math.min(12, Math.round(Number(view.n))) : 5);
+    setTopocentric(Boolean(view.options?.includes("topocentric")));
+    setExtras(Boolean(view.options?.includes("extras")));
+    setSpatial(Boolean(view.options?.includes("spatial")));
+    const at = view.at && parseIso(view.at) ? view.at : null;
+    setTargetIso(at ?? nowIsoMinute());
+    setTargetChosen(Boolean(at));
   }, []);
 
+  // The address: read when the page opens and when its fragment changes, written
+  // after an edit. A link is left as it came until something changes.
+  const written = useRef<string | null>(null);
   useEffect(() => {
-    const { set: urlSet, single } = readUrlState();
-    const nowIso = new Date().toISOString().slice(0, 16);
-    if (urlSet && urlSet.length) {
-      setSet(urlSet);
-      loadShare(urlSet[0]);
-    } else if (single) {
-      loadShare(single);
-    }
-    setTargetIso(nowIso);
-    setReady(true);
-  }, [loadShare]);
-
-  useEffect(() => {
-    const onHash = () => {
+    const read = () => {
       const { set: urlSet, single } = readUrlState();
-      if (urlSet && urlSet.length) {
-        setSet(urlSet);
-        loadShare(urlSet[0]);
-      } else if (single) {
-        loadShare(single);
+      const share = single ?? urlSet?.[0] ?? null;
+      if (urlSet?.length) setSet(urlSet);
+      if (share) {
+        written.current = null;
+        loadShare(share, readViewState());
       }
-      benchRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return share !== null;
+    };
+    if (!read()) setTargetIso(nowIsoMinute());
+    setMounted(true);
+    const onHash = () => {
+      if (read()) toolRef.current?.scrollIntoView({ block: "start" });
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, [loadShare]);
 
-  const { chart, ms, error, utIso, tzStatus, natalJd } = useMemo(() => {
-    const none = {
-      chart: null as Chart | null, ms: 0, error: null as string | null,
-      utIso: iso, tzStatus: "" as UTResult["status"] | "", natalJd: null as number | null,
-    };
-    if (!ready || !iso || docKind === "form") return none;
+  // The chart for the current inputs, or the last good one while an input is wrong.
+  const lastGood = useRef<Computed | null>(null);
+  const computed = useMemo((): Computed => {
+    const none: Computed = { chart: null, error: null, utIso: iso, tzStatus: "", natalJd: null, la: Number(lat), lo: Number(lon) };
+    if (docKind === "form") return none;
     const la = Number(lat);
     const lo = Number(lon);
-    const d = new Date(iso + ":00Z");
-    if (!Number.isFinite(la) || la < -90 || la > 90) return { ...none, error: "Latitude must be in [-90, 90]." };
-    if (!Number.isFinite(lo) || lo < -180 || lo > 180) return { ...none, error: "Longitude must be in [-180, 180], east positive." };
-    if (Number.isNaN(d.getTime())) return { ...none, error: "Invalid date." };
+    const at = parseIso(iso);
+    if (!at) return { ...none, error: "Enter the date and time like this: 2000-08-22 12:00." };
+    if (!lat.trim() || !Number.isFinite(la) || Math.abs(la) > 90) return { ...none, error: "Latitude is a number from -90 to 90." };
+    if (!lon.trim() || !Number.isFinite(lo) || Math.abs(lo) > 180) return { ...none, error: "Longitude is a number from -180 to 180, east positive." };
 
-    let y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, day = d.getUTCDate();
-    let hh = d.getUTCHours(), mm = d.getUTCMinutes();
-    if (timeUnknown) { hh = 12; mm = 0; }
-    let status: UTResult["status"] | "" = "";
+    let { y, mo, d, h, mi } = at;
+    if (timeUnknown) { h = 12; mi = 0; }
+    let status: Computed["tzStatus"] = "";
     if (tzMode === "local" && !timeUnknown) {
       try {
-        const t = toUT({ year: y, month: mo, day, hour: hh, minute: mm, lat: la, lon: lo });
-        ({ year: y, month: mo, day, hour: hh, minute: mm } = t.utc);
+        const t = toUT({ year: y, month: mo, day: d, hour: h, minute: mi, lat: la, lon: lo });
+        ({ year: y, month: mo, day: d, hour: h, minute: mi } = t.utc);
         status = t.status;
       } catch {
-        return { ...none, error: "Could not resolve a time zone for this place." };
+        return { ...none, error: "No time zone was found for this place. Choose UT instead." };
       }
     }
-
-    const t0 = performance.now();
     try {
-      const jd = previewJd ?? julianDay(y, mo, day, hh, mm, 0);
-      const orbN = Number(orbOverride);
-      const orbs = Number.isFinite(orbN) && orbN > 0
-        ? Object.fromEntries((["conjunction", "sextile", "square", "trine", "opposition"] as const).map((k) => [k, orbN]))
+      const jd = julianDay(y, mo, d, h, mi, 0);
+      const orb = Number(orbOverride);
+      const orbs = orb > 0
+        ? Object.fromEntries((["conjunction", "sextile", "square", "trine", "opposition"] as const).map((k) => [k, orb]))
         : undefined;
-      const extra = advanced && extras
-        ? [...new Set([...EXTRA_BODIES, ...extraBodyIds(engine())])]
-        : undefined;
-      const c = engine().chartAt(jd, la, lo, {
+      const c = engine().chartAt(previewJd ?? jd, la, lo, {
         houseSystem: sys,
         zodiac,
-        topocentric: advanced && topocentric,
-        observer: advanced && topocentric ? { lat: la, lonEast: lo } : undefined,
-        bodies: extra,
+        topocentric,
+        observer: topocentric ? { lat: la, lonEast: lo } : undefined,
+        bodies: extras ? [...new Set([...EXTRA_BODIES, ...extraBodyIds(engine())])] : undefined,
         separation: spatial ? "spatial" : undefined,
         orbs: orbs as typeof DEFAULT_ORBS | undefined,
       });
-      return {
-        chart: c as Chart,
-        ms: performance.now() - t0,
-        error: null,
-        utIso: fmtIso(y, mo, day, hh, mm),
-        tzStatus: status,
-        natalJd: julianDay(y, mo, day, hh, mm, 0),
-      };
+      return { chart: c as Chart, error: null, utIso: fmtIso(y, mo, d, h, mi), tzStatus: status, natalJd: jd, la, lo };
     } catch {
-      return { ...none, error: "Could not compute a chart for this instant." };
+      return { ...none, error: "This date is outside the range the engine can compute." };
     }
-  }, [ready, iso, lat, lon, sys, zodiac, tzMode, docKind, timeUnknown, previewJd, advanced, topocentric, extras, spatial, orbOverride, engineTick]);
+    // engineTick: a rebuilt engine has more bodies.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [iso, lat, lon, sys, zodiac, tzMode, docKind, timeUnknown, previewJd, topocentric, extras, spatial, orbOverride, engineTick]);
+  useEffect(() => {
+    if (computed.chart) lastGood.current = computed;
+  }, [computed]);
+  const stale = computed.error !== null && lastGood.current !== null;
+  // Everything drawn uses the place of the chart that is drawn, not a half-typed one.
+  const { chart, utIso, natalJd, la, lo } = stale ? lastGood.current! : computed;
+  const { error, tzStatus } = computed;
 
   const compiled = useMemo(() => (docKind === "form" ? compileForm(constraints) : null), [docKind, constraints]);
 
@@ -357,11 +376,12 @@ export default function Workspace() {
     catch { return natalJd; }
   }, [targetIso, natalJd]);
 
+  // What the sky does now, for the Timing tab.
   const today = useMemo(() => {
+    if (!mounted || rail !== "timing") return null;
     const n = new Date();
     const jd = julianDay(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate(), n.getUTCHours(), n.getUTCMinutes());
     const e = engine();
-    const la = Number(lat), lo = Number(lon);
     try {
       const moon = e.longitude("moon", jd, { zodiac });
       const voc = voidOfCourse(e, jd, zodiac);
@@ -379,7 +399,7 @@ export default function Workspace() {
     } catch {
       return null;
     }
-  }, [lat, lon, zodiac, chart, natalJd]);
+  }, [mounted, rail, la, lo, zodiac, chart, natalJd]);
 
   const readingInputs = useMemo(() => {
     if (!chart) return null;
@@ -392,11 +412,8 @@ export default function Workspace() {
 
   const transit = useMemo(() => {
     if (!chart || (figure !== "transits" && figure !== "tri")) return null;
-    const tjd = targetJd ?? julianDay(
-      new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, new Date().getUTCDate(),
-      new Date().getUTCHours(), new Date().getUTCMinutes(),
-    );
-    const tchart = engine().chartAt(tjd, Number(lat), Number(lon), { houseSystem: sys, zodiac });
+    if (targetJd == null) return null;
+    const tchart = engine().chartAt(targetJd, la, lo, { houseSystem: sys, zodiac });
     const contacts: SynContact[] = [];
     for (const nb of BODIES) {
       const np = chart.bodies[nb];
@@ -409,10 +426,10 @@ export default function Workspace() {
       }
     }
     return { chart: tchart, contacts };
-  }, [chart, figure, lat, lon, sys, zodiac, targetJd]);
+  }, [chart, figure, la, lo, sys, zodiac, targetJd]);
 
   const progressed = useMemo(() => {
-    if (!chart || natalJd == null || targetJd == null) return null;
+    if (!chart || figure !== "tri" || natalJd == null || targetJd == null) return null;
     try {
       if (method === "solar-arc") {
         const arc = solarArc(engine(), natalJd, targetJd, undefined, zodiac);
@@ -420,19 +437,18 @@ export default function Workspace() {
       }
       const pjd = progressedJd(natalJd, targetJd);
       return {
-        chart: engine().chartAt(pjd, Number(lat), Number(lon), { houseSystem: sys, zodiac }),
+        chart: engine().chartAt(pjd, la, lo, { houseSystem: sys, zodiac }),
         stamp: "progressed" as const,
       };
     } catch { return null; }
-  }, [chart, natalJd, targetJd, method, lat, lon, sys, zodiac]);
+  }, [chart, figure, natalJd, targetJd, method, la, lo, sys, zodiac]);
 
   const windows = useMemo(() => {
-    if (!timeUnknown || docKind !== "birth" || !iso) return [];
-    const la = Number(lat), lo = Number(lon);
+    if (rail !== "rectify" || docKind !== "birth" || !iso) return [];
     if (!Number.isFinite(la) || !Number.isFinite(lo)) return [];
     try { return risingWindows(engine(), iso, la, lo, stepMin, win0, win1); }
     catch { return []; }
-  }, [timeUnknown, docKind, iso, lat, lon, stepMin, win0, win1]);
+  }, [rail, docKind, iso, la, lo, stepMin, win0, win1]);
 
   useEffect(() => {
     setFocus(null);
@@ -440,91 +456,20 @@ export default function Workspace() {
     setHoveredBody(null);
   }, [chart]);
 
-  const withAspectsOf = useCallback((b: string): string[] => {
-    const s = new Set<string>([b]);
-    if (chart) {
-      for (const a of chart.aspects) {
-        if (a.a === b) s.add(a.b);
-        if (a.b === b) s.add(a.a);
-      }
-    }
-    return [...s];
-  }, [chart]);
-
-  const handleSelectBody = useCallback((body: string | null) => {
+  const selectBody = (body: string | null) => {
     setSelectedBody(body);
-    if (!body) {
-      setFocus(null);
-    } else {
-      setFocus({ key: `b-${body}`, bodies: withAspectsOf(body) });
-    }
-  }, [withAspectsOf]);
+    setFocus(null);
+  };
 
-  const toggleFocus = useCallback((key: string, bodies: string[]) => {
-    setFocus((f) => {
-      if (f?.key === key) {
-        setSelectedBody(null);
-        return null;
-      }
-      if (key.startsWith("b-")) setSelectedBody(key.slice(2));
-      else setSelectedBody(bodies[0] ?? null);
-      return { key, bodies };
-    });
+  /** Show only these bodies on the wheel: an aspect or a configuration. */
+  const isolate = (key: string, bodies: string[]) => {
+    const off = focus?.key === key;
+    setFocus(off ? null : { key, bodies });
+    setSelectedBody(null);
     setFigure("natal");
-  }, []);
+  };
 
-  function currentPayload(): Share {
-    if (docKind === "form") return formShareOf(constraints, label);
-    return birthShareOf({
-      t: utIso, la: lat, lo: lon, h: sys, z: zodiac, n: label,
-      trad: tradition, kundli: kundliStyle, timeUnknown,
-    });
-  }
-
-  function share() {
-    const payload = currentPayload();
-    const url = `${window.location.origin}${window.location.pathname}#c=${b64urlEncode(payload)}`;
-    window.history.replaceState(null, "", url);
-    navigator.clipboard?.writeText(url).then(() => {
-      setCopied(true);
-      announce("Shareable URL copied to clipboard.");
-      setTimeout(() => setCopied(false), 2000);
-    }).catch(() => {
-      announce("Shareable URL written to address bar.");
-    });
-  }
-
-  function copyJson() {
-    if (!chart) return;
-    navigator.clipboard?.writeText(JSON.stringify(chart, null, 2)).then(() => {
-      setJsonCopied(true);
-      announce("Chart JSON copied to clipboard.");
-      setTimeout(() => setJsonCopied(false), 2000);
-    }).catch(() => {
-      announce("Clipboard unavailable.");
-    });
-  }
-
-  function addToSet() {
-    setSet((prev) => [...prev, currentPayload()]);
-    announce("Added chart to My charts.");
-  }
-
-  function shareSet() {
-    if (!set.length) return;
-    const url = `${window.location.origin}${window.location.pathname}#s=${b64urlEncode({ v: 1, c: set })}`;
-    window.history.replaceState(null, "", url);
-    navigator.clipboard?.writeText(url).then(() => {
-      setCollectionCopied(true);
-      announce("Chart set link copied.");
-      setTimeout(() => setCollectionCopied(false), 2000);
-    }).catch(() => {
-      announce("Chart set link written to address bar.");
-    });
-  }
-
-  const la = Number(lat), lo = Number(lon);
-  const formWheel = compiled ? formAsWheel(compiled.longitudes) : null;
+  const formWheel = useMemo(() => (compiled ? formAsWheel(compiled.longitudes) : null), [compiled]);
   const widgetParams = useMemo(() => {
     if (!chart) return null;
     return playgroundChartParams(chart.jdUt, la, lo, sys, place || undefined);
@@ -537,135 +482,203 @@ export default function Workspace() {
     if (figure === "antiscia") return antisciaWheel(chart);
     if (figure === "heliocentric") return heliocentricWheel(engine(), natalJd ?? chart.jdUt);
     return chart;
-  }, [docKind, formWheel, chart, figure, natalJd, harmonicN, zodiac, engineTick]);
+  }, [docKind, formWheel, chart, figure, natalJd, harmonicN, zodiac]);
 
-  const casualRails: RailId[] = useMemo(() => {
-    const r: RailId[] = ["reading"];
-    if (docKind === "birth") r.push("placements", "aspects", "sky");
-    if (timeUnknown) r.push("rectify");
-    if (tradition === "vedic") r.push("vedic");
-    if (set.filter(isBirthShare).length >= 1) r.push("compare");
-    r.push("compose");
-    return r;
-  }, [docKind, timeUnknown, tradition, set]);
+  const births = useMemo(() => set.filter(isBirthShare), [set]);
+  const other = births[compareIdx] ?? births[0];
+  const otherName = other ? other.n || `${readableIso(other.t)} UT` : "";
+  const otherChart = useMemo(() => {
+    if (!other || (figure !== "compare" && rail !== "compare")) return null;
+    try {
+      return engine().chartAt(jdFromIso(other.t), Number(other.la), Number(other.lo), { houseSystem: other.h, zodiac: other.z });
+    } catch { return null; }
+  }, [other, figure, rail]);
 
-  const advRails: RailId[] = [
-    "reading", "placements", "aspects", "timing", "compare", "compose",
-    "sky", "rectify", "vedic", "electional", "synthetic", "json",
-  ];
+  const figureOpts = useMemo(
+    () => VIEWS.filter((v) => v !== "compare" || other)
+      .map((v): [FigureView, string] => [v, v === "natal" && tradition === "vedic" ? "Kundli" : VIEW_LABEL[v]]),
+    [tradition, other],
+  );
 
-  const rails = advanced
-    ? advRails.filter((id) => {
-        if (id === "vedic" && tradition !== "vedic") return false;
-        if (id === "sky" && docKind !== "birth") return false;
-        return true;
-      })
-    : casualRails;
-
+  // The view of two charts needs a second one.
   useEffect(() => {
-    if (!rails.includes(rail)) setRail(rails[0] ?? "reading");
-  }, [rails, rail]);
+    if (figure === "compare" && !other) setFigure("natal");
+  }, [figure, other]);
 
-  useEffect(() => {
-    if (!advanced && docKind === "form") {
-      setDocKind("birth");
-      setRail("reading");
-    }
-  }, [advanced, docKind]);
+  // Four tabs, then the ones this chart calls for, then whichever the reader chose.
+  const birthCount = births.length;
+  const tabs = useMemo((): RailId[] => {
+    if (docKind === "form") return FORM_DETAILS;
+    const t: RailId[] = ["reading", "placements", "aspects", "sky"];
+    if (tradition === "vedic") t.push("vedic");
+    if (timeUnknown) t.push("rectify");
+    if (birthCount) t.push("compare");
+    return t.includes(rail) ? t : [...t, rail];
+  }, [docKind, tradition, timeUnknown, birthCount, rail]);
+  const moreDetails = docKind === "form" ? [] : DETAILS.filter((d) => !tabs.includes(d));
+  const tab = tabs.includes(rail) ? rail : tabs[0];
 
-  const figureOpts = useMemo((): Array<[FigureView, string]> => {
-    const natal: [FigureView, string] = tradition === "vedic" ? ["natal", "Kundli"] : ["natal", "Wheel"];
-    const casual: Array<[FigureView, string]> = [natal, ["transits", "Transits"]];
-    if (docKind === "birth") {
-      casual.push(["sphere", "Sphere"], ["houses", "Houses"]);
-      if (tradition === "western") casual.push(["derive", "Derive"], ["sect", "Sect"]);
-    }
-    const extra: Array<[FigureView, string]> = advanced
-      ? [
-          ["tri", "Tri-wheel"], ["map", "Map"], ["ephemeris", "Ephemeris"],
-          ["harmonic", "Harmonic"], ["antiscia", "Antiscia"], ["heliocentric", "Heliocentric"],
-          ["retrograde", "Retrograde"], ["dial", "Dial"],
-        ]
-      : [];
-    return [...casual, ...extra];
-  }, [tradition, advanced, docKind]);
-
-  useEffect(() => {
-    if (!figureOpts.some(([id]) => id === figure)) setFigure("natal");
-  }, [figure, figureOpts]);
-
-  const selectRailTab = (next: RailId) => {
-    setRail(next);
-    railTabRefs.current[next]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  const onTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    const next =
+      e.key === "ArrowRight" ? (idx + 1) % tabs.length
+      : e.key === "ArrowLeft" ? (idx - 1 + tabs.length) % tabs.length
+      : e.key === "Home" ? 0
+      : e.key === "End" ? tabs.length - 1
+      : null;
+    if (next === null) return;
+    e.preventDefault();
+    setRail(tabs[next]);
+    tabRefs.current[tabs[next]]?.focus();
   };
 
-  const onRailTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
-    let nextIdx: number | null = null;
-    if (e.key === "ArrowRight") nextIdx = (idx + 1) % rails.length;
-    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + rails.length) % rails.length;
-    else if (e.key === "Home") nextIdx = 0;
-    else if (e.key === "End") nextIdx = rails.length - 1;
-    if (nextIdx != null) {
-      e.preventDefault();
-      const id = rails[nextIdx];
-      selectRailTab(id);
-      railTabRefs.current[id]?.focus();
+  const payload = (): Share =>
+    docKind === "form"
+      ? formShareOf(constraints, label)
+      : birthShareOf({ t: utIso, la: lat, lo: lon, h: sys, z: zodiac, n: label, trad: tradition, kundli: kundliStyle, timeUnknown });
+
+  const options = [topocentric && "topocentric", extras && "extras", spatial && "spatial"].filter((o): o is string => !!o);
+  const fragment = writeFragment(
+    payload(),
+    docKind === "form"
+      ? {}
+      : {
+          view: figure === "natal" ? undefined : figure,
+          beside: beside ?? undefined,
+          detail: tab,
+          at: targetChosen ? targetIso : undefined,
+          orb: orbOverride || undefined,
+          n: harmonicN === 5 ? undefined : String(harmonicN),
+          options,
+          place: place || undefined,
+          local: tzMode === "local" && !timeUnknown ? iso : undefined,
+        },
+    set,
+  );
+  useEffect(() => {
+    if (!mounted || error) return undefined;
+    if (written.current === null) {
+      written.current = fragment;
+      return undefined;
     }
+    if (written.current === fragment) return undefined;
+    const t = window.setTimeout(() => {
+      written.current = fragment;
+      window.history.replaceState(window.history.state, "", `#${fragment}`);
+    }, 500);
+    return () => window.clearTimeout(t);
+  }, [mounted, error, fragment]);
+
+  // One spoken sentence for each new chart, after the reader stops changing it.
+  const spoken = useRef<Chart | null>(null);
+  useEffect(() => {
+    if (!mounted || !chart) return undefined;
+    if (spoken.current === null) {
+      spoken.current = chart;
+      return undefined;
+    }
+    const t = window.setTimeout(() => {
+      if (spoken.current === chart) return;
+      spoken.current = chart;
+      setStatusMessage(
+        `Chart computed. Sun ${fmtLon(chart.bodies.sun!.lon).trim()}, Moon ${fmtLon(chart.bodies.moon!.lon).trim()}, Ascendant ${fmtLon(chart.angles.asc).trim()}.`,
+      );
+    }, 900);
+    return () => window.clearTimeout(t);
+  }, [mounted, chart]);
+
+  const flash = (what: "chart" | "set") => {
+    setCopied(what);
+    setStatusMessage("Link copied.");
+    window.setTimeout(() => setCopied(null), 2000);
+  };
+  const copyLink = (what: "chart" | "set", hash: string) => {
+    const url = `${window.location.origin}${window.location.pathname}#${hash}`;
+    if (what === "chart") {
+      written.current = fragment;
+      window.history.replaceState(window.history.state, "", url);
+    }
+    navigator.clipboard?.writeText(url).then(() => flash(what)).catch(() => {
+      setStatusMessage("The browser did not allow copying. The link is in the address bar.");
+    });
   };
 
-  const stamp = (() => {
+  const changed =
+    Number(docKind === "form") + Number(tradition !== "western") + Number(sys !== defaultHouses(tradition))
+    + Number(zodiac !== defaultZodiac(tradition)) + Number(Number(orbOverride) > 0) + Number(beside !== null)
+    + options.length + Number(label.trim() !== "");
+
+  const where = place || `${Number(la.toFixed(2))}, ${Number(lo.toFixed(2))}`;
+  const when = previewJd != null
+    ? `${readableIso(isoFromJd(previewJd))} UT`
+    : timeUnknown
+      ? `${readableIso(utIso, false)}, time unknown`
+      : `${readableIso(utIso)} UT`;
+  const against = targetJd != null ? `${readableIso(isoFromJd(targetJd))} UT` : "";
+
+  const caption = (() => {
     if (docKind === "form") {
-      return compiled?.impossible
-        ? "Archetypal form · geometrically impossible"
-        : "Archetypal form · no instant, no houses";
+      return <>The closest sky to the listed placements, with no date and no houses, from <code>compileForm</code>.</>;
     }
-    if (syntheticId) return `${syntheticId} on the chart`;
-    if (timeUnknown) {
-      return previewJd
-        ? `Time unknown · ${isoFromJd(previewJd).replace("T", " ")} UT`
-        : "Time unknown";
+    const base = `${when}, ${where}`;
+    switch (figure) {
+      case "transits":
+        return <>The chart for {base} inside, and the sky of {against} outside.</>;
+      case "compare":
+        return <>The chart for {base} inside, and {otherName} outside, with the aspects between them from <code>synastryAspects</code>.</>;
+      case "tri":
+        return <>From the center: the chart for {base}, its progressions, and the sky of {against}.</>;
+      case "map":
+        return <>Where each body rises, sets, or culminates at {when}, from <code>astrocartography</code>.</>;
+      case "ephemeris":
+        return <>Longitude of seven bodies for 45 days either side of {against}, from <code>ephemeris</code>.</>;
+      case "strip":
+        return <>Ten bodies by ecliptic longitude at {when}, from <code>engine.chart</code>.</>;
+      case "harmonic":
+        return <>Every longitude for {when} multiplied by {harmonicN}, from <code>harmonicChart</code>.</>;
+      case "antiscia":
+        return <>Every body for {when} mirrored across the solstice axis, from <code>antiscion</code>.</>;
+      case "heliocentric":
+        return <>The planets seen from the Sun at {when}, from <code>engine.heliocentric</code>.</>;
+      default:
+        return (
+          <>
+            {zodiac === "tropical" ? "Tropical" : "Sidereal"} chart for {base}, with {houseSystemName(chart?.houseSystem ?? sys)} houses, from{" "}
+            <code>engine.chart</code>.
+          </>
+        );
     }
-    if (relocated) return `Relocated · ${lat}, ${lon}`;
-    if (figure === "map") return "Astrocartography";
-    if (figure === "ephemeris") return "Ephemeris graph";
-    if (figure === "heliocentric") return "Heliocentric";
-    if (figure === "houses") return "House systems";
-    if (figure === "derive") return "Sky to wheel";
-    if (figure === "sect") return "Sect";
-    if (figure === "retrograde") return "Retrograde";
-    if (figure === "dial") return "Aspect dial";
-    if (figure === "antiscia" || figure === "harmonic") {
-      return figure === "harmonic" ? `Harmonic ${harmonicN}` : "Antiscia";
-    }
-    const base = place || [lat, lon].filter(Boolean).join(", ");
-    return [base, `${utIso.replace("T", " ")} UT`].filter(Boolean).join(" · ");
   })();
 
-  const generatedCode = useMemo(
+  const note = (() => {
+    if (!chart || docKind === "form") return null;
+    const out: string[] = [];
+    if (chart.houseSystem !== sys) {
+      out.push(`${houseSystemName(sys)} houses are undefined at this latitude, so the chart uses ${houseSystemName(chart.houseSystem)} houses.`);
+    }
+    if (timeUnknown && previewJd == null) {
+      out.push("The time is unknown, so the chart is drawn for noon UT. The Ascendant, the houses, and the Moon are not reliable.");
+    }
+    const range = chart.warnings.flatMap((w) => (w.kind === "outside_validated_range" ? [w] : []));
+    if (range.length > 2) {
+      out.push(`This date is outside the years checked against JPL Horizons, ${range[0].validated.from} to ${range[0].validated.to}. The positions are computed but not checked.`);
+    } else if (range.length) {
+      out.push(`${range.map((w) => bodyName(w.body)).join(" and ")} ${range.length > 1 ? "are" : "is"} outside the years checked for ${range.length > 1 ? "them" : "it"}, ${range[0].validated.from} to ${range[0].validated.to}.`);
+    }
+    for (const w of chart.warnings) {
+      if (w.kind === "delta_t_uncertain") {
+        out.push(`Clock time this far from the present is uncertain by about ${Math.round(w.sigmaSeconds)} seconds, which moves the Ascendant by about ${w.angleSmearDeg}°.`);
+      }
+    }
+    return out.length ? out.join(" ") : null;
+  })();
+
+  const code = useMemo(
     () =>
       buildPlaygroundCode({
-        docKind,
-        utIso,
-        targetIso: targetIso || utIso,
-        lat: la,
-        lon: lo,
-        sys,
-        zodiac,
-        tradition,
-        figure,
-        rail,
-        advanced,
-        topocentric,
-        spatial,
-        orbOverride,
-        harmonicN,
-        selectedBody,
-        constraints,
+        docKind, utIso: previewJd != null ? isoFromJd(previewJd) : utIso, targetIso: targetIso || utIso, lat: la, lon: lo, sys, zodiac, tradition,
+        figure, rail: tab, topocentric, spatial, extras, orbOverride, harmonicN, selectedBody, constraints, other,
       }),
-    [
-      docKind, utIso, targetIso, la, lo, sys, zodiac, tradition, figure, rail,
-      advanced, topocentric, spatial, orbOverride, harmonicN, selectedBody, constraints,
-    ],
+    [docKind, utIso, previewJd, targetIso, la, lo, sys, zodiac, tradition, figure, tab, topocentric, spatial, extras, orbOverride, harmonicN, selectedBody, constraints, other],
   );
 
   const skyExtraBodies = useMemo(
@@ -673,429 +686,384 @@ export default function Workspace() {
       ...(syntheticId ? [syntheticId] : []),
       ...(extras ? extraBodyIds(engine()).filter((id) => id !== syntheticId) : []),
     ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [syntheticId, extras, engineTick],
   );
 
-  if (!ready) {
-    return (
-      <div className="bench playground-bench" ref={benchRef}>
-        <div className="tile s12">
-          <div className="tile__h"><b>DOC</b><span>Loading playground</span></div>
-          <div className="tile__b">
-            <p className="dim small">Initializing local ephemeris engine...</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const wide = docKind === "birth" && (beside !== null || WIDE_VIEWS.includes(figure));
+  const datedView = docKind === "birth" && (DATED_VIEWS.includes(figure) || beside === "sky" || beside === "ephemeris");
+  const datedTab = docKind === "birth" && !datedView && DATED_DETAILS.includes(tab);
+  const scrubber = natalJd != null && targetJd != null ? (
+    <TimeScrubber
+      engine={engine()}
+      natalJd={natalJd}
+      targetJd={targetJd}
+      targetIso={targetIso || isoFromJd(targetJd)}
+      setTargetIso={chooseTarget}
+      lat={la}
+      lon={lo}
+      zodiac={zodiac}
+      chart={chart}
+      selectedBody={selectedBody}
+    />
+  ) : null;
 
-  const railSpan = paired && docKind === "birth" ? "tile s12" : "tile s5";
+  const preset = <T,>(set: (v: T) => void) => (v: T) => {
+    set(v);
+    setActivePreset(null);
+  };
 
   return (
-    <div className="bench playground-bench" ref={benchRef}>
-      <WorkspaceControls
-        activePreset={activePreset}
-        onSelectPreset={applyPreset}
-        onJumpNow={jumpNow}
-        tradition={tradition}
-        onSwitchTradition={switchTradition}
-        kundliStyle={kundliStyle}
-        setKundliStyle={setKundliStyle}
-        advanced={advanced}
-        setAdvanced={setAdvanced}
-        docKind={docKind}
-        onSwitchDocKind={(kind) => {
-          setDocKind(kind);
-          setRail(kind === "form" ? "compose" : "reading");
-        }}
-        iso={iso}
-        setIso={(v) => { setIso(v); setActivePreset(null); }}
-        lat={lat}
-        setLat={(v) => { setLat(v); setRelocated(false); setActivePreset(null); }}
-        lon={lon}
-        setLon={(v) => { setLon(v); setRelocated(false); setActivePreset(null); }}
-        sys={sys}
-        setSys={setSysTracked}
-        zodiac={zodiac}
-        setZodiac={setZodiacTracked}
-        tzMode={tzMode}
-        setTzMode={setTzMode}
-        place={place}
-        setPlace={setPlace}
-        label={label}
-        setLabel={setLabel}
-        timeUnknown={timeUnknown}
-        setTimeUnknown={(v) => {
-          setTimeUnknown(v);
-          setPreviewJd(null);
-          if (v) setRail("rectify");
-        }}
-        topocentric={topocentric}
-        setTopocentric={setTopocentric}
-        extras={extras}
-        setExtras={setExtras}
-        spatial={spatial}
-        setSpatial={setSpatial}
-        orbOverride={orbOverride}
-        setOrbOverride={setOrbOverride}
-        set={set}
-        hasChart={!!chart}
-        copied={copied}
-        jsonCopied={jsonCopied}
-        collectionCopied={collectionCopied}
-        codeOpen={codeOpen}
-        onToggleCode={() => setCodeOpen((o) => !o)}
-        onShare={share}
-        onCopyJson={copyJson}
-        onAddToSet={addToSet}
-        onShareSet={shareSet}
-        onLoadShare={loadShare}
-        onRemoveFromSet={(i) => setSet((prev) => prev.filter((_, j) => j !== i))}
-        statusMessage={statusMessage}
-      />
+    <div className="tool chart-tool" id="playground" ref={toolRef} data-stale={stale || undefined}>
+      <div className="chart-row" data-layout={docKind === "form" ? "form" : wide ? "wide" : "row"}>
+        <WorkspaceControls
+          summary={docKind === "form" ? label || "Archetypal form" : `${when}, ${where}`}
+          tradition={tradition}
+          onSwitchTradition={switchTradition}
+          kundliStyle={kundliStyle}
+          setKundliStyle={setKundliStyle}
+          docKind={docKind}
+          onSwitchDocKind={(kind) => {
+            setDocKind(kind);
+            setRail(kind === "form" ? "compose" : "reading");
+            setFigure("natal");
+            setActivePreset(null);
+          }}
+          iso={iso}
+          utIso={utIso}
+          setIso={(v) => { setIso(v); setPreviewJd(null); setActivePreset(null); }}
+          setExactUt={(v) => {
+            const p = parseIso(v);
+            setIso(p ? fmtIso(p.y, p.mo, p.d, p.h, p.mi) : v);
+            setTzMode("utc");
+            setPreviewJd(null);
+            setActivePreset(null);
+          }}
+          lat={lat}
+          lon={lon}
+          setCoords={(nLat, nLon, name) => { setLat(nLat); setLon(nLon); setPlace(name); setActivePreset(null); }}
+          sys={sys}
+          setSys={preset(setSys)}
+          zodiac={zodiac}
+          setZodiac={preset(setZodiac)}
+          tzMode={tzMode}
+          setTzMode={preset(setTzMode)}
+          place={place}
+          onPickCity={(c) => {
+            setLat(String(c.lat));
+            setLon(String(c.lon));
+            setPlace(`${c.name}, ${c.country}`);
+            setTzMode("local");
+            setActivePreset(null);
+          }}
+          label={label}
+          setLabel={setLabel}
+          timeUnknown={timeUnknown}
+          setTimeUnknown={(v) => {
+            setTimeUnknown(v);
+            setPreviewJd(null);
+            setActivePreset(null);
+            if (v) setRail("rectify");
+            else if (rail === "rectify") setRail("reading");
+          }}
+          onUseNow={useNow}
+          topocentric={topocentric}
+          setTopocentric={setTopocentric}
+          extras={extras}
+          setExtras={setExtras}
+          spatial={spatial}
+          setSpatial={setSpatial}
+          orbOverride={orbOverride}
+          setOrbOverride={setOrbOverride}
+          beside={beside}
+          setBeside={setBeside}
+          changed={changed}
+          error={error}
+          clockNote={
+            tzStatus === "ambiguous"
+              ? "The clocks went back that day, so this time happened twice. The chart uses the first."
+              : tzStatus === "nonexistent"
+                ? "The clocks went forward that day and skipped this time. The chart uses the time after the change."
+                : null
+          }
+          set={set}
+          copied={copied}
+          saved={saved}
+          onShare={() => copyLink("chart", fragment)}
+          onAddToSet={() => {
+            setSet((prev) => [...prev, payload()]);
+            setSaved(true);
+            setStatusMessage("Chart saved in this page and its address.");
+            window.setTimeout(() => setSaved(false), 2000);
+          }}
+          onShareSet={() => copyLink("set", `s=${b64urlEncode({ v: 1, c: set })}`)}
+          onLoadShare={(s) => loadShare(s)}
+          onRemoveFromSet={(i) => setSet((prev) => prev.filter((_, j) => j !== i))}
+        />
 
-      {(error || tzStatus === "ambiguous" || tzStatus === "nonexistent" || (chart && chart.unavailable.length > 0)) && (
-        <div className="tile s12">
-          <div className="tile__b stack--sm">
-            {error && <p className="callout callout--bad">{error}</p>}
-            {tzStatus === "ambiguous" && (
-              <p className="callout callout--warm">
-                This local time fell in a fall-back hour that occurred twice; the earlier instant was used.
-              </p>
-            )}
-            {tzStatus === "nonexistent" && (
-              <p className="callout callout--warm">
-                This local time fell in a spring-forward gap; it was shifted forward per the zone rules.
-              </p>
-            )}
-            {chart && chart.unavailable.length > 0 && (
-              <p className="dim small">Omitted (outside fitted range): {chart.unavailable.join(", ")}.</p>
-            )}
-          </div>
-        </div>
-      )}
-
-      {(chart || formWheel) && (
-        <>
-          <VizStage
-            engine={engine()}
-            docKind={docKind}
-            tradition={tradition}
-            kundliStyle={kundliStyle}
-            advanced={advanced}
-            chart={chart}
-            formWheel={formWheel}
-            figureChart={figureChart}
-            figure={figure}
-            setFigure={setFigure}
-            figureOpts={figureOpts}
-            paired={paired}
-            setPaired={setPaired}
-            companion={companion}
-            setCompanion={setCompanion}
-            harmonicN={harmonicN}
-            setHarmonicN={setHarmonicN}
-            natalJd={natalJd}
-            targetJd={targetJd}
-            lat={la}
-            lon={lo}
-            place={place}
-            zodiac={zodiac}
-            extraBodies={skyExtraBodies}
-            widgetParams={widgetParams}
-            transit={transit}
-            progressed={progressed}
-            focusBodies={focus?.bodies}
-            selectedBody={selectedBody}
-            hoveredBody={hoveredBody}
-            onSelectBody={handleSelectBody}
-            onHoverBody={setHoveredBody}
-            onRelocate={(nlat, nlon, name) => {
-              setLat(String(nlat));
-              setLon(String(nlon));
-              setRelocated(true);
-              if (name) setPlace(name);
-            }}
-            onJumpToCode={() => setCodeOpen(true)}
-            stamp={stamp}
-            ms={ms}
-          />
-
-          <section className={railSpan} aria-label="Chart inspector rail">
-            <div className="tile__h">
-              <b>RAIL</b>
-              <span>{RAIL_LABEL[rail]}</span>
-              {selectedBody && (
-                <i>
-                  <span className="badge badge--accent mono">{selectedBody}</span>
-                </i>
-              )}
-            </div>
-            <div className="tile__b stack--sm">
-              <div
-                className="tabs__list tabs__list--scroll"
-                role="tablist"
-                aria-label="Inspector technique"
-              >
-                {rails.map((id, i) => (
-                  <button
-                    key={id}
-                    ref={(el) => { railTabRefs.current[id] = el; }}
-                    id={`${railBaseId}-${id}`}
-                    type="button"
-                    role="tab"
-                    className="tabs__tab"
-                    aria-selected={rail === id}
-                    tabIndex={rail === id ? 0 : -1}
-                    onClick={() => selectRailTab(id)}
-                    onKeyDown={(e) => onRailTabKeyDown(e, i)}
-                  >
-                    {RAIL_LABEL[id]}
-                  </button>
-                ))}
-              </div>
-
-              <div
-                role="tabpanel"
-                aria-labelledby={`${railBaseId}-${rail}`}
-                className="workspace__rail-panel"
-              >
-                {rail === "reading" && chart && readingInputs && (
-                  <ReadingTab
-                    chart={chart}
-                    engine={engine()}
-                    lat={la}
-                    lonEast={lo}
-                    zodiac={zodiac}
-                    stars={readingInputs.stars}
-                    lots={readingInputs.lots}
-                    selectedBody={selectedBody}
-                    showIds={advanced}
-                  />
-                )}
-                {rail === "reading" && docKind === "form" && compiled && (
-                  <p className="dim small">
-                    A form has no natal reading. Fit {compiled.residual.toFixed(2)}°
-                    {compiled.impossible ? "; these constraints cannot be met" : ""}.
-                  </p>
-                )}
-                {rail === "placements" && chart && (
-                  <PlacementsPanel
-                    chart={chart}
-                    engine={engine()}
-                    lat={la}
-                    lon={lo}
-                    zodiac={zodiac}
-                    advanced={advanced}
-                    extras={extras}
-                    focus={focus}
-                    selectedBody={selectedBody}
-                    hoveredBody={hoveredBody}
-                    onHoverBody={setHoveredBody}
-                    onToggle={toggleFocus}
-                    withAspectsOf={withAspectsOf}
-                  />
-                )}
-                {rail === "aspects" && chart && (
-                  <Aspectarian
-                    chart={chart}
-                    onIsolate={(bodies) => toggleFocus(bodies.join("-"), bodies)}
-                  />
-                )}
-                {rail === "timing" && chart && natalJd != null && targetJd != null && (
-                  <TimingPanel
-                    engine={engine()}
-                    natal={chart}
-                    natalJd={natalJd}
-                    targetJd={targetJd}
-                    lat={la}
-                    lon={lo}
-                    zodiac={zodiac}
-                    advanced={advanced}
-                    sys={sys}
-                    method={method}
-                    setMethod={setMethod}
-                    onSetTarget={setTargetIso}
-                  />
-                )}
-                {rail === "compose" && (
-                  <ComposePanel
-                    engine={engine()}
-                    natal={chart}
-                    natalJd={natalJd}
-                    lat={la}
-                    lon={lo}
-                    zodiac={zodiac}
-                    constraints={constraints}
-                    setConstraints={setConstraints}
-                    formName={label}
-                  />
-                )}
-                {rail === "sky" && chart && (
-                  <InteractiveSkyViewTab
-                    engine={engine()}
-                    jdUt={targetJd ?? chart.jdUt}
-                    lat={la}
-                    lonEast={lo}
-                    extraBodies={skyExtraBodies}
-                    selectedBody={selectedBody}
-                    hoveredBody={hoveredBody}
-                    onSelectBody={handleSelectBody}
-                    onHoverBody={setHoveredBody}
-                  />
-                )}
-                {rail === "rectify" && (
-                  <RectifyPanel
-                    windows={windows}
-                    knownRising={knownRising}
-                    setKnownRising={setKnownRising}
-                    stepMin={stepMin}
-                    setStepMin={setStepMin}
-                    win0={win0}
-                    setWin0={setWin0}
-                    win1={win1}
-                    setWin1={setWin1}
-                    previewSign={
-                      previewJd == null
-                        ? null
-                        : windows.find((w) => Math.abs(w.midJd - previewJd) < 1e-6)?.sign ?? null
-                    }
-                    onPreview={(w) => {
-                      setPreviewJd(w.midJd);
-                      setFigure("natal");
-                    }}
-                    onApply={(w) => {
-                      setIso(isoFromJd(w.midJd));
-                      setTzMode("utc");
-                      setPreviewJd(null);
-                      setTimeUnknown(true);
-                    }}
-                    events={rectifyEvents}
-                    setEvents={setRectifyEvents}
-                    engine={engine()}
-                    lat={la}
-                    lon={lo}
-                    zodiac={zodiac}
-                    advanced={advanced}
-                  />
-                )}
-                {rail === "vedic" && chart && natalJd != null && (
-                  <VedicPanel
-                    engine={engine()}
-                    chart={chart}
-                    natalJd={natalJd}
-                    targetJd={targetJd ?? natalJd}
-                    zodiac={zodiac}
-                    advanced={advanced}
-                    lat={la}
-                    lon={lo}
-                  />
-                )}
-                {rail === "compare" && chart && (
-                  <ComparePanel
-                    engine={engine()}
-                    natal={chart}
-                    set={set}
-                    loadShare={loadShare}
-                    advanced={advanced}
-                    lat={la}
-                    lon={lo}
-                    sys={sys}
-                    zodiac={zodiac}
-                  />
-                )}
-                {rail === "electional" && targetJd != null && (
-                  <ElectionalPanel
-                    engine={engine()}
-                    targetJd={targetJd}
-                    lat={la}
-                    lon={lo}
-                    zodiac={zodiac}
-                  />
-                )}
-                {rail === "synthetic" && natalJd != null && (
-                  <SyntheticPanel
-                    engine={engine()}
-                    natalJd={natalJd}
-                    onRegistered={setSyntheticId}
-                  />
-                )}
-                {rail === "json" && chart && <JsonPanel chart={chart} advanced={advanced} />}
-              </div>
-            </div>
-          </section>
-        </>
-      )}
-
-      {docKind === "birth" && natalJd != null && targetJd != null && (
-        <TimeScrubber
+        <VizStage
           engine={engine()}
+          docKind={docKind}
+          tradition={tradition}
+          kundliStyle={kundliStyle}
+          chart={chart}
+          formWheel={formWheel}
+          figureChart={figureChart}
+          figure={figure}
+          setFigure={(v) => { setFigure(v); setFocus(null); }}
+          figureOpts={figureOpts}
+          paired={beside !== null}
+          companion={beside ?? "sphere"}
+          harmonicN={harmonicN}
+          setHarmonicN={setHarmonicN}
           natalJd={natalJd}
           targetJd={targetJd}
-          targetIso={targetIso}
-          setTargetIso={setTargetIso}
           lat={la}
           lon={lo}
+          place={place}
           zodiac={zodiac}
-          chart={chart}
+          extraBodies={skyExtraBodies}
+          widgetParams={widgetParams}
+          transit={transit}
+          other={otherChart ? { chart: otherChart, name: otherName } : null}
+          progressed={progressed}
+          focusBodies={focus?.bodies}
           selectedBody={selectedBody}
-          onJumpNow={jumpNow}
+          hoveredBody={hoveredBody}
+          onSelectBody={selectBody}
+          onHoverBody={setHoveredBody}
+          onRelocate={(nLat, nLon, name) => {
+            setLat(String(nLat));
+            setLon(String(nLon));
+            // The clock keeps its instant when the place moves.
+            setIso(utIso);
+            setTzMode("utc");
+            setPlace(name ?? "");
+            setActivePreset(null);
+          }}
+          caption={caption}
+          note={note}
         />
-      )}
 
-      {today && (
-        <section className="tile s12" aria-label="Live sky telemetry">
-          <div className="tile__h">
-            <b>NOW</b>
-            <span>Live sky against this chart</span>
-            <i><span className="led led--live" aria-hidden="true" />client-side</i>
+        {chart && docKind === "birth" ? (
+          <Positions
+            chart={chart}
+            selectedBody={selectedBody}
+            hoveredBody={hoveredBody}
+            onSelectBody={selectBody}
+            onHoverBody={setHoveredBody}
+          />
+        ) : null}
+      </div>
+
+      {datedView ? <div className="tool__details">{scrubber}</div> : null}
+
+      <div className="tool__details">
+        <Examples engine={engine()} active={activePreset} onSelect={applyPreset} />
+      </div>
+
+      <section className="tool__details chart-details" aria-label="Details of this chart">
+        <div className="chart-details__head">
+          <div className="chart-tabs" role="tablist" aria-label="Details">
+            {tabs.map((d, i) => (
+              <button
+                key={d}
+                ref={(el) => { tabRefs.current[d] = el; }}
+                id={`${baseId}-${d}`}
+                type="button"
+                role="tab"
+                aria-selected={tab === d}
+                aria-controls={`${baseId}-panel`}
+                tabIndex={tab === d ? 0 : -1}
+                onClick={() => setRail(d)}
+                onKeyDown={(e) => onTabKeyDown(e, i)}
+              >
+                {DETAIL_LABEL[d]}
+              </button>
+            ))}
           </div>
-          <div className="tile__b tile__b--compact">
-            <div className="telemetry">
-              <div className="telemetry__item">
-                <span className="telemetry__label">Moon</span>
-                <span className="telemetry__val mono num">{fmtLon(today.moon)}</span>
-              </div>
-              <div className="telemetry__item">
-                <span className="telemetry__label">Course</span>
-                <span className="telemetry__val mono">{today.voc.isVoid ? "VOC" : today.voc.sign}</span>
-              </div>
-              {today.hour && (
-                <div className="telemetry__item">
-                  <span className="telemetry__label">Hour</span>
-                  <span className="telemetry__val mono">{today.hour.ruler}</span>
-                </div>
-              )}
-              {today.hits.map((h, i) => (
-                <div key={i} className="telemetry__item">
-                  <span className="telemetry__label">Transit</span>
-                  <span className="telemetry__val mono">{h.transit} {h.aspect} {h.natal}</span>
-                </div>
-              ))}
-              {today.st.map((s, i) => (
-                <div key={`st${i}`} className="telemetry__item">
-                  <span className="telemetry__label">Station</span>
-                  <span className="telemetry__val mono">{s.body} {s.dir}</span>
-                </div>
-              ))}
-              {today.patterns.map((p, i) => (
-                <div key={`p${i}`} className="telemetry__item">
-                  <span className="telemetry__label">Pattern</span>
-                  <span className="telemetry__val mono">{PATTERN_LABEL[p.kind] ?? p.kind}</span>
-                </div>
-              ))}
+          {moreDetails.length ? (
+            <div className="chart-details__more">
+              <label className="sr-only" htmlFor={`${baseId}-more`}>More details</label>
+              <select id={`${baseId}-more`} value="" onChange={(e) => e.target.value && setRail(e.target.value as RailId)}>
+                <option value="">More details</option>
+                {moreDetails.map((d) => <option key={d} value={d}>{DETAIL_LABEL[d]}</option>)}
+              </select>
             </div>
-          </div>
-        </section>
-      )}
+          ) : null}
+        </div>
 
-      <CodeCallDrawer
-        code={generatedCode}
-        chart={chart}
-        open={codeOpen}
-        onClose={() => setCodeOpen(false)}
-        selectedBody={selectedBody}
-      />
+        <div role="tabpanel" id={`${baseId}-panel`} aria-labelledby={`${baseId}-${tab}`} className="chart-panel">
+          {datedTab ? scrubber : null}
+          {DEEP_DETAILS.includes(tab) && !(tab === "compare" && !birthCount) ? (
+            <label className="chart-check">
+              <input type="checkbox" checked={deep} onChange={(e) => setDeep(e.target.checked)} />
+              Show everything
+            </label>
+          ) : null}
+
+          {tab === "reading" && chart && readingInputs && (
+            <ReadingTab
+              chart={chart}
+              engine={engine()}
+              lat={la}
+              lonEast={lo}
+              zodiac={zodiac}
+              stars={readingInputs.stars}
+              lots={readingInputs.lots}
+              selectedBody={selectedBody}
+              showIds={deep}
+            />
+          )}
+          {tab === "placements" && chart && (
+            <PlacementsPanel
+              chart={chart}
+              engine={engine()}
+              lat={la}
+              lon={lo}
+              zodiac={zodiac}
+              extras={extras}
+              focus={focus}
+              onToggle={isolate}
+            />
+          )}
+          {tab === "aspects" && chart && (
+            <Aspectarian chart={chart} onIsolate={(bodies) => isolate(bodies.join("-"), bodies)} isolated={focus?.key ?? null} />
+          )}
+          {tab === "timing" && chart && natalJd != null && targetJd != null && (
+            <>
+              {today ? (
+                <section className="chart-part">
+                  <h3>The sky now</h3>
+                  <ul className="chart-list">
+                    <li>
+                      The Moon is at {fmtLon(today.moon).trim()}
+                      {today.voc.isVoid ? ", void of course" : ""}.
+                    </li>
+                    {today.hour ? <li>The planetary hour belongs to {bodyName(today.hour.ruler)}.</li> : null}
+                    {today.hits.map((h, i) => (
+                      <li key={i}>{bodyName(h.transit)} {h.aspect} {bodyName(h.natal)} in this chart, orb {h.orb}°.</li>
+                    ))}
+                    {today.st.map((s, i) => (
+                      <li key={`st${i}`}>{bodyName(s.body)} stations {s.dir} on {readableIso(isoFromJd(s.jd))} UT.</li>
+                    ))}
+                    {today.patterns.map((p, i) => <li key={`p${i}`}>{PATTERN_LABEL[p.kind] ?? p.kind} in the sky.</li>)}
+                  </ul>
+                </section>
+              ) : null}
+              <TimingPanel
+                engine={engine()}
+                natal={chart}
+                natalJd={natalJd}
+                targetJd={targetJd}
+                lat={la}
+                lon={lo}
+                zodiac={zodiac}
+                advanced={deep}
+                sys={sys}
+                method={method}
+                setMethod={setMethod}
+                onSetTarget={chooseTarget}
+              />
+            </>
+          )}
+          {tab === "compose" && (
+            <ComposePanel
+              engine={engine()}
+              natal={chart}
+              natalJd={natalJd}
+              lat={la}
+              lon={lo}
+              zodiac={zodiac}
+              constraints={constraints}
+              setConstraints={setConstraints}
+              onDraw={docKind === "form" ? undefined : () => { setDocKind("form"); setFigure("natal"); setActivePreset(null); }}
+            />
+          )}
+          {tab === "sky" && chart && (
+            <InteractiveSkyViewTab
+              engine={engine()}
+              jdUt={targetJd ?? chart.jdUt}
+              lat={la}
+              lonEast={lo}
+              extraBodies={skyExtraBodies}
+              selectedBody={selectedBody}
+              hoveredBody={hoveredBody}
+              onSelectBody={selectBody}
+              onHoverBody={setHoveredBody}
+            />
+          )}
+          {tab === "rectify" && (
+            <RectifyPanel
+              windows={windows}
+              knownRising={knownRising}
+              setKnownRising={setKnownRising}
+              stepMin={stepMin}
+              setStepMin={setStepMin}
+              win0={win0}
+              setWin0={setWin0}
+              win1={win1}
+              setWin1={setWin1}
+              previewStart={windows.find((w) => previewJd != null && Math.abs(w.midJd - previewJd) < 1e-6)?.startJd ?? null}
+              onPreview={(w) => {
+                setPreviewJd(w.midJd);
+                setFigure("natal");
+              }}
+              onApply={(w) => {
+                setIso(isoFromJd(w.midJd));
+                setTzMode("utc");
+                setPreviewJd(null);
+                setTimeUnknown(false);
+                setActivePreset(null);
+              }}
+              events={rectifyEvents}
+              setEvents={setRectifyEvents}
+              engine={engine()}
+              lat={la}
+              lon={lo}
+              zodiac={zodiac}
+              advanced={deep}
+            />
+          )}
+          {tab === "vedic" && chart && natalJd != null && (
+            <VedicPanel
+              engine={engine()}
+              chart={chart}
+              natalJd={natalJd}
+              targetJd={targetJd ?? natalJd}
+              zodiac={zodiac}
+              advanced={deep}
+              lat={la}
+              lon={lo}
+            />
+          )}
+          {tab === "compare" && chart && (
+            <ComparePanel
+              engine={engine()}
+              natal={chart}
+              births={births}
+              other={other}
+              otherChart={otherChart}
+              onPickOther={setCompareIdx}
+              loadShare={(s) => loadShare(s)}
+              loadExample={() => applyPreset(PLAYGROUND_PRESETS.find((p) => p.id === "synastry-pair")!)}
+              advanced={deep}
+              lat={la}
+              lon={lo}
+              zodiac={zodiac}
+            />
+          )}
+          {tab === "electional" && targetJd != null && (
+            <ElectionalPanel engine={engine()} targetJd={targetJd} lat={la} lon={lo} zodiac={zodiac} />
+          )}
+          {tab === "synthetic" && natalJd != null && (
+            <SyntheticPanel engine={engine()} natalJd={natalJd} onRegistered={setSyntheticId} />
+          )}
+        </div>
+      </section>
+
+      <CodeCallDrawer code={code} chart={docKind === "form" ? null : chart} />
+      <p className="sr-only" role="status" aria-live="polite">{statusMessage}</p>
     </div>
   );
 }

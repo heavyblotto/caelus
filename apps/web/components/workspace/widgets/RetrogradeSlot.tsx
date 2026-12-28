@@ -1,11 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import type { Engine } from "caelus";
 import { deriveRetro } from "caelus-widgets/retrograde-scrub";
 import { RetrogradeScrub } from "caelus-widgets/retrograde-scrub-widget";
-import { WHEEL_THEME } from "../../../lib/wheelTheme";
-import type { PlaygroundChartParams } from "../util";
+import { WHEEL_THEME_PLOT } from "../../../lib/wheelTheme";
+import { bodyName, type PlaygroundChartParams } from "../util";
 
 const RETRO_BODIES = [
   "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune",
@@ -15,6 +15,7 @@ export default function RetrogradeSlot({
   engine, params,
 }: { engine: Engine; params: PlaygroundChartParams }) {
   const [body, setBody] = useState<string>("mercury");
+  const id = useId();
   const scene = useMemo(() => {
     try {
       return deriveRetro(engine, { ...params, body });
@@ -24,26 +25,19 @@ export default function RetrogradeSlot({
   }, [engine, params, body]);
 
   return (
-    <div className="stack--sm">
-      <div className="field field--select">
-        <span className="field__label">body</span>
-        <select
-          className="control"
-          value={body}
-          onChange={(e) => setBody(e.target.value)}
-          aria-label="retrograde body"
-        >
-          {RETRO_BODIES.map((id) => (
-            <option key={id} value={id}>{id}</option>
+    <div className="lens lens--stack">
+      <div className="field chart-short">
+        <label htmlFor={id}>Planet</label>
+        <select id={id} value={body} onChange={(e) => setBody(e.target.value)}>
+          {RETRO_BODIES.map((b) => (
+            <option key={b} value={b}>{bodyName(b)}</option>
           ))}
         </select>
       </div>
       {scene ? (
-        <RetrogradeScrub scene={scene} size={460} theme={WHEEL_THEME} />
+        <RetrogradeScrub key={`${body}-${scene.jdUt}`} scene={scene} size={880} theme={WHEEL_THEME_PLOT} />
       ) : (
-        <p className="dim small">
-          No {body} retrograde loop in the scan window around this instant.
-        </p>
+        <p>{bodyName(body)} makes no retrograde loop near this date.</p>
       )}
     </div>
   );

@@ -13,9 +13,10 @@ import { Engine, dirFromAzAlt, unitVector, VERSION, type Vec3 } from "caelus";
 import { loadNodeData } from "caelus/node";
 import { ChartDerivation } from "../src/derivation-widget.js";
 import {
-  derivationDatum, shiftInstant, STATION_CAPTIONS, type SceneBody,
+  derivationDatum, shiftInstant, STEP_HINTS, STATION_CAPTIONS, type SceneBody,
   deriveScene, DerivationFigure, DERIVATION_STATIONS, HOME_DERIVATION_STATIONS,
 } from "../src/derivation.js";
+import { positionOf, scaleOf } from "../src/step-console.js";
 import type { DerivationParams } from "../src/spec.js";
 
 const SIGN_GLYPHS = ["♈", "♉", "♊", "♋", "♌", "♍",
@@ -140,7 +141,14 @@ const render = (t: number, follow?: string) =>
   );
   assert(html.includes("<svg"), "widget: figure present");
   assert(html.includes("Ecliptic"), "widget: station labels present");
-  assert(html.includes("ecliptic · t 0.50"), "widget: datum line");
+  assert(html.includes("<strong>Sphere") && html.includes(STEP_HINTS.sphere),
+    "widget: the present step is named, with what it shows");
+  assert(HOME_DERIVATION_STATIONS.every((s) => html.includes(`>${s.label}</span>`)),
+    "widget: every step is on the scale");
+  for (const t of [0, 0.02, 0.12, 0.3, 0.7, 1]) {
+    assert(Math.abs(positionOf(scaleOf(t, HOME_DERIVATION_STATIONS), HOME_DERIVATION_STATIONS) - t) < 1e-9,
+      `widget: the scale and the figure agree at ${t}`);
+  }
 }
 
 // ----------------------------------------------------- console datum
@@ -299,33 +307,33 @@ const render = (t: number, follow?: string) =>
       `captions: home station ${s.id} captioned`);
   }
   const bare = renderToStaticMarkup(<ChartDerivation scene={scene} />);
-  assert(bare.includes("▸"), "controls: autoplay affordance present");
-  assert(!bare.includes("clock"), "controls: no clock without an engine");
+  assert(bare.includes(">Play</button>") && !bare.includes("Pause"), "controls: one Play button at rest");
+  assert(!bare.includes("minutes later") && !bare.includes("Latitude"), "controls: no time or latitude without an engine");
 
   const withEngine = renderToStaticMarkup(
     <ChartDerivation scene={scene} initialT={0.25}
       getEngine={() => Promise.reject(new Error("ssr"))} />,
   );
-  assert(withEngine.includes("−4m") && withEngine.includes("+4m"),
-    "controls: clock nudge with an engine");
-  assert(withEngine.includes("lat "),
+  assert(/>4(<!-- -->)? minutes earlier</.test(withEngine) && />4(<!-- -->)? minutes later</.test(withEngine),
+    "controls: time buttons with an engine");
+  assert(withEngine.includes("Latitude, "),
     "controls: latitude control at SPHERE");
   const atSky = renderToStaticMarkup(
     <ChartDerivation scene={scene} initialT={0}
       getEngine={() => Promise.reject(new Error("ssr"))} />,
   );
-  assert(!atSky.includes("lat "),
-    "controls: latitude control only at SPHERE");
+  assert(atSky.includes("Latitude, "),
+    "controls: the latitude control stays in place at every step");
 
   const captioned = renderToStaticMarkup(
     <ChartDerivation
       scene={{ ...scene, params: { ...scene.params, captions: true } }}
-      initialT={0.75}
+      initialT={0.08}
     />,
   );
   assert(captioned.includes(STATION_CAPTIONS.horizon),
     "captions: drawn when the instance asks");
-  assert(!renderToStaticMarkup(<ChartDerivation scene={scene} initialT={0.75} />)
+  assert(!renderToStaticMarkup(<ChartDerivation scene={scene} initialT={0.08} />)
     .includes(STATION_CAPTIONS.horizon),
   "captions: absent by default");
 }

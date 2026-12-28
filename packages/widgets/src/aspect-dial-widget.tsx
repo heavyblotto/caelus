@@ -1,119 +1,98 @@
 /**
- * caelus-widgets — the interactive aspect dial.
+ * caelus-widgets - the interactive aspect dial.
  *
  * Split from the scene/figure module because this component calls
  * hooks; hosts with React Server Components import the scene module
  * server-side and this one across a client boundary.
  *
- * The console: the datum line (pair, nearest aspect, signed orb,
- * phase, and at rest the next exact hit), the orb rail — a rule with
- * an oxblood index, the design's scrubber — and the live aspectarian
- * beneath it, rows added and removed as the rail moves. Dragging the
- * second body re-reads the dial from scene data; the drag is
- * interaction state, so even the dragged figure is deterministic and
- * shareable. No engine round-trip anywhere: the aspectarian filters
- * the scene's rows and the drag readout is arithmetic on the scene's
- * positions and speeds.
+ * Beside the dial: a sentence that reads the pair, a scale that moves the
+ * second body (as does dragging it on the dial), the widest orb to list, and
+ * the pairs inside it. No engine round-trip anywhere: the list filters the
+ * scene's rows, and the reading is arithmetic on the scene's positions and
+ * speeds.
  */
 import type { ReactElement } from "react";
-import { useState } from "react";
-import { GLYPHS, PLATE_TOKENS } from "caelus-wheel";
-import { PlateConsole } from "./console.js";
+import { useId, useState } from "react";
+import type { WheelTheme } from "caelus-wheel";
 import {
-  ASPECTARIAN_ORB, AspectDialFigure, DEFAULT_DIAL_ORB, dialDatum,
-  type AspectDialScene,
+  ASPECTARIAN_ORB, AspectDialFigure, DEFAULT_DIAL_ORB, dialReadout, type AspectDialScene,
 } from "./aspect-dial.js";
-import { ASPECT_GLYPHS, dm } from "./format.js";
-
-const MONO =
-  "'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
+import { dm } from "./format.js";
+import { Measured } from "./measured.js";
+import { capital, dayOf, inSign, nameOf, theName } from "./names.js";
+import { ScaleInput } from "./scale-input.js";
+import { PickTable } from "./tool.js";
 
 export interface AspectDialProps {
   scene: AspectDialScene;
   size?: number;
+  theme?: Partial<WheelTheme>;
 }
 
-export function AspectDial({ scene, size }: AspectDialProps): ReactElement {
-  const [dragLon, setDragLon] = useState<number | null>(null);
+const arc = (deg: number): string => { const [d, m] = dm(deg); return `${d}°${m}′`; };
+
+/** The pair in one or two sentences, for the sky or for a moved second body. */
+export function dialSentence(scene: AspectDialScene, movedLon?: number): string {
+  const { a, b } = scene.pair;
+  const lonB = movedLon ?? scene.bodies.find((x) => x.id === b)?.lon ?? 0;
+  const r = dialReadout(scene, lonB);
+  if (!r) return "";
+  const inOrb = Math.abs(r.orb) <= (scene.orbs[r.aspect] ?? 0);
+  const head = inOrb
+    ? `${capital(theName(a))} and ${theName(b)} are in ${r.aspect}, ${arc(r.orb)} from exact and ${r.phase === "exact" ? "exact now" : r.phase}.`
+    : `${capital(theName(a))} and ${theName(b)} are ${arc(r.sep)} apart, in no major aspect. The nearest is the ${r.aspect}, ${arc(r.orb)} away.`;
+  if (movedLon !== undefined) return head;
+  if (scene.nextExact) return `${head} The next exact ${scene.nextExact.aspect} is on ${dayOf(scene.nextExact.jdUt)}.`;
+  return `${head} None is exact within ${Math.round(scene.windowDays / 365.25)} years.`;
+}
+
+export function AspectDial({ scene, size = 460, theme }: AspectDialProps): ReactElement {
+  const [moved, setMoved] = useState<number | null>(null);
   const [orb, setOrb] = useState(scene.params.orb ?? DEFAULT_DIAL_ORB);
-
-  const rows = scene.aspectarian.filter((r) => Math.abs(r.orb) <= orb);
-  const [od, om] = dm(orb);
-
-  const cell = {
-    padding: "1px 10px 1px 0",
-    textAlign: "left" as const,
-    fontWeight: "normal" as const,
-  };
+  const id = useId();
+  const second = scene.pair.b;
+  const lon = moved ?? scene.bodies.find((x) => x.id === second)?.lon ?? 0;
+  const all = scene.aspectarian.filter((r) => r.a !== "mean_node" && r.b !== "mean_node");
+  const rows = all.filter((r) => Math.abs(r.orb) <= orb);
 
   return (
-    <div>
-      <AspectDialFigure
-        scene={scene}
-        dragLonB={dragLon ?? undefined}
-        size={size}
-        onDrag={(lon) => setDragLon(lon)}
-      />
-      <div
-        style={{
-          marginTop: "8px",
-          borderTop: `1px solid ${PLATE_TOKENS.rule}`,
-          paddingTop: "6px",
-          fontFamily: MONO,
-          userSelect: "none",
-        }}
-      >
-        <div style={{ fontSize: "11px", color: PLATE_TOKENS.mutedInk }}>
-          {dialDatum(scene, dragLon ?? undefined)}
-          {dragLon !== null && (
-            <>
-              {" · "}
-              <button
-                type="button"
-                onClick={() => setDragLon(null)}
-                style={{
-                  background: "none", border: "none", padding: 0,
-                  fontFamily: MONO, fontSize: "11px",
-                  color: PLATE_TOKENS.mutedInk, cursor: "pointer",
-                  textDecoration: "underline",
-                }}
-              >
-                reset
-              </button>
-            </>
-          )}
+    <div className="lens">
+      <Measured max={size} className="lens__figure">
+        {(w) => (
+          <AspectDialFigure scene={scene} dragLonB={moved ?? undefined} size={w} onDrag={setMoved} theme={theme} />
+        )}
+      </Measured>
+      <div className="lens__side">
+        <p className="lens__answer" aria-live="polite">{dialSentence(scene, moved ?? undefined)}</p>
+        <div className="field">
+          <label htmlFor={`${id}-lon`}>{nameOf(second)} at {inSign(lon)}</label>
+          <ScaleInput
+            id={`${id}-lon`} min={0} max={359.5} step={0.5} value={lon} divisions={12} major={3}
+            labels={["Aries", "Cancer", "Libra", "Capricorn", ""]}
+            aria-valuetext={inSign(lon)} onChange={(e) => setMoved(Number(e.target.value))}
+          />
         </div>
-        <div style={{ marginTop: "4px", fontSize: "10px",
-          letterSpacing: "0.12em", textTransform: "uppercase",
-          color: PLATE_TOKENS.faintInk }}>
-          {`orb ≤ ${od}°${om}′ · ${rows.length} of ${scene.aspectarian.length}`}
+        <div className="lens__buttons">
+          <button type="button" className="btn btn-secondary btn-sm" disabled={moved === null} onClick={() => setMoved(null)}>
+            Return {nameOf(second)} to the chart
+          </button>
         </div>
-        <PlateConsole
-          t={orb / ASPECTARIAN_ORB}
-          onScrub={(t) => setOrb(
-            Math.round(t * ASPECTARIAN_ORB * 2) / 2,
-          )}
+        <div className="field">
+          <label htmlFor={`${id}-orb`}>Aspects within {orb}° of exact, {rows.length} of {all.length}</label>
+          <ScaleInput
+            id={`${id}-orb`} min={0} max={ASPECTARIAN_ORB} step={0.5} value={orb} divisions={10} major={5}
+            labels={["0°", "5°", "10°"]} onChange={(e) => setOrb(Number(e.target.value))}
+          />
+        </div>
+        <PickTable
+          label="Aspects inside the orb" rows={rows} rowId={(r) => `${r.a}-${r.b}`}
+          columns={[
+            { head: "Pair", cell: (r) => `${nameOf(r.a)} and ${nameOf(r.b)}` },
+            { head: "Aspect", cell: (r) => nameOf(r.aspect) },
+            { head: "From exact", cell: (r) => arc(r.orb) },
+            { head: "Phase", cell: (r) => nameOf(r.phase) },
+          ]}
         />
-        <table style={{ borderCollapse: "collapse", marginTop: "4px" }}>
-          <tbody style={{ color: PLATE_TOKENS.mutedInk, fontSize: "11px" }}>
-            {rows.map((r) => {
-              const [rd, rm] = dm(r.orb);
-              return (
-                <tr key={`${r.a}-${r.b}`}>
-                  <td style={{ ...cell, color: PLATE_TOKENS.ink }}>
-                    {`${GLYPHS[r.a] ?? r.a} ${ASPECT_GLYPHS[r.aspect] ?? r.aspect} ${GLYPHS[r.b] ?? r.b}`}
-                  </td>
-                  <td style={cell}>
-                    {`${r.orb < 0 ? "−" : "+"}${rd}°${rm}′`}
-                  </td>
-                  <td style={{ ...cell, color: PLATE_TOKENS.faintInk }}>
-                    {r.phase === "exact" ? "x" : r.phase === "applying" ? "a" : "s"}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
       </div>
     </div>
   );

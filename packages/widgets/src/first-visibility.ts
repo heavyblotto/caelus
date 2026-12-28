@@ -18,7 +18,10 @@ import {
   heliacal, localDay, lunarCrescent, visibility,
   type Engine, type HeliacalEvent, type HeliacalKind,
 } from "caelus";
-import { jdOfYear, stampOf } from "./sky-dating.js";
+import { eraYear, jdOfYear, stampOf } from "./sky-dating.js";
+import {
+  inRange, mcpCall, readPlace, shortEra, type CodeBundle, type ToolExample,
+} from "./tool-core.js";
 
 /** The targets the form offers. A star's id is its catalog name. */
 export const VISIBILITY_TARGETS = [
@@ -100,6 +103,24 @@ export const VISIBILITY_PRESETS: VisibilityPreset[] = [
     pick: { kind: "evening_first", month: 3, day: 25 },
   },
 ];
+
+const EXAMPLE_LABEL: Record<string, string> = {
+  sirius: "Sirius at Memphis, 139", venus: "Venus at Babylon, 2025", crescent: "New crescent at Mecca, 2025",
+};
+
+/** The presets as the tool's examples. */
+export const VISIBILITY_EXAMPLES: Array<ToolExample<VisibilityQuery>> =
+  VISIBILITY_PRESETS.map((p) => ({ id: p.id, label: EXAMPLE_LABEL[p.id], query: p.query }));
+
+/** A query from an untrusted value, such as a shared link, or null. */
+export function readVisibilityQuery(v: unknown): VisibilityQuery | null {
+  if (!v || typeof v !== "object") return null;
+  const { target, place: at, year, extinction } = v as Record<string, unknown>;
+  const place = readPlace(at);
+  if (!place || !VISIBILITY_TARGETS.some((t) => t.id === target) || !inRange(extinction, 0.1, 1)) return null;
+  const q = { target, place, year, extinction } as VisibilityQuery;
+  return visibilityQueryOk(q) ? q : null;
+}
 
 /** Whether a query can be run. */
 export function visibilityQueryOk(q: VisibilityQuery): boolean {
@@ -452,10 +473,98 @@ export function windowText(ev: HeliacalEvent): string {
   return `${shortDate(a)} to ${shortDate(b)}`;
 }
 
-/** The call that reproduces one event, as source text for the code tile. */
-export function visibilitySource(q: VisibilityQuery, kind: HeliacalKind): string {
-  const julian = q.year < 1583;
-  const start = julian ? `julianDay(${q.year}, 1, 1, 0, 0, 0, "julian")` : `julianDay(${q.year}, 1, 1)`;
+/** A stable name for an event, for keys and shared links. */
+export const eventId = (e: HeliacalEvent): string => `${e.kind}-${e.jd.toFixed(1)}`;
+
+/** The event a result opens on: the preset's, or the first return to view. */
+export function firstEvent(q: VisibilityQuery, events: HeliacalEvent[]): HeliacalEvent | null {
+  const p = VISIBILITY_PRESETS.find((x) => x.query === q || JSON.stringify(x.query) === JSON.stringify(q));
+  return (p ? pickEvent(events, p.pick) : null) ?? events.find((e) => isFirst(e.kind)) ?? events[0] ?? null;
+}
+
+/** The answer in one sentence, about the absence the event begins or ends:
+ *  `Sirius vanishes from Memphis on 13 May and returns on 19 Jul 139 CE, 67 days later`. */
+export function visibilityAnswer(
+  q: VisibilityQuery, search: VisibilitySearch, ev: HeliacalEvent | null, where: string,
+): string {
+  const name = VISIBILITY_TARGETS.find((t) => t.id === q.target)!.label;
+  const all = [...search.events, ...search.outside];
+  if (!ev) return `${name} has no first or last appearance from ${where} in ${shortEra(eraYear(q.year))}`;
+  if (search.gaps.length === 0 && neverLost(all)) return `${name} stays in view from ${where} all year`;
+  const gap = absencesOf(all).find(([a, b]) => a === ev.jd || b === ev.jd);
+  const day = (jd: number): string => shortEra(dateText(jd));
+  if (gap && gap[1] !== null) {
+    const days = gapDays([gap[0], gap[1]], q.place.lonEast);
+    // The year is said once when both dates fall in it.
+    const year = / \d+(?: B?CE)?$/;
+    const [out, back] = [day(gap[0]), day(gap[1])];
+    const first = year.exec(out)?.[0] === year.exec(back)?.[0] ? out.replace(year, "") : out;
+    return `${name} vanishes from ${where} on ${first} and returns on ${back}, `
+      + `${days} ${days === 1 ? "day" : "days"} later`;
+  }
+  return `${name} is ${isFirst(ev.kind) ? "first seen again" : "last seen"} from ${where} on ${day(ev.jd)}`;
+}
+
+/** The day a search has to start from to find this event next: five days
+ *  before it, or 1 January when there is none. */
+function searchStart(q: VisibilityQuery, ev: HeliacalEvent | null): { year: number; month: number; day: number } {
+  if (!ev) return { year: q.year, month: 1, day: 1 };
+  const { year, month, day } = stampOf(ev.jd - 5);
+  return { year, month, day };
+}
+
+/** The code for the present inputs and the selected event. */
+export function visibilityCode(
+  q: VisibilityQuery, search: VisibilitySearch | null, ev: HeliacalEvent | null,
+): CodeBundle {
+  const kind = ev?.kind ?? defaultKind(q.target);
+  const from = searchStart(q, ev);
+  const moon = q.target === "moon";
+  const dates = (e: HeliacalEvent): Record<string, unknown> => ({
+    kind: e.kind, date: dateText(e.jd), jd: Number(e.jd.toFixed(5)),
+    earliest: e.earliest == null ? null : Number(e.earliest.toFixed(5)),
+    latest: e.latest == null ? null : Number(e.latest.toFixed(5)),
+  });
+  return {
+    ts: visibilitySource(q, kind, from),
+    python: [
+      "from astroengine import Engine",
+      "from astroengine.core import julian_day",
+      "from astroengine.heliacal import heliacal",
+      "",
+      "engine = Engine()",
+      `start = julian_day(${from.year}, ${from.month}, ${from.day}${from.year < 1583 ? ", calendar=\"julian\"" : ""})`,
+      `event = heliacal(engine, "${q.target}", start, ${q.place.lat}, ${q.place.lonEast},`,
+      `                 kind="${kind}"${moon ? "" : `, extinction=${q.extinction}`})`,
+      "print(event[\"jd\"], event[\"earliest\"], event[\"latest\"])",
+    ].join("\n"),
+    mcp: mcpCall("heliacal", {
+      target: q.target, lat: q.place.lat, lon: q.place.lonEast,
+      start_year: from.year, start_month: from.month, start_day: from.day, kind,
+      ...(moon ? {} : { extinction: q.extinction }),
+    }),
+    json: {
+      target: q.target, year: q.year, place: q.place,
+      ...(moon ? {} : { extinction: q.extinction }),
+      selected: ev ? {
+        ...dates(ev),
+        ...(ev.method === "crescent"
+          ? { q: ev.q, zone: ev.zone, lagMinutes: ev.lagMinutes }
+          : { margin: ev.margin, altitude: ev.altitude, sunAltitude: ev.sunAltitude }),
+      } : null,
+      events: (search?.events ?? []).map(dates),
+    },
+  };
+}
+
+/** The call that reproduces one event, as source text. It searches from
+ *  1 January of the query's year unless it is given another day. */
+export function visibilitySource(
+  q: VisibilityQuery, kind: HeliacalKind, from = { year: q.year, month: 1, day: 1 },
+): string {
+  const julian = from.year < 1583;
+  const date = `${from.year}, ${from.month}, ${from.day}`;
+  const start = julian ? `julianDay(${date}, 0, 0, 0, "julian")` : `julianDay(${date})`;
   const opts: string[] = [];
   if (kind !== "morning_first") opts.push(`kind: "${kind}"`);
   if (q.target !== "moon" && q.extinction !== 0.25) opts.push(`extinction: ${q.extinction}`);
@@ -472,28 +581,4 @@ export function visibilitySource(q: VisibilityQuery, kind: HeliacalKind): string
     `calendarDate(ev.jd${julian ? ", \"julian\"" : ""});`,
     "// the next one: search again from ev.jd + 1",
   ].join("\n");
-}
-
-/** One event as the engine returns it, abridged, for the code tile. */
-export function visibilityReturned(ev: HeliacalEvent | null): string {
-  if (!ev) return "null";
-  const n = (v: number | null | undefined, d: number): string =>
-    v === null || v === undefined ? "null" : v.toFixed(d);
-  const lines = [
-    `{ target: "${ev.target}", kind: "${ev.kind}",`,
-    `  method: "${ev.method}",`,
-    `  jd: ${n(ev.jd, 5)},`,
-    `  earliest: ${n(ev.earliest, 5)}, latest: ${n(ev.latest, 5)},`,
-    `  conjunction: ${n(ev.conjunction, 5)},`,
-  ];
-  if (ev.method === "crescent") {
-    lines.push(`  q: ${n(ev.q, 3)}, zone: "${ev.zone}", lagMinutes: ${n(ev.lagMinutes, 1)},`);
-    lines.push(`  arcv: ${n(ev.arcv, 2)}, arcl: ${n(ev.arcl, 2)}, daz: ${n(ev.daz, 2)}, width: ${n(ev.width, 2)} }`);
-  } else {
-    lines.push(`  margin: ${n(ev.margin, 2)}, magnitude: ${n(ev.magnitude, 2)},`);
-    lines.push(`  altitude: ${n(ev.altitude, 1)}, azimuth: ${n(ev.azimuth, 1)},`);
-    lines.push(`  sunAltitude: ${n(ev.sunAltitude, 1)}, arcusVisionis: ${n(ev.arcusVisionis, 1)},`);
-    lines.push(`  extinction: ${n(ev.extinction, 2)}, spread: ${n(ev.spread, 2)} }`);
-  }
-  return lines.join("\n");
 }

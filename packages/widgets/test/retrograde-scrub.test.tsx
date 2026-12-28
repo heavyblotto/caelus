@@ -15,7 +15,7 @@ import {
   deriveRetro, helioAt, restCursor, retroDatum, RetrogradeFigure,
   retroState,
 } from "../src/retrograde-scrub.js";
-import { RetrogradeScrub, retroStations } from "../src/retrograde-scrub-widget.js";
+import { retroSentence, RetrogradeScrub, retroStations } from "../src/retrograde-scrub-widget.js";
 import type { RetrogradeScrubSpec } from "../src/spec.js";
 
 let checks = 0;
@@ -135,11 +135,20 @@ const scene = deriveRetro(eng, spec.params);
   const stations = retroStations(scene);
   assert(stations.length === scene.stations.length
     && stations.every((s) => s.t >= 0 && s.t <= 1),
-    "the rail carries a snap station per station in the window");
-  assert(stations.some((s) => s.label === "SR")
-    && stations.some((s) => s.label === "SD"),
-    "release-snap lands on the stations");
-  assert(html.includes("°/day"), "the datum reads the speed");
+    "the scale carries a station per station in the window");
+  assert(stations.some((s) => s.label === "Turns retrograde")
+    && stations.some((s) => s.label === "Turns direct"),
+    "each station is named by what happens at it");
+  assert((html.match(/<button/g) ?? []).length === scene.stations.length,
+    "one button goes to each station");
+  assert(html.includes("° a day"), "the sentence reads the speed");
+  const mid = (scene.loop.sr + scene.loop.sd) / 2;
+  assert(retroSentence(scene, mid).includes("moving backward")
+    && retroSentence(scene, scene.to).includes("moving forward")
+    && retroSentence(scene, scene.loop.sr).includes("standing still"),
+    "and says which way the body moves");
+  assert(html.includes("SR") && !renderToStaticMarkup(<RetrogradeScrub scene={scene} theme={{}} />).includes(">SR<"),
+    "a themed graph spells the stations out");
   // Resting cursor: the instant is past the loop, so the plate rests
   // at the window's end.
   assert(restCursor(scene) === scene.to,

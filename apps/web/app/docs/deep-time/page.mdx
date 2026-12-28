@@ -1,12 +1,11 @@
+import { DeltaTFigure } from "../../../components/docs/GuideFigures";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Deep Time",
+  title: "Deep time",
   description: "Compute planetary positions back to 3000 BCE using binary era packs, Julian calendar dates, Earth-rotation offsets (ΔT), and epoch uncertainty checks.",
   path: "/docs/deep-time",
 });
-
-<div className="eyebrow" style={{ marginBottom: "0.6rem" }}>Guides</div>
 
 # Deep time
 
@@ -16,6 +15,8 @@ on demand in the browser. Historical astronomy also requires switching to the
 Julian calendar, modeling Earth's rotational drift (ΔT), and checking which
 bodies are excluded before their ephemeris spans begin. This guide covers all
 four.
+
+<DeltaTFigure />
 
 ```ts
 import {
@@ -165,7 +166,7 @@ chart.unavailable;   // ["chiron"]
 | Pluto | 19°03′ Aquarius |
 
 The Ascendant sits at 20°26′ Capricorn, matching the 76 CE chart recovered in
-the [Sky Dating](/docs/sky-dating) guide from seven zodiac signs alone.
+the [Sky dating](/docs/sky-dating) guide from seven zodiac signs alone.
 
 Bodies whose ephemeris packs do not cover the target timestamp are listed in
 `chart.unavailable` and omitted from `chart.bodies`, ensuring uncalibrated
@@ -278,8 +279,8 @@ chartStability(engine, jd, { lat: 41.9, lonEast: 12.5 }).summary;
 
 In this Rome chart, all 31 chart facts (signs, houses, aspects, retrograde
 status, sect, and angle signs) hold across the uncertainty band. See
-[Uncertain Times](/docs/uncertain-time) for `chartStability` options, or
-[Sky Dating](/docs/sky-dating) when you need to recover an unknown historical
+[Uncertain times](/docs/uncertain-time) for `chartStability` options, or
+[Sky dating](/docs/sky-dating) when you need to recover an unknown historical
 date from planetary placements.
 
 ## Limits
@@ -288,7 +289,7 @@ date from planetary placements.
   serves small bodies starting around 1600 CE, so they are unavailable before
   then.
 - Published arcsecond validation bounds cover 1000 to 3000 CE on the
-  [Validation](/validation) page; pre-1000 CE era packs only report the
+  [Accuracy](/validation) page; pre-1000 CE era packs only report the
   polynomial fit residuals tabulated above.
 - ΔT sigma estimates before −2000 extrapolate the published table linearly past
   its lower boundary. At 3000 BCE, the one-sigma clock error reaches an hour

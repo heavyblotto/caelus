@@ -1,24 +1,24 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { azAlt, fmtLon, voidOfCourse, type BodyId, type Chart, type Engine, type Zodiac } from "caelus";
-import { formatDeltaJd, isoFromJd, speedRegime, twilightRegime } from "./util";
+import { bodyName, describeOffset, isoFromJd, speedRegime, twilightRegime } from "./util";
 import GraduatedRange from "../motifs/GraduatedRange";
 
 const SPEEDS: Array<{ id: string; label: string; daysPerTick: number }> = [
-  { id: "1h", label: "1h/s", daysPerTick: 1 / 24 / 4 },
-  { id: "1d", label: "1d/s", daysPerTick: 1 / 4 },
-  { id: "7d", label: "7d/s", daysPerTick: 7 / 4 },
-  { id: "30d", label: "30d/s", daysPerTick: 30 / 4 },
+  { id: "1h", label: "1 hour a second", daysPerTick: 1 / 24 / 4 },
+  { id: "1d", label: "1 day a second", daysPerTick: 1 / 4 },
+  { id: "7d", label: "1 week a second", daysPerTick: 7 / 4 },
+  { id: "30d", label: "30 days a second", daysPerTick: 30 / 4 },
 ];
 
-const STEPS: Array<{ label: string; days: number; title: string }> = [
-  { label: "-1mo", days: -30, title: "Step back 30 days" },
-  { label: "-1d", days: -1, title: "Step back 1 day (shortcut: [)" },
-  { label: "-1h", days: -1 / 24, title: "Step back 1 hour (shortcut: Shift+[)" },
-  { label: "+1h", days: 1 / 24, title: "Step forward 1 hour (shortcut: Shift+])" },
-  { label: "+1d", days: 1, title: "Step forward 1 day (shortcut: ])" },
-  { label: "+1mo", days: 30, title: "Step forward 30 days" },
+const STEPS: Array<{ label: string; name: string; days: number }> = [
+  { label: "−30 d", name: "Back 30 days", days: -30 },
+  { label: "−1 d", name: "Back 1 day", days: -1 },
+  { label: "−1 h", name: "Back 1 hour", days: -1 / 24 },
+  { label: "+1 h", name: "Forward 1 hour", days: 1 / 24 },
+  { label: "+1 d", name: "Forward 1 day", days: 1 },
+  { label: "+30 d", name: "Forward 30 days", days: 30 },
 ];
 
 const SLIDER_MIN = -365;
@@ -27,6 +27,7 @@ const SLIDER_MAX = 3650;
 function isTypingTarget(el: EventTarget | null): boolean {
   if (!(el instanceof HTMLElement)) return false;
   const tag = el.tagName;
+  if (el instanceof HTMLInputElement && el.type === "range") return false;
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
   return el.isContentEditable;
 }
@@ -42,7 +43,6 @@ export default function TimeScrubber({
   zodiac,
   chart,
   selectedBody,
-  onJumpNow,
 }: {
   engine: Engine;
   natalJd: number;
@@ -54,8 +54,8 @@ export default function TimeScrubber({
   zodiac: Zodiac;
   chart: Chart | null;
   selectedBody: string | null;
-  onJumpNow: () => void;
 }) {
+  const id = useId();
   const [playing, setPlaying] = useState(false);
   const [speedId, setSpeedId] = useState("1d");
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -96,29 +96,24 @@ export default function TimeScrubber({
     return () => window.clearInterval(id);
   }, [playing, reduceMotion, speed.daysPerTick, setTargetIso]);
 
-  // Global keyboard shortcuts: [ / ] step day (Shift for hour), Space play/pause, 0 reset to natal.
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return;
-      if (e.key === "[") {
-        e.preventDefault();
-        stepBy(e.shiftKey ? -1 / 24 : -1);
-      } else if (e.key === "]") {
-        e.preventDefault();
-        stepBy(e.shiftKey ? 1 / 24 : 1);
-      } else if (e.key === " " && !reduceMotion) {
-        if (e.target instanceof HTMLButtonElement || e.target instanceof HTMLAnchorElement) return;
-        e.preventDefault();
-        setPlaying((p) => !p);
-      } else if (e.key === "0") {
-        e.preventDefault();
-        if (e.shiftKey) onJumpNow();
-        else resetToNatal();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [stepBy, resetToNatal, onJumpNow, reduceMotion]);
+  // Shortcuts work only while the focus is inside this control, so Space still
+  // scrolls the rest of the page.
+  const onKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || isTypingTarget(e.target)) return;
+    if (e.key === "[" || e.key === "{") {
+      e.preventDefault();
+      stepBy(e.shiftKey ? -1 / 24 : -1);
+    } else if (e.key === "]" || e.key === "}") {
+      e.preventDefault();
+      stepBy(e.shiftKey ? 1 / 24 : 1);
+    } else if (e.key === " " && !reduceMotion && !(e.target instanceof HTMLButtonElement)) {
+      e.preventDefault();
+      setPlaying((p) => !p);
+    } else if (e.key === "0") {
+      e.preventDefault();
+      resetToNatal();
+    }
+  };
 
   const deltaDays = targetJd - natalJd;
   const sliderVal = Math.max(SLIDER_MIN, Math.min(SLIDER_MAX, Math.round(deltaDays)));
@@ -187,177 +182,98 @@ export default function TimeScrubber({
   }, [engine, targetJd, lat, lon, zodiac, selectedBody, chart]);
 
   const [datePart, timePart] = (targetIso || isoFromJd(targetJd)).split("T");
+  const tracked = telemetry ? bodyName(telemetry.trackedId) : "";
 
   return (
-    <section className="tile s12" aria-label="Time scrubber">
-      <div className="tile__h">
-        <b>TIME</b>
-        <span>Time scrubber</span>
-        <i>
-          <kbd className="kbd">[</kbd> <kbd className="kbd">]</kbd> step ·{" "}
-          <kbd className="kbd">Space</kbd> play · <kbd className="kbd">0</kbd> natal
-        </i>
-      </div>
-      <div className="tile__b scrubber-bar">
-        <div className="scrubber-steps">
-          <div
-            ref={toolbarRef}
-            className="row row--wrap"
-            role="toolbar"
-            aria-label="Time step controls"
-            onKeyDown={onToolbarKeyDown}
-            {...({ focusgroup: "toolbar wrap" } as Record<string, string>)}
-          >
-            <div className="row" role="group" aria-label="Playback">
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                aria-pressed={playing}
-                aria-disabled={reduceMotion || undefined}
-                title={reduceMotion ? "Auto-play disabled by prefers-reduced-motion" : "Play or pause time sweep (Space)"}
-                onClick={() => {
-                  if (!reduceMotion) setPlaying((p) => !p);
-                }}
-              >
-                {playing ? "Pause" : "Play"}
-              </button>
-              <select
-                className="control control--sm"
-                value={speedId}
-                onChange={(e) => setSpeedId(e.target.value)}
-                aria-label="Playback speed"
-              >
-                {SPEEDS.map((s) => (
-                  <option key={s.id} value={s.id}>{s.label}</option>
-                ))}
-              </select>
-            </div>
-
-            <div className="row" role="group" aria-label="Step backward">
-              {STEPS.slice(0, 3).map((s) => (
-                <button
-                  key={s.label}
-                  type="button"
-                  className="btn btn-ghost btn-sm mono"
-                  title={s.title}
-                  onClick={() => stepBy(s.days)}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="row" role="group" aria-label="Jump">
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                title="Reset scrubber to natal instant (shortcut: 0)"
-                onClick={resetToNatal}
-              >
-                Natal
-              </button>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                title="Jump target to current UTC instant (shortcut: Shift+0)"
-                onClick={() => {
-                  setPlaying(false);
-                  setTargetIso(new Date().toISOString().slice(0, 16));
-                }}
-              >
-                Now
-              </button>
-            </div>
-
-            <div className="row" role="group" aria-label="Step forward">
-              {STEPS.slice(3).map((s) => (
-                <button
-                  key={s.label}
-                  type="button"
-                  className="btn btn-ghost btn-sm mono"
-                  title={s.title}
-                  onClick={() => stepBy(s.days)}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="row row--wrap">
+    <section className="chart-time" aria-labelledby={`${id}-h`} onKeyDown={onKeyDown}>
+      <div className="chart-time__head">
+        <h2 className="tool__title" id={`${id}-h`}>Compare with another date</h2>
+        <div className="chart-inputs__pair">
+          <div className="field">
+            <label htmlFor={`${id}-date`}>Date, UT</label>
             <input
-              className="control control--sm"
+              id={`${id}-date`}
               type="date"
-              value={datePart ?? ""}
+              value={datePart}
               onChange={(e) => {
                 if (e.target.value) setTargetIso(`${e.target.value}T${timePart || "12:00"}`);
               }}
-              aria-label="Target UTC date"
             />
+          </div>
+          <div className="field">
+            <label htmlFor={`${id}-time`}>Time, UT</label>
             <input
-              className="control control--sm"
+              id={`${id}-time`}
               type="time"
               value={timePart ?? "12:00"}
               onChange={(e) => {
                 if (e.target.value && datePart) setTargetIso(`${datePart}T${e.target.value}`);
               }}
-              aria-label="Target UTC time"
             />
           </div>
         </div>
-
-        <div className="scrubber__track">
-          <GraduatedRange
-            inputRef={sliderRef}
-            divisions={24}
-            major={6}
-            min={SLIDER_MIN}
-            max={SLIDER_MAX}
-            step={1}
-            value={sliderVal}
-            aria-label="Days from natal instant"
-            aria-valuetext={`${targetIso.replace("T", " ")} UT (${formatDeltaJd(deltaDays)})`}
-            onChange={(e) => setTargetIso(isoFromJd(natalJd + Number(e.target.value)))}
-          />
-        </div>
-
-        <div className="telemetry scrubber-telemetry" aria-label="Live timing telemetry">
-          <div className="telemetry__item">
-            <span className="telemetry__label">Target UT</span>
-            <span className="telemetry__val mono num">{targetIso.replace("T", " ")}</span>
-          </div>
-          <div className="telemetry__item">
-            <span className="telemetry__label">Offset</span>
-            <span className="telemetry__val mono num">{formatDeltaJd(deltaDays)}</span>
-          </div>
-          {telemetry && telemetry.sunAlt != null && (
-            <div className="telemetry__item">
-              <span className="telemetry__label">Sky regime</span>
-              <span className="telemetry__val mono num">
-                {twilightRegime(telemetry.sunAlt)} (Sun {telemetry.sunAlt >= 0 ? "+" : ""}
-                {telemetry.sunAlt.toFixed(1)}°)
-              </span>
-            </div>
-          )}
-          {telemetry && (
-            <div className="telemetry__item">
-              <span className="telemetry__label">Moon</span>
-              <span className="telemetry__val mono num">
-                {fmtLon(telemetry.moonLon)} · {telemetry.voc.isVoid ? "VOC" : telemetry.voc.sign}
-              </span>
-            </div>
-          )}
-          {telemetry && (
-            <div className="telemetry__item">
-              <span className="telemetry__label">{telemetry.trackedId} speed</span>
-              <span className="telemetry__val mono num">
-                {telemetry.dailySpeed >= 0 ? "+" : ""}
-                {telemetry.dailySpeed.toFixed(2)}°/d · {telemetry.regime}
-              </span>
-            </div>
-          )}
-        </div>
       </div>
+
+      <GraduatedRange
+        moment
+        inputRef={sliderRef}
+        divisions={24}
+        major={6}
+        min={SLIDER_MIN}
+        max={SLIDER_MAX}
+        step={1}
+        value={sliderVal}
+        aria-label="Days from the chart"
+        aria-valuetext={`${targetIso.replace("T", " ")} UT, ${describeOffset(deltaDays)}`}
+        onChange={(e) => setTargetIso(isoFromJd(natalJd + Number(e.target.value)))}
+      />
+
+      <div ref={toolbarRef} className="chart-time__steps" role="toolbar" aria-label="Move the date" onKeyDown={onToolbarKeyDown}>
+        {STEPS.map((s) => (
+          <button key={s.label} type="button" className="btn btn-secondary btn-sm" aria-label={s.name} onClick={() => stepBy(s.days)}>
+            {s.label}
+          </button>
+        ))}
+        <button type="button" className="btn btn-secondary btn-sm" onClick={resetToNatal}>Date of the chart</button>
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          onClick={() => {
+            setPlaying(false);
+            setTargetIso(new Date().toISOString().slice(0, 16));
+          }}
+        >
+          Today
+        </button>
+        {reduceMotion ? null : (
+          <button type="button" className="btn btn-secondary btn-sm chart-time__play" onClick={() => setPlaying((p) => !p)}>
+            {playing ? "Pause" : "Play"}
+          </button>
+        )}
+      </div>
+      {reduceMotion ? null : (
+        <div className="field chart-time__speed">
+          <label htmlFor={`${id}-speed`}>Speed</label>
+          <select id={`${id}-speed`} value={speedId} onChange={(e) => setSpeedId(e.target.value)}>
+            {SPEEDS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+          </select>
+        </div>
+      )}
+
+      {telemetry ? (
+        <p className="chart-readout">
+          {describeOffset(deltaDays)}
+          {telemetry.sunAlt != null
+            ? `: ${twilightRegime(telemetry.sunAlt)} at the place, with the Sun at ${telemetry.sunAlt.toFixed(1)}°`
+            : ""}
+          . The Moon is at {fmtLon(telemetry.moonLon).trim()}{telemetry.voc.isVoid ? ", void of course" : ""}. {tracked} moves{" "}
+          {Math.abs(telemetry.dailySpeed).toFixed(2)}° a day, {telemetry.regime}.
+        </p>
+      ) : null}
+      <p className="help">
+        With the focus in this panel, <kbd>[</kbd> and <kbd>]</kbd> move one day, with Shift one hour, <kbd>Space</kbd>{" "}
+        plays, and <kbd>0</kbd> returns to the chart.
+      </p>
     </section>
   );
 }

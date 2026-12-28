@@ -1,51 +1,50 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import PageClose from "./PageClose";
+import { CAPABILITY_GROUPS, docsNeighbours } from "../lib/capabilities";
+import { INSTRUMENTS } from "../lib/instruments";
 
-type CloseConfig = {
-  title: string;
-  secondaryHref?: string;
-  secondaryLabel?: string;
-};
+/** The instruments that show what a guide teaches. */
+function instrumentsFor(pathname: string) {
+  const hrefs = new Set(
+    CAPABILITY_GROUPS.flatMap((g) => g.capabilities)
+      .filter((c) => c.guide === pathname && c.instrument)
+      .map((c) => c.instrument),
+  );
+  return INSTRUMENTS.filter((i) => hrefs.has(i.href));
+}
 
-const DEFAULT_CLOSE: CloseConfig = { title: "Start building" };
-
-/** Custom close blocks on high-intent doc pages; default elsewhere. */
-const CLOSE_BY_PATH: Record<string, CloseConfig> = {
-  "/docs/quickstart": { title: "Install and build" },
-  "/docs/mcp": {
-    title: "Add the engine to your stack",
-    secondaryHref: "/docs/quickstart",
-    secondaryLabel: "Engine quickstart →",
-  },
-  "/docs/charts": { title: "Ship a chart in your app" },
-  "/docs/visualizations": {
-    title: "Try it in the Playground",
-    secondaryHref: "/ephemeris-engine#playground",
-    secondaryLabel: "Playground →",
-  },
-  "/docs/corpus": {
-    title: "Ground an LLM in real chart facts",
-    secondaryHref: "/docs/interpretation",
-    secondaryLabel: "Interpretation layer →",
-  },
-};
-
+/** End of a page in the docs shell: its instrument, then the pages on either side. */
 export default function DocsPageFooter() {
   const pathname = usePathname();
-
-  if (pathname === "/docs") {
-    return null;
-  }
-
-  const config = CLOSE_BY_PATH[pathname] ?? DEFAULT_CLOSE;
+  const { previous, next } = docsNeighbours(pathname);
+  const tools = instrumentsFor(pathname);
+  if (tools.length === 0 && !previous && !next) return null;
 
   return (
-    <PageClose
-      title={config.title}
-      secondaryHref={config.secondaryHref}
-      secondaryLabel={config.secondaryLabel}
-    />
+    <footer className="docs-end">
+      {tools.map((tool) => (
+        <p key={tool.href} className="docs-end__tool">
+          <span>{tool.question}</span> <Link href={tool.href}>Open {tool.title}</Link>
+        </p>
+      ))}
+      {previous || next ? (
+        <nav className="neighbours" aria-label="Previous and next pages">
+          {previous ? (
+            <Link href={previous.href} rel="prev">
+              <span>Previous</span>
+              <b>{previous.label}</b>
+            </Link>
+          ) : null}
+          {next ? (
+            <Link href={next.href} rel="next" className="neighbours__next">
+              <span>Next</span>
+              <b>{next.label}</b>
+            </Link>
+          ) : null}
+        </nav>
+      ) : null}
+    </footer>
   );
 }

@@ -26,7 +26,7 @@ Our first four kills never even needed long GPU runs, because simple arithmetic 
 <BlogToy
   id="kill-bench"
   figure={1}
-  caption="Measured outcomes from four pre-registered Caelus lab checks comparing proposed mechanisms against plain baselines."
+  caption="Results of four Caelus experiments whose pass mark was set in advance, each against simpler methods."
   instrumentHref="/lab"
   instrumentLabel="Open full lab ledger"
 />
@@ -37,7 +37,7 @@ Once we moved past obvious poetic reskins, the dead ends became genuinely instru
 
 Across `20` deterministic 24-hour episodes (`5` latitudes × `4` seasons, `74` ground-truth physical cliffs), running unfiltered `chartStability` over a rolling `±30 min` window triggered **`23.8` phantom alarms per 24 hours** (`476` false wakeups) from non-physical sign, house, and aspect boundary crossings. It burned `383.9 ms/24h` while catching only `43.2%` of the physical transitions. Filtering strictly to `kind === "sect"` eliminated the phantom alarms, yet still evaluated full multi-body charts across a finite-difference grid (`238.2 ms/24h`), missed atmospheric refraction and dip (`80.6%` sunrise/sunset recall), and missed almost every civil twilight cliff (`2.6%` recall, `40.5%` combined).
 
-Calling `sceneGeometry(engine, t, lat, lon).diurnal.minutesToNextTwilight` directly wiped both arms off the board: **`100.0%`** coverage across all four cliff classes, `0.00 min` median timing error, `11.9` wakeups per 24 hours (`-75.2%` vs. 30-minute polling), and `11.2 ms/24h` CPU (**`21.3×` faster** than sect-filtered `chartStability`). `chartStability` stayed right where it belongs: analyzing uncertain timestamps in Instrument I-02.
+Calling `sceneGeometry(engine, t, lat, lon).diurnal.minutesToNextTwilight` directly wiped both arms off the board: **`100.0%`** coverage across all four cliff classes, `0.00 min` median timing error, `11.9` wakeups per 24 hours (`-75.2%` vs. 30-minute polling), and `11.2 ms/24h` CPU (**`21.3×` faster** than sect-filtered `chartStability`). `chartStability` stayed right where it belongs: analyzing uncertain timestamps in [Uncertain Time](/instruments/uncertain-time).
 
 ## `KILL-006 / EXP-011`: Why we do not pitch `when()` as a generic cron job
 
@@ -81,6 +81,6 @@ Working with non-deterministic agents works best when you spend your design ener
 
 Every killed hypothesis, reproducible script, and raw JSON receipt lives in `lab/`:
 
-- Browse the full summary and charts on [Lab Notes](/lab), including `EXP-012 / KILL-007` and `EXP-013`.
+- Browse the full summary and charts on [Lab notes](/lab), including `EXP-012 / KILL-007` and `EXP-013`.
 - Check the workflow overview on [How this was built](/how-it-was-built).
 - Inspect the graveyard directly in `lab/graveyard/KILL-001` through `KILL-007` and run `node lab/scripts/lab.mjs status` in a local checkout.

@@ -1,511 +1,356 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
-import type { HouseSystem, Zodiac } from "caelus";
+import { useEffect, useId, useRef, useState } from "react";
+import { HOUSE_SYSTEMS, type HouseSystem, type Zodiac } from "caelus";
 import CityPicker, { type City } from "../CityPicker";
 import type { KundliStyle, Share, Tradition } from "../../lib/share";
-import type { DocKind } from "./util";
-import { PLAYGROUND_PRESETS, QUICK_CITIES, type PlaygroundPreset } from "./presets";
-
-const SYSTEMS: HouseSystem[] = [
-  "placidus", "whole_sign", "equal", "porphyry",
-  "koch", "regiomontanus", "campanus", "alcabitius",
-  "morinus", "meridian", "polich_page", "vehlow",
-];
+import { houseSystemName, parseIso, fmtIso, readableIso, type CompanionView, type DocKind } from "./util";
 
 const ZODIACS: Array<[string, Zodiac]> = [
-  ["tropical", "tropical"],
-  ["sidereal · lahiri", "sidereal:lahiri"],
-  ["sidereal · fagan/bradley", "sidereal:fagan_bradley"],
-  ["sidereal · krishnamurti", "sidereal:krishnamurti"],
-  ["sidereal · raman", "sidereal:raman"],
-  ["sidereal · yukteshwar", "sidereal:yukteshwar"],
+  ["Tropical", "tropical"],
+  ["Sidereal, Lahiri", "sidereal:lahiri"],
+  ["Sidereal, Fagan/Bradley", "sidereal:fagan_bradley"],
+  ["Sidereal, Krishnamurti", "sidereal:krishnamurti"],
+  ["Sidereal, Raman", "sidereal:raman"],
+  ["Sidereal, Yukteshwar", "sidereal:yukteshwar"],
+  ["Sidereal, Galactic Center at 0 Sagittarius", "sidereal:galcent_0sag"],
+  ["Sidereal, True Citra", "sidereal:true_citra"],
 ];
 
+const BESIDE: Array<[CompanionView | "none", string]> = [
+  ["none", "None"],
+  ["sphere", "Sphere"],
+  ["sky", "Sky view"],
+  ["map", "Map"],
+  ["ephemeris", "Ephemeris graph"],
+];
+
+/**
+ * A text field that waits for a short pause before it hands its value on, so a
+ * half-typed number never redraws the chart. Enter and leaving the field hand
+ * it on at once.
+ */
+export function PausedInput({
+  value,
+  onCommit,
+  ...input
+}: { value: string; onCommit: (v: string) => void } & Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  "value" | "onChange" | "onBlur" | "onKeyDown"
+>) {
+  const [draft, setDraft] = useState(value);
+  const timer = useRef<number | undefined>(undefined);
+  const commit = (v: string) => {
+    window.clearTimeout(timer.current);
+    if (v !== value) onCommit(v);
+  };
+  useEffect(() => setDraft(value), [value]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  return (
+    <input
+      {...input}
+      value={draft}
+      onChange={(e) => {
+        const v = e.target.value;
+        setDraft(v);
+        window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => commit(v), 600);
+      }}
+      onBlur={() => commit(draft)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") commit(draft);
+      }}
+    />
+  );
+}
+
 export interface WorkspaceControlsProps {
-  activePreset: string | null;
-  onSelectPreset: (preset: PlaygroundPreset) => void;
-  onJumpNow: () => void;
+  summary: string;
   tradition: Tradition;
   onSwitchTradition: (t: Tradition) => void;
   kundliStyle: KundliStyle;
-  setKundliStyle: Dispatch<SetStateAction<KundliStyle>>;
-  advanced: boolean;
-  setAdvanced: Dispatch<SetStateAction<boolean>>;
+  setKundliStyle: (v: KundliStyle) => void;
   docKind: DocKind;
   onSwitchDocKind: (kind: DocKind) => void;
   iso: string;
-  setIso: Dispatch<SetStateAction<string>>;
+  utIso: string;
+  setIso: (v: string) => void;
+  /** An exact UT date and time, which switches the inputs to UT. */
+  setExactUt: (v: string) => void;
   lat: string;
-  setLat: (v: string) => void;
   lon: string;
-  setLon: (v: string) => void;
+  setCoords: (lat: string, lon: string, place: string) => void;
   sys: HouseSystem;
   setSys: (v: HouseSystem) => void;
   zodiac: Zodiac;
   setZodiac: (v: Zodiac) => void;
   tzMode: "utc" | "local";
-  setTzMode: Dispatch<SetStateAction<"utc" | "local">>;
+  setTzMode: (v: "utc" | "local") => void;
   place: string;
-  setPlace: Dispatch<SetStateAction<string>>;
+  onPickCity: (c: City) => void;
   label: string;
-  setLabel: Dispatch<SetStateAction<string>>;
+  setLabel: (v: string) => void;
   timeUnknown: boolean;
   setTimeUnknown: (v: boolean) => void;
+  onUseNow: () => void;
   topocentric: boolean;
-  setTopocentric: Dispatch<SetStateAction<boolean>>;
+  setTopocentric: (v: boolean) => void;
   extras: boolean;
-  setExtras: Dispatch<SetStateAction<boolean>>;
+  setExtras: (v: boolean) => void;
   spatial: boolean;
-  setSpatial: Dispatch<SetStateAction<boolean>>;
+  setSpatial: (v: boolean) => void;
   orbOverride: string;
-  setOrbOverride: Dispatch<SetStateAction<string>>;
+  setOrbOverride: (v: string) => void;
+  beside: CompanionView | null;
+  setBeside: (v: CompanionView | null) => void;
+  /** How many options differ from their defaults. */
+  changed: number;
+  error: string | null;
+  clockNote: string | null;
   set: Share[];
-  hasChart: boolean;
-  copied: boolean;
-  jsonCopied: boolean;
-  collectionCopied: boolean;
-  codeOpen: boolean;
-  onToggleCode: () => void;
+  copied: "chart" | "set" | null;
+  saved: boolean;
   onShare: () => void;
-  onCopyJson: () => void;
   onAddToSet: () => void;
   onShareSet: () => void;
   onLoadShare: (s: Share) => void;
   onRemoveFromSet: (i: number) => void;
-  statusMessage: string;
 }
 
-export default function WorkspaceControls({
-  activePreset,
-  onSelectPreset,
-  onJumpNow,
-  tradition,
-  onSwitchTradition,
-  kundliStyle,
-  setKundliStyle,
-  advanced,
-  setAdvanced,
-  docKind,
-  onSwitchDocKind,
-  iso,
-  setIso,
-  lat,
-  setLat,
-  lon,
-  setLon,
-  sys,
-  setSys,
-  zodiac,
-  setZodiac,
-  tzMode,
-  setTzMode,
-  place,
-  setPlace,
-  label,
-  setLabel,
-  timeUnknown,
-  setTimeUnknown,
-  topocentric,
-  setTopocentric,
-  extras,
-  setExtras,
-  spatial,
-  setSpatial,
-  orbOverride,
-  setOrbOverride,
-  set,
-  hasChart,
-  copied,
-  jsonCopied,
-  collectionCopied,
-  codeOpen,
-  onToggleCode,
-  onShare,
-  onCopyJson,
-  onAddToSet,
-  onShareSet,
-  onLoadShare,
-  onRemoveFromSet,
-  statusMessage,
-}: WorkspaceControlsProps) {
-  const [datePart, timePart] = (iso || "2000-08-22T12:00").split("T");
+/** The left column of the chart tool: when, where, and every option. */
+export default function WorkspaceControls(p: WorkspaceControlsProps) {
+  const id = useId();
+  // Phone only: the fields are folded into one line until Change is pressed.
+  const [open, setOpen] = useState(false);
+  const at = parseIso(p.iso);
+  const calendarYear = at && at.y > 0 && at.y <= 9999;
+  const datePart = calendarYear ? fmtIso(at.y, at.mo, at.d, 0, 0).slice(0, 10) : "";
+  const timePart = at ? fmtIso(1, 1, 1, at.h, at.mi).slice(-5) : "12:00";
+  const form = p.docKind === "form";
 
   return (
-    <>
-      <section className="tile s12" aria-label="Quick presets">
-        <div className="tile__h">
-          <b>PRESET</b>
-          <span>Instant charts</span>
-          <i>{PLAYGROUND_PRESETS.length} presets</i>
-        </div>
-        <div className="tile__b tile__b--compact row row--between row--wrap">
-          <div className="preset-bar" role="group" aria-label="Instant chart presets">
-            {PLAYGROUND_PRESETS.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                className="chip preset-chip"
-                aria-pressed={activePreset === p.id}
-                title={p.summary}
-                onClick={() => onSelectPreset(p)}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-          <div className="row row--wrap">
-            <button type="button" className="btn btn-primary btn-sm" onClick={onJumpNow}>
-              Now
-            </button>
-            <button type="button" className="btn btn-secondary btn-sm" onClick={onShare}>
-              {copied ? "Link copied" : "Share URL"}
-            </button>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              disabled={!hasChart}
-              onClick={onCopyJson}
-            >
-              {jsonCopied ? "JSON copied" : "Copy JSON"}
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              aria-pressed={codeOpen}
-              onClick={onToggleCode}
-            >
-              {codeOpen ? "Hide code" : "Code call"}
-            </button>
-          </div>
-        </div>
-      </section>
+    <div className="tool__inputs chart-inputs" data-open={open} role="group" aria-labelledby={`${id}-h`}>
+      <div className="chart-inputs__summary">
+        <p>{p.summary}</p>
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          aria-expanded={open}
+          aria-controls={`${id}-fields`}
+          onClick={() => setOpen((v) => !v)}
+        >
+          Change
+        </button>
+      </div>
 
-      <section className="tile s12" aria-label="Chart document controls">
-        <div className="tile__h">
-          <b>DOC</b>
-          <span>{place || label || "Chart parameters"}</span>
-          <i>{tradition} · {advanced ? "advanced" : "casual"}</i>
-        </div>
+      <div className="chart-inputs__fields" id={`${id}-fields`}>
+        <h2 className="tool__title" id={`${id}-h`}>{form ? "Archetypal form" : "Date and place"}</h2>
 
-        <div className="tile__b stack--sm">
-          <div className="row row--between row--wrap">
-            <div className="row row--wrap">
-              <div className="seg" role="group" aria-label="Tradition">
-                <button
-                  type="button"
-                  className="seg__btn"
-                  aria-pressed={tradition === "western"}
-                  onClick={() => onSwitchTradition("western")}
-                >
-                  Western
-                </button>
-                <button
-                  type="button"
-                  className="seg__btn"
-                  aria-pressed={tradition === "vedic"}
-                  onClick={() => onSwitchTradition("vedic")}
-                >
-                  Vedic
-                </button>
-              </div>
-              {tradition === "vedic" && (
-                <div className="seg" role="group" aria-label="Kundli style">
-                  <button
-                    type="button"
-                    className="seg__btn"
-                    aria-pressed={kundliStyle === "north"}
-                    onClick={() => setKundliStyle("north")}
-                  >
-                    North
-                  </button>
-                  <button
-                    type="button"
-                    className="seg__btn"
-                    aria-pressed={kundliStyle === "south"}
-                    onClick={() => setKundliStyle("south")}
-                  >
-                    South
-                  </button>
-                </div>
-              )}
+        {form ? (
+          <p className="help">
+            A form is a list of placements with no date and no place. Edit the list under the chart.
+          </p>
+        ) : (
+          <>
+            <div className="field">
+              <label htmlFor={`${id}-city`}>City</label>
+              <CityPicker id={`${id}-city`} value={p.place} onSelect={p.onPickCity} />
             </div>
-            <div className="seg" role="group" aria-label="Interface depth">
-              <button
-                type="button"
-                className="seg__btn"
-                aria-pressed={!advanced}
-                onClick={() => setAdvanced(false)}
-              >
-                Casual
-              </button>
-              <button
-                type="button"
-                className="seg__btn"
-                aria-pressed={advanced}
-                onClick={() => setAdvanced(true)}
-              >
-                Advanced
-              </button>
-            </div>
-          </div>
-          {docKind === "birth" ? (
-            <div className="controls">
-              <div className="field field--place">
-                <span className="field__label">place</span>
-                <CityPicker
-                  placeholder={place || "search city..."}
-                  onSelect={(c: City) => {
-                    setLat(String(c.lat));
-                    setLon(String(c.lon));
-                    setPlace(`${c.name}, ${c.country}`);
-                    setTzMode("local");
-                  }}
-                />
-              </div>
 
-              <div className="field field--date">
-                <span className="field__label">date</span>
+            <div className="field">
+              <label htmlFor={`${id}-date`}>Date</label>
+              <input
+                id={`${id}-date`}
+                type="date"
+                value={datePart}
+                onChange={(e) => {
+                  if (e.target.value) p.setIso(`${e.target.value}T${timePart}`);
+                }}
+              />
+              {at && !calendarYear ? <p className="help">{readableIso(p.iso, false)}</p> : null}
+            </div>
+
+            <div className="chart-inputs__pair">
+              <div className="field">
+                <label htmlFor={`${id}-time`}>Time</label>
                 <input
-                  className="control"
-                  type="date"
-                  value={datePart ?? ""}
+                  id={`${id}-time`}
+                  type="time"
+                  value={timePart}
+                  disabled={p.timeUnknown}
                   onChange={(e) => {
-                    if (e.target.value) setIso(`${e.target.value}T${timeUnknown ? "12:00" : (timePart || "12:00")}`);
+                    if (e.target.value && at) {
+                      const [h, mi] = e.target.value.split(":").map(Number);
+                      p.setIso(fmtIso(at.y, at.mo, at.d, h, mi));
+                    }
                   }}
-                  aria-label="Chart date"
                 />
               </div>
+              <div className="field">
+                <label htmlFor={`${id}-zone`}>Time zone</label>
+                <select
+                  id={`${id}-zone`}
+                  value={p.tzMode}
+                  disabled={p.timeUnknown}
+                  onChange={(e) => p.setTzMode(e.target.value as "utc" | "local")}
+                >
+                  <option value="local">Local</option>
+                  <option value="utc">UT</option>
+                </select>
+              </div>
+            </div>
 
-              {!timeUnknown && (
-                <div className="field field--time">
-                  <span className="field__label">time</span>
-                  <div className="field__row">
-                    <input
-                      className="control"
-                      type="time"
-                      value={timePart ?? "12:00"}
-                      onChange={(e) => {
-                        if (e.target.value && datePart) setIso(`${datePart}T${e.target.value}`);
-                      }}
-                      aria-label={tzMode === "local" ? "Local birth time" : "UTC time"}
-                    />
-                    <select
-                      className="control"
-                      value={tzMode}
-                      onChange={(e) => setTzMode(e.target.value as "utc" | "local")}
-                      aria-label="Time zone mode"
-                    >
-                      <option value="utc">UTC</option>
-                      <option value="local">Local</option>
+            <label className="chart-check">
+              <input type="checkbox" checked={p.timeUnknown} onChange={(e) => p.setTimeUnknown(e.target.checked)} />
+              I don&rsquo;t know the time
+            </label>
+
+            {p.error ? <p className="field__error" role="alert">{p.error}</p> : null}
+            {p.clockNote ? <p className="help">{p.clockNote}</p> : null}
+
+            <button type="button" className="btn btn-secondary btn-sm" onClick={p.onUseNow}>
+              Use the current time
+            </button>
+
+            <details className="chart-more">
+              <summary>Exact UT and coordinates</summary>
+              <div className="chart-more__body">
+                <div className="field">
+                  <label htmlFor={`${id}-ut`}>Date and time, UT</label>
+                  <PausedInput
+                    id={`${id}-ut`}
+                    type="text"
+                    value={p.utIso.replace("T", " ")}
+                    onCommit={p.setExactUt}
+                    aria-describedby={`${id}-ut-help`}
+                  />
+                  <p className="help" id={`${id}-ut-help`}>Put a minus sign before years before 0: -0043 is 44 BCE.</p>
+                </div>
+                <div className="chart-inputs__pair">
+                  <div className="field">
+                    <label htmlFor={`${id}-lat`}>Latitude</label>
+                    <PausedInput id={`${id}-lat`} type="text" inputMode="text" value={p.lat} onCommit={(v) => p.setCoords(v, p.lon, "")} />
+                  </div>
+                  <div className="field">
+                    <label htmlFor={`${id}-lon`}>Longitude</label>
+                    <PausedInput id={`${id}-lon`} type="text" inputMode="text" value={p.lon} onCommit={(v) => p.setCoords(p.lat, v, "")} />
+                  </div>
+                </div>
+                <p className="help">North and east are positive.</p>
+              </div>
+            </details>
+          </>
+        )}
+
+        <details className="chart-more">
+          <summary>
+            More options{p.changed ? <span className="chart-more__count">{p.changed} changed</span> : null}
+          </summary>
+          <div className="chart-more__body">
+            <div className="field">
+              <label htmlFor={`${id}-kind`}>Chart from</label>
+              <select id={`${id}-kind`} value={p.docKind} onChange={(e) => p.onSwitchDocKind(e.target.value as DocKind)}>
+                <option value="birth">A date and place</option>
+                <option value="form">A list of placements</option>
+              </select>
+            </div>
+            {form ? null : (
+              <>
+                <div className="field">
+                  <label htmlFor={`${id}-trad`}>Tradition</label>
+                  <select id={`${id}-trad`} value={p.tradition} onChange={(e) => p.onSwitchTradition(e.target.value as Tradition)}>
+                    <option value="western">Western</option>
+                    <option value="vedic">Vedic</option>
+                  </select>
+                </div>
+                {p.tradition === "vedic" ? (
+                  <div className="field">
+                    <label htmlFor={`${id}-kundli`}>Kundli style</label>
+                    <select id={`${id}-kundli`} value={p.kundliStyle} onChange={(e) => p.setKundliStyle(e.target.value as KundliStyle)}>
+                      <option value="north">North Indian</option>
+                      <option value="south">South Indian</option>
                     </select>
                   </div>
+                ) : null}
+                <div className="field">
+                  <label htmlFor={`${id}-sys`}>House system</label>
+                  <select id={`${id}-sys`} value={p.sys} onChange={(e) => p.setSys(e.target.value as HouseSystem)}>
+                    {HOUSE_SYSTEMS.map((s) => <option key={s} value={s}>{houseSystemName(s)}</option>)}
+                  </select>
                 </div>
-              )}
-
-              <div className="field field--select">
-                <span className="field__label">houses</span>
-                <select
-                  className="control"
-                  value={sys}
-                  onChange={(e) => setSys(e.target.value as HouseSystem)}
-                  aria-label="House system"
-                >
-                  {SYSTEMS.map((s) => (
-                    <option key={s} value={s}>{s}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="field field--select">
-                <span className="field__label">zodiac</span>
-                <select
-                  className="control"
-                  value={zodiac}
-                  onChange={(e) => setZodiac(e.target.value as Zodiac)}
-                  aria-label="Zodiac"
-                >
-                  {ZODIACS.map(([zlabel, value]) => (
-                    <option key={value} value={value}>{zlabel}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="field field--actions">
-                <span className="field__label">options</span>
-                <div className="field__row">
-                  <label className="check">
-                    <input
-                      type="checkbox"
-                      checked={timeUnknown}
-                      onChange={(e) => setTimeUnknown(e.target.checked)}
-                    />
-                    clock unknown
-                  </label>
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={onAddToSet}
-                    disabled={!hasChart}
-                    title="Save this chart into My charts for synastry or multi-chart sharing"
-                  >
-                    + Save chart
-                  </button>
+                <div className="field">
+                  <label htmlFor={`${id}-zod`}>Zodiac</label>
+                  <select id={`${id}-zod`} value={p.zodiac} onChange={(e) => p.setZodiac(e.target.value as Zodiac)}>
+                    {ZODIACS.map(([name, value]) => <option key={value} value={value}>{name}</option>)}
+                  </select>
                 </div>
-              </div>
-            </div>
-          ) : (
-            <div className="controls">
-              <div className="field field--name">
-                <span className="field__label">form name</span>
-                <input
-                  className="control"
-                  value={label}
-                  onChange={(e) => setLabel(e.target.value)}
-                  placeholder="optional"
-                />
-              </div>
-              <div className="field field--actions">
-                <span className="field__label">actions</span>
-                <div className="field__row">
-                  <button type="button" className="btn btn-ghost btn-sm" onClick={onAddToSet}>
-                    + Save form
-                  </button>
+                <div className="field">
+                  <label htmlFor={`${id}-orb`}>Aspect orb, degrees</label>
+                  <PausedInput id={`${id}-orb`} type="text" inputMode="decimal" value={p.orbOverride} placeholder="Set per aspect" onCommit={p.setOrbOverride} />
                 </div>
-              </div>
-            </div>
-          )}
-
-          {advanced && (
-            <div className="workspace__adv-row">
-              <div className="seg" role="group" aria-label="Document kind">
-                <button
-                  type="button"
-                  className="seg__btn"
-                  aria-pressed={docKind === "birth"}
-                  onClick={() => onSwitchDocKind("birth")}
-                >
-                  Birth chart
-                </button>
-                <button
-                  type="button"
-                  className="seg__btn"
-                  aria-pressed={docKind === "form"}
-                  onClick={() => onSwitchDocKind("form")}
-                >
-                  Archetypal form
-                </button>
-              </div>
-              {docKind === "birth" && (
-                <>
-                  <div className="field field--coord">
-                    <span className="field__label">lat</span>
-                    <input
-                      className="control mono"
-                      value={lat}
-                      onChange={(e) => { setLat(e.target.value); setPlace(""); }}
-                      aria-label="Latitude"
-                    />
-                  </div>
-                  <div className="field field--coord">
-                    <span className="field__label">lon</span>
-                    <input
-                      className="control mono"
-                      value={lon}
-                      onChange={(e) => { setLon(e.target.value); setPlace(""); }}
-                      aria-label="Longitude east positive"
-                    />
-                  </div>
-                  <div className="field field--name">
-                    <span className="field__label">label</span>
-                    <input
-                      className="control"
-                      value={label}
-                      onChange={(e) => setLabel(e.target.value)}
-                      placeholder="optional"
-                      aria-label="Chart label"
-                    />
-                  </div>
-                  <div className="field field--compact">
-                    <span className="field__label">orb °</span>
-                    <input
-                      className="control mono"
-                      value={orbOverride}
-                      onChange={(e) => setOrbOverride(e.target.value)}
-                      placeholder="def"
-                      aria-label="Aspect orb override"
-                    />
-                  </div>
-                  <label className="check">
-                    <input type="checkbox" checked={topocentric} onChange={(e) => setTopocentric(e.target.checked)} />
-                    topocentric
-                  </label>
-                  <label className="check">
-                    <input type="checkbox" checked={extras} onChange={(e) => setExtras(e.target.checked)} />
-                    extra bodies
-                  </label>
-                  <label className="check">
-                    <input type="checkbox" checked={spatial} onChange={(e) => setSpatial(e.target.checked)} />
-                    spatial aspects
-                  </label>
-                </>
-              )}
-              <div className="row row--wrap" role="group" aria-label="Quick city coordinates">
-                {QUICK_CITIES.map((c) => (
-                  <button
-                    key={c.label}
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => {
-                      setLat(c.lat);
-                      setLon(c.lon);
-                      setPlace(c.place);
-                    }}
+                <div className="field">
+                  <label htmlFor={`${id}-beside`}>Second figure</label>
+                  <select
+                    id={`${id}-beside`}
+                    value={p.beside ?? "none"}
+                    onChange={(e) => p.setBeside(e.target.value === "none" ? null : (e.target.value as CompanionView))}
                   >
-                    {c.label}
-                  </button>
-                ))}
-              </div>
+                    {BESIDE.map(([value, name]) => <option key={value} value={value}>{name}</option>)}
+                  </select>
+                </div>
+                <label className="chart-check">
+                  <input type="checkbox" checked={p.extras} onChange={(e) => p.setExtras(e.target.checked)} />
+                  Asteroids, Lilith, and Uranian points
+                </label>
+                <label className="chart-check">
+                  <input type="checkbox" checked={p.topocentric} onChange={(e) => p.setTopocentric(e.target.checked)} />
+                  Positions seen from the place, not from Earth&rsquo;s center
+                </label>
+                <label className="chart-check">
+                  <input type="checkbox" checked={p.spatial} onChange={(e) => p.setSpatial(e.target.checked)} />
+                  Measure aspects across the sky, with latitude
+                </label>
+              </>
+            )}
+            <div className="field">
+              <label htmlFor={`${id}-label`}>Name for this chart</label>
+              <PausedInput id={`${id}-label`} type="text" value={p.label} onCommit={p.setLabel} />
             </div>
-          )}
+          </div>
+        </details>
 
-          {set.length > 0 && (
-            <div className="chart-tray" aria-label="Saved charts">
-              <span className="badge badge--muted">My charts ({set.length})</span>
-              {set.map((s, i) => (
-                <span key={i} className="chart-chip">
-                  <button
-                    type="button"
-                    className="chart-chip__load"
-                    onClick={() => onLoadShare(s)}
-                    title="Load this chart"
-                  >
-                    {s.n || `Chart ${i + 1}`}
-                  </button>
-                  <button
-                    type="button"
-                    className="chart-chip__remove"
-                    onClick={() => onRemoveFromSet(i)}
-                    aria-label={`Remove ${s.n || `chart ${i + 1}`}`}
-                    title="Remove"
-                  >
-                    ×
-                  </button>
-                </span>
-              ))}
-              <button type="button" className="btn btn-secondary btn-sm" onClick={onShareSet}>
-                {collectionCopied ? "Set link copied" : `Share ${set.length} chart${set.length > 1 ? "s" : ""}`}
-              </button>
-            </div>
-          )}
-
-          {statusMessage && (
-            <p className="status-live dim small" role="status" aria-live="polite">
-              {statusMessage}
-            </p>
-          )}
+        <div className="chart-inputs__actions">
+          <button type="button" className="btn btn-secondary btn-sm" onClick={p.onShare}>
+            {p.copied === "chart" ? "Link copied" : "Copy link"}
+          </button>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={p.onAddToSet}>
+            {p.saved ? "Saved" : "Save chart"}
+          </button>
         </div>
-      </section>
-    </>
+
+        {p.set.length > 0 ? (
+          <div className="chart-saved" role="group" aria-label="Saved charts">
+            <ul>
+              {p.set.map((s, i) => {
+                const name = s.n || ("t" in s ? readableIso(s.t) : `Chart ${i + 1}`);
+                return (
+                  <li key={i}>
+                    <button type="button" className="chart-saved__open" onClick={() => p.onLoadShare(s)}>
+                      {name}
+                    </button>
+                    <button type="button" className="chart-saved__remove" onClick={() => p.onRemoveFromSet(i)} aria-label={`Remove ${name}`}>
+                      ×
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={p.onShareSet}>
+              {p.copied === "set" ? "Link copied" : "Copy a link to the saved charts"}
+            </button>
+          </div>
+        ) : null}
+      </div>
+    </div>
   );
 }

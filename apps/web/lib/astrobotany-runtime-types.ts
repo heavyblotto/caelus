@@ -74,10 +74,29 @@ export interface GrownWorldInfo {
   buildMs: number;
 }
 
+/** A composed view of the planted patch, looking inward from a compass bearing. */
+export interface WorldView {
+  /** Bearing of the camera from the point it looks at, degrees clockwise from north. */
+  azimuthDeg: number;
+  /** Metres from that point. */
+  distance: number;
+  /** Height of the camera, metres. */
+  height: number;
+  /** Height of the point it looks at, metres. */
+  lookY: number;
+  /** The point it looks at, metres east (x) and south (z) of the middle of the patch. */
+  x: number;
+  z: number;
+}
+
 export interface AstrobotanyStageHandle {
   loadPlanet(planetName: string, seed?: number, sky?: FloraSkyInput | null): Promise<GrownWorldInfo>;
   applySky(frame: SkyFrameInput): void;
   frameCameraToAzimuth(azimuthDeg: number, elevationDeg?: number): void;
+  /** Stand the camera at a world's composed view. */
+  frameView(view: WorldView): void;
+  /** Turn and tilt the camera round its target by degrees; zoom under 1 moves in. */
+  orbit(turnDeg?: number, tiltDeg?: number, zoom?: number): void;
   setPaused(paused: boolean): void;
   /** Stop or restart drawing frames; a stage out of view should cost nothing. */
   setRendering(on: boolean): void;

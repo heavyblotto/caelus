@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getAdjacentPosts, getBlogPost, trackSlug } from "../../lib/blog";
+import { formatPostDate, getAdjacentPosts, getBlogPost, trackSlug } from "../../lib/blog";
 
 export default function BlogLayout({
   slug,
@@ -25,29 +25,20 @@ export default function BlogLayout({
     <main className="container page blog-shell">
       <article className="blog-article">
         <header className="blog-header">
-          <nav className="blog-crumb" aria-label="Breadcrumb">
-            <Link href="/blog">Blog</Link>
-            <span aria-hidden="true">/</span>
-            <Link href={`/blog#${trackSlug(post.track)}`}>{post.track}</Link>
-          </nav>
+          <Link href="/blog" className="back-link">
+            <span aria-hidden="true">←</span> Blog
+          </Link>
           <h1>{post.title}</h1>
           <p className="blog-lead">{post.description}</p>
           <div className="blog-meta">
-            <span>{post.track}</span>
-            <span aria-hidden="true">·</span>
-            <time dateTime={post.publishedAt}>{post.publishedAt}</time>
+            <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
             {post.updatedAt ? (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>
-                  Updated <time dateTime={post.updatedAt}>{post.updatedAt}</time>
-                </span>
-              </>
+              <span>
+                Updated <time dateTime={post.updatedAt}>{formatPostDate(post.updatedAt)}</time>
+              </span>
             ) : null}
-            <span aria-hidden="true">·</span>
-            <span>{post.readingMinutes} min read</span>
-            <span aria-hidden="true">·</span>
-            <span>{post.author}</span>
+            <span>{post.readingMinutes} minute read</span>
+            <Link href={`/blog#${trackSlug(post.track)}`}>{post.track}</Link>
           </div>
         </header>
 
@@ -55,68 +46,40 @@ export default function BlogLayout({
 
         <footer className="blog-footer">
           {post.related.length > 0 ? (
-            <section className="blog-related" aria-label="Related pages">
-              <h2>Related on ephemengine.com</h2>
-              <ul className="link-rows">
-                {post.related.map((item) => {
-                  const external = item.href.startsWith("http");
-                  return (
-                    <li key={item.href}>
-                      {external ? (
-                        <a href={item.href} target="_blank" rel="noreferrer">
-                          <span>{item.label}</span>
-                          <span aria-hidden="true">↗</span>
-                        </a>
-                      ) : (
-                        <Link href={item.href}>
-                          <span>{item.label}</span>
-                          <span aria-hidden="true">→</span>
-                        </Link>
-                      )}
-                    </li>
-                  );
-                })}
+            <section className="blog-related">
+              <h2>Related pages</h2>
+              <ul>
+                {post.related.map((item) => (
+                  <li key={item.href}>
+                    {item.href.startsWith("http") ? (
+                      <a href={item.href} target="_blank" rel="noreferrer">{item.label}</a>
+                    ) : (
+                      <Link href={item.href}>{item.label}</Link>
+                    )}
+                  </li>
+                ))}
               </ul>
             </section>
           ) : null}
 
-          <nav className="blog-adjacent" aria-label="More essays">
+          <nav className="neighbours" aria-label="More essays">
             {previous ? (
-              <Link href={`/blog/${previous.slug}`} className="blog-adjacent__link">
-                <span className="blog-adjacent__dir">Previous essay</span>
-                <span className="blog-adjacent__title">{previous.title}</span>
+              <Link href={`/blog/${previous.slug}`} rel="prev">
+                <span>Previous essay</span>
+                <b>{previous.title}</b>
               </Link>
-            ) : (
-              <Link href="/blog" className="blog-adjacent__link">
-                <span className="blog-adjacent__dir">Index</span>
-                <span className="blog-adjacent__title">All essays</span>
-              </Link>
-            )}
-
+            ) : null}
             {next ? (
-              <Link
-                href={`/blog/${next.slug}`}
-                className="blog-adjacent__link blog-adjacent__link--next"
-              >
-                <span className="blog-adjacent__dir">Next essay</span>
-                <span className="blog-adjacent__title">{next.title}</span>
+              <Link href={`/blog/${next.slug}`} rel="next" className="neighbours__next">
+                <span>Next essay</span>
+                <b>{next.title}</b>
               </Link>
-            ) : (
-              <a
-                href="/blog/rss.xml"
-                className="blog-adjacent__link blog-adjacent__link--next"
-              >
-                <span className="blog-adjacent__dir">Subscribe</span>
-                <span className="blog-adjacent__title">RSS feed</span>
-              </a>
-            )}
+            ) : null}
           </nav>
 
           <p className="blog-footer__rss">
-            Follow new essays via <a href="/blog/rss.xml">RSS</a>, or browse{" "}
-            <Link href="/notes">Build Notes</Link> and{" "}
-            <Link href="/lab">Lab Notes</Link> for raw bug records and
-            experiment receipts.
+            Follow new essays by <a href="/blog/rss.xml">RSS</a>. The bug records behind them are in{" "}
+            <Link href="/how-it-was-built">How it was built</Link>, and the experiments in <Link href="/lab">Lab notes</Link>.
           </p>
         </footer>
       </article>

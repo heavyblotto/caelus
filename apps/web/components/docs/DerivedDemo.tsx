@@ -4,11 +4,11 @@ import {
   type BodyId,
 } from "caelus";
 import { ChartWheel, GLYPHS } from "caelus-wheel";
-import { WHEEL_THEME } from "../../lib/wheelTheme";
+import { wheelThemeAt } from "../../lib/wheelTheme";
 import {
   sampleEngine, sampleChart, SAMPLE, SAMPLE_JD, jdToDate, jdToMinute,
 } from "../../lib/sample-chart";
-import { DocFigure, cell } from "./DocFigure";
+import { DocFigure } from "./DocFigure";
 
 const { lat, lon } = SAMPLE;
 
@@ -21,8 +21,8 @@ export function SolarReturnChart() {
       center
       caption={<>The 2026 solar return: the Sun back at its natal longitude, {jdToMinute(jd)} UT. Built with one <code>chartAt</code> call at the return instant and drawn with <code>ChartWheel</code>.</>}
     >
-      <div className="chart-fluid" style={{ maxWidth: 340 }}>
-        <ChartWheel chart={chart} size={340} theme={WHEEL_THEME} />
+      <div className="chart-fluid">
+        <ChartWheel chart={chart} size={340} theme={wheelThemeAt(290)} labels="none" />
       </div>
     </DocFigure>
   );
@@ -34,7 +34,7 @@ export function ReturnsTimeline() {
   const dates = solarReturn(sampleEngine, SAMPLE_JD, from, from + 365.25 * 10).map(jdToDate);
   return (
     <DocFigure caption={<>Ten years of solar returns starting from {jdToDate(from)}. Because <code>solarReturn</code> accepts a date range, you can generate an entire timeline in a single call.</>}>
-      <div className="mono" style={{ fontSize: "0.82rem", display: "flex", flexWrap: "wrap", gap: "0.4rem 1.1rem" }}>
+      <div className="date-list">
         {dates.map((d) => <span key={d} className="mute">{d}</span>)}
       </div>
     </DocFigure>
@@ -47,28 +47,28 @@ export function DeclinationTable() {
   const pairs = declinationAspects(sampleEngine, present, SAMPLE_JD);
   return (
     <DocFigure caption={<>Each body&rsquo;s declination, with out-of-bounds (beyond the obliquity, ±23.4°) flagged, and the parallels and contraparallels among them.</>}>
-      <div style={{ display: "grid", gap: "1.2rem", gridTemplateColumns: "auto auto", alignItems: "start" }}>
-        <table className="mono" style={{ fontSize: "0.82rem", width: "auto" }}>
+      <div className="doc-pair doc-pair--even">
+        <table className="rd doc-table">
           <tbody>
             {present.map((b) => {
               const dec = sampleChart.bodies[b]!.dec;
               const oob = outOfBounds(sampleEngine, b, SAMPLE_JD);
               return (
                 <tr key={b}>
-                  <td className="mute" style={cell}>{GLYPHS[b] ? `${GLYPHS[b]} ` : ""}{b}</td>
-                  <td style={cell}>{dec >= 0 ? "+" : ""}{dec.toFixed(2)}°</td>
-                  <td style={{ ...cell, color: oob ? "var(--warm)" : "var(--text-mute)" }}>{oob ? "out of bounds" : ""}</td>
+                  <td className="mute">{GLYPHS[b] ? `${GLYPHS[b]} ` : ""}{b}</td>
+                  <td>{dec >= 0 ? "+" : ""}{dec.toFixed(2)}°</td>
+                  <td className="is-exception">{oob ? "out of bounds" : ""}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
         <div>
-          <div className="dim small" style={{ marginBottom: "0.35rem" }}>Parallels (∥) and contraparallels (⊼), within 1°:</div>
+          <p>Parallels (∥) and contraparallels (⊼) within 1°</p>
           {pairs.length === 0 ? (
-            <p className="dim small" style={{ margin: 0 }}>None.</p>
+            <p>None.</p>
           ) : (
-            <ul className="mono" style={{ lineHeight: 1.7, paddingLeft: "1.1rem", fontSize: "0.82rem", margin: 0 }}>
+            <ul className="doc-list">
               {pairs.map((p, i) => (
                 <li key={i}>{p.a} {p.kind === "parallel" ? "∥" : "⊼"} {p.b} <span className="mute">({p.kind})</span></li>
               ))}

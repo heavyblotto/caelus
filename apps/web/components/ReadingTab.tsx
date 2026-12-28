@@ -8,13 +8,20 @@ import {
   type ReadingGroup, type Zodiac,
 } from "caelus";
 import { FAMILY_NOTES } from "caelus-corpus/notes";
+import { bodyName } from "./workspace/util";
 
 const MAX_GROUPS = 16;
+/** Shown before "Show more". */
+const FIRST_GROUPS = 4;
 const MAX_PER_GROUP = 3;
 const MAX_TEXT = 260;
 
-const truncate = (s: string) =>
-  s.length <= MAX_TEXT ? s : `${s.slice(0, s.lastIndexOf(" ", MAX_TEXT)).trim()}...`;
+/** Whole sentences up to MAX_TEXT, and always the first one. */
+const excerpt = (s: string): string => {
+  if (s.length <= MAX_TEXT) return s;
+  const ends = [...s.matchAll(/[.!?]["”’)]?(?=\s)/g)].map((m) => m.index + m[0].length);
+  return s.slice(0, ends.filter((e) => e <= MAX_TEXT).pop() ?? ends[0] ?? s.length);
+};
 
 /** The corpus family a rule came from, carried as a `family:<name>` tag. */
 function familyOf(tags: string[] | undefined): string | null {
@@ -34,7 +41,7 @@ export interface ReadingTabProps {
   partner?: { chart: Chart; label?: string };
   /** Optional focused body from figure selection; bubbles matching essays to the top. */
   selectedBody?: string | null;
-  /** Show internal fact atom keys (`[pattern:...]`); off in Casual mode. */
+  /** Show the id of each fact and the family of each essay. */
   showIds?: boolean;
 }
 
@@ -42,6 +49,9 @@ export default function ReadingTab({
   chart, engine, lat, lonEast, zodiac, stars, lots, partner, selectedBody, showIds = false,
 }: ReadingTabProps) {
   const withPartner = Boolean(partner);
+  const [all, setAll] = useState(false);
+  /** Essays opened to their full text. */
+  const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
   const [sources, setSources] = useState<InterpretationSource[] | null>(null);
 
   useEffect(() => {
@@ -97,7 +107,7 @@ export default function ReadingTab({
   }, [sources, chart, engine, lat, lonEast, zodiac, stars, lots, partner]);
 
   if (!computed) {
-    return <p className="dim small">Loading the corpus...</p>;
+    return <p className="help">Loading the reading.</p>;
   }
 
   const { groups, atomById, statements, notes, enriched } = computed;
@@ -113,7 +123,7 @@ export default function ReadingTab({
 
   if (!groups.length) {
     return (
-      <p className="dim small">
+      <p className="help">
         No corpus essay matched this chart&rsquo;s facts.
       </p>
     );
@@ -128,69 +138,76 @@ export default function ReadingTab({
     : groups;
 
   return (
-    <div className="workspace__panel rail-stack">
-      <p className="dim small">
-        <strong>{statements}</strong> essays from the Caelus corpus, each citing the validated facts it rests on.
-        {selectedBody ? (
-          <> Showing <span className="badge badge--accent mono">{selectedBody}</span> matches first.</>
-        ) : partner ? (
-          <> Includes synastry/composite atoms plus active transits and time-lords.</>
-        ) : enriched ? (
-          <> Includes transits and time-lords active now.</>
-        ) : null}
+    <div className="chart-parts">
+      <p>
+        {statements} short essays apply to this chart, each tied to the placement it describes.
+        {selectedBody ? ` Those about ${bodyName(selectedBody)} come first.` : enriched && !partner ? " They include transits and time-lords for today." : ""}
       </p>
 
-      {orderedGroups.slice(0, MAX_GROUPS).map((g, gi) => {
+      <div className="chart-reading">
+      {orderedGroups.slice(0, showIds || all ? MAX_GROUPS : FIRST_GROUPS).map((g, gi) => {
         const fact = factOf(g);
         const extra = g.entries.length - MAX_PER_GROUP;
         const matchesBody = Boolean(selectedBody && g.atomIds.some((id) => id.includes(selectedBody)));
         return (
           <article
             key={gi}
-            className="reading-group"
             data-selected={matchesBody ? "true" : undefined}
           >
             {fact && (
-              <div className="reading-group__fact mono">
-                {fact.text}{showIds ? <> <span className="mute">[{fact.id}]</span></> : null}
-              </div>
+              <h3>
+                {fact.text}{showIds ? <> <code>{fact.id}</code></> : null}
+              </h3>
             )}
             {g.entries.slice(0, MAX_PER_GROUP).map((e, ei) => {
               const family = familyOf(e.tags);
+              const short = excerpt(e.text);
+              const folded = short.length < e.text.length && !opened.has(e.text);
               return (
-                <div key={ei} className="reading-group__entry">
-                  <span>{truncate(e.text)}</span>
-                  {(family || showIds) ? (
-                    <div className="reading-meta mono mute">
-                      {family && <span className="reading-meta__family">{family}</span>}
-                      {showIds && e.atomIds.map((id) => (
-                        <span key={id} className="reading-meta__atom">[{id}]</span>
-                      ))}
-                    </div>
+                <p key={ei}>
+                  {folded ? short : e.text}
+                  {folded ? (
+                    <>
+                      {" "}
+                      <button
+                        type="button"
+                        className="chart-readmore"
+                        aria-label={`Read more${fact ? ` about ${fact.text}` : ""}`}
+                        onClick={() => setOpened((o) => new Set(o).add(e.text))}
+                      >
+                        Read more
+                      </button>
+                    </>
                   ) : null}
-                </div>
+                  {showIds ? (
+                    <span className="help">
+                      {" "}{family ? `Source family: ${family}. ` : ""}Rests on <code>{e.atomIds.join(", ")}</code>.
+                    </span>
+                  ) : null}
+                </p>
               );
             })}
             {extra > 0 && (
-              <p className="dim small">+ {extra} more said about this fact.</p>
+              <p className="help">{extra} more on this placement.</p>
             )}
           </article>
         );
       })}
 
-      {orderedGroups.length > MAX_GROUPS && (
-        <p className="dim small">+ {orderedGroups.length - MAX_GROUPS} more facts with delineations.</p>
-      )}
+      </div>
 
-      {notes.map((n) => (
-        <p key={n.id} className="dim small">{n.note}</p>
-      ))}
+      {!showIds && !all && orderedGroups.length > FIRST_GROUPS ? (
+        <div>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => setAll(true)}>
+            Show {Math.min(orderedGroups.length, MAX_GROUPS) - FIRST_GROUPS} more placements
+          </button>
+        </div>
+      ) : null}
 
-      <p className="dim small">
-        The Caelus corpus: original essays written against the engine&rsquo;s fact atoms
-        (natal, conditions, degree, transit, and time-lord ids), all{" "}
-        <code>auditCitations</code>-checkable. See the{" "}
-        <a href="/docs/interpretation">interpretation layer</a>.
+      <p className="help">
+        {notes.map((n) => n.note).join(" ")}{notes.length ? " " : ""}
+        The essays are original to Caelus. The <a href="/docs/interpretation">interpretation guide</a> explains how each
+        one is matched to a chart.
       </p>
     </div>
   );

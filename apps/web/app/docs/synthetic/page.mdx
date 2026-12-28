@@ -1,19 +1,20 @@
+import { TwinSunsFigure } from "../../../components/docs/GuideFigures";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Synthetic Ephemeris",
+  title: "Custom worlds",
   description: "Model custom orbital or periodic bodies in placement, periodic, and Kepler modes, register them on Engine, project them into Sky View frames, and summarise a site's sky climate.",
   path: "/docs/synthetic",
 });
 
-<div className="eyebrow" style={{ marginBottom: "0.6rem" }}>Guides</div>
+# Custom worlds
 
-# Synthetic ephemeris
+Define suns, planets, and moons of your own, and ask the same questions of them
+as of the real sky: positions, transits, returns, rise and set, eclipses, and
+tides. (`compileForm` solves positions for a single static snapshot; the calls
+here give bodies that move.)
 
-While `compileForm` solves planetary positions for a single static snapshot, the
-synthetic ephemeris module lets you define moving imaginary bodies with custom
-parameters so transits, returns, retrograde loops, and Sky View animations work
-out of the box on fictional worlds.
+<TwinSunsFigure />
 
 Three motion modes offer increasing physical realism:
 
@@ -102,6 +103,49 @@ a bin is longer than the cycle. Caelus does not model weather, ecology, or biome
 [Games](/games) page shows one consumer, which selects alien flora to fit
 each site's record.
 
+## World almanac
+
+`worldAlmanac` lists what happens at one site, day by day: when each sun and
+moon rises and sets, how lit each moon is, every eclipse in the range, and the
+high and low tides. Days are the world's own solar days.
+
+```ts
+import { Engine, worldAlmanac } from "caelus";
+import { embeddedData } from "caelus/data-embedded";
+
+// world: a WorldFrame; system: the SyntheticSystem it belongs to
+const engine = new Engine(embeddedData).withWorld(world, system);
+const start = 2451545;
+const almanac = worldAlmanac(engine, 18, 0, start, start + 6);
+
+almanac.solarDayDays;          // length of one local day, in days
+almanac.days[0].suns[0].rise;  // first rise of that day, or null
+almanac.eclipses[0]?.peakT;    // instant of deepest eclipse
+almanac.tides?.extrema;        // high and low tides, in time order
+```
+
+Pass `includeTides: false` to skip the tides. The
+[World Almanac instrument](/instruments/world-almanac) draws this result.
+
+## Tides
+
+`tideSeries` samples the equilibrium tide at a site and refines each high and
+low between samples. Heights add the pull of every sun and moon that has a
+mass. `equilibriumTide` gives the same sum at one instant.
+
+```ts
+import { tideSeries } from "caelus";
+
+const tides = tideSeries(engine, 18, 0, start, start + 6);
+
+tides.extrema[0].kind;  // "high" or "low"
+tides.rangeRelative;    // highest minus lowest, the Moon's on Earth = 1
+tides.rangeM;           // the same in metres, null if the mass is unknown
+```
+
+An equilibrium tide is the shape water would take with no coasts or delay. Real
+tides also depend on basins and currents, which Caelus does not model.
+
 ## Validation
 
 `validateSyntheticSystem` catches duplicate body IDs, non-positive orbital
@@ -112,7 +156,7 @@ the system. Invalid configurations return `impossible: true` alongside a
 ## MCP integration
 
 `caelus-mcp` exposes `synthetic_validate`, `synthetic_positions`, and
-`synthetic_sky_view`. See [MCP Setup](/docs/mcp) for configuration.
+`synthetic_sky_view`. See [MCP setup](/docs/mcp) for configuration.
 
 Additional design notes are documented in the repository under
 `docs/synthetic.md`.

@@ -1,15 +1,20 @@
 import Link from "next/link";
+import { ChartWheel } from "caelus-wheel";
+import { fmtLon } from "caelus";
+import CodeBlock from "../components/CodeBlock";
+import Opener from "../components/Opener";
+import Section from "../components/Section";
 import HomeLiveIsland from "../components/home/HomeLiveIsland";
 import WorldsMiniIsland from "../components/home/WorldsMiniIsland";
-import HomeLongitudes from "../components/home/HomeLongitudes";
-import { HomeDate, HomeSummedLine } from "../components/home/HomeNow";
+import { HomeSummedLine } from "../components/home/HomeNow";
 import Rosette from "../components/motifs/Rosette";
-import { FACTS, formatGoldenChecks, formatWorstNano } from "../lib/facts";
-import { SITE } from "../lib/site";
-import { CAPABILITIES } from "../lib/showcase";
-import { INSTRUMENTS } from "../lib/instruments";
+import { CAPABILITY_GROUPS } from "../lib/capabilities";
+import { formatGoldenChecks, formatWorstNano } from "../lib/facts";
+import { SAMPLE, sampleChart } from "../lib/sample-chart";
 import { pageMetadata } from "../lib/seo";
-import { nycCivilNow } from "../lib/nycNow";
+import { SITE } from "../lib/site";
+import { wheelThemeAt } from "../lib/wheelTheme";
+import { WORLD_STILL } from "./worlds/gate";
 
 export const dynamic = "force-dynamic";
 
@@ -20,23 +25,14 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-const APP_SNIPPET = `const chart = engine.chart(
-  2026, 12, 21, 0, 0, 0,
-  51.4779, -0.0015, "placidus");`;
+const SNIPPET = `const chart = engine.chart(
+  ${SAMPLE.y}, ${SAMPLE.mo}, ${SAMPLE.d}, ${SAMPLE.h}, ${SAMPLE.mi}, 0,
+  ${SAMPLE.lat}, ${SAMPLE.lon});
 
-const GAME_SNIPPET = `const engine = base.withWorld(world, system);
-const sky = sceneGeometry(engine, t, lat, lon);
-const year = skyClimate(engine, lat, lon);`;
-
-// A preview of the capability list; the full list is on Features.
-const PREVIEW_TITLES = [
-  "Charts and houses",
-  "Events and eclipses",
-  "Physical observation",
-  "Sky dating",
-  "Interpretation and briefs",
-  "MCP server",
-];
+fmtLon(chart.bodies.sun!.lon);
+// "${fmtLon(sampleChart.bodies.sun!.lon)}"
+fmtLon(chart.bodies.moon!.lon);
+// "${fmtLon(sampleChart.bodies.moon!.lon)}"`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -53,200 +49,142 @@ const jsonLd = {
 };
 
 /**
- * Home orients and routes three kinds of reader: game developers, application
- * developers, and astrologers. It opens on the claim and the summed line,
- * shows one live invented world, gives each reader a sheet with a small figure
- * and three links, shows the real sky beside a preview of the capability
- * table, and closes on the measured proof.
+ * Home: a live invented world beside the claim, then a way in for each of
+ * three readers, the real sky now, the questions the engine answers, and the
+ * measured proof.
  */
 export default function Home() {
-  // The dated pieces take the render time as a prop: the request time under
-  // Next, and under the static Astro build the reader's clock once hydrated.
+  // The request time under Next. The static Astro build redraws the line for
+  // the reader's own clock.
   const at = Date.now();
-  const preview = CAPABILITIES.filter((c) => PREVIEW_TITLES.includes(c.title));
 
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="home-page">
-        <header className="opener">
-          <h1>A sky engine for games, apps, and astrology</h1>
-          <p className="opener__lead">
-            Use the same deterministic ephemeris library to drive game worlds, power web
-            applications, and calculate astrological charts. Every position runs locally from
-            published astronomical formulas, so you can reproduce and verify every result.
-          </p>
-          <div className="opener__actions">
-            <Link href="/games" className="btn btn-primary">
-              Explore game worlds
-            </Link>
-            <Link href="/ephemeris-engine" className="btn btn-secondary">
-              Open the Ephemeris Engine
-            </Link>
-            <code className="install-line">npm install caelus</code>
-          </div>
-          <figure className="fig">
-            <HomeSummedLine
-              at={at}
-              label="Four periodic terms of the Moon's longitude in grey and their sum in indigo"
-            />
-            <figcaption className="caption">
-              Fig. 1. The four largest periodic terms of the Moon&apos;s longitude and their sum
-              over 60 days starting <HomeDate at={at} /> (mean arguments from Meeus, Chapter 47).
-            </figcaption>
-          </figure>
-        </header>
+      <div className="landing home">
+        <Opener
+          layout="split"
+          className="home-opener"
+          title="A sky engine for games, apps, and astrology"
+          lead="Caelus works out where every sun, moon, and planet stands, for Earth or for a world you invent. It runs offline and gives the same answer every time."
+          actions={
+            <>
+              <Link href="/games" className="btn btn-primary">
+                Build a game world
+              </Link>
+              <Link href="/ephemeris-engine" className="btn btn-secondary">
+                Cast a chart
+              </Link>
+              <Link href="/docs/quickstart">Quickstart</Link>
+            </>
+          }
+          figure={<WorldsMiniIsland />}
+        />
 
-        <section className="section" aria-label="A live invented world">
-          <WorldsMiniIsland />
-        </section>
-
-        <section className="section">
-          <h2>What you can build with Caelus</h2>
-          <div className="sheets">
-            <div className="sheet">
+        <Section title="Three ways in">
+          <div className="ways">
+            <article className="way">
+              <div className="way__picture way__picture--world">
+                <img
+                  src={WORLD_STILL.src("ice-moon-binary").replace(".webp", "-1200.webp")}
+                  width={1200}
+                  height={520}
+                  alt="Glowing domed plants on a frozen moon under a pale sky"
+                  loading="lazy"
+                />
+              </div>
               <h3>Game worlds</h3>
               <p>
-                Define a star system once to query sun and moon positions, twilight stages,
-                eclipses, and yearly sky climate for any site. Caelus handles the orbital math
-                while your game engine handles rendering.
+                Describe a star system once. Your game then asks for the light in this frame, the next eclipse, or a
+                whole year of seasons at any place.
               </p>
-              <pre>{GAME_SNIPPET}</pre>
-              <div className="link-rows">
-                <Link href="/games">
-                  <span>Live alien world demos and game queries</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <Link href="/games#for-games">
-                  <span>Game capabilities and API calls</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <Link href="/docs/synthetic">
-                  <span>Synthetic star systems guide</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </div>
+              <p className="way__links">
+                <Link href="/games">See the worlds running</Link>
+                <Link href="/docs/game-integration">Game integration guide</Link>
+              </p>
+            </article>
 
-            <div className="sheet">
+            <article className="way">
+              <div className="way__picture way__picture--code">
+                <CodeBlock lang="typescript" label="chart.ts" code={SNIPPET} />
+              </div>
               <h3>Applications</h3>
               <p>
-                Run the same MIT-licensed library in TypeScript, Python, or an MCP server with
-                zero third-party runtime dependencies and matching outputs across every runtime.
+                Use one MIT-licensed library in TypeScript or Python, or give an AI agent the MCP server. Start with{" "}
+                <code>npm install caelus</code>.
               </p>
-              <pre>{APP_SNIPPET}</pre>
-              <div className="link-rows">
-                <Link href="/developers">
-                  <span>Compare TypeScript, Python, and MCP</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <Link href="/docs/quickstart">
-                  <span>Quickstart guide</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <Link href="/docs/mcp">
-                  <span>{FACTS.mcpTools} MCP tools for AI agents</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </div>
+              <p className="way__links">
+                <Link href="/developers">Compare the packages</Link>
+                <Link href="/docs/mcp">MCP server guide</Link>
+              </p>
+            </article>
 
-            <div className="sheet">
+            <article className="way">
+              <div
+                className="way__picture way__picture--wheel"
+                role="img"
+                aria-label={`Chart wheel for ${SAMPLE.label}, ${SAMPLE.place}`}
+              >
+                <ChartWheel chart={sampleChart} size={360} theme={wheelThemeAt(320)} labels="none" />
+              </div>
               <h3>Astrology</h3>
               <p>
-                Calculate natal charts, house cusps, aspects, transits, and eclipses from current
-                planetary positions in your browser or backend.
+                Cast a chart in your browser, with houses, aspects, transits, and eclipses. Birth details stay on your
+                device.
               </p>
-              <div className="well">
-                <HomeLongitudes at={at} label="Ten bodies marked on a scale of ecliptic longitude" />
-              </div>
-              <div className="link-rows">
-                <Link href="/ephemeris-engine">
-                  <span>Charts, houses, and aspects</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <Link href="/ephemeris-engine#playground">
-                  <span>Interactive chart playground</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-                <Link href="/ephemeris-engine#instruments">
-                  <span>{INSTRUMENTS.length} tools for sky dating, eclipses, and visibility</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <h2>Current sky positions</h2>
-          <div className="split">
-            <HomeLiveIsland civil={nycCivilNow()} variant="hero-only" />
-            <div className="sheet">
-              <h3>Core capabilities</h3>
-              <div className="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Capability</th>
-                      <th scope="col">Kind</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">
-                        <Link href="/docs/synthetic">World frames</Link>
-                      </th>
-                      <td>Worlds</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">
-                        <Link href="/docs/synthetic">Sky climate</Link>
-                      </th>
-                      <td>Simulation</td>
-                    </tr>
-                    {preview.map((c) => (
-                      <tr key={c.title}>
-                        <th scope="row">
-                          <Link href={c.href}>{c.title}</Link>
-                        </th>
-                        <td>{c.tag}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="caption">
-                Table 1. Selected Caelus capabilities. See <Link href="/features">Features</Link>{" "}
-                for the full list, error bounds, and library comparisons.
+              <p className="way__links">
+                <Link href="/ephemeris-engine#playground">Cast a chart</Link>
+                <Link href="/instruments">Instruments</Link>
               </p>
-            </div>
+            </article>
           </div>
-        </section>
+        </Section>
 
-        <section className="sheet verified">
-          <Rosette version={SITE.version} />
-          <div className="verified__body">
-            <h2>Tested in CI against reference outputs</h2>
-            <div className="readings">
-              <Link href="/validation" className="reading">
-                <b>{formatGoldenChecks()}</b>
-                <span>golden checks against the Python reference with 0 failures</span>
-              </Link>
-              <Link href="/validation" className="reading">
-                <b>{formatWorstNano()}</b>
-                <span>nano-arcseconds max difference between TypeScript and Python</span>
-              </Link>
-              <Link href="/docs/data-tiers" className="reading">
-                <b>~162 KB</b>
-                <span>gzipped core and embedded data with zero runtime dependencies</span>
-              </Link>
-            </div>
-            <div className="link-line">
-              <Link href="/validation">Validation tables and error bounds</Link>
-              <Link href="/methods">Verification methodology</Link>
-              <Link href="/provenance">Ephemeris sources and licensing</Link>
+        <Section
+          title="The sky now"
+          lead="The Sun, the Moon, and the five planets you can see without a telescope, computed in your browser."
+        >
+          <HomeLiveIsland />
+        </Section>
+
+        <Section title="Six questions it answers" aside={<Link href="/features">All features</Link>}>
+          <ul className="questions">
+            {CAPABILITY_GROUPS.map((g) => (
+              <li key={g.id}>
+                <Link href={`/features#${g.id}`}>
+                  <span className="questions__name">{g.question}</span>
+                  <span className="questions__group">{g.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <section className="home-proof" aria-labelledby="home-proof-title">
+          <HomeSummedLine at={at} />
+          <div className="home-proof__body">
+            <Rosette version={SITE.version} size={132} />
+            <div className="home-proof__text">
+              <h2 id="home-proof-title">Checked on every change</h2>
+              <ul className="numbers">
+                <li>
+                  <b>{formatGoldenChecks()}</b>
+                  <span>checks of TypeScript against the Python reference, with none failing</span>
+                </li>
+                <li>
+                  <b>{formatWorstNano()}</b>
+                  <span>nano-arcseconds, the largest difference between the two</span>
+                </li>
+                <li>
+                  <b>~162 KB</b>
+                  <span>for the engine and its data, compressed, with no other packages needed</span>
+                </li>
+              </ul>
+              <p className="home-proof__links">
+                <Link href="/validation">See how it is checked</Link>
+                <Link href="/provenance">Where the data comes from</Link>
+              </p>
             </div>
           </div>
         </section>

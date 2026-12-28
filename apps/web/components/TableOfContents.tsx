@@ -30,14 +30,18 @@ export default function TableOfContents() {
 
   useEffect(() => {
     const root = document.querySelector(".docs-content");
-    if (!root) {
+    // The docs index is itself a list of links, and takes the full width.
+    if (!root || pathname === "/docs") {
       setItems([]);
       return;
     }
     const next: Item[] = [];
     const idCounts = new Map<string, number>();
     for (const h of Array.from(root.querySelectorAll<HTMLElement>("h2, h3"))) {
-      const text = (h.textContent ?? "").replace(/[¶#]/g, "").trim();
+      // Headings folded away in a <details> are not places to jump to.
+      const fold = h.closest("details");
+      if (fold && !h.closest("summary")) continue;
+      const text = (h.dataset.toc ?? h.textContent ?? "").replace(/[¶#]/g, "").trim();
       if (!text) continue;
       const base = h.id || slugify(text);
       const n = idCounts.get(base) ?? 0;
@@ -50,28 +54,44 @@ export default function TableOfContents() {
     setActive(next[0]?.id ?? "");
   }, [pathname]);
 
+  // The section being read is the last heading above a line just under the sticky header.
   useEffect(() => {
     if (items.length === 0) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive((entry.target as HTMLElement).id);
-        }
-      },
-      { rootMargin: "-84px 0px -68% 0px", threshold: 0 },
-    );
-    for (const item of items) {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
+    let frame = 0;
+    const mark = () => {
+      frame = 0;
+      const line = (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) + 40;
+      let current = items[0].id;
+      for (const { id } of items) {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= line) current = id;
+      }
+      // The last sections can be too short to reach the line.
+      const doc = document.documentElement;
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+        const last = document.getElementById(items[items.length - 1].id)?.getBoundingClientRect().top;
+        if (last !== undefined && last < window.innerHeight) current = items[items.length - 1].id;
+      }
+      setActive(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(mark);
+    };
+    mark();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, [items]);
 
   if (items.length < 2) return null;
 
   return (
     <nav className="docs-toc" aria-label="On this page">
-      <h5>On this page</h5>
+      <p className="docs-toc__title">On this page</p>
       <ul>
         {items.map((item) => (
           <li key={item.id} className={item.level === 3 ? "docs-toc__sub" : undefined}>

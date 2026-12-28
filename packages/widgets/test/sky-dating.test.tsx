@@ -3,7 +3,7 @@
  * sliced search equals one direct dateSky call (slicing must not add, drop,
  * or split a window), spans cut by a slice boundary are stitched back, the
  * stamps use the calendar that was in use, the generated call is the call
- * that was run, and the instrument renders its Workbench tiles at rest.
+ * that was run, and the instrument renders in the shared shell with its first result.
  *
  * A first or last visibility: the form's block becomes the engine's
  * constraint, the preset returns the guide's four dates, slicing leaves the
@@ -20,13 +20,14 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
+import { shellProblems } from "./shell.js";
 import { Engine, dateSky, decodePackHeader, julianDay, type PackManifest } from "caelus";
 import { embeddedData } from "caelus/data-embedded";
 import { loadNodeData } from "caelus/node";
 import {
   buildConstraints, callSource, eraYear, foldSlice, jdOfYear, megabytes, mergeSpans,
   packBytes, packsForQuery, PackStore, positionCount, queryBodies,
-  searchSky, signDegree, signsAt, SKY_PRESETS, SKY_WITHIN, stageText, stampOf,
+  searchSky, signDegree, signsAt, skyAnswer, SKY_EXAMPLES, SKY_PRESETS, SKY_WITHIN, stageText, stampOf,
   VISIBILITY_ALONE_YEARS, visibilityIssue, visibilityText, windowDates, windowText,
   type PackResponse, type PackSource, type SkyQuery, type SkySearch,
 } from "../src/sky-dating.js";
@@ -409,39 +410,20 @@ const names = (q: SkyQuery): string =>
   assert(!callSource(babylon).includes("loadPacks"), "on the embedded tier it does not");
 }
 
-// the instrument at rest
+// the page with its first result
 {
-  const withPacks = renderToStaticMarkup(<SkyDating engine={eng} packs={diskSource()} />);
-  assert(withPacks.includes('id="sd-tier"') && withPacks.includes("Full packs, downloaded")
-    && withPacks.includes("embedded tier"), "with a pack source the form offers the two tiers, embedded first");
-  const html = renderToStaticMarkup(<SkyDating engine={eng} />);
-  assert(!html.includes('id="sd-tier"'), "without a pack source there is no tier control");
-  assert((html.match(/class="grad-axis"/g) ?? []).length === 1 && html.includes('class="grad-range__minor"')
-    && html.includes('class="tl__axis tl__axis--grad"'), "the timeline's year axis is the graduated scale");
-  for (const id of ["IN", "OUT", "TBL", "CUT", "TS", "RET", "M-1", "M-2", "M-3"]) {
-    assert(html.includes(`<b>${id}</b>`), `tile ${id} renders`);
-  }
-  assert(html.includes("Instrument I-01") && html.includes("<h1>Sky dating</h1>"), "title tile");
-  assert((html.match(/>Aries<\/option>/g) ?? []).length === 7
-    && (html.match(/>Pisces<\/option>/g) ?? []).length === 7, "seven bodies offer the twelve signs");
-  assert(html.includes("4 set"), "the default preset sets four constraints");
-  assert(html.includes('sign: &quot;Cancer&quot;'), "the call tile shows the default query");
-  assert(!/style="[^"]*(gradient|shadow|radius)/.test(html), "no inline decoration");
-
-  // the visibility block is off until a body is chosen
-  assert(html.includes('id="sd-vis"') && html.includes("No first or last visibility") && !html.includes('id="sd-vis-kind"'),
-    "the visibility block is offered and off by default");
-  assert(html.includes("Venus first seen in the evening, Jupiter in Leo"), "the Venus preset is offered");
-  assert(html.includes('href="/instruments/first-visibility"') && html.includes('href="/docs/heliacal"'), "the method tile links the instrument and the guide");
-  const vis = renderToStaticMarkup(<SkyDating engine={eng} initialPreset="venus" />);
-  for (const id of ["sd-vis-kind", "sd-vis-place", "sd-vis-lat", "sd-vis-within"]) {
-    assert(vis.includes(`id="${id}"`), `with a visibility set, ${id} renders`);
-  }
-  assert(vis.includes("2 set") && vis.includes(">Evening first</option>") && vis.includes(">Morning last</option>")
-    && (vis.match(/<option value="(morning|evening)_(first|last)"/g) ?? []).length === 4, "Venus offers its four events, and the form counts two constraints");
-  assert(vis.includes("{ visibility: { target: &quot;venus&quot;, kind: &quot;evening_first&quot;, lat: 32.54, lonEast: 44.42 } }"),
-    "the call tile prints the visibility constraint");
-  assert(!html.includes("—") && !vis.includes("—"), "no em dash in the instrument's prose");
+  const { query } = SKY_EXAMPLES[0];
+  const initial = await searchSky(eng, query, { yieldFn: immediate });
+  const html = renderToStaticMarkup(<SkyDating engine={eng} initial={initial} />);
+  const problems = shellProblems(html, {
+    title: "Sky Dating", question: "When did the sky look like this?", answer: skyAnswer(query, initial),
+  });
+  assert(problems.length === 0, `the shell: ${problems.join("; ")}`);
+  assert((html.match(/>Aries<\/option>/g) ?? []).length === 4 && (html.match(/aria-label="Remove /g) ?? []).length === 4,
+    "only the four constraints in use are in the form, each with a way to remove it");
+  assert(html.includes(">Add constraint</label>"), "and the others can be added");
+  assert(html.includes("&quot;Cancer&quot;"), "the code shows the opening query");
+  assert(html.includes('href="/instruments/first-visibility"') && html.includes('href="/docs/sky-dating"'), "the guide and the related instrument are linked");
 }
 
 console.log(`${checks} checks, ${failures} failures`);

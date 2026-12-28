@@ -15,12 +15,13 @@ function toHref(href?: string): string {
   return href;
 }
 
-export default function ApiMarkdown({ content }: { content: string }) {
+/** `anchors={false}` leaves out heading ids, for a page that renders several documents. */
+export default function ApiMarkdown({ content, anchors = true }: { content: string; anchors?: boolean }) {
   return (
     <div className="api-doc">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeSlug]}
+        rehypePlugins={anchors ? [rehypeSlug] : []}
         components={{
           a: ({ href, children }) => {
             const url = toHref(href);

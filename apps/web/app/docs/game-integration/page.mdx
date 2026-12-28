@@ -1,0 +1,174 @@
+import { pageMetadata } from "../../../lib/seo";
+import {
+  AFTER_CAELUS_SNIPPET, BEFORE_STATIC_SNIPPET, DROP_IN_BRIDGE_MODULE,
+} from "../../../lib/astrobotany-worlds";
+import WorldKit from "./WorldKit";
+
+export const metadata = pageMetadata({
+  title: "Game Integration",
+  description: "Drive a game scene from Caelus: define a world once, read the sky each frame, search ahead for eclipses, and connect it to AstrobotanyJS, climate models, and Foundry VTT.",
+  path: "/docs/game-integration",
+});
+
+# Game integration
+
+A game asks Caelus three kinds of question: what the sky looks like in this
+frame, when the next event happens, and what a site is like over a year. All
+three read one world definition, so a shadow, an eclipse, and a season always
+agree with each other.
+
+## Define a world and query it
+
+The example defines a red dwarf, a planet, and a fast moon, and then asks all
+three questions from one site near the equator.
+
+```ts run
+import {
+  AU_KM, Engine, J2000, deriveKeplerPeriodDays,
+  diagnoseSyntheticSystem, inEclipse, sceneGeometry, skyClimate, when,
+} from "caelus";
+import { embeddedData } from "caelus/data-embedded";
+
+// One definition: a red dwarf, a planet, and a fast moon.
+const STAR_GM = 3.3e10, PLANET_GM = 520_000;
+const system = {
+  id: "red-dwarf-jungle",
+  observer: "jungle_world",
+  bodies: [
+    { id: "red_dwarf", mode: "barycenter",
+      physical: { radiusKm: 240_000, gmKm3S2: STAR_GM,
+        luminositySolar: 0.04, effectiveTempK: 3100 } },
+    { id: "jungle_world", mode: "kepler", parentId: "red_dwarf",
+      a: 0.18, e: 0.012, i: 0, node: 0, peri: 0, M0: 0,
+      periodDays: deriveKeplerPeriodDays(0.18, STAR_GM), epoch: J2000,
+      physical: { radiusKm: 6_900, gmKm3S2: PLANET_GM },
+      spinOrientation: { obliquityDeg: 10, equinoxLonDeg: 0 } },
+    { id: "crimson_moon", mode: "kepler", parentId: "jungle_world",
+      aKm: 92_000, e: 0.004, i: 0.08, node: 0, peri: 0, M0: 162,
+      periodDays: deriveKeplerPeriodDays(92_000 / AU_KM, PLANET_GM),
+      epoch: J2000,
+      referencePlane: "system",
+      physical: { radiusKm: 1_550, gmKm3S2: 3_200, albedo: 0.14 } },
+  ],
+};
+const world = {
+  id: "jungle",
+  observerBodyId: "jungle_world",
+  ellipsoid: { equatorialRadiusKm: 6_900, flattening: 0.0032 },
+  orientation: { mode: "authored_obliquity", obliquityDeg: 10,
+    equinoxLonDeg: 180, epochJd: J2000, primeMeridianDeg: 0, rotationPeriodDays: 1 },
+  timescale: "linear_t",
+  atmosphere: { model: "exponential_erfcx", datumPressureHpa: 1180,
+    datumTempK: 299, refractivityStp: 3.1e-4, scaleHeightKm: 7.4,
+    zenithExtinctionMag: 0.24 },
+  emitters: { suns: ["red_dwarf"], moons: ["crimson_moon"] },
+};
+
+const worldEngine = new Engine(embeddedData).withWorld(world, system);
+const t = J2000 + 14.3, lat = 1.5, lon = 0;
+
+// This frame, then this site over a year, then the next 30 days.
+const sky = sceneGeometry(worldEngine, t, lat, lon);
+const climate = skyClimate(worldEngine, lat, lon);
+const covered = inEclipse("red_dwarf", "crimson_moon", lat, lon);
+const eclipses = when(worldEngine, covered, t, t + 30);
+
+({
+  valid: diagnoseSyntheticSystem(system).valid,
+  sunAltitudeDeg: Number(sky.suns[0].altitudeApparentDeg.toFixed(2)),
+  twilightStage: sky.multiBody.stage,
+  eclipsesIn30Days: eclipses.length,
+  yearlyLight: Number(climate.insolation.mean.toFixed(3)),
+  lightLostToEclipses:
+    Number(climate.eclipse.lossFraction.toFixed(3)),
+});
+```
+
+## Which call to use when
+
+| Your game needs | Call | How often |
+|-----------------|------|-----------|
+| Sun and moon directions, twilight stage, light | `sceneGeometry` | Each frame, or each time the game clock moves |
+| The next eclipse, sunrise, or conjunction | `when` | Once, ahead of time |
+| Day length, seasons, and light for a site | `skyClimate` | Once for each site |
+
+Caelus returns angles and light levels. Your engine keeps the camera, the
+materials, and the weather.
+
+## Connect it to AstrobotanyJS
+
+[AstrobotanyJS](https://github.com/AdamJSturrock/AstrobotanyJS) grows the plants
+on the [Games](/games) page. Its `examples/planet-field.html` has a fixed sky.
+The adapter below replaces that sky and leaves the plants and their shaders as
+they are.
+
+1. Save `caelus-sky.mjs` in `AstrobotanyJS/examples`, or beside `studio/stage.js`.
+2. Install the engine with `npm install caelus`.
+3. Replace the fixed sky with the call shown under "After".
+
+<WorldKit part="adapter" />
+
+`worldFrameFromAstrobotanyPlanet(planet)` reads the star temperature, gravity,
+temperature, and air pressure of any AstrobotanyJS or Asteria planet, then checks
+the system it builds with `diagnoseSyntheticSystem` and `validateWorldFrame`.
+
+### Before
+
+<CodeBlock lang="typescript" label="planet-field.html" code={BEFORE_STATIC_SNIPPET} />
+
+### After
+
+<CodeBlock lang="typescript" label="planet-field.html" code={AFTER_CAELUS_SNIPPET} />
+
+### The adapter
+
+<details>
+<summary>Read caelus-sky.mjs</summary>
+
+<CodeBlock lang="typescript" label="caelus-sky.mjs" code={DROP_IN_BRIDGE_MODULE} />
+
+</details>
+
+### What drives what
+
+| In the scene | AstrobotanyJS or three.js target | Read from Caelus |
+|--------------|----------------------------------|------------------|
+| Sun discs, shadows, and the glint on frost | `DirectionalLight`, `world.sun` | `sceneGeometry().suns` |
+| Plants that glow at dusk, at night, and in an eclipse | `world.glow.value` | `effectiveDepressionDeg` and the covered part of the sun |
+| Leaves that bud, bloom, and fall | `setSeason(0..4)` | The sun's longitude from the world's equinox |
+| Color of the sky, the haze, and the shade | `scene.background`, `scene.fog`, `HemisphereLight` | `multiBody.stage` and `effectiveDepressionDeg` |
+| The moment an eclipse starts | Your own event | `when(engine, inEclipse(sun, moon, lat, lon))` |
+| Leaf color under this star | `planet.starTemperature` | `skyClimate().spectrum.meanTempK` |
+| Which species are planted | `evolvePlanet` and `fitnessOf` | `skyClimate()` light, seasons, nights, eclipses, and tides |
+| A world that cannot exist | Your build step | `diagnoseSyntheticSystem()` and `validateWorldFrame()` |
+
+## Send a world to other tools
+
+Pick one of the four worlds from the Games page. Caelus works out the settings
+here and includes no code from the other tools, two of which are under the GPL.
+
+<WorldKit part="exports" />
+
+## Limits
+
+Orbits in a custom system follow fixed elements, so moons do not disturb each
+other over time. `skyClimate` summarises sky geometry and does not model clouds,
+weather, or ecology.
+
+See [Custom worlds](/docs/synthetic) for every field of a world definition, and
+the [Games](/games) page to watch four worlds run on these calls.
+
+## Credits and licenses
+
+Every plant on the Games page is grown and drawn by AstrobotanyJS, made by Adam
+Sturrock. Caelus supplies the sky and chooses which of its species are planted.
+The hills, the ground, the short turf, and the color of the sky are part of this
+site.
+
+| Part | Made by | License | Version |
+|------|---------|---------|---------|
+| Plants, materials, and planet palettes | [AstrobotanyJS](https://github.com/AdamJSturrock/AstrobotanyJS) by Adam Sturrock, with a [live Studio](https://adamjsturrock.github.io/AstrobotanyJS/) | MIT | `2f7af18d`, 18 December 2026 |
+| Tree, bark, and leaf growth rules | [ProcThreeTree](https://github.com/SamG-Coder/ProcThreeTree) by SamG-Coder | MIT | Included with AstrobotanyJS |
+| World definitions, sky geometry, and event search | Caelus | MIT | 0.27 |
+| Yearly sky climate | Caelus | MIT | 0.27 |
+| Choice of species, turf, ground, and sky color | This site | MIT | 0.27 |

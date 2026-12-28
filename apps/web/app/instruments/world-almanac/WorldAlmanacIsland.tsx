@@ -1,1435 +1,437 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type MouseEvent } from "react";
 import { embeddedData } from "caelus/data-embedded";
-import GraduatedRange from "../../../components/motifs/GraduatedRange";
 import {
-  WORLD_ALMANAC_PRESETS,
-  almanacCodeBundle,
-  buildAlmanacEngine,
-  buildWorldAlmanacSeasonsPack,
-  computeAlmanacSnapshot,
-  evaluateAlmanacInstant,
-  formatAlmanacDayTime,
-  formatCoordPair,
-  formatHorizonRegime,
-  formatLocalClock,
-  getWorldAlmanacPreset,
-  verifyLiveMoonAlignmentDeg,
-  type PlanetoryPoseEcl,
-  type PlanetoryWorldDescriptor,
-  type Vec3Tuple,
-  type WorldAlmanacPreset,
+  Choice, codeTabs, DetailTabs, FigCaption, Panel, PickTable, PlaceFields, placeName, SelectField, Tool, TwoWidths,
+} from "caelus-widgets/tool";
+import { useLiveResult, useToolState } from "caelus-widgets/tool-state";
+import GraduatedRange from "../../../components/motifs/GraduatedRange";
+import initial from "../../../lib/instrument-defaults/world-almanac.json";
+import {
+  ALMANAC_EXAMPLES, WORLD_ALMANAC_PRESETS, almanacAnswer, almanacCodeBundle, buildAlmanacEngine,
+  buildWorldAlmanacSeasonsPack, computeAlmanacSnapshot, evaluateAlmanacInstant, formatAlmanacDayTime,
+  formatHorizonRegime, formatLocalClock, getWorldAlmanacPreset, openingMoment, readAlmanacMoment, readAlmanacQuery,
+  type AlmanacInstant, type AlmanacQuery, type WorldAlmanacPreset, type WorldAlmanacSnapshot,
 } from "../../../lib/planetory-almanac";
-import InstrumentWorkbench, {
-  useUrlPreset,
-  type InstrumentCodeBundle,
-  type InstrumentPresetOption,
-} from "../InstrumentWorkbench";
+import { renderCode } from "../toolCode";
+import { Globe, type GlobeHandle } from "./Globe";
 
-interface PlanetoryStageHandle {
-  loadWorld: (opts: {
-    worldDesc: PlanetoryWorldDescriptor;
-    companionPlane: Vec3Tuple;
-    site: { lat: number; lonEast: number };
-    pose: PlanetoryPoseEcl;
-    quality?: "low" | "medium" | "high";
-  }) => Promise<{
-    readyMs: number;
-    radius: number;
-    moonsCount: number;
-    sampledMoonsEcl: Vec3Tuple[];
-  } | null>;
-  setPose: (pose: PlanetoryPoseEcl) => void;
-  setSite: (latDeg: number, lonEastDeg: number) => void;
-  aimAtSite: (
-    latDeg: number,
-    lonEastDeg: number,
-    pose?: PlanetoryPoseEcl,
-    opts?: { immediate?: boolean; distanceMul?: number },
-  ) => void;
-  setRendering: (enabled: boolean) => void;
-  dispose: () => Promise<void>;
-}
+const READER = { examples: ALMANAC_EXAMPLES, read: readAlmanacQuery, readSelection: readAlmanacMoment };
 
-interface PlanetoryRuntimeModule {
-  mountPlanetoryStage: (container: HTMLElement) => Promise<PlanetoryStageHandle>;
-}
-
-const PRESET_OPTIONS: InstrumentPresetOption[] = WORLD_ALMANAC_PRESETS.map((p) => ({
-  id: p.id,
-  label: p.label,
-  summary: p.summary,
-}));
-const VALID_PRESETS = PRESET_OPTIONS.map((p) => p.id);
-const DEFAULT_PRESET = WORLD_ALMANAC_PRESETS[0].id;
-
-const PLAY_RATES = [
-  { label: "0.02 d/s", value: 0.02 },
-  { label: "0.06 d/s", value: 0.06 },
-  { label: "0.20 d/s", value: 0.2 },
+/** Playback speed, in days of the world per second. */
+const SPEEDS = [
+  { id: "0.02", label: "Slow" },
+  { id: "0.06", label: "Medium" },
+  { id: "0.2", label: "Fast" },
 ] as const;
+type Speed = (typeof SPEEDS)[number]["id"];
 
-function pickInitialJd(
-  preset: WorldAlmanacPreset,
-  snapshot: ReturnType<typeof computeAlmanacSnapshot>,
-): number {
-  if (preset.id === "eclipse-triad" && snapshot.almanac.eclipses.length > 0) {
-    return snapshot.almanac.eclipses[0].peakT;
-  }
-  if (preset.id === "tidal-archipelago" && snapshot.tides.extrema.length > 0) {
-    const highs = snapshot.tides.extrema.filter((e) => e.kind === "high");
-    if (highs.length > 0) {
-      return highs.reduce((best, cur) => (cur.relative > best.relative ? cur : best), highs[0]).t;
-    }
-  }
-  return preset.startJd + 0.5;
+const engines = new Map<string, ReturnType<typeof buildAlmanacEngine>>();
+function engineFor(preset: WorldAlmanacPreset) {
+  let e = engines.get(preset.id);
+  if (!e) engines.set(preset.id, (e = buildAlmanacEngine(embeddedData, preset)));
+  return e;
 }
 
-function fmtSigned(val: number, digits = 1): string {
-  const s = val >= 0 ? "+" : "";
-  return `${s}${val.toFixed(digits)}`;
+const signed = (v: number, digits = 1): string => `${v > 0 ? "+" : ""}${v.toFixed(digits)}`.replace("-", "−");
+const percent = (v: number, digits = 0): string => `${(v * 100).toFixed(digits)}%`;
+const height = (deg: number): string => `${Math.abs(deg).toFixed(1)}° ${deg < 0 ? "below the horizon" : "high"}`;
+/** Moments a hundredth of a second apart are the same one. */
+const same = (a: number, b: number): boolean => Math.abs(a - b) < 1e-7;
+
+function TideFigure({ tides, preset, at, onPick, narrow }: {
+  tides: WorldAlmanacSnapshot["tides"]; preset: WorldAlmanacPreset; at: AlmanacInstant;
+  onPick: (jd: number) => void; narrow?: boolean;
+}) {
+  const [W, H, left] = narrow ? [340, 220, 48] : [760, 260, 60];
+  const right = W - 6;
+  const [top, bottom] = [10, H - 30];
+  const perUnit = tides.rangeM !== null && tides.rangeRelative > 1e-6 ? tides.rangeM / tides.rangeRelative : 1;
+  const unit = perUnit === 1 ? "×" : " m";
+  const lo = Math.min(0, tides.minRelative);
+  const hi = Math.max(0, tides.maxRelative);
+  const pad = Math.max(0.5, (hi - lo) * 0.08);
+  const x = (t: number): number => Math.round((left + ((t - tides.startT) / (tides.endT - tides.startT)) * (right - left)) * 10) / 10;
+  const y = (v: number): number => Math.round((bottom - ((v - lo + pad) / (hi - lo + 2 * pad)) * (bottom - top)) * 10) / 10;
+  const click = (e: MouseEvent<SVGSVGElement>): void => {
+    const box = e.currentTarget.getBoundingClientRect();
+    if (!box.width) return;
+    const px = ((e.clientX - box.left) / box.width) * W;
+    const near = tides.extrema.find((m) => Math.abs(x(m.t) - px) < 8);
+    const t = tides.startT + ((px - left) / (right - left)) * (tides.endT - tides.startT);
+    onPick(near ? near.t : Math.max(tides.startT, Math.min(tides.endT, t)));
+  };
+  const days = Array.from({ length: Math.round((tides.endT - tides.startT) / preset.dayDays) }, (_, i) => i);
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`} role="img" className="tide-figure" onClick={click}
+      aria-label={`Height of the tide over ${days.length} days, from ${signed(tides.minRelative * perUnit, 0)} to ${signed(tides.maxRelative * perUnit, 0)}${unit}`}
+    >
+      <rect className="ins-frame" x={left} y={top} width={right - left} height={bottom - top} />
+      {[lo, 0, hi].map((v) => (
+        <g key={v}>
+          <line className={v === 0 ? "ins-axisline" : "ins-grid"} x1={left} y1={y(v)} x2={right} y2={y(v)} />
+          <text className="ins-lab" x={left - 6} y={y(v) + 5} textAnchor="end">{signed(v * perUnit, 0)}{unit}</text>
+        </g>
+      ))}
+      {days.map((d) => (
+        <g key={d}>
+          <line className="ins-grid" x1={x(tides.startT + d * preset.dayDays)} y1={top} x2={x(tides.startT + d * preset.dayDays)} y2={bottom} />
+          <text className="ins-lab" x={x(tides.startT + d * preset.dayDays) + 2} y={H - 10}>Day {d + 1}</text>
+        </g>
+      ))}
+      <polyline className="ins-line" points={tides.samples.map((s) => `${x(s.t)},${y(s.relative)}`).join(" ")} />
+      {tides.extrema.map((m) => (
+        <rect key={m.t} className={m.kind === "high" ? "tide-high" : "tide-low"} x={x(m.t) - 4} y={y(m.relative) - 4} width={8} height={8} />
+      ))}
+      {at.jd >= tides.startT && at.jd <= tides.endT && (
+        <line className="tide-at" x1={x(at.jd)} y1={top} x2={x(at.jd)} y2={bottom} />
+      )}
+    </svg>
+  );
+}
+
+/** The world's year and moons as a calendar for a game table. */
+function CalendarFile({ pack }: { pack: ReturnType<typeof buildWorldAlmanacSeasonsPack> }) {
+  const [said, setSaid] = useState("");
+  const save = (): void => {
+    const url = URL.createObjectURL(new Blob([pack.json], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = pack.filename;
+    a.click();
+    URL.revokeObjectURL(url);
+    setSaid("Downloaded");
+  };
+  const copy = (): void => {
+    if (!navigator.clipboard) { setSaid("Copy failed"); return; }
+    navigator.clipboard.writeText(pack.json).then(() => setSaid("Copied"), () => setSaid("Copy failed"));
+  };
+  const { summary } = pack;
+  return (
+    <Panel title="Calendar for Foundry VTT">
+      <p>The year, days, and moons of this world as a calendar for the Seasons &amp; Stars module.</p>
+      <dl className="tool-facts">
+        <div><dt>Year</dt><dd>{summary.wholeYearDays} days of {summary.solarDayHours} hours</dd></div>
+        <div><dt>Leap years</dt><dd>{summary.leapSummary}</dd></div>
+        <div>
+          <dt>Moon cycles</dt>
+          <dd>{summary.moonCycles.map((m) => `${m.name} ${m.cycleCalendarDays.toFixed(2)} days`).join(", ")}</dd>
+        </div>
+      </dl>
+      <div className="globe-controls">
+        <button type="button" className="btn btn-secondary btn-sm" onClick={save}>Download calendar</button>
+        <button type="button" className="btn btn-secondary btn-sm" onClick={copy}>Copy calendar</button>
+        <span className="help" role="status">{said}</span>
+      </div>
+    </Panel>
+  );
 }
 
 export default function WorldAlmanacIsland() {
-  const [presetId, setPresetId] = useUrlPreset(VALID_PRESETS, DEFAULT_PRESET);
-  const preset = useMemo(() => getWorldAlmanacPreset(presetId), [presetId]);
+  const state = useToolState<AlmanacQuery, number>(READER);
+  const { query, edit } = state;
+  const live = useLiveResult<AlmanacQuery, WorldAlmanacSnapshot>({
+    query, ok: true, whole: state.whole,
+    initial: { query: ALMANAC_EXAMPLES[0].query, result: initial as unknown as WorldAlmanacSnapshot },
+    compute: (q) => {
+      const p = getWorldAlmanacPreset(q.world);
+      return computeAlmanacSnapshot(engineFor(p), p, q.lat, q.lonEast);
+    },
+  });
+  // The page always has a result: it starts with a stored one and keeps the
+  // last until the next is ready.
+  const { query: shown, result: snapshot } = live.done!;
+  const preset = getWorldAlmanacPreset(shown.world);
+  const engine = engineFor(preset);
+  const { lat, lonEast } = shown;
 
-  const [site, setSite] = useState<{ presetId: string; lat: number; lonEast: number }>(() => ({
-    presetId: preset.id,
-    lat: preset.defaultSite.lat,
-    lonEast: preset.defaultSite.lonEast,
-  }));
+  const globe = useRef<GlobeHandle>(null);
+  const [alignment, setAlignment] = useState<number | null>(null);
+  const [globeLive, setGlobeLive] = useState(false);
+  const [speed, setSpeed] = useState<Speed>("0.06");
+  // While the clock runs, the moment on show is its own and not a selection.
+  const [clock, setClock] = useState<number | null>(null);
+  const playing = clock !== null;
+  const end = preset.startJd + preset.spanDays;
+  const jd = Math.max(preset.startJd, Math.min(end, clock ?? state.selection ?? openingMoment(preset, snapshot)));
+  const at = useMemo(() => evaluateAlmanacInstant(engine, preset, jd, lat, lonEast), [engine, preset, jd, lat, lonEast]);
 
-  const lat = site.presetId === preset.id ? site.lat : preset.defaultSite.lat;
-  const lonEast = site.presetId === preset.id ? site.lonEast : preset.defaultSite.lonEast;
+  const go = (t: number, aim = true): void => {
+    setClock(null);
+    state.select(t);
+    if (aim) globe.current?.aim(lat, lonEast, evaluateAlmanacInstant(engine, preset, t, lat, lonEast).pose);
+  };
+  const toggle = (): void => {
+    if (clock === null) setClock(jd);
+    else { state.select(Math.round(clock * 1e5) / 1e5); setClock(null); }
+  };
+  useEffect(() => { setClock(null); }, [query]);
 
-  const engine = useMemo(() => buildAlmanacEngine(embeddedData, preset), [preset]);
-  const snapshot = useMemo(
-    () => computeAlmanacSnapshot(engine, preset, lat, lonEast),
-    [engine, preset, lat, lonEast],
-  );
-  const seasonsPack = useMemo(
-    () => buildWorldAlmanacSeasonsPack(preset, engine, lat, lonEast),
-    [preset, engine, lat, lonEast],
-  );
-
-  const initialJd = useMemo(() => pickInitialJd(preset, snapshot), [preset, snapshot]);
-  const [jdState, setJdState] = useState<{ key: string; jd: number }>(() => ({
-    key: `${preset.id}:${lat}:${lonEast}`,
-    jd: initialJd,
-  }));
-
-  const stateKey = `${preset.id}:${lat}:${lonEast}`;
-  const jd = jdState.key === stateKey ? jdState.jd : initialJd;
-
-  const [playing, setPlaying] = useState(false);
-  const [rateDaysPerSec, setRateDaysPerSec] = useState<number>(0.06);
-  const [activeJumpLabel, setActiveJumpLabel] = useState<string>("Initial showcase instant");
-  const [stageStatus, setStageStatus] = useState<"booting" | "loading" | "ready" | "error">("booting");
-  const [stageError, setStageError] = useState<string | null>(null);
-  const [readyMs, setReadyMs] = useState<number | null>(null);
-  const [alignmentDeg, setAlignmentDeg] = useState<number | null>(null);
-  const [exportStatus, setExportStatus] = useState<string>("");
-
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const stageRef = useRef<PlanetoryStageHandle | null>(null);
-  const runtimeReadyRef = useRef(false);
-  const loadedPresetRef = useRef<string>("");
-
-  const instant = useMemo(
-    () => evaluateAlmanacInstant(engine, preset, jd, lat, lonEast),
-    [engine, preset, jd, lat, lonEast],
-  );
-
-  const engineRef = useRef(engine);
-  const presetRef = useRef(preset);
-  const latRef = useRef(lat);
-  const lonRef = useRef(lonEast);
   const jdRef = useRef(jd);
-  const instantRef = useRef(instant);
-  const playingRef = useRef(playing);
-  const rateRef = useRef(rateDaysPerSec);
-
-  engineRef.current = engine;
-  presetRef.current = preset;
-  latRef.current = lat;
-  lonRef.current = lonEast;
   jdRef.current = jd;
-  instantRef.current = instant;
-  playingRef.current = playing;
-  rateRef.current = rateDaysPerSec;
-
-  const setJdForCurrent = useCallback(
-    (nextJd: number, label?: string) => {
-      const clamped = Math.max(
-        preset.startJd,
-        Math.min(preset.startJd + preset.spanDays, nextJd),
-      );
-      jdRef.current = clamped;
-      setJdState({ key: `${preset.id}:${lat}:${lonEast}`, jd: clamped });
-      if (label) setActiveJumpLabel(label);
-    },
-    [preset.id, preset.startJd, preset.spanDays, lat, lonEast],
-  );
-
-  const jumpToTimestamp = useCallback(
-    (targetJd: number, label: string, aimCamera = true) => {
-      setPlaying(false);
-      const clamped = Math.max(
-        preset.startJd,
-        Math.min(preset.startJd + preset.spanDays, targetJd),
-      );
-      jdRef.current = clamped;
-      setJdState({ key: `${preset.id}:${lat}:${lonEast}`, jd: clamped });
-      setActiveJumpLabel(label);
-      const nextInstant = evaluateAlmanacInstant(engine, preset, clamped, lat, lonEast);
-      if (aimCamera) {
-        stageRef.current?.aimAtSite(lat, lonEast, nextInstant.pose, { distanceMul: 3.4 });
-      } else {
-        stageRef.current?.setPose(nextInstant.pose);
-      }
-    },
-    [engine, preset, lat, lonEast],
-  );
-
-  const updateSiteCoords = useCallback(
-    (nextLat: number, nextLonEast: number, label?: string) => {
-      const clampedLat = Math.max(-85, Math.min(85, Math.round(nextLat * 10) / 10));
-      const clampedLon = Math.max(-180, Math.min(180, Math.round(nextLonEast * 10) / 10));
-      setSite({ presetId: preset.id, lat: clampedLat, lonEast: clampedLon });
-      if (label) setActiveJumpLabel(label);
-    },
-    [preset.id],
-  );
-
-  const handleSelectPreset = useCallback((nextId: string) => {
-    setPlaying(false);
-    setPresetId(nextId);
-    const nextPreset = getWorldAlmanacPreset(nextId);
-    setSite({
-      presetId: nextPreset.id,
-      lat: nextPreset.defaultSite.lat,
-      lonEast: nextPreset.defaultSite.lonEast,
-    });
-    setActiveJumpLabel("Initial showcase instant");
-  }, [setPresetId]);
-
-  // Lazy-mount the standalone Planetory 0.2.0 WebGL2 bundle in the browser only
-  useEffect(() => {
-    let cancelled = false;
-    let handle: PlanetoryStageHandle | null = null;
-
-    async function boot() {
-      if (!containerRef.current) return;
-      try {
-        setStageStatus("booting");
-        const runtimeUrl = "/demos/planetory-runtime.mjs";
-        const mod = (await import(
-          /* webpackIgnore: true */ /* @vite-ignore */ runtimeUrl
-        )) as PlanetoryRuntimeModule;
-        if (cancelled || !containerRef.current) return;
-
-        handle = await mod.mountPlanetoryStage(containerRef.current);
-        if (cancelled) {
-          await handle.dispose();
-          return;
-        }
-        stageRef.current = handle;
-        runtimeReadyRef.current = true;
-
-        setStageStatus("loading");
-        const p = presetRef.current;
-        loadedPresetRef.current = p.id;
-        const info = await handle.loadWorld({
-          worldDesc: p.planetory,
-          companionPlane: p.companionPlane,
-          site: { lat: latRef.current, lonEast: lonRef.current },
-          pose: instantRef.current.pose,
-          quality: "medium",
-        });
-        if (cancelled || !info) return;
-
-        setReadyMs(info.readyMs);
-        setAlignmentDeg(verifyLiveMoonAlignmentDeg(engineRef.current, p, info.sampledMoonsEcl));
-        setStageStatus("ready");
-      } catch (err) {
-        if (cancelled) return;
-        setStageError(err instanceof Error ? err.message : String(err));
-        setStageStatus("error");
-      }
-    }
-
-    void boot();
-
-    return () => {
-      cancelled = true;
-      runtimeReadyRef.current = false;
-      loadedPresetRef.current = "";
-      if (handle) {
-        void handle.dispose();
-      }
-      stageRef.current = null;
-    };
-  }, []);
-
-  // Reload Planetory world cleanly when the active preset changes
-  useEffect(() => {
-    if (!runtimeReadyRef.current || !stageRef.current) return;
-    if (loadedPresetRef.current === preset.id) return;
-    loadedPresetRef.current = preset.id;
-
-    let cancelled = false;
-    setStageStatus("loading");
-    setAlignmentDeg(null);
-    stageRef.current
-      .loadWorld({
-        worldDesc: preset.planetory,
-        companionPlane: preset.companionPlane,
-        site: { lat, lonEast },
-        pose: instantRef.current.pose,
-        quality: "medium",
-      })
-      .then((info) => {
-        if (cancelled || !info) return;
-        setReadyMs(info.readyMs);
-        setAlignmentDeg(verifyLiveMoonAlignmentDeg(engine, preset, info.sampledMoonsEcl));
-        setStageStatus("ready");
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        setStageError(err instanceof Error ? err.message : String(err));
-        setStageStatus("error");
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [engine, preset, lat, lonEast]);
-
-  // Pause rendering when off screen or hidden
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    let inView = true;
-    const apply = () => stageRef.current?.setRendering(inView && !document.hidden);
-    const io = new IntersectionObserver((entries) => {
-      inView = entries.some((e) => e.isIntersecting);
-      apply();
-    });
-    io.observe(el);
-    document.addEventListener("visibilitychange", apply);
-    return () => {
-      io.disconnect();
-      document.removeEventListener("visibilitychange", apply);
-    };
-  }, []);
-
-  // Push site marker + pose updates to Planetory whenever lat/lonEast or jd change
-  useEffect(() => {
-    if (!stageRef.current || stageStatus !== "ready") return;
-    stageRef.current.setSite(lat, lonEast);
-    stageRef.current.setPose(instant.pose);
-  }, [lat, lonEast, instant.pose, stageStatus]);
-
-  // Smooth clock playback loop when user clicks Play
   useEffect(() => {
     if (!playing) return;
-    let rafId = 0;
-    let lastTs = performance.now();
-    let lastUiCommit = lastTs;
-
-    const step = (now: number) => {
-      const dtSec = Math.min(0.1, Math.max(0, (now - lastTs) / 1000));
-      lastTs = now;
-      const p = presetRef.current;
-      const span = p.spanDays;
-      let next = jdRef.current + dtSec * rateRef.current;
-      if (next > p.startJd + span) {
-        next = p.startJd + ((next - p.startJd) % span);
-      }
-      jdRef.current = next;
-      const ev = evaluateAlmanacInstant(engineRef.current, p, next, latRef.current, lonRef.current);
-      stageRef.current?.setPose(ev.pose);
-
-      // Update React readouts at ~12 Hz so tables and cursor track smoothly without overhead
-      if (now - lastUiCommit >= 85) {
-        lastUiCommit = now;
-        setJdState({ key: `${p.id}:${latRef.current}:${lonRef.current}`, jd: next });
-      }
-      rafId = requestAnimationFrame(step);
+    let frame = 0;
+    let last = performance.now();
+    let drawn = last;
+    let t = jdRef.current;
+    const step = (now: number): void => {
+      t += (Math.min(100, now - last) / 1000) * Number(speed);
+      last = now;
+      if (t > end) t = preset.startJd + ((t - preset.startJd) % preset.spanDays);
+      globe.current?.pose(evaluateAlmanacInstant(engine, preset, t, lat, lonEast).pose);
+      // The words and tables follow at 12 frames a second.
+      if (now - drawn >= 85) { drawn = now; setClock(t); }
+      frame = requestAnimationFrame(step);
     };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, speed, engine, preset, lat, lonEast, end]);
 
-    rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
-  }, [playing]);
+  const code = useMemo(() => codeTabs(almanacCodeBundle(preset, lat, lonEast, snapshot)), [preset, lat, lonEast, snapshot]);
+  const pack = useMemo(() => buildWorldAlmanacSeasonsPack(preset, engine, lat, lonEast), [preset, engine, lat, lonEast]);
 
-  // Reproducible Code & Live JSON bundle for InstrumentWorkbench
-  const code = useMemo<InstrumentCodeBundle>(
-    () => almanacCodeBundle(preset, lat, lonEast, snapshot),
-    [preset, lat, lonEast, snapshot],
-  );
-
-  // Tide SVG geometry (computed cleanly for both SSR and live browser)
-  const tideChart = useMemo(() => {
-    const W = 920;
-    const H = 232;
-    const padL = 62;
-    const padR = 64;
-    const padT = 22;
-    const padB = 34;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-    const { samples, extrema, minRelative, maxRelative, startT, endT } = snapshot.tides;
-    const tSpan = Math.max(1e-6, endT - startT);
-    const yPad = Math.max(0.5, (maxRelative - minRelative) * 0.1);
-    const yMin = Math.min(0, minRelative) - yPad;
-    const yMax = Math.max(0, maxRelative) + yPad;
-    const ySpan = Math.max(1e-6, yMax - yMin);
-
-    const xOf = (t: number) => padL + ((t - startT) / tSpan) * plotW;
-    const yOf = (val: number) => padT + (1 - (val - yMin) / ySpan) * plotH;
-
-    const polyPoints = samples
-      .map((s) => `${xOf(s.t).toFixed(1)},${yOf(s.relative).toFixed(1)}`)
-      .join(" ");
-
-    const areaPoints =
-      samples.length > 0
-        ? `${xOf(samples[0].t).toFixed(1)},${yOf(0).toFixed(1)} ${polyPoints} ${xOf(samples[samples.length - 1].t).toFixed(1)},${yOf(0).toFixed(1)}`
-        : "";
-
-    const dayTicks: Array<{ x: number; label: string }> = [];
-    const nDays = Math.ceil(preset.tideSpanDays);
-    for (let d = 0; d <= nDays; d++) {
-      const td = startT + d * preset.dayDays;
-      if (td <= endT + 1e-6) {
-        dayTicks.push({ x: xOf(td), label: `Day ${d + 1}` });
-      }
-    }
-
-    const scaleM =
-      snapshot.tides.rangeM !== null && snapshot.tides.rangeRelative > 1e-6
-        ? snapshot.tides.rangeM / snapshot.tides.rangeRelative
-        : null;
-
-    const yTicks = [yMin + yPad, 0, yMax - yPad];
-
-    return {
-      W,
-      H,
-      padL,
-      padR,
-      padT,
-      padB,
-      plotW,
-      plotH,
-      xOf,
-      yOf,
-      yMin,
-      yMax,
-      yTicks,
-      scaleM,
-      polyPoints,
-      areaPoints,
-      dayTicks,
-      extrema,
-      startT,
-      endT,
-    };
-  }, [snapshot.tides, preset.tideSpanDays, preset.dayDays]);
-
-  const handleTideSvgClick = useCallback(
-    (e: React.MouseEvent<SVGSVGElement>) => {
-      const rect = e.currentTarget.getBoundingClientRect();
-      if (!(rect.width > 0)) return;
-      const svgX = ((e.clientX - rect.left) / rect.width) * tideChart.W;
-      const frac = Math.max(0, Math.min(1, (svgX - tideChart.padL) / tideChart.plotW));
-      const targetJd = tideChart.startT + frac * (tideChart.endT - tideChart.startT);
-      jumpToTimestamp(
-        targetJd,
-        `Tide curve (${formatAlmanacDayTime(targetJd, preset.startJd, preset.dayDays)})`,
-        false,
-      );
-    },
-    [tideChart, jumpToTimestamp, preset.startJd, preset.dayDays],
-  );
-
-  const downloadSeasonsPack = useCallback(() => {
-    try {
-      const blob = new Blob([seasonsPack.json], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = seasonsPack.filename;
-      a.click();
-      URL.revokeObjectURL(url);
-      setExportStatus(`Downloaded ${seasonsPack.filename}.`);
-      setTimeout(() => setExportStatus(""), 2500);
-    } catch {
-      setExportStatus("Download unavailable in this browser.");
-    }
-  }, [seasonsPack]);
-
-  const copySeasonsPack = useCallback(async () => {
-    try {
-      await navigator.clipboard.writeText(seasonsPack.json);
-      setExportStatus("Copied Seasons & Stars JSON to clipboard.");
-      setTimeout(() => setExportStatus(""), 2500);
-    } catch {
-      setExportStatus("Clipboard unavailable.");
-    }
-  }, [seasonsPack]);
-
-  const moonLabelById = useMemo(
-    () => new Map(preset.moons.map((m) => [m.id, m.label])),
-    [preset.moons],
-  );
-
-  const scrubOffset = Math.max(0, Math.min(preset.spanDays, jd - preset.startJd));
-  const eclipsePct = Math.round(instant.eclipseFraction * 1000) / 10;
-  const cursorInTideSpan = jd >= tideChart.startT && jd <= tideChart.endT;
-  const cursorX = cursorInTideSpan ? tideChart.xOf(jd) : null;
-  const cursorY = cursorInTideSpan ? tideChart.yOf(instant.tide.relative) : null;
-
-  const topExtrema = useMemo(() => {
-    const highs = snapshot.tides.extrema
-      .filter((e) => e.kind === "high")
-      .sort((a, b) => b.relative - a.relative)
-      .slice(0, 3);
-    const lows = snapshot.tides.extrema
-      .filter((e) => e.kind === "low")
-      .sort((a, b) => a.relative - b.relative)
-      .slice(0, 2);
-    return [...highs, ...lows].sort((a, b) => a.t - b.t);
-  }, [snapshot.tides.extrema]);
+  const scaleId = useId();
+  const moonName = (id: string): string => preset.moons.find((m) => m.id === id)?.label ?? id;
+  const when = (t: number): string => formatAlmanacDayTime(t, preset.startJd, preset.dayDays);
+  const { days, eclipses } = snapshot.almanac;
+  const { tides, climate } = snapshot;
+  const next = eclipses.find((e) => e.peakT > jd + 1e-4) ?? eclipses[0];
+  const label = `${when(jd)}, ${at.eclipseFraction >= 0.01
+    ? `${percent(at.eclipseFraction)} of the Sun covered` : at.sunAboveHorizon ? "daylight" : at.sunAltitudeDeg > -18 ? "twilight" : "night"}`;
+  const sites = getWorldAlmanacPreset(query.world).quickSites;
+  const site = sites.find((s) => s.lat === query.lat && s.lonEast === query.lonEast);
+  const timeButton = (t: number | null | undefined, name: string) => (t == null ? "None" : (
+    <button type="button" aria-label={`Show ${name}`} onClick={() => go(t)}>{formatLocalClock(t, preset.startJd, preset.dayDays)}</button>
+  ));
 
   return (
-    <InstrumentWorkbench
-      id="I-06"
+    <Tool
       title="World Almanac"
-      presets={PRESET_OPTIONS}
-      activePreset={preset.id}
-      onSelectPreset={handleSelectPreset}
-      code={code}
-    >
-      {/* Opener sheet */}
-      <div className="bench">
-        <header className="tile s12">
-          <div className="tile__h">
-            <b>I-06</b>
-            <span>World Almanac</span>
-            <i>
-              <span
-                className={`led ${stageStatus === "ready" ? "led--live" : ""}`}
-                aria-hidden="true"
-              />
-              {stageStatus === "ready"
-                ? `Live WebGL2${readyMs !== null ? ` (${readyMs} ms)` : ""}`
-                : stageStatus === "error"
-                  ? "WebGL2 unavailable"
-                  : "Loading Planetory"}
-            </i>
-          </div>
-          <div className="tile__b stack--sm">
-            <h1>World Almanac</h1>
-            <p>
-              Pair a 3D Planetory globe with Caelus <code>worldAlmanac()</code>,{" "}
-              <code>tideSeries()</code>, and <code>skyClimate()</code>. Select any sunrise,
-              sunset, solar eclipse peak, or tidal extremum below to scrub the globe directly to
-              that timestamp and watch the terminator or moon shadow cross the site marker.
-            </p>
-          </div>
-        </header>
-
-        {/* Left 7 cols: Live Planetory 3D Globe */}
-        <section className="tile s7" aria-label="Interactive 3D Planetory globe">
-          <div className="tile__h">
-            <b>FIG. 1</b>
-            <span>
-              Planetory 0.2.0 WebGL2 globe of {preset.planetName} (seed {preset.planetory.seed},{" "}
-              {preset.obliquityDeg}° tilt) synced to Caelus at {formatCoordPair(lat, lonEast)}
-            </span>
-            <i>{formatAlmanacDayTime(jd, preset.startJd, preset.dayDays)}</i>
-          </div>
-          <div className="tile__b stack--sm">
-            <div
-              style={{
-                position: "relative",
-                width: "100%",
-                aspectRatio: "16 / 10",
-                minHeight: "360px",
-                background: "#020203",
-                border: "1px solid var(--line2)",
-                borderRadius: "var(--r-fig)",
-                overflow: "hidden",
-              }}
-            >
-              <div
-                ref={containerRef}
-                aria-label={`Interactive 3D globe of ${preset.planetName}`}
-                style={{ width: "100%", height: "100%" }}
-              />
-
-              {stageStatus !== "ready" && (
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: "var(--sp-4)",
-                    background: "rgba(2, 2, 3, 0.72)",
-                    color: "#FCFCF9",
-                    textAlign: "center",
-                    fontSize: "var(--fs-sm)",
-                  }}
-                >
-                  {stageStatus === "error" ? (
-                    <div>
-                      <strong>WebGL2 globe unavailable.</strong>
-                      <div style={{ marginTop: "0.35rem", opacity: 0.85 }}>
-                        {stageError || "This browser could not initialize a WebGL2 context."} The
-                        Caelus almanac tables and tide curves remain live below.
-                      </div>
-                    </div>
-                  ) : (
-                    <span>Preparing Planetory terrain, atmosphere tables, and moons...</span>
-                  )}
-                </div>
-              )}
-
-              <div
-                style={{
-                  position: "absolute",
-                  left: "12px",
-                  bottom: "12px",
-                  display: "flex",
-                  flexWrap: "wrap",
-                  gap: "6px",
-                  pointerEvents: "none",
-                }}
-              >
-                <span
-                  style={{
-                    padding: "3px 8px",
-                    borderRadius: "var(--r-ctl)",
-                    background: "rgba(252, 252, 249, 0.92)",
-                    color: "#1C2530",
-                    border: "1px solid #A9B4AB",
-                    fontSize: "0.78rem",
-                    fontVariantNumeric: "tabular-nums",
-                  }}
-                >
-                  Pin: {formatCoordPair(lat, lonEast)}
-                </span>
-                {eclipsePct >= 1 && (
-                  <span
-                    style={{
-                      padding: "3px 8px",
-                      borderRadius: "var(--r-ctl)",
-                      background: "#B23A22",
-                      color: "#FCFCF9",
-                      fontSize: "0.78rem",
-                      fontWeight: 600,
-                      fontVariantNumeric: "tabular-nums",
-                    }}
-                  >
-                    Solar eclipse {eclipsePct.toFixed(1)}%
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* Playback & timeline scrubber */}
-            <div className="row row--between row--wrap" style={{ gap: "var(--sp-2)" }}>
-              <div className="row row--wrap" style={{ gap: "var(--sp-2)" }}>
-                <button
-                  type="button"
-                  className={`btn btn-sm ${playing ? "btn-secondary" : "btn-primary"}`}
-                  onClick={() => setPlaying((p) => !p)}
-                >
-                  {playing ? "Pause clock" : "Play clock"}
-                </button>
-                <div className="seg" role="group" aria-label="Playback rate">
-                  {PLAY_RATES.map((r) => (
-                    <button
-                      key={r.label}
-                      type="button"
-                      className={rateDaysPerSec === r.value ? "is-active" : ""}
-                      onClick={() => setRateDaysPerSec(r.value)}
-                    >
-                      {r.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="row row--wrap" style={{ gap: "var(--sp-2)" }}>
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  onClick={() =>
-                    stageRef.current?.aimAtSite(lat, lonEast, instant.pose, { distanceMul: 3.4 })
-                  }
-                >
-                  Aim at site pin
-                </button>
-                {snapshot.almanac.eclipses.length > 0 && (
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    onClick={() => {
-                      const nextEcl =
-                        snapshot.almanac.eclipses.find((e) => e.peakT > jd + 1e-4) ??
-                        snapshot.almanac.eclipses[0];
-                      const mName = moonLabelById.get(nextEcl.moonId) ?? nextEcl.moonId;
-                      jumpToTimestamp(
-                        nextEcl.peakT,
-                        `Eclipse peak (${mName}, ${(nextEcl.maxFraction * 100).toFixed(0)}%)`,
-                        true,
-                      );
-                    }}
-                  >
-                    Next eclipse peak
-                  </button>
-                )}
-              </div>
-            </div>
-
-            <div className="stack--sm">
-              <div className="row row--between row--wrap">
-                <label
-                  htmlFor="wa-time-scrubber"
-                  className="small"
-                  style={{ fontWeight: 600, color: "var(--text)" }}
-                >
-                  Timeline ({preset.spanDays} local days)
-                </label>
-                <span className="small dim" style={{ fontVariantNumeric: "tabular-nums" }}>
-                  {formatAlmanacDayTime(jd, preset.startJd, preset.dayDays)} · {activeJumpLabel}
-                </span>
-              </div>
-              <GraduatedRange
-                id="wa-time-scrubber"
-                min={0}
-                max={preset.spanDays}
-                step={0.002}
-                value={scrubOffset}
-                divisions={20}
-                major={4}
-                labels={["D1", "D2", "D3", "D4", "D5", "D6"]}
-                aria-label="Scrub world time across the 5-day almanac span"
-                onChange={(e) => {
-                  setPlaying(false);
-                  const nextJd = preset.startJd + Number(e.target.value);
-                  setJdForCurrent(
-                    nextJd,
-                    `Scrubbed (${formatAlmanacDayTime(nextJd, preset.startJd, preset.dayDays)})`,
-                  );
-                }}
-              />
+      question="What happens in this world's sky?"
+      examples={ALMANAC_EXAMPLES} exampleId={state.exampleId} onExample={state.open} onReset={state.reset}
+      link={state.link} live={live} renderCode={renderCode} code={code}
+      summary={`${getWorldAlmanacPreset(query.world).planetName}, ${placeName(sites, query)}`}
+      answer={almanacAnswer(preset, snapshot)}
+      inputs={(
+        <>
+          <SelectField
+            label="World" value={query.world} options={WORLD_ALMANAC_PRESETS.map((p) => ({ id: p.id, label: p.planetName }))}
+            onChange={(id) => state.open(id)}
+          />
+          <PlaceFields places={sites} value={query} onChange={(p) => edit({ ...query, ...p })} />
+          {site && <p className="help">{site.note}</p>}
+        </>
+      )}
+      figure={(
+        <>
+          <Globe
+            handle={globe} engine={engine} preset={preset} lat={lat} lonEast={lonEast} pose={at.pose} label={label}
+            onAlignment={setAlignment} onLive={setGlobeLive}
+          />
+          <div className="globe-time">
+            <label htmlFor={scaleId}>World clock, {when(jd)}</label>
+            <GraduatedRange
+              id={scaleId} moment min={0} max={preset.spanDays} step={0.002} value={jd - preset.startJd}
+              divisions={20} major={4}
+              onChange={(e) => go(preset.startJd + Number(e.target.value), false)}
+            />
+            <div className="ins-axis" aria-hidden="true">
+              {days.map((d) => <span key={d.dayIndex} style={{ left: `${(d.dayIndex / preset.spanDays) * 100}%` }}>Day {d.dayIndex + 1}</span>)}
             </div>
           </div>
-        </section>
-
-        {/* Right 5 cols: Site Selector + Live Readings + Annual Sky Climate */}
-        <section className="tile s5" aria-label="Observer site and live sky conditions">
-          <div className="tile__h">
-            <b>SITE</b>
-            <span>Observer coordinates &amp; live sky</span>
-            <i>{preset.obliquityDeg}° tilt</i>
-          </div>
-          <div className="tile__b stack--sm">
-            <p className="small">{preset.summary}</p>
-
-            {/* Quick site selector chips */}
-            <div className="stack--sm">
-              <span className="small" style={{ fontWeight: 600, color: "var(--text)" }}>
-                Observer site presets
-              </span>
-              <div className="row row--wrap" style={{ gap: "6px" }}>
-                {preset.quickSites.map((qs) => {
-                  const active = Math.abs(qs.lat - lat) < 0.05 && Math.abs(qs.lonEast - lonEast) < 0.05;
-                  return (
-                    <button
-                      key={qs.id}
-                      type="button"
-                      className="chip"
-                      aria-pressed={active}
-                      title={qs.note}
-                      onClick={() => {
-                        updateSiteCoords(qs.lat, qs.lonEast, `Site: ${qs.label}`);
-                        const nextEv = evaluateAlmanacInstant(engine, preset, jd, qs.lat, qs.lonEast);
-                        stageRef.current?.aimAtSite(qs.lat, qs.lonEast, nextEv.pose, {
-                          distanceMul: 3.5,
-                        });
-                      }}
-                    >
-                      {qs.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Latitude and Longitude sliders */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-                gap: "var(--sp-3)",
-              }}
-            >
-              <div>
-                <div className="row row--between">
-                  <label htmlFor="wa-lat" className="small" style={{ fontWeight: 600 }}>
-                    Latitude
-                  </label>
-                  <span className="small" style={{ fontVariantNumeric: "tabular-nums" }}>
-                    {fmtSigned(lat, 1)}°
-                  </span>
-                </div>
-                <GraduatedRange
-                  id="wa-lat"
-                  min={-85}
-                  max={85}
-                  step={1}
-                  value={lat}
-                  divisions={16}
-                  major={4}
-                  onChange={(e) => updateSiteCoords(Number(e.target.value), lonEast, "Custom site")}
-                />
-              </div>
-              <div>
-                <div className="row row--between">
-                  <label htmlFor="wa-lon" className="small" style={{ fontWeight: 600 }}>
-                    Longitude (E)
-                  </label>
-                  <span className="small" style={{ fontVariantNumeric: "tabular-nums" }}>
-                    {fmtSigned(lonEast, 1)}°
-                  </span>
-                </div>
-                <GraduatedRange
-                  id="wa-lon"
-                  min={-180}
-                  max={180}
-                  step={1}
-                  value={lonEast}
-                  divisions={16}
-                  major={4}
-                  onChange={(e) => updateSiteCoords(lat, Number(e.target.value), "Custom site")}
-                />
-              </div>
-            </div>
-
-            {/* Instantaneous telemetry */}
-            <div className="kv-list" aria-label="Instantaneous sky readings">
-              <div className="kv-row">
-                <span className="lab">Sun altitude / azimuth</span>
-                <span style={{ fontVariantNumeric: "tabular-nums" }}>
-                  {fmtSigned(instant.sunAltitudeDeg, 1)}° · Az {instant.sunAzimuthDeg.toFixed(0)}°
-                </span>
-              </div>
-              <div className="kv-row">
-                <span className="lab">Solar eclipse cover</span>
-                <span
-                  style={{
-                    fontVariantNumeric: "tabular-nums",
-                    color: eclipsePct >= 1 ? "var(--warm)" : "var(--text)",
-                    fontWeight: eclipsePct >= 1 ? 600 : 400,
-                  }}
-                >
-                  {eclipsePct >= 1 ? `${eclipsePct.toFixed(1)}% covered` : "0.0% (uneclipsed)"}
-                </span>
-              </div>
-              <div className="kv-row">
-                <span className="lab">Equilibrium tide now</span>
-                <span style={{ fontVariantNumeric: "tabular-nums" }}>
-                  {fmtSigned(instant.tide.relative, 1)}× EM
-                  {instant.tide.heightM !== null ? ` (${fmtSigned(instant.tide.heightM, 1)} m)` : ""}
-                </span>
-              </div>
-              {instant.moons.map((m) => (
-                <div className="kv-row" key={m.id}>
-                  <span className="lab">{m.label}</span>
-                  <span style={{ fontVariantNumeric: "tabular-nums" }}>
-                    {(m.illum * 100).toFixed(0)}% lit · alt {fmtSigned(m.altitudeDeg, 1)}°
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            {/* Annual skyClimate() summary */}
-            <div
-              style={{
-                borderTop: "1px solid var(--line)",
-                paddingTop: "var(--sp-3)",
-              }}
-            >
-              <div
-                className="row row--between"
-                style={{ marginBottom: "var(--sp-2)", alignItems: "baseline" }}
-              >
-                <strong className="small">Annual sky climate</strong>
-                <span className="small dim">skyClimate() · 24 bins</span>
-              </div>
-              <div className="kv-list">
-                <div className="kv-row">
-                  <span className="lab">Mean insolation / seasonality</span>
-                  <span style={{ fontVariantNumeric: "tabular-nums" }}>
-                    {snapshot.climate.insolation.mean.toFixed(3)} F₀ · S ={" "}
-                    {snapshot.climate.insolation.seasonality.toFixed(2)}
-                  </span>
-                </div>
-                <div className="kv-row">
-                  <span className="lab">Photoperiod swing</span>
-                  <span style={{ fontVariantNumeric: "tabular-nums" }}>
-                    {(snapshot.climate.photoperiod.min * 100).toFixed(0)}% to{" "}
-                    {(snapshot.climate.photoperiod.max * 100).toFixed(0)}%
-                  </span>
-                </div>
-                <div className="kv-row">
-                  <span className="lab">Eclipse loss / peak</span>
-                  <span style={{ fontVariantNumeric: "tabular-nums" }}>
-                    {(snapshot.climate.eclipse.lossFraction * 100).toFixed(2)}% · max{" "}
-                    {(snapshot.climate.eclipse.maxFraction * 100).toFixed(0)}%
-                  </span>
-                </div>
-                <div className="kv-row">
-                  <span className="lab">Dominant tidal body</span>
-                  <span style={{ fontVariantNumeric: "tabular-nums" }}>
-                    {snapshot.climate.tide.dominantId
-                      ? (moonLabelById.get(snapshot.climate.tide.dominantId) ??
-                        snapshot.climate.tide.dominantId)
-                      : "None"}{" "}
-                    ({snapshot.climate.tide.totalMean.toFixed(1)}× EM mean)
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Second row: Daily Almanac Table (7 cols) + Eclipse Calendar Table (5 cols) */}
-        <section className="tile s7" aria-label="Daily sunrise, sunset, and moon almanac table">
-          <div className="tile__h">
-            <b>TABLE 1</b>
-            <span>
-              Daily sun and moon almanac from worldAlmanac() at {formatCoordPair(lat, lonEast)};
-              click sunrise or sunset to scrub the globe
-            </span>
-            <i>{snapshot.almanac.days.length} local days</i>
-          </div>
-          <div className="tile__b stack--sm">
-            <div className="table-scroll">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>Day</th>
-                    <th>Regime</th>
-                    <th>Daylight (h)</th>
-                    <th>Sunrise (local)</th>
-                    <th>Sunset (local)</th>
-                    <th>Midday moon phase</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {snapshot.almanac.days.map((day) => {
-                    const sun = day.suns[0];
-                    const isCurrentDay = jd >= day.tStart && jd < day.tEnd;
-                    return (
-                      <tr
-                        key={day.dayIndex}
-                        style={isCurrentDay ? { background: "var(--marker)" } : undefined}
-                      >
-                        <td style={{ fontVariantNumeric: "tabular-nums", fontWeight: 600 }}>
-                          Day {day.dayIndex + 1}
-                        </td>
-                        <td>{formatHorizonRegime(sun?.horizonRegime ?? "diurnal_cycle")}</td>
-                        <td style={{ fontVariantNumeric: "tabular-nums" }}>
-                          {(day.daylightFraction * 24).toFixed(2)}
-                        </td>
-                        <td style={{ fontVariantNumeric: "tabular-nums" }}>
-                          {sun?.rise != null ? (
-                            <button
-                              type="button"
-                              className="btn btn-ghost btn-sm"
-                              style={{
-                                minHeight: "28px",
-                                padding: "0 0.45rem",
-                                color: "var(--accent)",
-                                borderColor: "var(--line2)",
-                              }}
-                              onClick={() =>
-                                jumpToTimestamp(
-                                  sun.rise!,
-                                  `Day ${day.dayIndex + 1} sunrise (${formatLocalClock(sun.rise!, preset.startJd, preset.dayDays)})`,
-                                  true,
-                                )
-                              }
-                            >
-                              {formatLocalClock(sun.rise, preset.startJd, preset.dayDays)} →
-                            </button>
-                          ) : (
-                            "—"
-                          )}
-                        </td>
-                        <td style={{ fontVariantNumeric: "tabular-nums" }}>
-                          {sun?.set != null ? (
-                            <button
-                              type="button"
-                              className="btn btn-ghost btn-sm"
-                              style={{
-                                minHeight: "28px",
-                                padding: "0 0.45rem",
-                                color: "var(--accent)",
-                                borderColor: "var(--line2)",
-                              }}
-                              onClick={() =>
-                                jumpToTimestamp(
-                                  sun.set!,
-                                  `Day ${day.dayIndex + 1} sunset (${formatLocalClock(sun.set!, preset.startJd, preset.dayDays)})`,
-                                  true,
-                                )
-                              }
-                            >
-                              {formatLocalClock(sun.set, preset.startJd, preset.dayDays)} →
-                            </button>
-                          ) : (
-                            "—"
-                          )}
-                        </td>
-                        <td className="small" style={{ fontVariantNumeric: "tabular-nums" }}>
-                          {day.moons
-                            .map((m) => {
-                              const label = moonLabelById.get(m.id) ?? m.id;
-                              return `${label} ${(m.illumination * 100).toFixed(0)}%`;
-                            })
-                            .join(" · ")}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <section className="tile s5" aria-label="Solar eclipse calendar">
-          <div className="tile__h">
-            <b>TABLE 2</b>
-            <span>
-              Solar eclipse windows from when(inEclipse(...)); click any row to jump to peak
-              occultation
-            </span>
-            <i>{snapshot.almanac.eclipses.length} events</i>
-          </div>
-          <div className="tile__b stack--sm">
-            {snapshot.almanac.eclipses.length > 0 ? (
-              <div className="table-scroll" style={{ maxHeight: "22rem", overflowY: "auto" }}>
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Moon</th>
-                      <th>Peak (local)</th>
-                      <th>Dur. (min)</th>
-                      <th>Cover (%)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {snapshot.almanac.eclipses.map((ecl, idx) => {
-                      const mLabel = moonLabelById.get(ecl.moonId) ?? ecl.moonId;
-                      const isNear = Math.abs(jd - ecl.peakT) < 0.002;
-                      return (
-                        <tr
-                          key={`${ecl.moonId}-${idx}`}
-                          style={{
-                            cursor: "pointer",
-                            background: isNear ? "var(--marker)" : undefined,
-                          }}
-                          onClick={() =>
-                            jumpToTimestamp(
-                              ecl.peakT,
-                              `${mLabel} eclipse peak (${(ecl.maxFraction * 100).toFixed(1)}%)`,
-                              true,
-                            )
-                          }
-                        >
-                          <td style={{ fontWeight: 600 }}>{mLabel}</td>
-                          <td style={{ fontVariantNumeric: "tabular-nums" }}>
-                            <button
-                              type="button"
-                              style={{
-                                background: "none",
-                                border: 0,
-                                padding: 0,
-                                color: "var(--accent)",
-                                font: "inherit",
-                                fontWeight: 600,
-                                cursor: "pointer",
-                                textDecoration: "underline",
-                                textUnderlineOffset: "2px",
-                              }}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                jumpToTimestamp(
-                                  ecl.peakT,
-                                  `${mLabel} eclipse peak (${(ecl.maxFraction * 100).toFixed(1)}%)`,
-                                  true,
-                                );
-                              }}
-                            >
-                              {formatAlmanacDayTime(ecl.peakT, preset.startJd, preset.dayDays)}
-                            </button>
-                          </td>
-                          <td style={{ fontVariantNumeric: "tabular-nums" }}>
-                            {ecl.durationMinutes.toFixed(1)}
-                          </td>
-                          <td
-                            style={{
-                              fontVariantNumeric: "tabular-nums",
-                              color: ecl.maxFraction >= 0.99 ? "var(--warm)" : "var(--text)",
-                              fontWeight: ecl.maxFraction >= 0.99 ? 600 : 400,
-                            }}
-                          >
-                            {(ecl.maxFraction * 100).toFixed(1)}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <div className="stack--sm">
-                <p className="small">
-                  No solar eclipses occur at {formatCoordPair(lat, lonEast)} during this{" "}
-                  {preset.spanDays}-day window because the coplanar moon shadows pass outside this
-                  site latitude.
-                </p>
-                {preset.id !== "eclipse-triad" && (
-                  <button
-                    type="button"
-                    className="btn btn-secondary btn-sm"
-                    style={{ alignSelf: "flex-start" }}
-                    onClick={() => handleSelectPreset("eclipse-triad")}
-                  >
-                    Switch to Aurelia (3-moon eclipses)
-                  </button>
-                )}
-              </div>
+          <div className="globe-controls">
+            <button type="button" className="btn btn-secondary btn-sm globe-play" onClick={toggle}>{playing ? "Pause" : "Play"}</button>
+            <Choice label="Speed" value={speed} options={SPEEDS} onChange={setSpeed} />
+            {next && (
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => go(next.peakT)}>Go to next eclipse</button>
             )}
-          </div>
-        </section>
-
-        {/* Third row: Full-width Equilibrium Tide SVG Curve */}
-        <section className="tile s12" aria-label="Equilibrium tide curve">
-          <div className="tile__h">
-            <b>FIG. 2</b>
-            <span>
-              Newtonian quadrupole equilibrium tide from tideSeries() across{" "}
-              {snapshot.tides.bodies.join(", ")} ({snapshot.tides.extrema.length} refined extrema);
-              click any peak or along the curve to scrub the globe
-            </span>
-            <i>
-              Range {snapshot.tides.rangeRelative.toFixed(1)}× EM
-              {snapshot.tides.rangeM !== null ? ` (${snapshot.tides.rangeM.toFixed(1)} m)` : ""}
-            </i>
-          </div>
-          <div className="tile__b stack--sm">
-            <div
-              style={{
-                background: "var(--panel-inset)",
-                border: "1px solid var(--line)",
-                borderRadius: "var(--r-fig)",
-                padding: "var(--sp-2)",
-              }}
+            <button
+              type="button" className="btn btn-secondary btn-sm" disabled={!globeLive}
+              onClick={() => globe.current?.aim(lat, lonEast, at.pose)}
             >
-              <svg
-                viewBox={`0 0 ${tideChart.W} ${tideChart.H}`}
-                role="img"
-                aria-label={`Equilibrium tide curve over ${preset.tideSpanDays} local days at ${formatCoordPair(lat, lonEast)}`}
-                style={{ display: "block", width: "100%", height: "auto", cursor: "crosshair" }}
-                onClick={handleTideSvgClick}
-              >
-                {/* Horizontal zero baseline and range-frame reference lines */}
-                {tideChart.yTicks.map((yv, idx) => {
-                  const y = tideChart.yOf(yv);
-                  const isZero = Math.abs(yv) < 1e-6;
-                  return (
-                    <g key={idx}>
-                      <line
-                        x1={tideChart.padL}
-                        x2={tideChart.W - tideChart.padR}
-                        y1={y}
-                        y2={y}
-                        stroke={isZero ? "var(--line2)" : "var(--line)"}
-                        strokeDasharray={isZero ? "4 3" : undefined}
-                        strokeWidth={1}
-                      />
-                      <text
-                        x={tideChart.padL - 8}
-                        y={y + 4}
-                        textAnchor="end"
-                        fill="var(--faint)"
-                        fontSize="11"
-                      >
-                        {yv >= 0 ? `+${yv.toFixed(0)}` : yv.toFixed(0)}×
-                      </text>
-                      {tideChart.scaleM !== null && (
-                        <text
-                          x={tideChart.W - tideChart.padR + 8}
-                          y={y + 4}
-                          textAnchor="start"
-                          fill="var(--faint)"
-                          fontSize="11"
-                        >
-                          {yv * tideChart.scaleM >= 0
-                            ? `+${(yv * tideChart.scaleM).toFixed(0)} m`
-                            : `${(yv * tideChart.scaleM).toFixed(0)} m`}
-                        </text>
-                      )}
-                    </g>
-                  );
-                })}
-
-                {/* Local day dividers */}
-                {tideChart.dayTicks.map((dt) => (
-                  <g key={dt.label}>
-                    <line
-                      x1={dt.x}
-                      x2={dt.x}
-                      y1={tideChart.padT}
-                      y2={tideChart.H - tideChart.padB}
-                      stroke="var(--line)"
-                      strokeWidth={1}
-                    />
-                    <text
-                      x={dt.x}
-                      y={tideChart.H - 12}
-                      textAnchor="middle"
-                      fill="var(--dim)"
-                      fontSize="11"
-                    >
-                      {dt.label}
-                    </text>
-                  </g>
-                ))}
-
-                {/* Subtle shaded area and 2px indigo summed curve */}
-                {tideChart.areaPoints && (
-                  <polygon points={tideChart.areaPoints} fill="var(--accent)" opacity="0.08" />
-                )}
-                {tideChart.polyPoints && (
-                  <polyline
-                    points={tideChart.polyPoints}
-                    fill="none"
-                    stroke="var(--accent)"
-                    strokeWidth={2}
-                    strokeLinejoin="round"
+              Turn to the pin
+            </button>
+          </div>
+          <FigCaption>
+            The pin marks the place; Planetory 0.2.0 draws {preset.planetName} from seed {preset.planetory.seed}, and Caelus
+            calculates the Sun, moons, and tides.
+          </FigCaption>
+          <p className="help">{preset.summary}</p>
+        </>
+      )}
+      details={(
+        <>
+          <DetailTabs
+            tabs={[
+              {
+                id: "eclipses", title: "Eclipses",
+                content: eclipses.length > 0 ? (
+                  <PickTable
+                    label="Eclipses" rows={eclipses} rowId={(e) => String(e.peakT)}
+                    picked={String(eclipses.find((e) => same(e.peakT, jd))?.peakT ?? "")} onPick={(e) => go(e.peakT)}
+                    columns={[
+                      { head: "Peak", cell: (e) => when(e.peakT) },
+                      { head: "Moon", cell: (e) => moonName(e.moonId) },
+                      { head: "Sun covered", number: true, cell: (e) => percent(e.maxFraction, 1) },
+                      { head: "Lasts", number: true, cell: (e) => `${e.durationMinutes.toFixed(1)} minutes` },
+                    ]}
                   />
-                )}
-
-                {/* Refined high/low tide extrema markers (clickable) */}
-                {tideChart.extrema.map((ex, idx) => {
-                  const cx = tideChart.xOf(ex.t);
-                  const cy = tideChart.yOf(ex.relative);
-                  const isHigh = ex.kind === "high";
-                  return (
-                    <circle
-                      key={idx}
-                      cx={cx}
-                      cy={cy}
-                      r={4.2}
-                      fill={isHigh ? "var(--accent)" : "var(--panel)"}
-                      stroke={isHigh ? "var(--panel)" : "var(--ok)"}
-                      strokeWidth={1.6}
-                      style={{ cursor: "pointer" }}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        jumpToTimestamp(
-                          ex.t,
-                          `${isHigh ? "High" : "Low"} tide (${fmtSigned(ex.relative, 1)}× EM)`,
-                          true,
-                        );
-                      }}
-                    >
-                      <title>{`${isHigh ? "High tide" : "Low tide"} at ${formatAlmanacDayTime(ex.t, preset.startJd, preset.dayDays)}: ${fmtSigned(ex.relative, 1)}x Earth-Moon${ex.heightM !== null ? ` (${fmtSigned(ex.heightM, 1)} m)` : ""}`}</title>
-                    </circle>
-                  );
-                })}
-
-                {/* Vermilion live-clock cursor */}
-                {cursorX !== null && cursorY !== null && (
-                  <g>
-                    <line
-                      x1={cursorX}
-                      x2={cursorX}
-                      y1={tideChart.padT}
-                      y2={tideChart.H - tideChart.padB}
-                      stroke="var(--warm)"
-                      strokeWidth={1.5}
+                ) : (
+                  <>
+                    <p>No eclipse reaches this place in these {preset.spanDays} days. The shadows of the moons fall at other latitudes.</p>
+                    {preset.id !== "eclipse-triad" && (
+                      <button type="button" className="btn btn-secondary btn-sm tool-showmore" onClick={() => state.open("eclipse-triad")}>
+                        Show the eclipses of Aurelia
+                      </button>
+                    )}
+                  </>
+                ),
+              },
+              {
+                id: "days", title: "Days",
+                content: (
+                  <>
+                  <PickTable
+                    label="Days" rows={days} rowId={(d) => String(d.dayIndex)}
+                    columns={[
+                      { head: "Day", cell: (d) => `Day ${d.dayIndex + 1}` },
+                      { head: "Sun", cell: (d) => formatHorizonRegime(d.suns[0]?.horizonRegime ?? "diurnal_cycle") },
+                      { head: "Daylight", number: true, cell: (d) => `${(d.daylightFraction * 24).toFixed(2)} hours` },
+                      { head: "Sunrise", number: true, cell: (d) => timeButton(d.suns[0]?.rise, `sunrise on day ${d.dayIndex + 1}`) },
+                      { head: "Sunset", number: true, cell: (d) => timeButton(d.suns[0]?.set, `sunset on day ${d.dayIndex + 1}`) },
+                      ...preset.moons.map((m) => ({
+                        head: `${m.label} lit at 12:00`, number: true,
+                        cell: (d: (typeof days)[number]) => percent(d.moons.find((x) => x.id === m.id)?.illumination ?? 0),
+                      })),
+                    ]}
+                  />
+                  <p className="help">
+                    The clock is the same all over the world, so sunrise comes at another hour at each longitude.
+                  </p>
+                  </>
+                ),
+              },
+              {
+                id: "tides", title: "Tides",
+                content: (
+                  <>
+                    <TwoWidths
+                      wide={<TideFigure tides={tides} preset={preset} at={at} onPick={(t) => go(t, false)} />}
+                      narrow={<TideFigure tides={tides} preset={preset} at={at} onPick={(t) => go(t, false)} narrow />}
                     />
-                    <circle
-                      cx={cursorX}
-                      cy={cursorY}
-                      r={5}
-                      fill="var(--warm)"
-                      stroke="var(--panel)"
-                      strokeWidth={1.5}
+                    <FigCaption>
+                      The height an ocean would reach if it followed the pull of the Sun and moons at once; filled
+                      squares are high tides and open ones low.
+                    </FigCaption>
+                    <PickTable
+                      label="High and low tides" rows={tides.extrema} rowId={(m) => String(m.t)} limit={5}
+                      picked={String(tides.extrema.find((m) => same(m.t, jd))?.t ?? "")} onPick={(m) => go(m.t)}
+                      columns={[
+                        { head: "Time", cell: (m) => when(m.t) },
+                        { head: "Tide", cell: (m) => (m.kind === "high" ? "High" : "Low") },
+                        { head: "Height", number: true, cell: (m) => (m.heightM === null ? "Unknown" : `${signed(m.heightM)} m`) },
+                        { head: "Pull, times the Moon's on Earth", number: true, cell: (m) => signed(m.relative) },
+                      ]}
                     />
-                  </g>
-                )}
-
-                {/* Axis unit annotations */}
-                <text x={tideChart.padL} y={13} fill="var(--faint)" fontSize="10.5">
-                  Relative tide (× Earth-Moon)
-                </text>
-                {tideChart.scaleM !== null && (
-                  <text
-                    x={tideChart.W - tideChart.padR}
-                    y={13}
-                    textAnchor="end"
-                    fill="var(--faint)"
-                    fontSize="10.5"
-                  >
-                    Equilibrium height (m)
-                  </text>
-                )}
-              </svg>
-            </div>
-
-            {/* Clickable peak/trough jump chips */}
-            <div className="row row--wrap" style={{ gap: "6px", alignItems: "center" }}>
-              <span className="small dim">Jump to tidal alignment:</span>
-              {topExtrema.map((ex, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  className="chip"
-                  onClick={() =>
-                    jumpToTimestamp(
-                      ex.t,
-                      `${ex.kind === "high" ? "High" : "Low"} tide (${fmtSigned(ex.relative, 1)}× EM)`,
-                      true,
-                    )
-                  }
-                >
-                  {ex.kind === "high" ? "High" : "Low"}{" "}
-                  {formatAlmanacDayTime(ex.t, preset.startJd, preset.dayDays)} (
-                  {fmtSigned(ex.relative, 0)}×
-                  {ex.heightM !== null ? ` / ${fmtSigned(ex.heightM, 0)} m` : ""})
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Fourth row: Seasons & Stars Export (6 cols) + Honest Model Disclosure (6 cols) */}
-        <section className="tile s6" aria-label="Foundry Seasons and Stars export">
-          <div className="tile__h">
-            <b>EXPORT</b>
-            <span>Foundry VTT Seasons &amp; Stars calendar</span>
-            <i>{seasonsPack.summary.wholeYearDays} days/yr</i>
-          </div>
-          <div className="tile__b stack--sm">
-            <p className="small">
-              Export this world&apos;s orbital year, local clock length, and synodic moon cycles as
-              a ready-to-import <strong>Seasons &amp; Stars</strong> calendar JSON file generated
-              from the active Caelus <code>WorldFrame</code>.
+                  </>
+                ),
+              },
+              {
+                id: "moment", title: "This moment",
+                content: (
+                  <dl className="tool-facts">
+                    <div><dt>Sun</dt><dd>Direction {at.sunAzimuthDeg.toFixed(0)}°, {height(at.sunAltitudeDeg)}</dd></div>
+                    <div><dt>Sun covered</dt><dd>{at.eclipseFraction >= 0.001 ? percent(at.eclipseFraction, 1) : "None"}</dd></div>
+                    <div>
+                      <dt>Tide</dt>
+                      <dd>
+                        {at.tide.heightM !== null ? `${signed(at.tide.heightM)} m, ` : ""}
+                        {signed(at.tide.relative)} times the Moon&apos;s pull on Earth
+                      </dd>
+                    </div>
+                    {at.moons.map((m) => (
+                      <div key={m.id}><dt>{m.label}</dt><dd>{percent(m.illum)} lit, {height(m.altitudeDeg)}</dd></div>
+                    ))}
+                  </dl>
+                ),
+              },
+              {
+                id: "year", title: "The whole year",
+                content: (
+                  <dl className="tool-facts">
+                    <div>
+                      <dt>Sunlight</dt>
+                      <dd>
+                        {climate.insolation.mean.toFixed(3)} of the light of an overhead Sun, averaged over day and night, with a
+                        seasonal swing of {climate.insolation.seasonality.toFixed(2)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Daylight</dt>
+                      <dd>{percent(climate.photoperiod.min)} to {percent(climate.photoperiod.max)} of the day</dd>
+                    </div>
+                    <div>
+                      <dt>Eclipses</dt>
+                      <dd>
+                        {percent(climate.eclipse.lossFraction, 2)} of the sunlight lost, at most {percent(climate.eclipse.maxFraction)} covered
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Tides</dt>
+                      <dd>
+                        {climate.tide.dominantId ? `${moonName(climate.tide.dominantId)} pulls hardest, and all together` : "All together"}{" "}
+                        {climate.tide.totalMean.toFixed(1)} times the Moon&apos;s pull on Earth
+                      </dd>
+                    </div>
+                  </dl>
+                ),
+              },
+            ]}
+          />
+          <CalendarFile pack={pack} />
+        </>
+      )}
+      method={[
+        {
+          title: "How it works",
+          body: (
+            <p>
+              The orbits of the moons are recovered from the seed that draws the globe, so both show
+              the same sky. Caelus then finds every sunrise, sunset, eclipse, and turn of the tide at
+              the place you choose.
             </p>
-            <div className="kv-list">
-              <div className="kv-row">
-                <span className="lab">Calendar year</span>
-                <span style={{ fontVariantNumeric: "tabular-nums" }}>
-                  {seasonsPack.summary.wholeYearDays} local days ({seasonsPack.summary.solarDayHours}{" "}
-                  h/day)
-                </span>
-              </div>
-              <div className="kv-row">
-                <span className="lab">Leap rule</span>
-                <span>{seasonsPack.summary.leapSummary}</span>
-              </div>
-              <div className="kv-row">
-                <span className="lab">Moon cycles</span>
-                <span style={{ fontVariantNumeric: "tabular-nums" }}>
-                  {seasonsPack.summary.moonCycles
-                    .map((m) => `${m.name} (${m.cycleCalendarDays.toFixed(2)} d)`)
-                    .join(" · ")}
-                </span>
-              </div>
-            </div>
-            <div className="row row--wrap" style={{ gap: "var(--sp-2)" }}>
-              <button type="button" className="btn btn-primary btn-sm" onClick={downloadSeasonsPack}>
-                Download Seasons &amp; Stars JSON
-              </button>
-              <button type="button" className="btn btn-secondary btn-sm" onClick={() => void copySeasonsPack()}>
-                Copy JSON
-              </button>
-              {exportStatus && (
-                <span className="small dim" role="status" aria-live="polite">
-                  {exportStatus}
-                </span>
-              )}
-            </div>
-          </div>
-        </section>
-
-        <section className="tile s6" aria-label="Model scope and verification disclosure">
-          <div className="tile__h">
-            <b>NOTE</b>
-            <span>Renderer scope &amp; orbit verification</span>
-            <i>
-              {snapshot.diagnosis.valid ? "System valid" : `${snapshot.diagnosis.issues.length} issue(s)`}
-            </i>
-          </div>
-          <div className="tile__b stack--sm">
-            <div
-              className="note"
-              style={{
-                background: "var(--marker)",
-                border: "1px solid var(--line2)",
-                borderRadius: "var(--r-ctl)",
-                padding: "var(--sp-3)",
-                color: "var(--text)",
-              }}
-            >
-              Planetory draws the 3D globe and circular coplanar moon shadows; Caelus computes the
-              sunrise and sunset timetable, eclipse contact windows, annual sky climate, and
-              equilibrium tide from the reverse-mapped orbits. Planetory renders a fixed smoothstep
-              shadow rim, so eclipse center timing agrees to under 0.01 deg while visual penumbra
-              softness is approximate.
-            </div>
-            <div className="kv-list">
-              <div className="kv-row">
-                <span className="lab">Caelus diagnostics</span>
-                <span style={{ color: snapshot.diagnosis.valid ? "var(--ok)" : "var(--warm)" }}>
-                  {snapshot.diagnosis.valid
-                    ? "Valid (0 Roche, Hill, or Kepler issues)"
-                    : snapshot.diagnosis.issues.join("; ")}
-                </span>
-              </div>
-              <div className="kv-row">
-                <span className="lab">Moon Kepler clock lock</span>
-                <span style={{ fontVariantNumeric: "tabular-nums" }}>
-                  {preset.secPerDay.toFixed(2)} s/day (spread{" "}
-                  {preset.maxSecPerDayRelSpread.toExponential(1)})
-                </span>
-              </div>
-              <div className="kv-row">
-                <span className="lab">Live WebGL2 moon check</span>
-                <span style={{ fontVariantNumeric: "tabular-nums" }}>
-                  {alignmentDeg !== null
-                    ? `${alignmentDeg.toFixed(6)}° max error at epoch`
-                    : "Pending WebGL2 boot"}
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-    </InstrumentWorkbench>
+          ),
+        },
+        {
+          title: "Accuracy",
+          body: (
+            <p>
+              {snapshot.diagnosis.valid
+                ? "The orbits pass the checks for the Roche limit, the Hill radius, and Kepler's laws."
+                : `The orbits have a fault: ${snapshot.diagnosis.issues.join("; ")}.`}{" "}
+              The globe and the calculation agree on the middle of an eclipse to better than 0.01°.
+              {alignment !== null && ` The moons on this globe are within ${Math.max(alignment, 0.000001).toFixed(6)}° of the calculated ones.`}
+            </p>
+          ),
+        },
+        {
+          title: "Limits",
+          body: (
+            <p>
+              The globe draws every shadow with the same soft edge, so the partial phases only look
+              roughly right. The tide is the pull alone, without coasts or the depth of the sea.
+            </p>
+          ),
+        },
+      ]}
+      next={[
+        { href: "/docs/synthetic", title: "Custom worlds", line: "Define a star, a planet, and its moons." },
+        { href: "/games", title: "Games", line: "Worlds with live skies in a game." },
+        { href: "/instruments/eclipses", title: "Eclipses", line: "Which eclipses can I see from here?" },
+      ]}
+    />
   );
 }

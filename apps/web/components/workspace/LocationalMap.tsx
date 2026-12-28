@@ -1,12 +1,40 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { astrocartography, angularity, fmtLon, type Engine } from "caelus";
 import type { AngleKind } from "caelus-wheel";
-import CityPicker, { type City } from "../CityPicker";
-import { WHEEL_THEME, WHEEL_LINE_COLORS, WHEEL_LINE_MARKS, WHEEL_LINE_WEIGHTS } from "../../lib/wheelTheme";
-import { MAP_ANGLES, MAP_BODIES, type MapAngle } from "./util";
+import { Measured } from "caelus-widgets/measured";
+import CityPicker, { loadCities, type City } from "../CityPicker";
+import { WHEEL_THEME_PLOT, WHEEL_LINE_COLORS, WHEEL_LINE_MARKS, WHEEL_LINE_WEIGHTS } from "../../lib/wheelTheme";
+import { bodyName, MAP_ANGLES, MAP_BODIES, type MapAngle } from "./util";
 import { InteractiveAstroMap } from "./VizBridge";
+
+const ANGLE_NAMES: Record<MapAngle, string> = {
+  mc: "Culminating", ic: "Lower meridian", asc: "Rising", dsc: "Setting",
+};
+
+/**
+ * Where people live, as one dot for each degree square that holds a city. The
+ * dots draw the inhabited land well enough to find a coast, from the city list
+ * the page already uses.
+ */
+function useLand(): Array<[lon: number, lat: number]> {
+  const [cells, setCells] = useState<Array<[number, number]>>([]);
+  useEffect(() => {
+    let gone = false;
+    loadCities().then((rows) => {
+      if (gone) return;
+      const seen = new Map<string, [number, number]>();
+      for (const [, , lat, lon] of rows) {
+        const cell: [number, number] = [Math.round(lon), Math.round(lat)];
+        seen.set(cell.join(), cell);
+      }
+      setCells([...seen.values()]);
+    });
+    return () => { gone = true; };
+  }, []);
+  return cells;
+}
 
 export default function LocationalMap({
   engine,
@@ -32,6 +60,7 @@ export default function LocationalMap({
   onRelocate: (lat: number, lon: number, place?: string) => void;
 }) {
   const [show, setShow] = useState<MapAngle[]>([...MAP_ANGLES]);
+  const land = useLand();
   const lines = useMemo(() => {
     try { return astrocartography(engine, natalJd, [...MAP_BODIES]); }
     catch { return null; }
@@ -55,6 +84,8 @@ export default function LocationalMap({
   }
 
   function onClick(e: React.MouseEvent<HTMLDivElement>) {
+    // A click on a line picks its body and leaves the chart where it is.
+    if ((e.target as Element).closest("[data-body]")) return;
     const svg = e.currentTarget.querySelector("svg");
     if (!svg) return;
     const r = svg.getBoundingClientRect();
@@ -69,44 +100,81 @@ export default function LocationalMap({
     onRelocate(c.lat, c.lon, `${c.name}, ${c.country}`);
   }
 
-  if (!lines) return <p className="dim small">Could not draw this map.</p>;
+  if (!lines) return <p className="help">Could not draw this map.</p>;
 
   return (
-    <div className="stack--sm">
-      <div className="row row--between row--wrap">
-        <div className="seg" role="group" aria-label="Angle lines">
+    <div className="chart-parts">
+      <div className="chart-map__controls">
+        <fieldset className="chart-checks">
+          <legend>Lines</legend>
           {MAP_ANGLES.map((a) => (
-            <button key={a} type="button" className="seg__btn" aria-pressed={show.includes(a)} onClick={() => toggle(a)}>
-              {a.toUpperCase()}
-            </button>
+            <label key={a} className="chart-check">
+              <input type="checkbox" checked={show.includes(a)} onChange={() => toggle(a)} />
+              {ANGLE_NAMES[a]}
+            </label>
           ))}
-        </div>
-        <div className="field field--place">
-          <span className="field__label">relocate to</span>
-          <CityPicker onSelect={onCity} placeholder="search city..." />
+        </fieldset>
+        <div className="field">
+          <span className="field__label">Move the chart to</span>
+          <CityPicker onSelect={onCity} label="Move the chart to a city" />
         </div>
       </div>
       <div className="locational-map__canvas" onClick={onClick} role="presentation">
-        <InteractiveAstroMap
-          lines={lines}
-          width={720}
-          height={360}
-          show={show as AngleKind[]}
-          theme={WHEEL_THEME}
-          colors={WHEEL_LINE_COLORS} weights={WHEEL_LINE_WEIGHTS} endLabels={WHEEL_LINE_MARKS}
-          observer={{ lat, lonEast: lon, label: place || undefined }}
-          selectedBody={selectedBody}
-          hoveredBody={hoveredBody}
-          onSelectBody={onSelectBody}
-          onHoverBody={onHoverBody}
-        />
+        <Measured max={1200}>
+          {(width) => {
+            const k = width / 360;
+            return (
+              <InteractiveAstroMap
+                lines={lines}
+                width={width}
+                height={width / 2}
+                show={show as AngleKind[]}
+                theme={WHEEL_THEME_PLOT}
+                colors={WHEEL_LINE_COLORS}
+                weights={WHEEL_LINE_WEIGHTS}
+                endLabels={WHEEL_LINE_MARKS}
+                lineLabels="active"
+                observer={{ lat, lonEast: lon, label: place || undefined }}
+                selectedBody={selectedBody}
+                hoveredBody={hoveredBody}
+                onSelectBody={onSelectBody}
+                onHoverBody={onHoverBody}
+              >
+                <path
+                  className="chart-map__land"
+                  strokeWidth={k * 0.9}
+                  d={land.map(([x, y]) => `M${((x + 180) * k).toFixed(1)} ${((90 - y) * k).toFixed(1)}h0`).join("")}
+                />
+              </InteractiveAstroMap>
+            );
+          }}
+        </Measured>
       </div>
-      <p className="dim small">
-        Click the map or pick a city to recast houses and angles at that place.
+      <div className="chips chart-map__key" role="group" aria-label="Lines of one body">
+        {Object.keys(lines).map((b) => (
+          <button
+            key={b}
+            type="button"
+            className="chip"
+            aria-pressed={selectedBody === b}
+            onClick={() => onSelectBody?.(selectedBody === b ? null : b)}
+            onMouseEnter={() => onHoverBody?.(b)}
+            onMouseLeave={() => onHoverBody?.(null)}
+          >
+            <svg width="20" height="8" aria-hidden="true">
+              <path d="M0 4H20" stroke={WHEEL_LINE_COLORS[b]} strokeWidth={(WHEEL_LINE_WEIGHTS[b] ?? 1) * 1.5} />
+            </svg>
+            {bodyName(b)}
+          </button>
+        ))}
+      </div>
+      <p className="help">
+        Solid lines mark where a body rises or culminates, dashed ones where it sets or crosses the lower meridian.
+        Dots are cities. Select a point on the map, or a city, to compute the houses and angles there.
         {relocated && (
           <>
-            {" "}ASC <span className="mono">{fmtLon(relocated.asc)}</span> · MC <span className="mono">{fmtLon(relocated.mc)}</span>
-            {relocated.angular.length ? ` · angular ${relocated.angular.join(", ")}` : ""}.
+            {" "}At this place the Ascendant is {fmtLon(relocated.asc).trim()} and the Midheaven {fmtLon(relocated.mc).trim()}
+            {relocated.angular.length ? `, with ${relocated.angular.map(bodyName).join(", ")} in angular houses` : ""}.
           </>
         )}
       </p>

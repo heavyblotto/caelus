@@ -101,6 +101,7 @@ export function NorthIndianKundli({
   const T = mergeTheme(theme);
   const G = { ...GLYPHS, ...glyphs };
   const s = size;
+  const small = T.labelScale ?? 1;
   const m = s / 2;
   const ids = drawnBodies(chart, bodies);
   const lagna = signOf(chart.angles.asc);
@@ -134,7 +135,7 @@ export function NorthIndianKundli({
     const isLagna = h === 1;
     el.push(
       <text key={`hs-${h}`} x={r2(x)} y={r2(y - s * 0.048)} fill={isLagna ? T.axis : T.signText}
-        fontSize={s * 0.027} fontWeight={isLagna ? 600 : 400}
+        fontSize={s * 0.027 * small} fontWeight={isLagna ? 600 : 400}
         textAnchor="middle" fontFamily={T.fontFamily}>
         {`${h} ${SIGN_ABBR[sign]}${isLagna ? " As" : ""}`}
       </text>,
@@ -205,6 +206,7 @@ export function SouthIndianKundli({
   const T = mergeTheme(theme);
   const G = { ...GLYPHS, ...glyphs };
   const s = size;
+  const small = T.labelScale ?? 1;
   const cell = s / 4;
   const ids = drawnBodies(chart, bodies);
   const lagna = signOf(chart.angles.asc);
@@ -233,7 +235,7 @@ export function SouthIndianKundli({
   el.push(
     <rect key="center-void" x={r2(cell)} y={r2(cell)} width={r2(cell * 2)} height={r2(cell * 2)}
       fill={T.background === "transparent" ? "none" : T.background} stroke={T.ring} strokeWidth={1} />,
-    <text key="center-label" x={r2(s / 2)} y={r2(s / 2)} fill={T.houseText} fontSize={s * 0.028}
+    <text key="center-label" x={r2(s / 2)} y={r2(s / 2)} fill={T.houseText} fontSize={s * 0.028 * small}
       textAnchor="middle" dominantBaseline="central" fontFamily={T.fontFamily}>
       RASI
     </text>,
@@ -246,7 +248,7 @@ export function SouthIndianKundli({
     const isLagna = si === lagna;
     el.push(
       <text key={`sg-${si}`} x={r2(x0 + 6)} y={r2(y0 + 14)} fill={isLagna ? T.axis : T.signText}
-        fontSize={s * 0.029} fontWeight={isLagna ? 600 : 400} fontFamily={T.fontFamily}>
+        fontSize={s * 0.029 * small} fontWeight={isLagna ? 600 : 400} fontFamily={T.fontFamily}>
         {SIGN_ABBR[si]}{isLagna ? " As" : ""}
       </text>,
     );

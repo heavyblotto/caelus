@@ -9,6 +9,7 @@
  */
 import { build } from "esbuild";
 import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { readdirSync, rmSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,6 +37,16 @@ if (tests.length === 0) {
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 
+// Node needs an import attribute on a JSON module; the site's bundlers do not.
+// Bundle a package's JSON (caelus/accuracy.json) instead of leaving it external.
+const require = createRequire(join(root, "apps", "web", "package.json"));
+const bundleJson = {
+  name: "bundle-json",
+  setup(b) {
+    b.onResolve({ filter: /^[^./].*\.json$/ }, (args) => ({ path: require.resolve(args.path) }));
+  },
+};
+
 await build({
   entryPoints: tests,
   outdir: outDir,
@@ -45,6 +56,7 @@ await build({
   format: "esm",
   target: "node20",
   packages: "external",
+  plugins: [bundleJson],
   sourcemap: "inline",
   outExtension: { ".js": ".mjs" },
 });

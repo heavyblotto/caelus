@@ -1,5 +1,5 @@
 /**
- * caelus-widgets - Instrument I-05 (SHADOWPROOF / Field Verifier & Chronolocator), pure logic half.
+ * caelus-widgets - the field verifier, the logic half.
  *
  * Zero React imports and zero Node-only dependencies so the same module runs
  * in browsers (on the embedded ephemeris tier) and in Node tests.
@@ -31,6 +31,7 @@ import {
   type SceneGeometry,
   type TwilightObservation,
 } from "caelus";
+import { inRange, mcpCall, readPlace, type CodeBundle, type ToolExample } from "./tool-core.js";
 
 const DEG = Math.PI / 180;
 const TWO_PI = 2 * Math.PI;
@@ -56,10 +57,10 @@ export const FIELD_VERIFIER_PLACES: readonly FieldVerifierPlace[] = [
   { id: "london", label: "London, UK", lat: 51.5074, lonEast: -0.1278, elevationM: 11, slopeDeg: 0, slopeAzimuthDeg: 0 },
   { id: "sydney", label: "Sydney, Australia", lat: -33.8688, lonEast: 151.2093, elevationM: 19, slopeDeg: 0, slopeAzimuthDeg: 0 },
   { id: "cairo", label: "Cairo, Egypt", lat: 30.0444, lonEast: 31.2357, elevationM: 23, slopeDeg: 0, slopeAzimuthDeg: 0 },
-  { id: "chamonix", label: "Chamonix Alpine, France", lat: 45.9237, lonEast: 6.8694, elevationM: 2400, slopeDeg: 20, slopeAzimuthDeg: 180 },
+  { id: "chamonix", label: "Chamonix, France", lat: 45.9237, lonEast: 6.8694, elevationM: 2400, slopeDeg: 20, slopeAzimuthDeg: 180 },
   { id: "tokyo", label: "Tokyo, Japan", lat: 35.6762, lonEast: 139.6503, elevationM: 40, slopeDeg: 0, slopeAzimuthDeg: 0 },
   { id: "reykjavik", label: "Reykjavik, Iceland", lat: 64.1466, lonEast: -21.9426, elevationM: 14, slopeDeg: 0, slopeAzimuthDeg: 0 },
-  { id: "suva", label: "Suva, Fiji (Antimeridian)", lat: -18.1416, lonEast: 178.4419, elevationM: 10, slopeDeg: 0, slopeAzimuthDeg: 0 },
+  { id: "suva", label: "Suva, Fiji", lat: -18.1416, lonEast: 178.4419, elevationM: 10, slopeDeg: 0, slopeAzimuthDeg: 0 },
   { id: "buenos-aires", label: "Buenos Aires, Argentina", lat: -34.6037, lonEast: -58.3816, elevationM: 25, slopeDeg: 0, slopeAzimuthDeg: 0 },
 ] as const;
 
@@ -111,7 +112,7 @@ export const FIELD_VERIFIER_PRESETS: readonly FieldVerifierPreset[] = [
     label: "NYC summer afternoon (authentic)",
     shortLabel: "NYC authentic",
     summary: "Authentic 2026-07-04 19:30 UTC flat-ground shadow in New York matching predicted azimuth and length ratio.",
-    note: "New York City on 4 July 2026 at 19:30 UTC (3:30 PM EDT). A vertical bollard casts a shadow toward 71.8 deg (ENE) with length ratio L/H = 0.73, agreeing cleanly with solar ephemeris geometry.",
+    note: "A bollard in New York on 4 July 2026 at 3:30 in the afternoon. Its shadow points to 71.8° and is 0.73 times its height, which is what the Sun gives at that minute.",
     defaultMode: "verify",
     query: {
       mode: "verify",
@@ -140,7 +141,7 @@ export const FIELD_VERIFIER_PRESETS: readonly FieldVerifierPreset[] = [
     label: "Timezone shift spoof (-4h claim)",
     shortLabel: "TZ spoof (-4h)",
     summary: "Same NYC afternoon shadow claimed 4 hours earlier (15:30 UTC); counterfactual time-shift recovers +240 min.",
-    note: "A common metadata error or forgery stamps local EDT time as UTC (4 hours early). The claimed 15:30 UTC Sun sits in the southeast instead of the southwest, so counterfactual forensics recover a +240 min (+4h) clock shift.",
+    note: "The same shadow with the local time written down as UT. At 15:30 UT the Sun stood in the southeast and not the southwest, and moving the clock by 4 hours repairs the claim.",
     defaultMode: "verify",
     query: {
       mode: "verify",
@@ -169,7 +170,7 @@ export const FIELD_VERIFIER_PRESETS: readonly FieldVerifierPreset[] = [
     label: "Hemisphere Moon tilt spoof (N vs S)",
     shortLabel: "Moon flip",
     summary: "Southern Hemisphere waxing crescent tilt from Sydney claimed at +33.87 N; counterfactual flips latitude sign.",
-    note: "A waxing crescent photographed from Sydney (-33.87 deg) has its sunlit limb tilted at 226.8 deg relative to local zenith. Claiming the image at +33.87 N contradicts the predicted 310.5 deg Northern tilt by 83.7 deg, triggering the hemisphere-flip counterfactual.",
+    note: "A crescent Moon seen from Sydney, claimed for the same latitude in the north. Its bright edge is tilted by 83.7° from where a northern observer would see it.",
     defaultMode: "verify",
     query: {
       mode: "verify",
@@ -199,7 +200,7 @@ export const FIELD_VERIFIER_PRESETS: readonly FieldVerifierPreset[] = [
     label: "Night shadow (physically impossible)",
     shortLabel: "Night spoof",
     summary: "Crisp daytime solar shadow claimed at 05:04 UTC (00:04 EST) in New York during astronomical night.",
-    note: "The claimed timestamp falls just after local midnight in winter New York with the Sun more than 60 deg below the horizon. A sharp solar shadow with L/H = 0.75 is physically impossible, and no single-axis shift reconciles every constraint.",
+    note: "A sharp shadow claimed for just after midnight in a New York winter, with the Sun more than 60° below the horizon. No single change of time, date, or hemisphere repairs it.",
     defaultMode: "verify",
     query: {
       mode: "verify",
@@ -228,7 +229,7 @@ export const FIELD_VERIFIER_PRESETS: readonly FieldVerifierPreset[] = [
     label: "Sloped alpine terrain (20 deg south)",
     shortLabel: "Alpine slope",
     summary: "Chamonix survey pole on a 20 deg south-facing slope at 2400 m elevation; flat-ground formulas overpredict length.",
-    note: "At Chamonix (2400 m) on a 20 deg downhill slope facing due south (180 deg), a vertical pole casts a shadow of L/H = 0.640 instead of the flat-ground 0.707. Supplying terrain slope and elevation keeps both bearing and ratio consistent.",
+    note: "A pole on a 20° slope facing south at 2,400 m. The shadow is 0.64 times its height, where level ground would give 0.71.",
     defaultMode: "verify",
     query: {
       mode: "verify",
@@ -253,6 +254,68 @@ export const FIELD_VERIFIER_PRESETS: readonly FieldVerifierPreset[] = [
     },
   },
 ] as const;
+
+const EXAMPLE_LABEL: Record<string, string> = {
+  "nyc-summer-authentic": "New York, true claim",
+  "tz-shift-spoof": "Clock 4 hours off",
+  "hemisphere-moon-spoof": "Moon from the other hemisphere",
+  "night-shadow-impossible": "Shadow at night",
+  "sloped-alpine": "Sloping ground",
+};
+
+/** The presets as the tool's examples. */
+export const FIELD_VERIFIER_EXAMPLES: Array<ToolExample<FieldVerifierQuery>> =
+  FIELD_VERIFIER_PRESETS.map((p) => ({ id: p.id, label: EXAMPLE_LABEL[p.id], query: p.query }));
+
+const MODES: readonly FieldVerifierMode[] = ["verify", "chronolocate", "geolocate"];
+
+/** The mode an older link asks for with `?mode=`. */
+export function legacyMode(q: FieldVerifierQuery, params: URLSearchParams): FieldVerifierQuery {
+  const mode = MODES.find((m) => m === params.get("mode"));
+  return mode ? { ...q, mode } : q;
+}
+
+const NUMBERS = {
+  shadowBearingDeg: [-360, 360], shadowLengthRatio: [0, 1000], sunAzimuthDeg: [-360, 360],
+  sunAltitudeDeg: [-90, 90], moonAzimuthDeg: [-360, 360], moonAltitudeDeg: [-90, 90],
+  moonIllum: [0, 1], moonBrightLimbDeg: [-360, 360],
+} as const;
+
+/** A query from an untrusted value, such as a shared link, or null. */
+export function readFieldVerifierQuery(v: unknown): FieldVerifierQuery | null {
+  if (!v || typeof v !== "object") return null;
+  const {
+    mode, utc, place: at, timeToleranceMin, placeToleranceDeg, searchStartUtc, searchEndUtc, observed: seen, gridStepDeg,
+  } = v as Record<string, unknown>;
+  const place = readPlace(at);
+  if (!MODES.some((m) => m === mode) || !place || !seen || typeof seen !== "object") return null;
+  const { elevationM, slopeDeg, slopeAzimuthDeg } = at as Record<string, unknown>;
+  if (!inRange(elevationM, -500, 12000) || !inRange(slopeDeg, 0, 89.9) || !inRange(slopeAzimuthDeg, 0, 360)) return null;
+  if (!inRange(timeToleranceMin, 0, 1440) || !inRange(placeToleranceDeg, 0, 90)) return null;
+  if (gridStepDeg !== undefined && !inRange(gridStepDeg, 1, 15)) return null;
+  if (![utc, searchStartUtc, searchEndUtc].every((t) => typeof t === "string" && isoToJdUt(t) !== null)) return null;
+  const raw = seen as Record<string, unknown>;
+  const observed: Record<string, unknown> = {};
+  for (const [key, [lo, hi]] of Object.entries(NUMBERS)) {
+    if (raw[key] === undefined) continue;
+    if (!inRange(raw[key], lo, hi)) return null;
+    observed[key] = raw[key];
+  }
+  for (const key of ["sunVisible", "moonVisible", "moonWaxing"]) {
+    if (raw[key] === undefined) continue;
+    if (typeof raw[key] !== "boolean") return null;
+    observed[key] = raw[key];
+  }
+  if (raw.twilight !== undefined) {
+    if (typeof raw.twilight !== "string" || !Object.hasOwn(TWILIGHT_BANDS, raw.twilight)) return null;
+    observed.twilight = raw.twilight;
+  }
+  return {
+    mode, utc, place: { ...place, elevationM, slopeDeg, slopeAzimuthDeg },
+    timeToleranceMin, placeToleranceDeg, searchStartUtc, searchEndUtc, observed,
+    ...(gridStepDeg !== undefined ? { gridStepDeg } : {}),
+  } as FieldVerifierQuery;
+}
 
 export interface FieldVerifierResult {
   mode: FieldVerifierMode;
@@ -1791,4 +1854,136 @@ export function fieldVerifierReturned(result: FieldVerifierResult | null): strin
     );
   }
   return "null";
+}
+
+// -------------------------------------------------- the answer, and the code
+
+const count = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
+
+/** A clock shift in words: `4 hours later`, `52 minutes earlier`. */
+export function shiftText(minutes: number): string {
+  const m = Math.round(Math.abs(minutes));
+  const h = Math.round(m / 60);
+  const size = m >= 60 && Math.abs(m - h * 60) <= 5 ? count(h, "hour", "hours") : count(m, "minute", "minutes");
+  return `${size} ${minutes < 0 ? "earlier" : "later"}`;
+}
+
+/** Coordinates as text: `40.8°N 73.9°W`. */
+export const coordText = (lat: number, lon: number): string =>
+  `${Math.abs(lat).toFixed(1)}°${lat < 0 ? "S" : "N"} ${Math.abs(lon).toFixed(1)}°${lon < 0 ? "W" : "E"}`;
+
+const DAY = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** A UT instant as `4 Jul 2026, 19:30`. */
+export function momentText(jdUt: number): string {
+  const m = /^(-?\d+)-(\d\d)-(\d\d)T(\d\d:\d\d)/.exec(jdUtToIso(jdUt, false))!;
+  return `${Number(m[3])} ${DAY[Number(m[2]) - 1]} ${Number(m[1])}, ${m[4]}`;
+}
+
+/** The place in the list of the time that fits best. */
+export const bestWindow = (windows: readonly { fitScore: number }[]): number =>
+  windows.reduce((a, w, i) => (w.fitScore > windows[a].fitScore ? i : a), 0);
+
+/** The answer in one sentence. */
+export function fieldVerifierAnswer(r: FieldVerifierResult): string {
+  if (r.verify) {
+    const { verdict, diagnostics: d } = r.verify;
+    if (verdict === "consistent") return "This claim fits the sky";
+    if (verdict === "marginal") return "This claim only just fits the sky";
+    if (verdict !== "inconsistent" && verdict !== "impossible") return "Add something you observed to check this claim";
+    const head = verdict === "impossible" ? "This claim is impossible" : "This claim does not fit the sky";
+    if (d?.timeShift.verdict === "consistent") return `${head}, but one ${shiftText(d.timeShift.offsetMinutes)} does`;
+    if (d?.hemisphereFlip.verdict === "consistent") return `${head}, but one from the other hemisphere does`;
+    if (d?.dateShift?.verdict === "consistent") {
+      const n = Math.round(d.dateShift.offsetDays);
+      return `${head}, but one ${count(Math.abs(n), "day", "days")} ${n < 0 ? "earlier" : "later"} does`;
+    }
+    return head;
+  }
+  if (r.chronolocate) {
+    const { windows, jdStart, jdEnd } = r.chronolocate;
+    const span = `from ${momentText(jdStart).split(",")[0]} to ${momentText(jdEnd).split(",")[0]}`;
+    if (windows.length === 0) return `No time ${span} fits`;
+    const best = windows[bestWindow(windows)];
+    return `${count(windows.length, "time fits", "times fit")} ${span}, best at ${momentText(best.bestJd)} UT`;
+  }
+  const places = r.geolocate?.candidates ?? [];
+  if (places.length === 0) return "No place on Earth fits at this time";
+  return `${count(places.length, "area fits", "areas fit")}, best near ${coordText(places[0].lat, places[0].lon)}`;
+}
+
+function snakeObserved(obs: ObservedConstraints): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(cleanObserved(obs))) {
+    const name = key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+    out[name] = value && typeof value === "object" && !Array.isArray(value)
+      ? Object.fromEntries(Object.entries(value).map(([k, x]) => [k.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`), x]))
+      : value;
+  }
+  return out;
+}
+
+function pyLit(v: unknown): string {
+  if (v === null || v === undefined) return "None";
+  if (typeof v === "boolean") return v ? "True" : "False";
+  if (Array.isArray(v)) return `[${v.map(pyLit).join(", ")}]`;
+  if (typeof v === "object") return `{${Object.entries(v).map(([k, x]) => `"${k}": ${pyLit(x)}`).join(", ")}}`;
+  return JSON.stringify(v);
+}
+
+/** The code for the present inputs. */
+export function fieldVerifierCode(q: FieldVerifierQuery, result: FieldVerifierResult | null): CodeBundle {
+  const observed = snakeObserved(q.observed);
+  const { lat, lonEast, elevationM, slopeDeg, slopeAzimuthDeg } = q.place;
+  const ground: Record<string, number> = {
+    ...(elevationM ? { elevation_m: elevationM } : {}),
+    ...(slopeDeg ? { slope_deg: slopeDeg, slope_azimuth_deg: slopeAzimuthDeg } : {}),
+  };
+  const slack: Record<string, number> = {
+    ...(q.timeToleranceMin ? { time_tolerance_min: q.timeToleranceMin } : {}),
+    ...(q.placeToleranceDeg ? { place_tolerance_deg: q.placeToleranceDeg } : {}),
+  };
+  const jd = (iso: string): string => jdCallLiteral(iso).replace("julianDay", "julian_day");
+  const dict = (o: Record<string, unknown>): string[] => Object.entries(o).map(([k, v]) => `    "${k}": ${pyLit(v)},`);
+  const kw = (o: Record<string, unknown>): string => Object.entries(o).map(([k, v]) => `, ${k}=${pyLit(v)}`).join("");
+  const step = q.gridStepDeg ?? 4;
+
+  const [fn, setup, call, mcp] = q.mode === "verify" ? [
+    "verify_observation",
+    ["claim = {", `    "jd_ut": ${jd(q.utc)},`, ...dict({ lat, lon_east: lonEast, ...ground, ...slack }), "}"],
+    ["result = verify_observation(engine, claim, observed)", "print(result[\"verdict\"])"],
+    mcpCall("verify_observation", {
+      date: q.utc, lat, lon: lonEast, ...ground, ...slack,
+      ...(Object.keys(observed).length > 0 ? { observed } : {}),
+    }),
+  ] as const : q.mode === "chronolocate" ? [
+    "chronolocate",
+    ["place = {", ...dict({ lat, lon_east: lonEast, ...ground }), "}"],
+    [`result = chronolocate(engine, place, observed, ${jd(q.searchStartUtc)},`,
+      `                      ${jd(q.searchEndUtc)})`, "print(result[\"windows\"])"],
+    mcpCall("chronolocate", { lat, lon: lonEast, start: q.searchStartUtc, end: q.searchEndUtc, observed, ...ground }),
+  ] as const : [
+    "geolocate",
+    [],
+    [`result = geolocate(engine, ${jd(q.utc)}, observed,`,
+      `                   ${kw({ grid_step_deg: step, ...ground }).slice(2)})`, "print(result[\"candidates\"])"],
+    mcpCall("geolocate", { date: q.utc, observed, ...ground, grid_step_deg: step }),
+  ] as const;
+  return {
+    ts: fieldVerifierSource(q),
+    python: [
+      "from astroengine import Engine",
+      "from astroengine.core import julian_day",
+      `from astroengine.observe import ${fn}`,
+      "",
+      "engine = Engine()",
+      ...setup,
+      "observed = {",
+      ...dict(observed),
+      "}",
+      ...call,
+    ].join("\n"),
+    mcp,
+    json: JSON.parse(fieldVerifierReturned(result)),
+  };
 }

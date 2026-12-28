@@ -23,7 +23,7 @@ import {
   VERSION,
   type AspectPhase, type BodyId, type Engine,
 } from "caelus";
-import { GLYPHS, PLATE_TOKENS } from "caelus-wheel";
+import { GLYPHS, PLATE_TOKENS, type WheelTheme } from "caelus-wheel";
 import { ASPECT_GLYPHS, dm, fmtDate, fmtZodiac } from "./format.js";
 import type { AspectDialParams } from "./spec.js";
 
@@ -266,17 +266,26 @@ export interface AspectDialFigureProps {
    *  the server render (and the figure harness) is byte-identical
    *  without it. */
   onDrag?: (lon: number) => void;
+  /** Inks and text sizes; defaults to the plate's. */
+  theme?: Partial<WheelTheme>;
 }
 
 /** The dial. Longitude increases counterclockwise from the top — the
  *  wheel's handedness, shared with the drift figure. */
 export function AspectDialFigure({
-  scene, dragLonB, size = 520, onDrag,
+  scene, dragLonB, size = 520, onDrag, theme,
 }: AspectDialFigureProps): ReactElement {
+  const ink = theme?.planetText ?? PLATE_TOKENS.ink;
+  const mutedInk = theme?.labelText ?? PLATE_TOKENS.mutedInk;
+  const faintInk = theme?.houseText ?? PLATE_TOKENS.faintInk;
+  const accent = theme?.axis ?? PLATE_TOKENS.accent;
+  const body = theme?.halo ? { stroke: theme.halo, strokeWidth: 6, paintOrder: "stroke" } : {};
+  /** A text size, held to a readable minimum on the themed dial. */
+  const text = (share: number, min: number): number => (theme ? Math.max(min, size * share) : size * share);
   const DEG = Math.PI / 180;
   const c = size / 2;
   const fix = (v: number): number => Math.round(v * 100) / 100;
-  const R = size * 0.34;
+  const R = size * (theme ? 0.42 : 0.34);
   const pt = (lon: number, r: number): [number, number] => [
     fix(c - r * Math.sin(lon * DEG)), fix(c - r * Math.cos(lon * DEG)),
   ];
@@ -304,13 +313,13 @@ export function AspectDialFigure({
   // The dial circle and degree ticks: small every 10°, medium at the
   // sign boundaries.
   els.push(<circle key="dial" cx={c} cy={c} r={R} fill="none"
-    stroke={PLATE_TOKENS.ink} strokeWidth={1.25} />);
+    stroke={ink} strokeWidth={1.25} />);
   for (let k = 0; k < 36; k++) {
     const medium = k % 3 === 0;
     const [x1, y1] = pt(k * 10, R - (medium ? 5 : 3));
     const [x2, y2] = pt(k * 10, R + (medium ? 5 : 3));
     els.push(<line key={`tick-${k}`} x1={x1} y1={y1} x2={x2} y2={y2}
-      stroke={medium ? PLATE_TOKENS.mutedInk : PLATE_TOKENS.faintInk}
+      stroke={medium ? mutedInk : faintInk}
       strokeWidth={medium ? 0.75 : 0.5} />);
   }
 
@@ -324,17 +333,17 @@ export function AspectDialFigure({
       if (orb > 0) {
         els.push(<path key={`zone-${name}-${m}`}
           d={arc(m - orb, m + orb, R)} fill="none"
-          stroke={PLATE_TOKENS.faintInk} strokeWidth={size * 0.028}
+          stroke={faintInk} strokeWidth={size * 0.028}
           opacity={0.35} />);
       }
       const [x1, y1] = pt(m, R - size * 0.016);
       const [x2, y2] = pt(m, R + size * 0.016);
       els.push(<line key={`mark-${name}-${m}`} x1={x1} y1={y1} x2={x2} y2={y2}
-        stroke={PLATE_TOKENS.mutedInk} strokeWidth={1} />);
+        stroke={mutedInk} strokeWidth={1} />);
       const [gx, gy] = pt(m, R + size * 0.052);
       els.push(<text key={`glyph-${name}-${m}`} x={gx} y={gy}
         textAnchor="middle" dominantBaseline="central"
-        fontSize={size * 0.026} fill={PLATE_TOKENS.mutedInk}>
+        fontSize={text(0.026, 16)} fill={mutedInk}>
         {ASPECT_GLYPHS[name] ?? name}
       </text>);
     }
@@ -343,23 +352,23 @@ export function AspectDialFigure({
   // The separation arc, then the orb arc from the nearest aspect
   // point to body b — the highlighted element.
   els.push(<path key="sep" d={arc(a.lon, lonB, R)} fill="none"
-    stroke={PLATE_TOKENS.ink} strokeWidth={1.25} />);
+    stroke={ink} strokeWidth={1.25} />);
   if (readout && Math.abs(readout.orb) <= (scene.orbs[readout.aspect] ?? 0)) {
     const mark = a.lon + (wrap180(lonB - a.lon) >= 0 ? 1 : -1)
       * scene.aspects[readout.aspect];
     els.push(<path key="orb" d={arc(mark, lonB, R)} fill="none"
-      stroke={PLATE_TOKENS.accent} strokeWidth={1.75} />);
+      stroke={accent} strokeWidth={1.75} />);
   }
 
   // The pair: glyphs on the ring, a anchored, b draggable.
   const [ax, ay] = pt(a.lon, R);
   els.push(<text key="body-a" x={ax} y={ay} textAnchor="middle"
-    dominantBaseline="central" fontSize={size * 0.04}
-    fill={PLATE_TOKENS.ink}>{GLYPHS[a.id] ?? a.id}</text>);
+    dominantBaseline="central" fontSize={text(0.04, 24)}
+    fill={ink} {...body}>{GLYPHS[a.id] ?? a.id}</text>);
   const [bx, by] = pt(lonB, R);
   els.push(<text key="body-b" x={bx} y={by} textAnchor="middle"
-    dominantBaseline="central" fontSize={size * 0.04}
-    fill={PLATE_TOKENS.ink}
+    dominantBaseline="central" fontSize={text(0.04, 24)}
+    fill={theme ? accent : ink} {...body}
     style={onDrag ? { cursor: "grab" } : undefined}>
     {GLYPHS[b.id] ?? b.id}
   </text>);

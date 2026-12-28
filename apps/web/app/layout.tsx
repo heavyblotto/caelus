@@ -4,6 +4,15 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import { SITE } from "../lib/site";
 import "./globals.css";
+// Later files win: see the layer note at the top of globals.css.
+import "./styles/base.css";
+import "./styles/components.css";
+import "./styles/home.css";
+import "./styles/games.css";
+import "./styles/engine.css";
+import "./styles/instruments.css";
+import "./styles/reference.css";
+import "./styles/evidence.css";
 
 // Tables and curves type (apps/web/DESIGN.md): Newsreader for titles, long
 // prose, and captions; Source Sans 3 for the interface and every number;

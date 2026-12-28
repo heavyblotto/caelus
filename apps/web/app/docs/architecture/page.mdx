@@ -6,8 +6,6 @@ export const metadata = pageMetadata({
   path: "/docs/architecture",
 });
 
-<div className="eyebrow" style={{ marginBottom: "0.6rem" }}>Guides</div>
-
 # Architecture
 
 The Caelus packages form a layered pipeline rather than competing options. A
@@ -67,7 +65,7 @@ export function NatalWheel() {
 local time to UT, and runs `engine.chart`. It also returns a `status` flag
 (`ok`, `ambiguous`, or `nonexistent`) so daylight saving ambiguities surface
 explicitly rather than producing silent chart errors. See{" "}
-<a href="/docs/edge-cases">Edge Cases &amp; Stability</a> for details on DST
+<a href="/docs/edge-cases">Edge cases and stability</a> for details on DST
 handling.
 
 ## Package responsibilities
@@ -87,7 +85,7 @@ form, `caelus-birth` timezone handling, server-rendered `caelus-wheel` SVGs, and
 an optional reading endpoint.
 
 Next steps: read the <a href="/docs/quickstart">Quickstart</a> to get started
-with the core engine, <a href="/docs/mcp">MCP Setup</a> for AI tool integration,
-<a href="/docs/recipes">Recipes</a> for query and event patterns, or{" "}
+with the core engine, <a href="/docs/mcp">MCP setup</a> for AI tool integration,
+<a href="/docs/recipes">Worked examples</a> for query and event patterns, or{" "}
 <a href="/docs/electional">Electional Search</a> to see how the pipeline scales
 across multi-day search windows.

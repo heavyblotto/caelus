@@ -1,20 +1,18 @@
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Common Tasks",
+  title: "Common tasks",
   description:
     "Copy-paste examples for house placements, essential dignities, aspects, stations, ingresses, lunar phases, and timezone-safe birth charts.",
   path: "/docs/cookbook",
 });
 
-<div className="eyebrow" style={{ marginBottom: "0.6rem" }}>Getting Started</div>
-
-# Common Tasks
+# Common tasks
 
 Short code examples covering common chart calculations: house placements,
 dignities, aspect patterns, planetary stations, sign ingresses, and local time
 conversion. Every function returns structured JSON with no built-in narrative
-interpretation. See <a href="/docs/charts">Computing Charts</a> for core options,
+interpretation. See <a href="/docs/charts">Computing charts</a> for core options,
 or jump to <a href="#for-agents-over-mcp">For agents</a> to use these tools
 over MCP.
 
@@ -31,7 +29,7 @@ const jd = julianDay(2026, 6, 14); // a Julian Day (UT) to work from`}
 />
 
 High-precision event searches (stations, ingresses, rise/set) typically run
-best with the Node data loader; see <a href="/docs/data-tiers">Data Tiers</a>.
+best with the Node data loader; see <a href="/docs/data-tiers">Data tiers</a>.
 
 ## Cast a natal chart
 
@@ -308,7 +306,7 @@ vimshottariActive(moonLon, birthJd, jd);  // { maha, antar, pratyantar } for "no
 The same calculations are available as MCP tools returning structured,
 interpretation-free JSON so AI clients can handle reasoning and narrative
 generation cleanly. After connecting an MCP client (see{" "}
-<a href="/docs/mcp">MCP Setup</a>), key tools include:
+<a href="/docs/mcp">MCP setup</a>), key tools include:
 
 - **`natal_chart`** / **`current_sky`**: complete charts with body positions, houses, dignities, angles, cusps, and aspects.
 - **`transits`**: transiting positions and active aspects relative to a natal chart.
@@ -322,10 +320,10 @@ generation cleanly. After connecting an MCP client (see{" "}
 - **`output: "canonical"`** on chart, return, and parans tools: quantized integer payloads paired with a SHA-256 digest for deterministic cross-runtime hashing and caching, with signs, houses, and aspects derived from the quantized integers so facts stay self-consistent. Adding `remainders` returns an integer residue sidecar that reconstructs finer grid steps accurately and flags rounding-boundary sensitivity.
 
 Full tool definitions and schemas are documented in{" "}
-<a href="/docs/mcp">MCP Setup</a>.
+<a href="/docs/mcp">MCP setup</a>.
 
 ## See also
 
-- <a href="/docs/recipes">Recipes</a>: advanced queries with `when()`, configuration matching, and wheel rendering.
-- <a href="/ephemeris-engine#playground">Playground</a>: test chart calculations and interactive wheels live in your browser.
+- <a href="/docs/recipes">Worked examples</a>: advanced queries with `when()`, configuration matching, and wheel rendering.
+- <a href="/ephemeris-engine#playground">Ephemeris Engine</a>: test chart calculations and interactive wheels live in your browser.
 - <a href="/docs/api">API Reference</a>: complete module and function reference.

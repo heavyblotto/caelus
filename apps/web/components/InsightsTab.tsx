@@ -4,7 +4,8 @@ import {
   fmtLon, HERMETIC_LOTS,
   type ChartSignature, type ChartPattern, type DignityScore, type ChartLots, type Profection,
 } from "caelus";
-import { PATTERN_LABEL, cell } from "../lib/chart-display";
+import { PATTERN_LABEL } from "../lib/chart-display";
+import { bodyName } from "./workspace/util";
 
 const ELEMENTS = ["fire", "earth", "air", "water"] as const;
 
@@ -15,7 +16,7 @@ function dignityLabel(d: DignityScore): string {
   if (d.fall) return "fall";
   if (d.peregrine) return "peregrine";
   const minor = [d.triplicity && "triplicity", d.term && "term", d.face && "face"].filter(Boolean);
-  return minor.length ? minor.join(", ") : "—";
+  return minor.length ? minor.join(", ") : "none";
 }
 
 export interface InsightsData {
@@ -28,11 +29,7 @@ export interface InsightsData {
   almuten?: { planet: string; score: number };
 }
 
-const heading: React.CSSProperties = {
-  textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.4rem",
-};
-
-/** The Phase 4 symbolic layer: signature, configurations, dignities, lots, time-lords. */
+/** The balance of the chart, its configurations, dignities, lots, and lord of the year. */
 export default function InsightsTab({
   insights, focus, onToggle,
 }: {
@@ -40,136 +37,104 @@ export default function InsightsTab({
   focus: { key: string; bodies: string[] } | null;
   onToggle: (key: string, bodies: string[]) => void;
 }) {
-  const focusBodies = focus?.bodies;
-  const total = ELEMENTS.reduce((s, el) => s + insights.signature.elements[el], 0) || 1;
+  const { signature, patterns, dignities, lots, profection, sect, almuten } = insights;
+  const total = ELEMENTS.reduce((s, el) => s + signature.elements[el], 0) || 1;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "1.1rem", fontSize: "0.82rem" }}>
-      {/* Signature */}
-      <div>
-        <div className="dim small" style={heading}>Signature</div>
-        {ELEMENTS.map((e) => {
-          const n = insights.signature.elements[e];
-          return (
-            <div key={e} style={{ display: "flex", alignItems: "center", gap: "0.5rem", margin: "0.15rem 0" }}>
-              <span className="mute" style={{ width: "3.4rem" }}>{e}</span>
-              <div style={{ flex: 1, background: "var(--surface-2)", height: "0.6rem", overflow: "hidden" }}>
-                <div style={{ width: `${(n / total) * 100}%`, background: "var(--accent)", height: "100%" }} />
-              </div>
-              <span className="mute" style={{ width: "1.2rem", textAlign: "right" }}>{n}</span>
+    <div className="chart-summary">
+      <section className="chart-part">
+        <h3>Balance</h3>
+        <dl className="chart-bars">
+          {ELEMENTS.map((e) => (
+            <div key={e}>
+              <dt>{bodyName(e)}</dt>
+              <dd>
+                <span className="chart-bars__track" aria-hidden="true">
+                  <span style={{ width: `${(signature.elements[e] / total) * 100}%` }} />
+                </span>
+                {signature.elements[e]}
+              </dd>
             </div>
-          );
-        })}
-        <p className="dim small" style={{ margin: "0.5rem 0 0" }}>
-          {insights.signature.modalities.cardinal}c · {insights.signature.modalities.fixed}f · {insights.signature.modalities.mutable}m
-          {" · dominant "}<strong style={{ color: "var(--text)" }}>{insights.signature.dominant.element} {insights.signature.dominant.modality}</strong>
-          {insights.signature.dominant.sign && <> in {insights.signature.dominant.sign}</>}
-          {insights.signature.ruler && <> · ruler {insights.signature.ruler}</>}
+          ))}
+        </dl>
+        <p>
+          {signature.modalities.cardinal} cardinal, {signature.modalities.fixed} fixed, {signature.modalities.mutable} mutable.
+          Mostly {signature.dominant.element} and {signature.dominant.modality}
+          {signature.dominant.sign ? `, above all ${signature.dominant.sign}` : ""}
+          {signature.ruler ? `. ${bodyName(signature.ruler)} rules the chart` : ""}.
         </p>
-      </div>
+      </section>
 
-      {/* Configurations */}
-      <div>
-        <div className="dim small" style={heading}>Configurations</div>
-        {insights.patterns.length === 0 ? (
-          <p className="dim small" style={{ margin: 0 }}>No major configurations.</p>
+      <section className="chart-part">
+        <h3>Configurations</h3>
+        {patterns.length === 0 ? (
+          <p>No major configurations.</p>
         ) : (
           <>
-            <div className="mono" style={{ display: "flex", flexDirection: "column", gap: "0.15rem" }}>
-              {insights.patterns.map((p, i) => {
-                const active = focus?.key === `p${i}`;
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => onToggle(`p${i}`, p.bodies)}
-                    aria-pressed={active}
-                    title="Isolate this configuration on the wheel"
-                    style={{
-                      textAlign: "left", font: "inherit", fontSize: "0.82rem", cursor: "pointer",
-                      background: active ? "var(--surface-2)" : "transparent",
-                      border: "1px solid", borderColor: active ? "var(--accent)" : "transparent", padding: "0.2rem 0.45rem", color: "var(--text)",
-                    }}
-                  >
-                    {PATTERN_LABEL[p.kind] ?? p.kind}{" "}
-                    <span className="mute">
-                      {p.bodies.join(", ")}
-                      {p.sign ? ` · ${p.sign}` : ""}
-                      {p.apex ? ` · apex ${p.apex}` : ""}
+            <ul className="chart-list chart-list--buttons">
+              {patterns.map((p, i) => (
+                <li key={i}>
+                  <button type="button" aria-pressed={focus?.key === `p${i}`} onClick={() => onToggle(`p${i}`, p.bodies)}>
+                    <span>{PATTERN_LABEL[p.kind] ?? p.kind}</span>
+                    <span>
+                      {p.bodies.map(bodyName).join(", ")}
+                      {p.sign ? ` in ${p.sign}` : ""}
+                      {p.apex ? `, apex ${bodyName(p.apex)}` : ""}
                     </span>
                   </button>
-                );
-              })}
-            </div>
-            <p className="dim small" style={{ margin: "0.4rem 0 0" }}>
-              {focusBodies ? "Showing one configuration on the wheel. " : ""}
-              Click a configuration to isolate it on the wheel.
-            </p>
+                </li>
+              ))}
+            </ul>
+            <p className="help">Select one to show only its bodies on the wheel.</p>
           </>
         )}
-      </div>
+      </section>
 
-      {/* Dignities */}
-      <div>
-        <div className="dim small" style={heading}>Dignity ({insights.sect} chart)</div>
-        <table className="mono" style={{ fontSize: "0.82rem" }}>
-          <thead>
-            <tr>
-              <th className="mute" style={cell} />
-              <th className="mute" style={cell}>score</th>
-              <th className="mute" style={cell} />
-              <th className="mute" style={cell}>term</th>
-              <th className="mute" style={cell}>face</th>
-            </tr>
-          </thead>
-          <tbody>
-            {insights.dignities.map((d) => (
-              <tr key={d.planet}>
-                <td className="mute" style={cell}>{d.planet}</td>
-                <td style={{ ...cell, color: d.total > 0 ? "var(--good)" : d.total < 0 ? "var(--bad)" : "var(--text-dim)" }}>
-                  {d.total > 0 ? "+" : ""}{d.total}
-                </td>
-                <td className="mute" style={cell}>{dignityLabel(d)}</td>
-                <td className="mute" style={cell}>{d.term_ruler}</td>
-                <td className="mute" style={cell}>{d.face_ruler}</td>
+      <section className="chart-part">
+        <h3>Dignities in a {sect} chart</h3>
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Dignities">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Body</th>
+                <th scope="col" className="r">Score</th>
+                <th scope="col">Dignity</th>
+                <th scope="col">Term</th>
+                <th scope="col">Face</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        {insights.almuten && (
-          <p className="dim small" style={{ margin: "0.4rem 0 0" }}>
-            Almuten of the Ascendant: {insights.almuten.planet} ({insights.almuten.score}).
-          </p>
-        )}
-      </div>
+            </thead>
+            <tbody>
+              {dignities.map((d) => (
+                <tr key={d.planet}>
+                  <th scope="row">{bodyName(d.planet)}</th>
+                  <td className="r">{d.total > 0 ? "+" : d.total < 0 ? "−" : ""}{Math.abs(d.total)}</td>
+                  <td>{dignityLabel(d)}</td>
+                  <td>{bodyName(d.term_ruler)}</td>
+                  <td>{bodyName(d.face_ruler)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {almuten ? <p>Almuten of the Ascendant: {bodyName(almuten.planet)}, with a score of {almuten.score}.</p> : null}
+      </section>
 
-      {/* Hermetic lots */}
-      <div>
-        <div className="dim small" style={heading}>Hermetic lots</div>
-        <table className="mono" style={{ fontSize: "0.82rem" }}>
-          <tbody>
-            {HERMETIC_LOTS.map((name) => (
-              <tr key={name}>
-                <td className="mute" style={cell}>{name}</td>
-                <td style={cell}>{fmtLon(insights.lots[name])}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <section className="chart-part">
+        <h3>Hermetic lots</h3>
+        <ul className="chart-list">
+          {HERMETIC_LOTS.map((name) => (
+            <li key={name}><span>{bodyName(name)}</span> <span>{fmtLon(lots[name]).trim()}</span></li>
+          ))}
+        </ul>
+      </section>
 
-      {/* Time-lords */}
-      <div>
-        <div className="dim small" style={heading}>Time-lords (today)</div>
-        <p className="small" style={{ margin: 0 }}>
-          Age {insights.profection.age_years} · lord of the year{" "}
-          <strong style={{ color: "var(--text)" }}>{insights.profection.annual.lord}</strong>{" "}
-          <span className="mute">({insights.profection.annual.sign}, house {insights.profection.annual.house})</span>
+      <section className="chart-part">
+        <h3>Profection today</h3>
+        <p>
+          At age {profection.age_years}, the year belongs to {bodyName(profection.annual.lord)} ({profection.annual.sign}, house{" "}
+          {profection.annual.house}) and month {profection.month} to {bodyName(profection.monthly.lord)} ({profection.monthly.sign}).
         </p>
-        <p className="dim small" style={{ margin: "0.2rem 0 0" }}>
-          Month {insights.profection.month}: {insights.profection.monthly.lord} ({insights.profection.monthly.sign}).
-        </p>
-      </div>
+      </section>
     </div>
   );
 }

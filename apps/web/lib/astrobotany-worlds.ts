@@ -26,6 +26,8 @@ import {
   worldTopocentricSeparationDeg,
 } from "caelus";
 
+import type { WorldView } from "./astrobotany-runtime-types";
+
 const DEG = Math.PI / 180;
 
 export interface WorldDemoPreset {
@@ -470,21 +472,49 @@ const COPPER_WORLD: WorldFrame = {
   },
 };
 
-export const WORLD_DEMO_PRESETS: readonly WorldDemoPreset[] = [
+/** A world on show, with the camera's opening view, which its still in public/demos/posters has too. */
+export interface DemoWorld extends WorldDemoPreset {
+  readonly view: WorldView;
+}
+
+/** The first world opens Home and Games. All four open in daylight. */
+export const WORLD_DEMO_PRESETS: readonly DemoWorld[] = [
+  {
+    id: "blue-star-seasons",
+    label: "Blue star meadow",
+    shortLabel: "Blue star",
+    planetName: "Blue star meadow",
+    highlight: "A world tilted 65 degrees under a hot blue star, at midsummer, when its sun never sets.",
+    summary:
+      "The star is 9,800 K and the site is at 54° N. Over a year the sun goes from never setting to never rising, and the plants follow it through four seasons.",
+    lat: 54.0,
+    lon: 0.0,
+    elevationM: 0,
+    defaultSeed: 7,
+    view: { azimuthDeg: 288, distance: 16.5, height: 2.6, lookY: 3, x: -3, z: 4.6 },
+    startJd: J2000 + 1095.5, // midsummer: the sun circles at 29 to 79 degrees and the half moon is up
+    defaultRateDaysPerSec: 0.017, // one turn of the sky in 50 seconds
+    yearDays: BLUE_MEADOW_YEAR,
+    dayDays: 0.85,
+    sunTempsK: { vega_prime: 9800 },
+    system: BLUE_STAR_SYSTEM,
+    world: BLUE_STAR_WORLD,
+  },
   {
     id: "red-dwarf-eclipse",
-    label: "Red dwarf jungle · Fast-moon eclipse",
-    shortLabel: "Red dwarf eclipse",
+    label: "Red dwarf jungle",
+    shortLabel: "Red dwarf",
     planetName: "Red dwarf jungle",
-    highlight: "Grazing eclipse + auto bioluminescence",
+    highlight: "A jungle under a dim red star, where a close moon covers the whole sun for minutes at a time.",
     summary:
-      "A 3100 K red dwarf and a close 2.8-day moon. Caelus finds eclipse contact with Nyquist when(inEclipse) and flares AstrobotanyJS world.glow automatically as totality sweeps the canopy.",
+      "The star is 3,100 K and the moon goes round in 2.8 days. The search finds each eclipse in advance, and the plants light up as the sky goes dark.",
     lat: 1.5,
     lon: 0.0,
     elevationM: 0,
     defaultSeed: 4,
-    startJd: J2000 + 9.016, // daytime partial eclipse (~39° alt) heading into totality
-    defaultRateDaysPerSec: 0.0014, // ~2 min/sec so eclipses unfold cinematically
+    view: { azimuthDeg: 20, distance: 13, height: 2.4, lookY: 3, x: 0, z: 0 },
+    startJd: J2000 + 10.12, // high sun, two days before an eclipse
+    defaultRateDaysPerSec: 0.0014, // about 2 minutes a second, slow enough to watch an eclipse
     yearDays: RED_DWARF_YEAR,
     dayDays: 1.0,
     sunTempsK: { red_dwarf: 3100 },
@@ -494,17 +524,18 @@ export const WORLD_DEMO_PRESETS: readonly WorldDemoPreset[] = [
   },
   {
     id: "ice-moon-binary",
-    label: "Ice moon · Circumbinary twin suns",
-    shortLabel: "Twin-sun ice moon",
+    label: "Twin-sun ice moon",
+    shortLabel: "Twin suns",
     planetName: "Ice moon",
-    highlight: "3-level DAG + dual lights + frost glint",
+    highlight: "A frozen moon of a gas giant, lit by a gold sun and an amber one.",
     summary:
-      "An exomoon orbiting a gas giant around a closed-form binary pair (5600 K gold + 3900 K amber). Caelus drives two colored directional lights, composite twilight, and world.sun frost glints.",
+      "The suns are 5,600 K and 3,900 K and circle each other. Each casts its own light, and twilight lasts until both have set.",
     lat: 24.0,
     lon: 0.0,
     elevationM: 0,
     defaultSeed: 9,
-    startJd: J2000 + 6.1,
+    view: { azimuthDeg: 320, distance: 14, height: 2.4, lookY: 3.2, x: 0, z: 0 },
+    startJd: J2000 + 6.4, // both suns high
     defaultRateDaysPerSec: 0.006,
     yearDays: FROST_GIANT_YEAR,
     dayDays: 1.25,
@@ -513,39 +544,20 @@ export const WORLD_DEMO_PRESETS: readonly WorldDemoPreset[] = [
     world: ICE_MOON_WORLD,
   },
   {
-    id: "blue-star-seasons",
-    label: "Blue star meadow · 65 deg obliquity",
-    shortLabel: "65 deg seasons",
-    planetName: "Blue star meadow",
-    highlight: "Photoperiod drives setSeason(0..4)",
-    summary:
-      "A 9800 K A-type star tilted 65 degrees at latitude 54 N. Orbital inclination sweeps from midnight sun to polar night, driving AstrobotanyJS through Flush, Bloom, Spore, and Dormant.",
-    lat: 54.0,
-    lon: 0.0,
-    elevationM: 0,
-    defaultSeed: 12,
-    startJd: J2000 + 1095.25,
-    defaultRateDaysPerSec: 3.4, // sweeps orbital seasons visibly while playing
-    yearDays: BLUE_MEADOW_YEAR,
-    dayDays: 0.85,
-    sunTempsK: { vega_prime: 9800 },
-    system: BLUE_STAR_SYSTEM,
-    world: BLUE_STAR_WORLD,
-  },
-  {
     id: "copper-terminator",
-    label: "Copper desert · Tidally locked libration",
-    shortLabel: "Tidal terminator",
+    label: "Copper desert",
+    shortLabel: "Tidal lock",
     planetName: "Copper desert",
-    highlight: "Typed-null horizonRegime + libration",
+    highlight: "A desert that always turns the same face to its star, so the sun hangs low and never sets.",
     summary:
-      "Tidally locked with e = 0.085 eccentricity along the twilight band. The orange star never rises or sets, librating along the horizon while Caelus emits typed-null horizonRegime.",
+      "The orbit is slightly oval, so the star sways low in the sky without rising or setting. Sunrise and sunset are reported as absent, with the reason.",
     lat: 4.0,
     lon: 74.0,
     elevationM: 0,
-    defaultSeed: 7,
+    defaultSeed: 5,
+    view: { azimuthDeg: 200, distance: 10, height: 2.2, lookY: 2.8, x: 0, z: 0 },
     startJd: J2000 + 12.0,
-    defaultRateDaysPerSec: 2.2,
+    defaultRateDaysPerSec: 0.5,
     yearDays: COPPER_YEAR,
     dayDays: COPPER_YEAR,
     sunTempsK: { k_orange: 4800 },

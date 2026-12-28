@@ -1,12 +1,11 @@
+import { LondonDayFigure } from "../../../components/docs/GuideFigures";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Rise, Set, and Sky Events",
+  title: "Rise, set, and sky events",
   description: "Compute rising, setting, and meridian transit times for a location, alongside lunar phases, planetary stations, and longitude crossings.",
   path: "/docs/sky-events",
 });
-
-<div className="eyebrow" style={{ marginBottom: "0.6rem" }}>Guides</div>
 
 # Rise, set, and sky events
 
@@ -14,6 +13,8 @@ While chart functions calculate planetary positions for a known timestamp,
 event functions solve for when specific sky events occur: rising, setting,
 meridian culmination, principal lunar phases, planetary stations, and
 longitude crossings. All returned timestamps are UT Julian Days.
+
+<LondonDayFigure />
 
 ```ts run
 import {

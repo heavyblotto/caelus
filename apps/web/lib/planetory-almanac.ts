@@ -1,6 +1,5 @@
 /**
- * Instrument I-06: World Almanac — pure TypeScript model, presets, and
- * deterministic Planetory 0.2.0 moon reverse-mapping.
+ * World Almanac: the pure TypeScript model, its worlds, and the deterministic Planetory 0.2.0 moon reverse-mapping.
  *
  * Zero DOM or Three.js dependencies so this module runs identically in Node
  * unit tests, Next.js / Astro SSR, and the browser island.
@@ -43,6 +42,7 @@ import {
   type WorldAlmanac,
   type WorldFrame,
 } from "caelus";
+import { inRange, readPlace, type CodeBundle, type ToolExample } from "caelus-widgets/tool-core";
 import type { WorldDemoPreset } from "./astrobotany-worlds";
 import { seasonsAndStarsPack, type SeasonsStarsPack } from "./world-exports";
 
@@ -622,7 +622,7 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
     planetName: "Aurelia",
     highlight: "16 total solar eclipses in 5 days across three prograde moons",
     summary:
-      "Temperate continental world with 2 deg axial tilt and three close-in prograde moons (Kestrel, Vesper, Cinder). Frequent total solar eclipses sweep across equatorial and low-latitude sites while all three moons drive compound equilibrium tides.",
+      "Aurelia turns almost upright, with a 2° tilt, under three close moons named Kestrel, Vesper, and Cinder. Total eclipses are frequent near the equator, and all three moons pull on its tides.",
     planetory: {
       kind: "continents",
       style: "wild",
@@ -645,39 +645,39 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
     startJd: J2000 + 80,
     defaultSite: {
       id: "equator-east",
-      label: "Equatorial ridge (0° N, 15° E)",
+      label: "Equatorial ridge",
       lat: 0,
       lonEast: 15,
-      note: "Central path for total eclipses from Kestrel, Vesper, and Cinder.",
+      note: "On the path of total eclipses from all three moons.",
     },
     quickSites: [
       {
         id: "equator-east",
-        label: "Equatorial ridge (0°, 15° E)",
+        label: "Equatorial ridge",
         lat: 0,
         lonEast: 15,
-        note: "Direct eclipses from all three coplanar moons.",
+        note: "On the path of total eclipses from all three moons.",
       },
       {
         id: "tropics-west",
-        label: "Western basin (8° N, 45° W)",
+        label: "Western basin",
         lat: 8,
         lonEast: -45,
-        note: "Off-equator grazing and partial eclipse geometry.",
+        note: "Far enough from the equator that an eclipse is only partial.",
       },
       {
         id: "south-coast",
-        label: "Southern shelf (10° S, 110° E)",
+        label: "Southern shelf",
         lat: -10,
         lonEast: 110,
-        note: "Opposite hemisphere clock phase and moon transit timing.",
+        note: "South of the shadows of the moons.",
       },
       {
         id: "high-north",
-        label: "Boreal rim (62° N, 15° E)",
+        label: "Boreal rim",
         lat: 62,
         lonEast: 15,
-        note: "Low solar elevation with moons skimming the southern horizon.",
+        note: "The Sun and the moons stay low in the south.",
       },
     ],
   }),
@@ -686,9 +686,9 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
     label: "Hyperborea (42° obliquity)",
     shortLabel: "42° extreme seasons",
     planetName: "Hyperborea",
-    highlight: "42 deg axial tilt with midnight sun above 48 deg and polar night below -48 deg",
+    highlight: "42° axial tilt, with midnight sun above 48° north and polar night below 48° south",
     summary:
-      "Cold steppe world tilted 42 deg at northern summer solstice. Moving the site pin across latitude flips the horizon regime between circumpolar day, long summer twilight, and circumpolar polar night.",
+      "Hyperborea is tilted by 42° and is shown at its northern summer solstice. Moving from north to south goes from midnight sun, through long summer days, to a night that does not end.",
     planetory: {
       kind: "steppe",
       style: "khaki",
@@ -711,39 +711,39 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
     startJd: J2000,
     defaultSite: {
       id: "polar-day",
-      label: "Boreal cap (54° N, 10° E)",
+      label: "Boreal cap",
       lat: 54,
       lonEast: 10,
-      note: "Circumpolar day at northern solstice (24 h continuous sunlight).",
+      note: "The Sun does not set around the northern solstice.",
     },
     quickSites: [
       {
         id: "polar-day",
-        label: "Boreal cap (54° N, 10° E)",
+        label: "Boreal cap",
         lat: 54,
         lonEast: 10,
-        note: "Inside the 48 deg polar circle: continuous midnight sun.",
+        note: "Inside the polar circle at 48°, where the Sun does not set.",
       },
       {
         id: "long-summer",
-        label: "Steppe belt (34° N, 10° E)",
+        label: "Steppe belt",
         lat: 34,
         lonEast: 10,
-        note: "Extreme diurnal swing with over 16 hours of daylight.",
+        note: "Over 16 hours of daylight.",
       },
       {
         id: "equator",
-        label: "Equatorial divide (0°, 10° E)",
+        label: "Equatorial divide",
         lat: 0,
         lonEast: 10,
-        note: "12 h daylight while the sun arcs 42 deg north of zenith.",
+        note: "12 hours of daylight, with the noon Sun 42° north of overhead.",
       },
       {
         id: "polar-night",
-        label: "Austral ice (54° S, 10° E)",
+        label: "Austral ice",
         lat: -54,
         lonEast: 10,
-        note: "Circumpolar night: the sun remains below the horizon all day.",
+        note: "The Sun stays below the horizon all day.",
       },
     ],
   }),
@@ -752,9 +752,9 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
     label: "Pelagis (2-moon tides)",
     shortLabel: "2-moon tidal beat",
     planetName: "Pelagis",
-    highlight: "6x spring-to-neap tidal interference between Tethys and Nereid",
+    highlight: "The tides of two moons, Tethys and Nereid, add up and cancel",
     summary:
-      "Ocean archipelago world with 14 deg tilt and two massive close-in moons (Tethys and Nereid). Constructive syzygy and destructive quadrature produce multi-peak equilibrium tide interference alongside dual-moon solar eclipses.",
+      "Pelagis is a world of islands with a 14° tilt and two massive close moons, Tethys and Nereid. Their tides add up when the moons line up and cancel when they pull at right angles.",
     planetory: {
       kind: "islands",
       style: "sunny",
@@ -777,39 +777,39 @@ export const WORLD_ALMANAC_PRESETS: readonly WorldAlmanacPreset[] = [
     startJd: J2000 + 2,
     defaultSite: {
       id: "tidal-atoll",
-      label: "Tidal atoll (2° N, 35° W)",
+      label: "Tidal atoll",
       lat: 2,
       lonEast: -35,
-      note: "Maximal spring-neap interference and equatorial eclipses from both moons.",
+      note: "The largest tides, and eclipses by both moons.",
     },
     quickSites: [
       {
         id: "tidal-atoll",
-        label: "Tidal atoll (2° N, 35° W)",
+        label: "Tidal atoll",
         lat: 2,
         lonEast: -35,
-        note: "Strongest two-moon syzygy tides and dual-moon solar eclipses.",
+        note: "The largest tides, and eclipses by both moons.",
       },
       {
         id: "north-reef",
-        label: "Northern reef (28° N, 35° W)",
+        label: "Northern reef",
         lat: 28,
         lonEast: -35,
-        note: "Asymmetric diurnal tidal inequality at mid-latitude.",
+        note: "The two high tides of a day differ in height.",
       },
       {
         id: "antipode",
-        label: "Eastern sea (4° S, 145° E)",
+        label: "Eastern sea",
         lat: -4,
         lonEast: 145,
-        note: "Antipodal tidal bulge opposite the western atoll.",
+        note: "On the far side of the world from the atoll.",
       },
       {
         id: "high-sea",
-        label: "Subpolar strait (58° N, 35° W)",
+        label: "Subpolar strait",
         lat: 58,
         lonEast: -35,
-        note: "Damped quadrupole tidal amplitude near the pole.",
+        note: "Smaller tides, near the pole.",
       },
     ],
   }),
@@ -984,7 +984,7 @@ export function formatAlmanacDayTime(jdUt: number, startJd: number, solarDayDays
   const totalMins = Math.round(frac * 24 * 60) % (24 * 60);
   const h = Math.floor(totalMins / 60);
   const m = totalMins % 60;
-  return `D${dayNum} ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+  return `Day ${dayNum}, ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
 /** Format time-of-day only (`HH:MM`) within a local solar day. */
@@ -1000,15 +1000,15 @@ export function formatLocalClock(jdUt: number, startJd: number, solarDayDays = 1
 export function formatHorizonRegime(regime: string): string {
   switch (regime) {
     case "diurnal_cycle":
-      return "Diurnal cycle";
+      return "Rises and sets";
     case "circumpolar_day":
-      return "Circumpolar day";
+      return "Up all day";
     case "circumpolar_night":
-      return "Circumpolar night";
+      return "Down all day";
     case "tidally_locked_day":
-      return "Tidally locked day";
+      return "Always day";
     case "tidally_locked_night":
-      return "Tidally locked night";
+      return "Always night";
     default:
       return regime.replace(/_/g, " ");
   }
@@ -1020,12 +1020,82 @@ export function formatCoordPair(lat: number, lonEast: number): string {
   return `${Math.abs(lat).toFixed(1)}° ${ns}, ${Math.abs(lonEast).toFixed(1)}° ${ew}`;
 }
 
+// ------------------------------------------------------------- the instrument
+
+/** What the reader entered: a world, and a place on it. */
+export interface AlmanacQuery {
+  world: string;
+  lat: number;
+  lonEast: number;
+}
+
+const EXAMPLE_LABEL: Record<string, string> = {
+  "eclipse-triad": "Aurelia, three moons",
+  "extreme-seasons": "Hyperborea, tilted 42°",
+  "tidal-archipelago": "Pelagis, two-moon tides",
+};
+
+export const ALMANAC_EXAMPLES: Array<ToolExample<AlmanacQuery>> = WORLD_ALMANAC_PRESETS.map((p) => ({
+  id: p.id,
+  label: EXAMPLE_LABEL[p.id],
+  query: { world: p.id, lat: p.defaultSite.lat, lonEast: p.defaultSite.lonEast },
+}));
+
+/** A query from an untrusted value, such as a shared link, or null. */
+export function readAlmanacQuery(v: unknown): AlmanacQuery | null {
+  const place = readPlace(v);
+  const world = (v as { world?: unknown } | null)?.world;
+  if (!place || !WORLD_ALMANAC_PRESETS.some((p) => p.id === world)) return null;
+  return { world: world as string, lat: place.lat, lonEast: place.lonEast };
+}
+
+/** A moment from a shared link. The view clamps it to the world's own days. */
+export const readAlmanacMoment = (v: unknown): number | null => (inRange(v, J2000 - 1e4, J2000 + 1e4) ? v : null);
+
+/** The moment the globe opens on: the first eclipse, the highest tide of
+ *  the daytime, or noon, so the place is on the lit side. */
+export function openingMoment(preset: WorldAlmanacPreset, snapshot: WorldAlmanacSnapshot): number {
+  const { days, eclipses } = snapshot.almanac;
+  if (preset.id === "eclipse-triad" && eclipses.length > 0) return eclipses[0].peakT;
+  const lit = (t: number): boolean => days.some(({ suns: [sun] }) => sun?.rise != null && sun.set != null && t > sun.rise && t < sun.set);
+  const highs = snapshot.tides.extrema.filter((e) => e.kind === "high" && lit(e.t));
+  if (preset.id === "tidal-archipelago" && highs.length > 0) {
+    return highs.reduce((a, b) => (b.relative > a.relative ? b : a)).t;
+  }
+  return preset.startJd + 0.5 * preset.dayDays;
+}
+
+/** The answer in one sentence. */
+export function almanacAnswer(preset: WorldAlmanacPreset, snapshot: WorldAlmanacSnapshot): string {
+  const { days, eclipses } = snapshot.almanac;
+  const span = `in ${days.length} days`;
+  const every = (regime: string): boolean => days.every((d) => d.suns[0]?.horizonRegime === regime);
+  if (every("circumpolar_day")) return `The Sun does not set here in these ${days.length} days`;
+  if (every("circumpolar_night")) return `The Sun does not rise here in these ${days.length} days`;
+  const total = eclipses.filter((e) => e.maxFraction >= 0.99).length;
+  const tide = preset.id === "tidal-archipelago" && snapshot.tides.rangeM !== null
+    ? `the tide swings by ${Math.round(snapshot.tides.rangeM)} m` : null;
+  const count = eclipses.length;
+  const cover = total === count ? "total " : "";
+  const sky = count > 0
+    ? `${count} ${cover}solar ${count === 1 ? "eclipse" : "eclipses"} ${span}`
+    : `${((days.reduce((a, d) => a + d.daylightFraction, 0) / days.length) * 24).toFixed(1)} hours of daylight a day and no eclipse ${span}`;
+  return `${sky}${tide ? `, and ${tide}` : ""}`;
+}
+
+/** Plain data as a Python literal. */
+const pyText = (v: unknown): string =>
+  JSON.stringify(v, null, 4).replace(/: (true|false|null)\b/g, (_, w: string) =>
+    `: ${w === "true" ? "True" : w === "false" ? "False" : "None"}`);
+
+/** The code for the present world and place. The MCP server has no tool for
+ *  a world of one's own, so there is no call to show for it. */
 export function almanacCodeBundle(
   preset: WorldAlmanacPreset,
   lat: number,
   lonEast: number,
   snapshot: WorldAlmanacSnapshot,
-): { ts: string; python: string; mcp: string; json: () => unknown } {
+): CodeBundle {
   const startOffset = Number((preset.startJd - J2000).toFixed(2));
   const endOffset = Number((preset.startJd - J2000 + preset.spanDays).toFixed(2));
   const tideEndOffset = Number((preset.startJd - J2000 + preset.tideSpanDays).toFixed(2));
@@ -1034,7 +1104,7 @@ export function almanacCodeBundle(
     `import { Engine, J2000, worldAlmanac, tideSeries, skyClimate } from "caelus";`,
     `import { embeddedData } from "caelus/data-embedded";`,
     ``,
-    `// Reverse-mapped from Planetory 0.2.0 seed ${preset.planetory.seed} (${preset.planetory.kind}, ${preset.moons.length} prograde moon${preset.moons.length === 1 ? "" : "s"})`,
+    `// ${preset.planetName}, with the orbits of the moons that the globe draws.`,
     `const system = ${JSON.stringify(preset.system, null, 2)};`,
     `const world = ${JSON.stringify(preset.world, null, 2)};`,
     ``,
@@ -1051,28 +1121,15 @@ export function almanacCodeBundle(
     `from astroengine.tide import tide_series`,
     `from astroengine.climate import sky_climate`,
     ``,
-    `# Load the same SyntheticSystem and WorldFrame for ${preset.planetName} (obliquity ${preset.obliquityDeg} deg)`,
+    `# ${preset.planetName}, with the orbits of the moons that the globe draws.`,
+    `system = ${pyText(preset.system)}`,
+    `world = ${pyText(preset.world)}`,
+    ``,
     `engine = Engine().with_world(world, system)`,
     `almanac = world_almanac(engine, ${lat.toFixed(1)}, ${lonEast.toFixed(1)}, J2000 + ${startOffset}, J2000 + ${endOffset})`,
     `tides = tide_series(engine, ${lat.toFixed(1)}, ${lonEast.toFixed(1)}, J2000 + ${startOffset}, J2000 + ${tideEndOffset}, samples_per_day=40)`,
     `climate = sky_climate(engine, ${lat.toFixed(1)}, ${lonEast.toFixed(1)}, bins=24, samples_per_day=12)`,
   ].join("\n");
-
-  const mcp = JSON.stringify(
-    {
-      tool: "world_almanac",
-      arguments: {
-        world_id: preset.world.id,
-        lat: Number(lat.toFixed(2)),
-        lon_east: Number(lonEast.toFixed(2)),
-        start_jd: Number(preset.startJd.toFixed(4)),
-        end_jd: Number((preset.startJd + preset.spanDays).toFixed(4)),
-        include_tides: true,
-      },
-    },
-    null,
-    2,
-  );
 
   const json = () => ({
     preset: preset.id,
@@ -1116,5 +1173,5 @@ export function almanacCodeBundle(
     },
   });
 
-  return { ts, python, mcp, json };
+  return { ts, python, json: json() };
 }

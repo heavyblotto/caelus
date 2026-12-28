@@ -1,3 +1,4 @@
+import { EclipseTrackFigure } from "../../../components/docs/GuideFigures";
 import { pageMetadata } from "../../../lib/seo";
 
 export const metadata = pageMetadata({
@@ -6,8 +7,6 @@ export const metadata = pageMetadata({
   path: "/docs/eclipses",
 });
 
-<div className="eyebrow" style={{ marginBottom: "0.6rem" }}>Guides</div>
-
 # Eclipses
 
 Caelus provides functions to answer three eclipse questions: when eclipses
@@ -15,17 +14,21 @@ occur within a date range, where a solar eclipse path crosses Earth, and what
 a viewer at a specific location sees. Every eclipse helper runs on the embedded
 data tier using the same Sun and Moon calculations as charts.
 
+<EclipseTrackFigure />
+
 ```ts run
 import {
-  Engine, julianDay, solarEclipses, solarEclipseWhere, solarEclipseLimits,
-  solarEclipseLocal, lunarEclipses, lunarEclipseLocal,
+  Engine, julianDay, solarEclipses, solarEclipseWhere,
+  solarEclipseLimits, solarEclipseLocal, lunarEclipses,
+  lunarEclipseLocal,
 } from "caelus";
 import { embeddedData } from "caelus/data-embedded";
 
 const engine = new Engine(embeddedData);
 
 // Reads a Julian Day as a UTC timestamp.
-const utc = (jd) => new Date((jd - 2440587.5) * 86400000).toISOString();
+const utc = (jd) =>
+  new Date((jd - 2440587.5) * 86400000).toISOString();
 ```
 
 ## Finding eclipses in a date range
@@ -67,7 +70,9 @@ adds the northern and southern bounds of the central path alongside its width
 in kilometers:
 
 ```ts run
-const [eclipse] = solarEclipses(engine, julianDay(2024, 4, 1), julianDay(2024, 5, 1));
+const [eclipse] = solarEclipses(
+  engine, julianDay(2024, 4, 1), julianDay(2024, 5, 1),
+);
 
 solarEclipseWhere(engine, eclipse.tMax);
 // { lat: 25.30, lonEast: -104.17 }   in Mexico, near Torreón
@@ -117,7 +122,7 @@ Times of greatest eclipse match Swiss Ephemeris within 9 seconds, and all 92
 lunar eclipses and 89 solar eclipses between 1990 and 2030 classify with zero
 type mismatches. Contact times typically agree within 15 seconds (widening to
 minutes during grazing eclipses), and sub-shadow ground coordinates stay
-within 10 km. Detailed benchmarks appear on [Validation](/validation).
+within 10 km. Detailed benchmarks appear on [Accuracy](/validation).
 
 This accuracy reliably establishes whether a city sees totality and its
 duration within a few seconds, though observers situated right on the edge of a

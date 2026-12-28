@@ -27,9 +27,9 @@ Five grids cover different portability needs (`arcsec`, `milliarcsec`, `centideg
 <BlogToy
   id="floating-point-hairline"
   figure={1}
-  caption="Nudging an instant across a sign boundary flips raw IEEE-754 double bits immediately while the quantized canonical record holds steady until the quantum edge."
-  instrumentHref="/methods"
-  instrumentLabel="Open methods and parity tiers"
+  caption="The Sun crossing 0° Aries in March 2026. Any change in time changes the raw number, while the rounded chart changes only at a rounding edge."
+  instrumentHref="/validation#typescript-against-python"
+  instrumentLabel="See how parity is checked"
 />
 
 ## The remainder-set trick: separate the contract from the residue
@@ -108,4 +108,4 @@ node packages/caelus/dist/test/packbin-golden.test.js
 node packages/caelus/dist/test/pack-loader.test.js
 ```
 
-`canonical-golden.test.js` executes `4,922` tolerance-free assertions (all exact equality, matching Python SHA-256 digests byte for byte), and `packbin-golden.test.js` runs `149` checks confirming identical IEEE doubles (`===`) and matching file hashes on every `.cpk` pack. Full format specifications live in [Canonical Mode](/docs/canonical) and `docs/binary-packs.md`, and cross-runtime edge cases are documented under [Methods](/methods) and [Edge Cases](/docs/edge-cases).
+`canonical-golden.test.js` executes `4,922` tolerance-free assertions (all exact equality, matching Python SHA-256 digests byte for byte), and `packbin-golden.test.js` runs `149` checks confirming identical IEEE doubles (`===`) and matching file hashes on every `.cpk` pack. Full format specifications live in [Canonical mode](/docs/canonical) and `docs/binary-packs.md`, and cross-runtime edge cases are documented under [Accuracy](/validation) and [Edge cases](/docs/edge-cases).

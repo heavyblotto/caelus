@@ -150,6 +150,7 @@ export function EphemerisGraph({
 }: EphemerisGraphProps) {
   const th: WheelTheme = { ...DARK_THEME, ...theme };
   const ac = accent ?? th.axis;
+  const small = th.labelScale ?? 1;
   const unit = yUnit ?? (wrap === 360 ? "°" : "");
   const bodies = Object.keys(series).filter((b) => series[b]?.length);
   const all = bodies.flatMap((b) => series[b]);
@@ -223,7 +224,7 @@ export function EphemerisGraph({
               data-highlighted={isHighlighted ? "true" : undefined}
               data-dimmed={isDimmed ? "true" : undefined}
               opacity={isDimmed ? 0.35 : 1}>
-              <text x={r1(ox + ml)} y={r1(oy + 11)} fontSize={10} fontFamily={th.fontFamily}
+              <text x={r1(ox + ml)} y={r1(oy + 11)} fontSize={10 * small} fontFamily={th.fontFamily}
                 fill={col} fontWeight={600}>{bodyLabel(b)}</text>
               {/* trimmed range-frame axes */}
               <line x1={r1(ox + ml)} y1={r1(oy + mt)} x2={r1(ox + ml)} y2={r1(oy + mt + ph)}
@@ -235,7 +236,7 @@ export function EphemerisGraph({
                   stroke={th.ring} strokeWidth={0.5} opacity={0.45} />
               )}
               {idx === 0 && (
-                <g fontFamily={th.fontFamily} fontSize={9} fill={th.labelText} textAnchor="end" dominantBaseline="central">
+                <g fontFamily={th.fontFamily} fontSize={9 * small} fill={th.labelText} textAnchor="end" dominantBaseline="central">
                   <text x={r1(ox + ml - 4)} y={r1(oy + mt)}>{formatTick(hi, step, unit)}</text>
                   <text x={r1(ox + ml - 4)} y={r1(oy + mt + ph)}>{formatTick(lo, step, unit)}</text>
                 </g>
@@ -249,7 +250,7 @@ export function EphemerisGraph({
                   stroke={ac} strokeWidth={1.25} />
               )}
               {xLabels && rowIdx === rows - 1 && (
-                <g fontFamily={th.fontFamily} fontSize={9} fill={th.labelText}>
+                <g fontFamily={th.fontFamily} fontSize={9 * small} fill={th.labelText}>
                   <text x={r1(ox + ml)} y={r1(oy + mt + ph + 13)} textAnchor="start">{jdToIsoDate(j0)}</text>
                   <text x={r1(ox + ml + pw)} y={r1(oy + mt + ph + 13)} textAnchor="end">{jdToIsoDate(j1)}</text>
                 </g>
@@ -262,7 +263,7 @@ export function EphemerisGraph({
   }
 
   const hasMarkLabels = Boolean(marks?.some((mk) => mk.label));
-  const m = { l: 50, r: 84, t: hasMarkLabels ? 24 : 14, b: xLabels ? 28 : 14 };
+  const m = { l: 50, r: Math.round(84 * small), t: hasMarkLabels ? 24 : 14, b: xLabels ? Math.round(28 * small) : 14 };
   const pw = width - m.l - m.r, ph = height - m.t - m.b;
   const px = (jd: number): number => m.l + ((jd - j0) / (j1 - j0 || 1)) * pw;
   const py = (v: number): number => m.t + (1 - (v - lo) / span) * ph;
@@ -300,7 +301,7 @@ export function EphemerisGraph({
     return { b, i, col: colorOf(b, i), rawY, y: rawY, lastJd: last.jd, lastVal: last.value };
   }).sort((a, b) => a.rawY - b.rawY);
 
-  const minLabelGap = 13;
+  const minLabelGap = 13 * small;
   for (let k = 1; k < endLabels.length; k++) {
     if (endLabels[k].y - endLabels[k - 1].y < minLabelGap) {
       endLabels[k].y = endLabels[k - 1].y + minLabelGap;
@@ -358,7 +359,7 @@ export function EphemerisGraph({
       )}
 
       {/* C2 Range-frame y-axis + precision-formatted tick stubs (no 4-sided box or dreaded grid) */}
-      <g fontFamily={th.fontFamily} fontSize={10} fill={th.labelText}>
+      <g fontFamily={th.fontFamily} fontSize={10 * small} fill={th.labelText}>
         <line x1={m.l} y1={rfYTop} x2={m.l} y2={rfYBot} stroke={th.ring} strokeWidth={1} />
         {tickVals.map((v) => {
           const y = r1(py(v));
@@ -374,14 +375,14 @@ export function EphemerisGraph({
       </g>
 
       {/* C2 Range-frame x-axis + calendar date anchors */}
-      <g fontFamily={th.fontFamily} fontSize={10} fill={th.labelText}>
+      <g fontFamily={th.fontFamily} fontSize={10 * small} fill={th.labelText}>
         <line x1={m.l} y1={m.t + ph} x2={m.l + pw} y2={m.t + ph} stroke={th.ring} strokeWidth={1} />
         {xTicks.map((xt) => {
           const x = r1(px(xt.jd));
           return (
             <g key={xt.jd.toFixed(3)}>
               <line x1={x} y1={m.t + ph} x2={x} y2={m.t + ph + 4} stroke={th.ring} strokeWidth={0.75} />
-              <text x={x} y={m.t + ph + 16} textAnchor={xt.anchor}>
+              <text x={x} y={m.t + ph + 16 * small} textAnchor={xt.anchor}>
                 {jdToIsoDate(xt.jd)}
               </text>
             </g>
@@ -449,7 +450,7 @@ export function EphemerisGraph({
               <line x1={endX + 2} y1={endY} x2={m.l + pw + 6} y2={labelY}
                 strokeWidth={0.5} opacity={0.55} />
             )}
-            <text x={m.l + pw + 8} y={labelY} fontSize={11}
+            <text x={m.l + pw + 8} y={labelY} fontSize={11 * small}
               fontWeight={isHighlighted ? 600 : 400}
               stroke="none" fontFamily={th.fontFamily} dominantBaseline="central">
               {bodyLabel(b)}
@@ -467,7 +468,7 @@ export function EphemerisGraph({
               strokeWidth={mk.accent ? 1.1 : 0.75}
               strokeDasharray={mk.accent ? undefined : "2 3"} opacity={0.8} />
             {mk.label && (
-              <text x={mk.x} y={markLabelY[idx]} fontSize={9.5} textAnchor="middle"
+              <text x={mk.x} y={markLabelY[idx]} fontSize={9.5 * small} textAnchor="middle"
                 stroke="none" fontFamily={th.fontFamily}
                 dominantBaseline="central">{mk.label}</text>
             )}

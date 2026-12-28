@@ -6,7 +6,6 @@
  */
 import Docs from "../../../layouts/Docs.astro";
 import ApiMarkdown from "@web/components/ApiMarkdown";
-import { Eyebrow } from "@web/components/Prose";
 import { pageMetadata } from "@web/lib/seo";
 import { apiTitle, listApiDocs, readApiDoc } from "../../../lib/api-docs";
 
@@ -20,13 +19,13 @@ if (content === null) throw new Error(`No API markdown for "${slug}"`);
 
 const title = apiTitle(slug);
 const meta = pageMetadata({
-  title: `${title} · API`,
+  title: `${title} API`,
   description: `Generated TypeScript API reference for ${title} in the caelus package.`,
   path: `/docs/api/${slug}`,
 });
 ---
 
 <Docs meta={meta}>
-  <Eyebrow><a href="/docs/api">API Reference</a> / {title}</Eyebrow>
+  <a href="/docs/api" class="back-link"><span aria-hidden="true">←</span> API reference</a>
   <ApiMarkdown content={content} />
 </Docs>

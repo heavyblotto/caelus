@@ -1,0 +1,222 @@
+/*
+ * Base: the measurements of the site (DESIGN.md), as tokens and as rules on
+ * plain elements. Loaded after globals.css, in the "base" layer, so everything
+ * here wins over the older stylesheet and loses to components.css and to the
+ * page files.
+ *
+ * Breakpoints: phone below 640px, tablet 640 to 1023px, desktop from 1024px.
+ * There are no others.
+ */
+@layer legacy, base, components;
+
+@layer base {
+  :root {
+    /* Edges of controls: 3:1 or more against a sheet, a well, and the ground. */
+    --edge: #7d8a81;
+
+    /* Two corners: 14 for a sheet, 8 for everything inside one. A pill is for
+       segmented choices and preset chips. */
+    --r-sheet: 14px;
+    --r-in: 8px;
+    --r-fig: var(--r-in);
+    --r-ctl: var(--r-in);
+    --r-pill: 999px;
+
+    /* Four layout gaps. */
+    --gap-group: 12px;
+    --gap-block: 24px;
+    --gap-lead: 32px;
+    --gap-section: 96px;
+
+    --page-top: 32px; /* navigation to title */
+    --page-gutter: 40px;
+    --sheet-pad: 24px;
+
+    /* Type: size and line height of each style in DESIGN.md. */
+    --type-landing: 3.5rem; /* 56/60 */
+    --type-landing-lh: 3.75rem;
+    --type-page: 2.75rem; /* 44/48 */
+    --type-page-lh: 3rem;
+    --type-section: 2.125rem; /* 34/40 */
+    --type-section-lh: 2.5rem;
+    --type-entry: 1.375rem; /* 22/28 */
+    --type-entry-lh: 1.75rem;
+    --type-lead: 1.25rem; /* 20/30 */
+    --type-lead-lh: 1.875rem;
+    --type-prose: 1.125rem; /* 18/29 */
+    --type-prose-lh: 1.8125rem;
+    --type-ui: 1rem; /* 16/24 */
+    --type-ui-lh: 1.5rem;
+    --type-small: 0.875rem; /* 14/20 */
+    --type-small-lh: 1.25rem;
+    --type-caption: 0.9375rem; /* 15/21 */
+    --type-caption-lh: 1.3125rem;
+    --type-code: 0.875rem; /* 14/22 */
+    --type-code-lh: 1.375rem;
+
+    /* The older names, pointed at the styles above. */
+    --fs-2xs: var(--type-small);
+    --fs-xs: var(--type-small);
+    --fs-sm: var(--type-small);
+    --fs-caption: var(--type-caption);
+    --fs-base: var(--type-ui);
+    --fs-md: var(--type-lead);
+    --fs-lg: var(--type-entry);
+    --fs-xl: var(--type-section);
+    --fs-2xl: var(--type-page);
+    --lh-2xl: var(--type-page-lh);
+    --lh-xl: var(--type-section-lh);
+    --lh-lg: var(--type-entry-lh);
+  }
+
+  @media (max-width: 1023px) {
+    :root {
+      --gap-section: 64px;
+      --page-gutter: 32px;
+      --type-landing: 3rem; /* 48/52 */
+      --type-landing-lh: 3.25rem;
+      --type-page: 2.5rem; /* 40/44 */
+      --type-page-lh: 2.75rem;
+      --type-section: 1.75rem; /* 28/34 */
+      --type-section-lh: 2.125rem;
+      --type-entry: 1.3125rem; /* 21/27 */
+      --type-entry-lh: 1.6875rem;
+      --type-lead: 1.125rem; /* 18/27 */
+      --type-lead-lh: 1.6875rem;
+      --type-prose-lh: 1.75rem; /* 18/28 */
+    }
+  }
+
+  @media (max-width: 639px) {
+    :root {
+      --page-top: 16px;
+      --page-gutter: 16px;
+      --sheet-pad: 16px;
+      --type-landing: 2.375rem; /* 38/42 */
+      --type-landing-lh: 2.625rem;
+      --type-page: 2.125rem; /* 34/38 */
+      --type-page-lh: 2.375rem;
+    }
+  }
+
+  [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
+
+  body {
+    font-size: var(--type-ui);
+    line-height: var(--type-ui-lh);
+  }
+
+  /* ---- titles ---- */
+  h1,
+  .head h1{
+    margin: 0;
+    font: 400 var(--type-page) / var(--type-page-lh) var(--serif);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  :is(.opener, .engine-page, .blog-masthead) h1 {
+    font-size: var(--type-landing);
+    line-height: var(--type-landing-lh);
+  }
+
+  /* A title set straight into a page, with no head block around it. */
+  :is(.docs-content, .page, .blog-article) > h1 {
+    margin-bottom: 16px;
+  }
+
+  :is(.lead, .opener__lead, .band p, .head p) {
+    font: 400 var(--type-lead) / var(--type-lead-lh) var(--serif);
+  }
+
+  :is(.sheet > h3, .columns h3, .feature-card h3, .engine-form h2, .engine-results h2, .index__title) {
+    font: 500 var(--type-entry) / var(--type-entry-lh) var(--serif);
+  }
+
+  :is(.docs-content, .page) > :is(p, ul, ol) {
+    font: 400 var(--type-prose) / var(--type-prose-lh) var(--serif);
+  }
+
+  :is(.docs-content, .page) li {
+    font: inherit;
+  }
+
+  /* ---- code: never below 14px, on any width ---- */
+  pre,
+  code,
+  kbd,
+  samp {
+    font-family: var(--mono);
+  }
+
+  pre,
+  pre code,
+  .codeblock pre,
+  .sheet pre,
+  main pre {
+    font-size: var(--type-code);
+    line-height: var(--type-code-lh);
+  }
+
+  /* ---- page frame ---- */
+  main {
+    padding-top: var(--page-top);
+    padding-inline: var(--page-gutter);
+  }
+
+  .bar,
+  .site-footer {
+    padding-inline: var(--page-gutter);
+  }
+
+  .site-footer {
+    width: 100%;
+    max-width: calc(var(--maxw) + 2 * var(--page-gutter));
+    margin-top: 96px;
+  }
+
+  .bar__ver {
+    display: inline-flex;
+    gap: 12px;
+  }
+
+  /* Between the menu and the full bar there is no room for the version; the footer has it. */
+  @media (min-width: 640px) and (max-width: 900px) {
+    .bar .bar__ver {
+      display: none;
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 767px) {
+    .bar a[href*="github.com"] {
+      display: none;
+    }
+  }
+
+  main.page {
+    margin-top: var(--page-top);
+    padding: var(--sheet-pad);
+  }
+
+  .head {
+    padding-top: 0;
+  }
+
+  
+
+  .section {
+    gap: var(--gap-lead);
+  }
+
+  .sheet{
+    padding: var(--sheet-pad);
+  }
+
+  /* ---- control edges ---- */
+  :is(input, select, textarea, .control):not([type="range"]) {
+    border-color: var(--edge);
+    font-size: 1rem;
+  }
+}

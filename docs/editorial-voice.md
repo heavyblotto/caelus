@@ -64,7 +64,7 @@ The validation tables, code examples, and error bounds establish credibility on 
 - **Home (`/`):** Orient the visitor clearly: what Caelus computes, how it is verified, how to install it, and where to explore the interactive tools and guides.
 - **Instruments (`/instruments/*`):** Explain the question each interactive tool answers in plain developer language, then let the inputs and live results speak for themselves.
 - **Docs (`/docs/*`):** Structure guides cleanly: overview, installation or minimal working example, API options, return values, and edge cases or caveats.
-- **Validation (`/validation`) & Build Notes (`/notes`):** Document test methodology, reference sources, discrepancies found, and regression tests clearly without theatrical storytelling.
+- **Validation (`/validation`) & How it was built (`/how-it-was-built`):** Document test methodology, reference sources, discrepancies found, and regression tests clearly without theatrical storytelling.
 
 ## For agents editing copy
 
