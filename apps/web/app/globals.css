@@ -7159,9 +7159,20 @@ main {
 }
 
 /* ---- phone and tablet, pass 2 (continued) ---- */
-/* The sky tile is wrapped by its island, so it is not a direct child of the
-   bench; it still spans the bench. */
-.bench > div > .home-sky-tile {
+/* The lazy-load holder around HomeLive's tiles. In a bench it spans the grid and
+   hands its columns on, so the tiles keep their own spans. */
+.home-live {
+  min-width: 0;
+}
+
+.bench .home-live {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  gap: inherit;
+}
+
+.bench .home-live > .home-sky-tile {
   grid-column: 1 / -1;
 }
 
