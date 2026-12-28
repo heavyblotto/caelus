@@ -521,6 +521,12 @@
   color: var(--text);
 }
 
+.chart-examples li button svg {
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+
 .chart-thumb__ring,
 .chart-thumb__web,
 .chart-thumb__axis {

@@ -20,7 +20,7 @@ function ChartThumb({ chart }: { chart: Chart }) {
     if (pa && pb && a.aspect !== "conjunction") web += `M${at(pa.lon, 19).join(" ")}L${at(pb.lon, 19).join(" ")}`;
   }
   return (
-    <svg viewBox="0 0 56 56" aria-hidden="true">
+    <svg className="chart-thumb" width={56} height={56} viewBox="0 0 56 56" aria-hidden="true">
       <circle cx="28" cy="28" r="27" className="chart-thumb__ring" />
       <circle cx="28" cy="28" r="19" className="chart-thumb__ring" />
       <path d={web} className="chart-thumb__web" />
