@@ -431,7 +431,7 @@ code {
   background: var(--panel2);
   border: 1px solid var(--line);
   padding: 0.08rem 0.35rem;
-  font-size: 0.85em;
+  font-size: max(var(--type-code), 0.85em);
   color: var(--text);
 }
 
@@ -2602,7 +2602,6 @@ a.bar__cell:hover,
 }
 
 .bar__nav a[aria-current="page"] {
-  font-weight: 600;
   border-bottom-color: var(--accent);
   padding-top: 0;
 }

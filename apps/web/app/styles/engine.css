@@ -166,6 +166,18 @@
   cursor: pointer;
 }
 
+/* A finger gets 44px without moving the lines of text apart. */
+@media (pointer: coarse), (max-width: 767px) {
+  .chart-readmore {
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+
+  .chart-tabs button {
+    min-width: 44px;
+  }
+}
+
 .chart-readmore:hover {
   text-decoration: underline;
 }
@@ -364,6 +376,21 @@
 .chart-tool .chart-positions :is(th, td) {
   padding-block: 0;
   height: 28px;
+}
+
+.chart-positions__more {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .chart-positions table:not([data-all]) tr[data-extra] {
+    display: none;
+  }
+
+  .chart-positions__more {
+    display: inline-flex;
+    margin-bottom: 12px;
+  }
 }
 
 .chart-positions tbody:first-of-type tr {

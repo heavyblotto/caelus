@@ -11,7 +11,7 @@
  * a server, so a birth time in a shared link stays between the two readers.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { readAddress, sameValue, writeAddress, type AddressReader } from "./tool-core.js";
+import { readAddress, readTab, sameValue, withTab, writeAddress, type AddressReader } from "./tool-core.js";
 
 export interface ToolState<Q, S> {
   query: Q;
@@ -71,7 +71,7 @@ export function useToolState<Q, S = never>(
     const id = setTimeout(() => {
       window.history.replaceState(
         window.history.state, "",
-        window.location.pathname + writeAddress(query, selection, examples),
+        window.location.pathname + withTab(writeAddress(query, selection, examples), readTab(window.location.hash)),
       );
     }, 300);
     return () => clearTimeout(id);
@@ -94,7 +94,8 @@ export function useToolState<Q, S = never>(
   const { from } = state;
   const reset = useCallback(() => open(from), [open, from]);
   const link = useCallback(
-    () => window.location.origin + window.location.pathname + writeAddress(query, selection, examples),
+    () => window.location.origin + window.location.pathname
+      + withTab(writeAddress(query, selection, examples), readTab(window.location.hash)),
     [query, selection, examples],
   );
 

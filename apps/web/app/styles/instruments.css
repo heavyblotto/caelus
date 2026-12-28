@@ -337,6 +337,7 @@
 }
 
 .ins-row__label small {
+  font-size: var(--type-small);
   font-weight: 400;
   color: var(--dim);
 }
@@ -630,7 +631,7 @@
 }
 
 :is(.dial, .length-bar) text {
-  font: 400 10.5px var(--sans);
+  font: 400 11px var(--sans);
   fill: var(--dim);
 }
 

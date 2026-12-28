@@ -840,6 +840,12 @@
     border-radius: var(--r-in);
   }
 
+  /* Everything that can be pressed says so. */
+  :is(button, .btn, .chip, summary, [role="button"]):not(:disabled, [aria-disabled="true"]):active {
+    filter: brightness(0.9);
+    transform: translateY(1px);
+  }
+
   .btn-sm {
     padding: 0 16px;
     font-size: var(--type-small);
@@ -990,7 +996,6 @@
 
   /* ---- navigation: the page itself, or the item that owns this page ---- */
   .bar__nav a[aria-current] {
-    font-weight: 600;
     color: var(--text);
     border-bottom-color: var(--accent);
   }

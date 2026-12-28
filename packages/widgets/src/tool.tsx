@@ -11,10 +11,10 @@
  * styles of their own. The state behind them is in tool-state.ts.
  */
 import {
-  useEffect, useId, useRef, useState,
+  cloneElement, isValidElement, useEffect, useId, useRef, useState,
   type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode,
 } from "react";
-import { placeName, type CodeBundle, type NamedPlace } from "./tool-core.js";
+import { placeName, readTab, withTab, type CodeBundle, type NamedPlace } from "./tool-core.js";
 import type { LiveResult } from "./tool-state.js";
 
 export { placeName, type NamedPlace };
@@ -237,15 +237,21 @@ export function Tool({
 
 // ---------------------------------------------------------------- fields
 
-/** A labelled control. `help` is one line on how to fill it in. */
+/** A labelled control. `help` is one line on how to fill it in. The line under
+ *  the control, help or error, is also its description for a screen reader. */
 export function Field({ label, htmlFor, help, error, children }: {
   label: string; htmlFor: string; help?: ReactNode; error?: string | null; children: ReactNode;
 }): ReactElement {
+  const noteId = `${htmlFor}-note`;
+  const control = (error || help) && isValidElement<{ "aria-describedby"?: string }>(children)
+    && typeof children.type === "string"
+    ? cloneElement(children, { "aria-describedby": noteId }) : children;
   return (
     <div className="field">
       <label htmlFor={htmlFor}>{label}</label>
-      {children}
-      {error ? <p className="field__error">{error}</p> : help ? <p className="help">{help}</p> : null}
+      {control}
+      {error ? <p className="field__error" id={noteId}>{error}</p>
+        : help ? <p className="help" id={noteId}>{help}</p> : null}
     </div>
   );
 }
@@ -267,12 +273,14 @@ export interface NumberFieldProps {
   help?: ReactNode;
   unit?: string;
   disabled?: boolean;
+  /** What is wrong with a number that is in range, such as an end before its start. */
+  error?: string | null;
 }
 
 /** A number the reader types. What they have typed stays on screen while it
  *  is out of range; the tool keeps the last value it could use. */
 export function NumberField({
-  label, value, min, max, whole, step, onChange, help, unit, disabled,
+  label, value, min, max, whole, step, onChange, help, unit, disabled, error,
 }: NumberFieldProps): ReactElement {
   const id = useId();
   const [text, setText] = useState(String(value));
@@ -291,12 +299,12 @@ export function NumberField({
   return (
     <Field
       label={unit ? `${label}, ${unit}` : label} htmlFor={id} help={help}
-      error={bad ? `Enter ${whole ? "a whole number" : "a number"} from ${min} to ${max}.` : null}
+      error={bad ? `Enter ${whole ? "a whole number" : "a number"} from ${min} to ${max}.` : error}
     >
       <input
         id={id} type="number" inputMode={whole && min >= 0 ? "numeric" : undefined}
         step={step ?? (whole ? 1 : "any")} min={min} max={max} value={text} disabled={disabled}
-        aria-invalid={bad || undefined}
+        aria-invalid={bad || Boolean(error) || undefined}
         onChange={(e) => {
           setText(e.target.value);
           const n = parse(e.target.value);
@@ -521,7 +529,8 @@ export function Panel({ title, aside, children }: {
   );
 }
 
-/** Several detail blocks in one place, one shown at a time. */
+/** Several detail blocks in one place, one shown at a time. The address keeps
+ *  the open one, after the `#`, unless it is the first. */
 export function DetailTabs({ tabs }: {
   tabs: Array<{ id: string; title: string; content: ReactNode }>;
 }): ReactElement {
@@ -530,11 +539,30 @@ export function DetailTabs({ tabs }: {
   const row = useRef<HTMLDivElement>(null);
   const index = Math.max(0, tabs.findIndex((t) => t.id === active));
   const current = tabs[index];
+
+  const ids = tabs.map((t) => t.id).join(" ");
+  useEffect(() => {
+    const restore = (): void => {
+      const id = readTab(window.location.hash);
+      if (id !== null && ids.split(" ").includes(id)) setActive(id);
+    };
+    restore();
+    window.addEventListener("hashchange", restore);
+    return () => window.removeEventListener("hashchange", restore);
+  }, [ids]);
+  const show = (id: string): void => {
+    setActive(id);
+    const { pathname, search, hash } = window.location;
+    window.history.replaceState(
+      window.history.state, "", withTab(pathname + search + hash, id === tabs[0].id ? null : id),
+    );
+  };
+
   const key = (e: KeyboardEvent): void => {
     const to = stepTo(e.key, index, tabs.length);
     if (to === null) return;
     e.preventDefault();
-    setActive(tabs[to].id);
+    show(tabs[to].id);
     row.current?.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus();
   };
   return (
@@ -546,7 +574,7 @@ export function DetailTabs({ tabs }: {
         {tabs.map((t) => (
           <button
             key={t.id} type="button" role="tab" id={`${base}-${t.id}`} aria-selected={t === current}
-            aria-controls={`${base}-panel`} tabIndex={t === current ? 0 : -1} onClick={() => setActive(t.id)}
+            aria-controls={`${base}-panel`} tabIndex={t === current ? 0 : -1} onClick={() => show(t.id)}
           >
             {t.title}
           </button>

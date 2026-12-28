@@ -5,7 +5,7 @@ import { readVisibilityQuery, VISIBILITY_EXAMPLES } from "../src/first-visibilit
 import { readStabilityQuery, STABILITY_EXAMPLES } from "../src/chart-stability.js";
 import { readSkyQuery, SKY_EXAMPLES } from "../src/sky-dating.js";
 import { FIELD_VERIFIER_EXAMPLES, legacyMode, readFieldVerifierQuery } from "../src/field-verifier.js";
-import { readAddress, sameValue, writeAddress, type AddressReader } from "../src/tool-core.js";
+import { readAddress, readTab, sameValue, withTab, writeAddress, type AddressReader } from "../src/tool-core.js";
 
 let checks = 0;
 let failures = 0;
@@ -37,6 +37,24 @@ function check<Q>(name: string, reader: AddressReader<Q, string>, change: (q: Q)
   }
   for (const v of [null, 1, "x", [], {}]) assert(reader.read(v) === null, `${name}: ${JSON.stringify(v)} is not a query`);
 }
+
+for (const [address, tab, want] of [
+  ["/x?preset=a", "tides", "/x?preset=a#tab=tides"],
+  ["/x#q=abc", "tides", "/x#q=abc&tab=tides"],
+  ["/x#q=abc&tab=days", "tides", "/x#q=abc&tab=tides"],
+  ["/x#q=abc&tab=days", null, "/x#q=abc"],
+  ["/x?preset=a#tab=days", null, "/x?preset=a"],
+] as const) {
+  const got = withTab(address, tab);
+  assert(got === want, `withTab(${address}, ${tab}) gives ${got}`);
+  assert(readTab(parts(got)[1]) === tab, `the tab in ${got} reads back`);
+}
+const tabbed: AddressReader<(typeof ECLIPSE_EXAMPLES)[number]["query"], string> = { examples: ECLIPSE_EXAMPLES, read: readEclipseQuery, readSelection };
+const tabbedQuery = { ...ECLIPSE_EXAMPLES[0].query, endYear: ECLIPSE_EXAMPLES[0].query.endYear + 1 };
+assert(
+  sameValue(readAddress("", parts(withTab(writeAddress(tabbedQuery, null, ECLIPSE_EXAMPLES), "days"))[1], tabbed)?.query, tabbedQuery),
+  "inputs come back from an address that also names a tab",
+);
 
 check("eclipses", { examples: ECLIPSE_EXAMPLES, read: readEclipseQuery, readSelection }, (q) => ({ ...q, endYear: q.endYear + 1 }));
 check("first visibility", { examples: VISIBILITY_EXAMPLES, read: readVisibilityQuery, readSelection }, (q) => ({ ...q, year: q.year + 1 }));

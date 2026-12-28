@@ -233,13 +233,9 @@ export function Eclipses({ engine, initial = null, renderCode }: EclipsesProps):
             <NumberField
               label="Last year" whole value={query.endYear} min={ECLIPSE_SPAN.from} max={ECLIPSE_SPAN.to}
               onChange={(endYear) => edit({ ...query, endYear })}
+              error={ok ? null : `Enter a last year on or after the first, for at most ${ECLIPSE_SPAN.maxYears} years in all.`}
             />
           </FieldPair>
-          {!ok && (
-            <p className="field__error">
-              Enter a last year on or after the first, for at most {ECLIPSE_SPAN.maxYears} years in all.
-            </p>
-          )}
           {ok && query.startYear < 1 && (
             <p className="help">{eraYear(query.startYear)} to {eraYear(query.endYear)}. Year 0 is 1 BCE.</p>
           )}

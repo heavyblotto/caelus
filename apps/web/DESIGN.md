@@ -112,7 +112,7 @@ code only.
 | Code | `--type-code` | 14/22 | 14/22 | JetBrains Mono |
 
 Each token has a matching line height, such as `--type-lead-lh`. Nothing in HTML
-goes below 14px. Text inside a drawing never renders below 11px on screen: show
+goes below 14px, inline code included. Text inside a drawing never renders below 11px on screen: show
 fewer labels rather than smaller ones, and move scale labels to HTML.
 
 ## Space and shape
@@ -131,7 +131,7 @@ fewer labels rather than smaller ones, and move scale labels to HTML.
 - A page holds 1200px (`--maxw`); the reading measure is 42rem (`--measure`).
 - Two breakpoints, 640 and 1024: phone, tablet, desktop. A tool responds to its
   own width, so it works in an essay and on a full page.
-- Touch targets are 44px.
+- Touch targets are 44px on a phone or tablet, text buttons included.
 - Motion: a figure may draw itself once on arrival. Nothing loops, and
   `prefers-reduced-motion: reduce` turns the drawing off.
 
@@ -187,6 +187,29 @@ There are no eyebrows, kickers, header strips, or ID labels.
 - The navigation marks the page's own item, or the item that owns the page:
   Ephemeris Engine for the instruments; Docs for Features, the evidence pages,
   Lab, and the changelog (`navOwner` in `lib/site.ts`).
+
+## Behaviour
+
+Taken from Apple's Human Interface Guidelines and a list of common interface
+mistakes, December 2026. We use their advice on behaviour, not Apple's look.
+
+- **Everything pressable reacts to the press**: slightly darker and 1px lower.
+- **Selecting never moves anything.** A selected item changes colour, border, or
+  ground, and keeps its text weight and size.
+- **The address remembers what is open**: inputs, view, tab, and filter. Birth
+  details go after the `#`, which is never sent to a server.
+- **An error sits under its field**, says what to enter, and is the field's
+  description for a screen reader. The last good result stays on screen.
+- **Long results start short.** Show the most used rows, then one button that
+  says how many there are in all.
+- **Move or fold an explanation; do not delete it.** Say each fact once.
+- **A tooltip is never the only place a fact appears.** A phone has no hover.
+- **Logos** are fine for TypeScript, Python, npm, and GitHub. Name NASA and JPL
+  in words, so nothing looks like an endorsement.
+
+Left out on purpose: Apple's fonts, glass, and system colours; charts forced
+into straight lines, since our curves are the computed shapes; and prose set to
+the full page width.
 
 ## Tables
 

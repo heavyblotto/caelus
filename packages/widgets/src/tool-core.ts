@@ -135,3 +135,17 @@ export function placeName(places: readonly NamedPlace[], place: { lat: number; l
   const at = (v: number, plus: string, minus: string): string => `${Math.abs(v)}°${v < 0 ? minus : plus}`;
   return `${at(place.lat, "N", "S")} ${at(place.lonEast, "E", "W")}`;
 }
+
+/** The detail tab named in the part of an address after the `#`, or null. */
+export function readTab(hash: string): string | null {
+  return new URLSearchParams(hash.replace(/^#/, "")).get("tab");
+}
+
+/** An address with its detail tab set, or taken out when `tab` is null. */
+export function withTab(address: string, tab: string | null): string {
+  const at = address.indexOf("#");
+  const before = at < 0 ? address : address.slice(0, at);
+  const kept = at < 0 ? [] : address.slice(at + 1).split("&").filter((p) => p !== "" && !p.startsWith("tab="));
+  if (tab !== null) kept.push(`tab=${encodeURIComponent(tab)}`);
+  return kept.length ? `${before}#${kept.join("&")}` : before;
+}
