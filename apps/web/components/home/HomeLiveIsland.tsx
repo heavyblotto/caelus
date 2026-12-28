@@ -52,7 +52,7 @@ export default function HomeLiveIsland({
   }, [near]);
 
   return (
-    <div ref={holderRef} style={{ minWidth: 0 }}>
+    <div ref={holderRef} className="home-live">
       {near ? <HomeLive civil={civil} variant={variant} /> : <HomeSkyLoading />}
     </div>
   );
