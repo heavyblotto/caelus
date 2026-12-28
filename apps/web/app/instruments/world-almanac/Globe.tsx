@@ -9,7 +9,7 @@ import {
   type Vec3Tuple,
   type WorldAlmanacPreset,
 } from "../../../lib/planetory-almanac";
-import { readLiveGate, whenLoadedAndIdle } from "../../worlds/gate";
+import { canDrawLive, mayRunLive } from "../../worlds/gate";
 
 interface Stage {
   loadWorld: (opts: {
@@ -41,8 +41,7 @@ const RUNTIME = "/demos/planetory-runtime.mjs";
 /**
  * The world in 3D, over a still of its opening view.
  *
- * It starts on its own only for a reader who can afford it, and waits for
- * "Run it live" everywhere else. It takes no wheel, drag, or touch until it is
+ * It starts when the reader presses "Start 3D globe". It takes no wheel, drag, or touch until it is
  * clicked, and lets go on Escape or when the pointer leaves.
  */
 export function Globe({ handle, engine, preset, lat, lonEast, pose, label, onAlignment, onLive }: {
@@ -94,17 +93,7 @@ export function Globe({ handle, engine, preset, lat, lonEast, pose, label, onAli
   });
 
   useEffect(() => {
-    const gate = readLiveGate();
-    setCanRun(gate.canRun);
-    if (!gate.auto || !box.current) return;
-    let cancel: (() => void) | null = null;
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      cancel = whenLoadedAndIdle(() => setWanted(true));
-    }, { threshold: 0.25 });
-    io.observe(box.current);
-    return () => { io.disconnect(); cancel?.(); };
+    setCanRun(mayRunLive());
   }, []);
 
   useEffect(() => {
@@ -122,6 +111,7 @@ export function Globe({ handle, engine, preset, lat, lonEast, pose, label, onAli
     setStatus("loading");
     void (async () => {
       try {
+        if (!(await canDrawLive())) throw new Error("no 3D graphics");
         const mod = (await import(/* webpackIgnore: true */ /* @vite-ignore */ RUNTIME)) as {
           mountPlanetoryStage: (el: HTMLElement) => Promise<Stage>;
         };
@@ -132,7 +122,7 @@ export function Globe({ handle, engine, preset, lat, lonEast, pose, label, onAli
         await load.current(mounted);
         apply();
       } catch {
-        if (!gone) setStatus("error");
+        if (!gone) { setStatus("error"); setWanted(false); }
       }
     })();
     return () => {
@@ -149,7 +139,7 @@ export function Globe({ handle, engine, preset, lat, lonEast, pose, label, onAli
   // Another world is loaded into the stage that is already running.
   useEffect(() => {
     const s = stage.current;
-    if (s && loaded.current !== preset.id) load.current(s).catch(() => setStatus("error"));
+    if (s && loaded.current !== preset.id) load.current(s).catch(() => { setStatus("error"); setWanted(false); });
   }, [preset.id]);
 
   useEffect(() => {
@@ -203,9 +193,9 @@ export function Globe({ handle, engine, preset, lat, lonEast, pose, label, onAli
         />
       )}
       <p className="globe__label">{line}</p>
-      {status === "still" && canRun && (
+      {(status === "still" || status === "error") && canRun && (
         <button type="button" className="btn btn-secondary btn-sm globe__run" onClick={() => setWanted(true)}>
-          Start 3D globe
+          {status === "error" ? "Try again" : "Start 3D globe"}
         </button>
       )}
     </div>

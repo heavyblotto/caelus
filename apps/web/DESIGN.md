@@ -241,7 +241,8 @@ A rendered scene may show its own sky. It opens in daylight, has no text over it
 except one opaque status label, and puts credits and diagnostics in the caption.
 The World Almanac globe may keep space behind it, without star specks. A scene
 ignores the wheel and touch until it is clicked, and lets go on Escape or when
-the pointer leaves. On a phone it is a still with a *Run it live* button.
+the pointer leaves. It opens as a still with a *Run it live* button, on every device: building a scene
+holds the page up, for many seconds in Safari.
 
 ## Chart inks
 
