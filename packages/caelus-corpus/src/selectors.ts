@@ -23,8 +23,10 @@ import {
   hasComposite, hasCompositeAspect, hasTimelord, hasNakshatra, hasVarga, hasYoga,
   hasParallel, hasOutOfBounds,
   hasReturn, hasLunation, hasSolarPhase,
+  hasReturnChart, hasLocational,
+  hasProgression, hasSolarArc,
 } from "caelus";
-import type { Selector, AngleAtom } from "caelus";
+import type { Selector, AngleAtom, ProgressedLunationPhase } from "caelus";
 
 
 /** Serializable selector spec — resolved to Caelus selectors at extract/build
@@ -62,7 +64,11 @@ export type SelectorSpec =
   | { kind: "outOfBounds"; body?: string }
   | { kind: "return"; body?: string; nth?: number; minNth?: number }
   | { kind: "lunation"; phase?: "new" | "full"; eclipse?: boolean; eclipseKind?: "solar" | "lunar"; house?: number; onNatal?: string; anyOnNatal?: boolean }
-  | { kind: "solarPhase"; body?: string; phase?: "cazimi" | "combust" | "under_beams" };
+  | { kind: "solarPhase"; body?: string; phase?: "cazimi" | "combust" | "under_beams" }
+  | { kind: "returnChart"; returnKind?: "solar" | "lunar"; point?: "asc" | "sun" | "moon"; sign?: string; house?: number }
+  | { kind: "locational"; mode?: "line" | "relocatedAngle"; body?: string; angle?: "asc" | "dsc" | "mc" | "ic"; sign?: string; maxOrb?: number }
+  | { kind: "progression"; mode?: "placement" | "lunation" | "aspect"; body?: string; sign?: string; house?: number; phase?: ProgressedLunationPhase; natal?: string; aspect?: string; maxOrb?: number }
+  | { kind: "solarArc"; mode?: "angle" | "aspect"; body?: string; angle?: "asc" | "dsc" | "mc" | "ic"; natal?: string; aspect?: "conjunction" | "square" | "opposition"; maxOrb?: number };
 
 
 /** Resolve a serializable {@link SelectorSpec} into a live {@link Selector}. */
@@ -148,5 +154,23 @@ export function selectorFromSpec(spec: SelectorSpec): Selector {
       });
     case "solarPhase":
       return hasSolarPhase({ body: spec.body, phase: spec.phase });
+    case "returnChart":
+      return hasReturnChart({
+        returnKind: spec.returnKind, point: spec.point, sign: spec.sign, house: spec.house,
+      });
+    case "locational":
+      return hasLocational({
+        mode: spec.mode, body: spec.body, angle: spec.angle, sign: spec.sign, maxOrb: spec.maxOrb,
+      });
+    case "progression":
+      return hasProgression({
+        mode: spec.mode, body: spec.body, sign: spec.sign, house: spec.house,
+        phase: spec.phase, natal: spec.natal, aspect: spec.aspect, maxOrb: spec.maxOrb,
+      });
+    case "solarArc":
+      return hasSolarArc({
+        mode: spec.mode, body: spec.body, angle: spec.angle, natal: spec.natal,
+        aspect: spec.aspect, maxOrb: spec.maxOrb,
+      });
   }
 }

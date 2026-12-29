@@ -37,16 +37,40 @@ const PLANETS = [
  *  rule to `mean_node` so either node setting fires the same text. */
 const PLACEMENT_BODIES = [...PLANETS, "chiron", "true_node"] as const;
 
+/** Extra B1 placement bodies: Black Moon Lilith (`mean_lilith`, mirrored to
+ *  `true_lilith`), Western South Node (`south_node`), and the four major
+ *  asteroids (`ceres`, `pallas`, `juno`, `vesta`). */
+const EXTRA_PLACEMENT_BODIES = [
+  "mean_lilith", "south_node", "ceres", "pallas", "juno", "vesta",
+] as const;
+
+/** Extra B1 natal aspect bodies: the four major asteroids plus Black Moon Lilith
+ *  (`mean_lilith`, mirrored to `true_lilith`), each paired with the ten planets
+ *  across the five Ptolemaic majors (250 cells). */
+const EXTRA_ASPECT_BODIES = [
+  "ceres", "pallas", "juno", "vesta", "mean_lilith",
+] as const;
+
+const ALL_PLACEMENT_BODIES = [...PLACEMENT_BODIES, ...EXTRA_PLACEMENT_BODIES] as const;
+
 const NAMES: Record<string, string> = {
   sun: "Sun", moon: "Moon", mercury: "Mercury", venus: "Venus", mars: "Mars",
   jupiter: "Jupiter", saturn: "Saturn", uranus: "Uranus", neptune: "Neptune",
   pluto: "Pluto", chiron: "Chiron", true_node: "North Node",
+  mean_lilith: "Black Moon Lilith", south_node: "South Node",
+  ceres: "Ceres", pallas: "Pallas", juno: "Juno", vesta: "Vesta",
 };
 
 const ASPECTS = ["conjunction", "sextile", "square", "trine", "opposition"] as const;
+const TIER_A_ASPECTS = [...ASPECTS, "semisextile", "quincunx"] as const;
+const TIER_B_ASPECTS = ["semisquare", "quintile", "sesquiquadrate", "biquintile"] as const;
+const ALL_NATAL_ASPECTS = [...TIER_A_ASPECTS, ...TIER_B_ASPECTS] as const;
 const ASPECT_NAMES: Record<string, string> = {
   conjunction: "conjunct", sextile: "sextile", square: "square",
   trine: "trine", opposition: "opposite",
+  semisextile: "semisextile", quincunx: "quincunx",
+  semisquare: "semisquare", quintile: "quintile",
+  sesquiquadrate: "sesquiquadrate", biquintile: "biquintile",
 };
 
 const DIGNITY_STATES = ["domicile", "exaltation", "detriment", "fall", "peregrine"] as const;
@@ -94,8 +118,8 @@ const ordinal = (n: number): string => {
 export function b1Grid(): GridCell[] {
   const cells: GridCell[] = [];
 
-  // planet-in-sign: 12 bodies x 12 signs
-  for (const body of PLACEMENT_BODIES) {
+  // planet-in-sign: 18 bodies x 12 signs (12 core + Lilith + South Node + 4 asteroids)
+  for (const body of ALL_PLACEMENT_BODIES) {
     for (const sign of SIGNS) {
       cells.push({
         id: `natal:${body}:sign:${sign.toLowerCase()}`,
@@ -108,8 +132,8 @@ export function b1Grid(): GridCell[] {
     }
   }
 
-  // planet-in-house: 12 bodies x 12 houses
-  for (const body of PLACEMENT_BODIES) {
+  // planet-in-house: 18 bodies x 12 houses (12 core + Lilith + South Node + 4 asteroids)
+  for (const body of ALL_PLACEMENT_BODIES) {
     for (let house = 1; house <= 12; house++) {
       cells.push({
         id: `natal:${body}:house:${house}`,
@@ -122,11 +146,27 @@ export function b1Grid(): GridCell[] {
     }
   }
 
-  // aspects: unordered pairs over planets + chiron + node, 5 aspects
+  // aspects: unordered pairs over planets + chiron + node, 5 majors + 2 Tier A + 4 Tier B minors
   for (let i = 0; i < PLACEMENT_BODIES.length; i++) {
     for (let j = i + 1; j < PLACEMENT_BODIES.length; j++) {
       const a = PLACEMENT_BODIES[i];
       const b = PLACEMENT_BODIES[j];
+      for (const aspect of ALL_NATAL_ASPECTS) {
+        cells.push({
+          id: `natal:aspect:${a}:${aspect}:${b}`,
+          family: "aspect",
+          when: { kind: "aspect", a, b, aspect },
+          atomIds: [`aspect:${a}~${b}:${aspect}`, `aspect:${b}~${a}:${aspect}`],
+          title: `${NAMES[a]} ${ASPECT_NAMES[aspect]} ${NAMES[b]}`,
+          bindable: true,
+        });
+      }
+    }
+  }
+
+  // extra-body aspects: 10 planets x 5 extra bodies (4 major asteroids + Lilith) x 5 majors
+  for (const b of EXTRA_ASPECT_BODIES) {
+    for (const a of PLANETS) {
       for (const aspect of ASPECTS) {
         cells.push({
           id: `natal:aspect:${a}:${aspect}:${b}`,
@@ -282,8 +322,8 @@ export function b1Grid(): GridCell[] {
   return cells;
 }
 
-/** The transiting bodies of the B2 grid (proposal §6: 10 transiting). */
-const TRANSITING = PLANETS;
+/** The transiting bodies of the B2 grid (10 planets plus Chiron and North Node). */
+const TRANSITING = [...PLANETS, "chiron", "true_node"] as const;
 
 /** Natal targets for transit aspects: planets, Chiron, and the node.
  *  Node-target cells bind through `transitAspects`' explicit node-target
@@ -308,10 +348,10 @@ const STATION_BODIES = [
 export function b2Grid(): GridCell[] {
   const cells: GridCell[] = [];
 
-  // transits by aspect: 10 transiting x 12 natal targets x 5 aspects
+  // transits by aspect: 11 transiting x 12 natal targets x 7 aspects (5 majors + 2 Tier A minors)
   for (const t of TRANSITING) {
     for (const n of TRANSIT_TARGETS) {
-      for (const aspect of ASPECTS) {
+      for (const aspect of TIER_A_ASPECTS) {
         cells.push({
           id: `transit:${t}:${aspect}:${n}`,
           family: "transit-aspect",
@@ -324,7 +364,7 @@ export function b2Grid(): GridCell[] {
     }
   }
 
-  // transits through houses: 10 transiting x 12 houses
+  // transits through houses: 11 transiting x 12 houses
   for (const t of TRANSITING) {
     for (let house = 1; house <= 12; house++) {
       cells.push({
@@ -583,14 +623,201 @@ export function b4Grid(): GridCell[] {
     }
   }
 
+  // Solar and Lunar Return charts: 72 cells (Solar Asc signs, Solar Sun
+  // houses, Solar Moon signs, Solar Moon houses, Lunar Asc signs, Lunar
+  // Moon houses). Signs in `when` are lowercase to match returnChart atoms.
+  for (const sign of SIGNS) {
+    const s = sign.toLowerCase();
+    cells.push({
+      id: `return:solar:asc:${s}`,
+      family: "return-chart",
+      when: { kind: "returnChart", returnKind: "solar", point: "asc", sign: s },
+      atomIds: ["returnChart:solar:asc"],
+      title: `Solar Return Ascendant in ${sign}`,
+      bindable: true,
+    });
+  }
+  for (let house = 1; house <= 12; house++) {
+    cells.push({
+      id: `return:solar:sun:house:${house}`,
+      family: "return-chart",
+      when: { kind: "returnChart", returnKind: "solar", point: "sun", house },
+      atomIds: ["returnChart:solar:sun"],
+      title: `Solar Return Sun in the ${ordinal(house)} house`,
+      bindable: true,
+    });
+  }
+  for (const sign of SIGNS) {
+    const s = sign.toLowerCase();
+    cells.push({
+      id: `return:solar:moon:sign:${s}`,
+      family: "return-chart",
+      when: { kind: "returnChart", returnKind: "solar", point: "moon", sign: s },
+      atomIds: ["returnChart:solar:moon"],
+      title: `Solar Return Moon in ${sign}`,
+      bindable: true,
+    });
+  }
+  for (let house = 1; house <= 12; house++) {
+    cells.push({
+      id: `return:solar:moon:house:${house}`,
+      family: "return-chart",
+      when: { kind: "returnChart", returnKind: "solar", point: "moon", house },
+      atomIds: ["returnChart:solar:moon"],
+      title: `Solar Return Moon in the ${ordinal(house)} house`,
+      bindable: true,
+    });
+  }
+  for (const sign of SIGNS) {
+    const s = sign.toLowerCase();
+    cells.push({
+      id: `return:lunar:asc:${s}`,
+      family: "return-chart",
+      when: { kind: "returnChart", returnKind: "lunar", point: "asc", sign: s },
+      atomIds: ["returnChart:lunar:asc"],
+      title: `Lunar Return Ascendant in ${sign}`,
+      bindable: true,
+    });
+  }
+  for (let house = 1; house <= 12; house++) {
+    cells.push({
+      id: `return:lunar:moon:house:${house}`,
+      family: "return-chart",
+      when: { kind: "returnChart", returnKind: "lunar", point: "moon", house },
+      atomIds: ["returnChart:lunar:moon"],
+      title: `Lunar Return Moon in the ${ordinal(house)} house`,
+      bindable: true,
+    });
+  }
+
+  // Secondary Progressions: 306 cells (12 Progressed Sun signs, 12 Progressed
+  // Sun natal houses, 12 Progressed Moon signs, 12 Progressed Moon natal
+  // houses, 8 Progressed Lunation phases, and all 250 inner-planet progressed-
+  // to-natal aspects [5 inner bodies x 10 natal planets x 5 Ptolemaic majors],
+  // matching 100% of the progression atoms emitted by interpretationContext).
+  for (const sign of SIGNS) {
+    const s = sign.toLowerCase();
+    cells.push({
+      id: `prog:sun:sign:${s}`,
+      family: "progression",
+      when: { kind: "progression", mode: "placement", body: "sun", sign: s },
+      atomIds: ["progression:sun"],
+      title: `Progressed Sun in ${sign}`,
+      bindable: true,
+    });
+  }
+  for (let house = 1; house <= 12; house++) {
+    cells.push({
+      id: `prog:sun:house:${house}`,
+      family: "progression",
+      when: { kind: "progression", mode: "placement", body: "sun", house },
+      atomIds: ["progression:sun"],
+      title: `Progressed Sun in your ${ordinal(house)} house`,
+      bindable: true,
+    });
+  }
+  for (const sign of SIGNS) {
+    const s = sign.toLowerCase();
+    cells.push({
+      id: `prog:moon:sign:${s}`,
+      family: "progression",
+      when: { kind: "progression", mode: "placement", body: "moon", sign: s },
+      atomIds: ["progression:moon"],
+      title: `Progressed Moon in ${sign}`,
+      bindable: true,
+    });
+  }
+  for (let house = 1; house <= 12; house++) {
+    cells.push({
+      id: `prog:moon:house:${house}`,
+      family: "progression",
+      when: { kind: "progression", mode: "placement", body: "moon", house },
+      atomIds: ["progression:moon"],
+      title: `Progressed Moon in your ${ordinal(house)} house`,
+      bindable: true,
+    });
+  }
+  const PROG_PHASES: Array<[
+    "new" | "crescent" | "first_quarter" | "gibbous" | "full" | "disseminating" | "last_quarter" | "balsamic",
+    string,
+  ]> = [
+    ["new", "New Moon"],
+    ["crescent", "Crescent"],
+    ["first_quarter", "First Quarter"],
+    ["gibbous", "Gibbous"],
+    ["full", "Full Moon"],
+    ["disseminating", "Disseminating"],
+    ["last_quarter", "Last Quarter"],
+    ["balsamic", "Balsamic"],
+  ];
+  for (const [phase, label] of PROG_PHASES) {
+    cells.push({
+      id: `prog:lunation:${phase}`,
+      family: "progression",
+      when: { kind: "progression", mode: "lunation", phase },
+      atomIds: ["progression:lunation"],
+      title: `Progressed ${label} phase`,
+      bindable: true,
+    });
+  }
+  const PROG_INNER = ["sun", "moon", "mercury", "venus", "mars"] as const;
+  for (const body of PROG_INNER) {
+    for (const natal of PLANETS) {
+      for (const aspect of ASPECTS) {
+        cells.push({
+          id: `prog:aspect:${body}:${aspect}:${natal}`,
+          family: "progression",
+          when: { kind: "progression", mode: "aspect", body, natal, aspect },
+          atomIds: [`progression:aspect:${body}~natal_${natal}:${aspect}`],
+          title: `Progressed ${NAMES[body]} ${ASPECT_NAMES[aspect]} natal ${NAMES[natal]}`,
+          bindable: true,
+        });
+      }
+    }
+  }
+
+  // Solar Arc Directions: 330 cells (10 directed planets x 4 natal angles = 40,
+  // plus all 290 directed-to-natal hard aspects [10 directed planets x 10 natal
+  // planets x 3 hard aspects: conjunction, square, opposition, skipping
+  // body === natal && aspect === "conjunction"], matching 100% of the solarArc
+  // atoms emitted by interpretationContext).
+  for (const body of PLANETS) {
+    for (const angle of ANGLES) {
+      cells.push({
+        id: `sa:angle:${body}:${angle}`,
+        family: "solar-arc",
+        when: { kind: "solarArc", mode: "angle", body, angle },
+        atomIds: [`solarArc:angle:${body}:${angle}`],
+        title: `Solar arc ${NAMES[body]} on your natal ${ANGLE_NAMES[angle]}`,
+        bindable: true,
+      });
+    }
+  }
+  for (const body of PLANETS) {
+    for (const natal of PLANETS) {
+      for (const aspect of ["conjunction", "square", "opposition"] as const) {
+        if (body === natal && aspect === "conjunction") continue;
+        cells.push({
+          id: `sa:aspect:${body}:${aspect}:${natal}`,
+          family: "solar-arc",
+          when: { kind: "solarArc", mode: "aspect", body, natal, aspect },
+          atomIds: [`solarArc:aspect:${body}~natal_${natal}:${aspect}`],
+          title: `Solar arc ${NAMES[body]} ${ASPECT_NAMES[aspect]} natal ${NAMES[natal]}`,
+          bindable: true,
+        });
+      }
+    }
+  }
+
   return cells;
 }
 
 /**
  * The B3 content grid (build-plan §4): two charts against each other.
  * Synastry aspects are ORDERED pairs (your Mars to their Venus is not
- * their Mars to yours), so the grid runs 10 x 10 x 5. House overlays are
- * written for one direction, `partner: "a"` -- your body in their house;
+ * their Mars to yours), running 12 x 12 x 5 across the ten planets plus
+ * Chiron and the North Node. House overlays are written for one direction,
+ * `partner: "a"` -- your body in their house (12 bodies x 12 houses);
  * the People surface reads the other direction by swapping which chart is
  * A, exactly as the engine's `synastryOverlays` reports both ways.
  * Composite placements bind through the midpoint-composite atoms, which
@@ -600,10 +827,10 @@ export function b4Grid(): GridCell[] {
 export function b3Grid(): GridCell[] {
   const cells: GridCell[] = [];
 
-  // synastry by aspect: 10 of yours x 10 of theirs x 5 aspects
-  for (const a of PLANETS) {
-    for (const b of PLANETS) {
-      for (const aspect of ASPECTS) {
+  // synastry by aspect: 12 of yours x 12 of theirs x 7 aspects (5 majors + 2 Tier A minors)
+  for (const a of PLACEMENT_BODIES) {
+    for (const b of PLACEMENT_BODIES) {
+      for (const aspect of TIER_A_ASPECTS) {
         cells.push({
           id: `synastry:${a}:${aspect}:${b}`,
           family: "synastry-aspect",
@@ -616,8 +843,8 @@ export function b3Grid(): GridCell[] {
     }
   }
 
-  // house overlays: 10 of your bodies x their 12 houses
-  for (const body of PLANETS) {
+  // house overlays: 12 of your bodies x their 12 houses (planets + Chiron + North Node)
+  for (const body of PLACEMENT_BODIES) {
     for (let house = 1; house <= 12; house++) {
       cells.push({
         id: `synastry:overlay:${body}:house:${house}`,
@@ -630,14 +857,15 @@ export function b3Grid(): GridCell[] {
     }
   }
 
-  // composite aspects: unordered pairs of the composite chart's own bodies.
+  // composite aspects: unordered pairs of the composite chart's own bodies,
+  // 5 majors + 2 Tier A minors (semisextile, quincunx).
   // The relationship's chart has a geometry of its own, and it is read the
   // way a natal aspect is -- in the composite voice.
   for (let i = 0; i < PLACEMENT_BODIES.length; i++) {
     for (let j = i + 1; j < PLACEMENT_BODIES.length; j++) {
       const a = PLACEMENT_BODIES[i];
       const b = PLACEMENT_BODIES[j];
-      for (const aspect of ASPECTS) {
+      for (const aspect of TIER_A_ASPECTS) {
         cells.push({
           id: `composite:aspect:${a}:${aspect}:${b}`,
           family: "composite-aspect",
@@ -774,9 +1002,7 @@ const slug = (s: string): string => s.toLowerCase().replace(/\s+/g, "-");
  * and house, final dispositors and mutual receptions, the curated fixed
  * stars, declination parallels, and the Vedic layer -- the Moon's mansions
  * and padas, the navamsa placements with per-varga framings, and the named
- * yogas. Every bindable cell binds through selectors and atoms the engine
- * already carries; the raja/dhana framing cells stay unbindable until the
- * engine detects those yogas.
+ * yogas. Every cell binds through selectors and atoms the engine carries.
  */
 export function b5Grid(): GridCell[] {
   const cells: GridCell[] = [];
@@ -872,9 +1098,8 @@ export function b5Grid(): GridCell[] {
     }
   }
 
-  // Declination parallels: unordered pairs over planets + Chiron. The
-  // parallel side only; contraparallels are a later extension of the
-  // family, not a claim these essays may make.
+  // Declination parallels and contraparallels: unordered pairs over planets
+  // + Chiron (55 parallels + 55 contraparallels).
   for (let i = 0; i < PARALLEL_BODIES.length; i++) {
     for (let j = i + 1; j < PARALLEL_BODIES.length; j++) {
       const a = PARALLEL_BODIES[i];
@@ -886,6 +1111,14 @@ export function b5Grid(): GridCell[] {
         when: { kind: "parallel", a, b, declination: "parallel" },
         atomIds: [`parallel:${x}~${y}:parallel`],
         title: `${NAMES[a]} parallel ${NAMES[b]}`,
+        bindable: true,
+      });
+      cells.push({
+        id: `natal:contraparallel:${a}:${b}`,
+        family: "parallel",
+        when: { kind: "parallel", a, b, declination: "contraparallel" },
+        atomIds: [`parallel:${x}~${y}:contraparallel`],
+        title: `${NAMES[a]} contraparallel ${NAMES[b]}`,
         bindable: true,
       });
     }
@@ -940,8 +1173,8 @@ export function b5Grid(): GridCell[] {
     });
   }
 
-  // Yogas: the nine the engine detects, plus raja and dhana framings that
-  // stay visible-but-unbindable until the engine detects them.
+  // Yogas: the nine placement/isolation yogas plus the lordship-based raja
+  // and dhana framings, all detected by the engine.
   for (const name of YOGA_NAMES) {
     cells.push({
       id: `vedic:yoga:${slug(name)}`,
@@ -959,9 +1192,46 @@ export function b5Grid(): GridCell[] {
       id: `vedic:yoga:${name}`,
       family: "yoga",
       when: { kind: "yoga", yoga: name },
-      atomIds: ["yoga:"],
+      atomIds: [`yoga:${name}`],
       title,
-      bindable: false,
+      bindable: true,
+    });
+  }
+
+  // Astrocartography planetary angle lines (12 bodies x 4 angles = 48) plus
+  // Relocated Ascendant (12) and Relocated Midheaven (12) = 72 cells.
+  for (const body of PLACEMENT_BODIES) {
+    for (const angle of ANGLES) {
+      cells.push({
+        id: `locational:line:${body}:${angle}`,
+        family: "locational",
+        when: { kind: "locational", mode: "line", body, angle },
+        atomIds: [`locational:line:${body}:${angle}`],
+        title: `${NAMES[body]} on the ${ANGLE_NAMES[angle]} line`,
+        bindable: true,
+      });
+    }
+  }
+  for (const sign of SIGNS) {
+    const s = sign.toLowerCase();
+    cells.push({
+      id: `locational:relocated:asc:${s}`,
+      family: "locational",
+      when: { kind: "locational", mode: "relocatedAngle", angle: "asc", sign: s },
+      atomIds: ["locational:relocated:asc"],
+      title: `Relocated Ascendant in ${sign}`,
+      bindable: true,
+    });
+  }
+  for (const sign of SIGNS) {
+    const s = sign.toLowerCase();
+    cells.push({
+      id: `locational:relocated:mc:${s}`,
+      family: "locational",
+      when: { kind: "locational", mode: "relocatedAngle", angle: "mc", sign: s },
+      atomIds: ["locational:relocated:mc"],
+      title: `Relocated Midheaven in ${sign}`,
+      bindable: true,
     });
   }
 

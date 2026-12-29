@@ -1,5 +1,5 @@
 /**
- * The Caelus corpus: 3,056 original readings, shipped as compiled
+ * The Caelus corpus: 6,775 original readings, shipped as compiled
  * InterpretationSources with their own semver. Every entry is bound to a
  * fact the engine can produce, fired against a chart that carries that fact,
  * and linted as prose before it ships.

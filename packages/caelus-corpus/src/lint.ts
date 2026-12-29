@@ -433,6 +433,7 @@ const READING_SCOPES: Record<string, readonly string[]> = {
 const BODY_TOKENS = new Set([
   "sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn", "uranus",
   "neptune", "pluto", "chiron", "true_node", "mean_node", "asc", "mc",
+  "mean_lilith", "true_lilith", "south_node", "ceres", "pallas", "juno", "vesta",
 ]);
 
 const bodiesIn = (id: string): string[] =>

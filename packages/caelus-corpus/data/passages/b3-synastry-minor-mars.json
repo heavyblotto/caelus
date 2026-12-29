@@ -1,0 +1,362 @@
+[
+ {
+  "id": "synastry:mars:semisextile:sun",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "sun",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "synastry:mars~b_sun:semisextile"
+  ],
+  "text": "Your initiative sits one beat beside their sense of self, close enough to nudge it without ever turning into a head-on contest. When you decide to move on a plan, your energy enters the room a fraction before they finish deciding how they want to show up. You are not challenging who they are. You are simply ready to start while they are still setting their stance. That small gap shows up in ordinary situations like dividing credit on a shared project or picking the tempo for an afternoon out. Your Mars brings practical heat, speed, and a wish to get things done. Their Sun brings pride, identity, and a desire to be recognized on their own terms. Because the two rhythms sit next door rather than in direct lockstep, your quickness can occasionally feel to them like mild impatience with their style. At the same time, their steady focus on personal expression can make your urgency feel slightly out of place, as if you brought work gloves to a gathering they meant to host at leisure. None of this runs hot for long. You do not fight over territory so much as brush elbows when deciding who sets the first step. What their presence offers your drive is a quiet standard of dignity. Around them, you often notice where blunt force looks rushed, and you trim your approach without losing momentum. What your action gives them is a low-key spark that moves good intentions off the shelf. A half-formed idea they mention in passing tends to gain traction once you throw a small piece of effort behind it. Friction stays light when both people treat those slight timing slips as a difference in cadence rather than a snub. A brief pause to check how they want to lead before you jump in usually keeps your energy welcome and their pride intact."
+ },
+ {
+  "id": "synastry:mars:quincunx:sun",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "sun",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "synastry:mars~b_sun:quincunx"
+  ],
+  "text": "You act to clear an obstacle; they act to stand in their own light. Between your Mars and their Sun, those two aims follow separate rulebooks that rarely line up by accident. When you throw yourself into fixing a problem or defending a point, they can feel oddly sidelined. To them, your hustle can seem to skip right past who they are and what they stand for. In the other direction, when they care deeply about how a choice reflects on their name, your drive grows restless waiting for a move that looks simple to you. This shows up clearly when the two of you organize a public event or back each other up in front of peers. You measure success by what got finished and how fast. They measure it by whether the result feels true to their voice. Both standards make sense on their own, yet forcing them into one single approach usually leaves both of you squinting. Your blunt effort can land as tone-deaf to their pride, while their focus on visibility can strike your Mars as wasted motion. Because this pull works sideways instead of colliding straight on, resentment rarely erupts into a clean fight. Instead, it shows up in small recurring misfires where you feel unappreciated for your sweat and they feel nudged out of view. The useful edge here comes from an honest split of roles. Your drive handles the gritty push that turns a plan into fact. Their presence gives that work a clear face and purpose, as long as both of you drop the hope that the other will share your motive. Naming what each of you is actually aiming at before a task starts lowers the awkwardness fast. You stop chasing praise through sheer speed, and they stop reading your briskness as a slight against their standing."
+ },
+ {
+  "id": "synastry:mars:semisextile:moon",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "moon",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "synastry:mars~b_moon:semisextile"
+  ],
+  "text": "You reach for your coat while they are still checking how the day feels. Your Mars and their Moon live on neighboring clocks, so your briskness and their comfort reflex rub lightly in daily contact without turning harsh. You want to get the errand run, the kitchen cleared, or the question settled. They want the mood to feel steady and unhurried before anyone rushes out the door. Most days this registers as nothing heavier than a slight miss in timing. A clipped tone you mean as efficient can make them pull back for a minute, wondering if you are annoyed with them. On your side, their wish to ease into a change of plans can feel like a minor drag when you already have your shoes on and your mind set on the next task. Both habits have a clear logic behind them. You are protecting momentum; they are protecting ease. What happens in practice is a quiet series of small shifts around food, pace, rest, and tone of voice. Their warmth softens your sharp edges when you slow down enough to feel it, reminding your Mars that not every hour has to be conquered. Your direct energy, meanwhile, can lift them out of a stale rut when comfort starts turning into inertia. You bring plain motion without making a grand speech about it. When irritation does flick across the room, it tends to be brief and easily repaired once you say that your hurry is about the clock, not about them. A quick glance at their mood before you shift gears clears up most of the small static. Given just a beat of breathing room, their steadiness and your drive sit side by side well, each lending the other a shade of balance it rarely reaches alone."
+ },
+ {
+  "id": "synastry:mars:quincunx:moon",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "moon",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "synastry:mars~b_moon:quincunx"
+  ],
+  "text": "The moment they look unsettled, your instinct is to do something about it: fix the glitch, call the vendor, rearrange the evening, push the problem out of sight. Your Mars treats discomfort as a task waiting for action. Their Moon reads comfort in a completely different way, built around feeling settled, unpushed, and emotionally understood before any solution hits the table. That mismatch creates an odd, recurring sideways rub. When you jump in to help, they can feel crowded or brushed past, as if their mood were an inconvenience you want cleared away fast. When they stay quiet or change course based on a gut feeling you did not see coming, your drive stalls in confusion. You are left unsure whether to wait, ask, or move ahead alone. Ordinary moments bring this out: a sudden change in travel plans, a tiring week that alters how much company they want, or a household snag that makes you want to grab a wrench while they just want a calm room. Because your urge to act and their need for ease do not share a shorthand, guessing rarely lands cleanly. You may read their caution as reluctance, while they hear your directness as sharper than you meant it to be. What wears on both of you is not hostility, just repeated misreads of what a moment asks for. The dynamic smooths out once you separate fixing from soothing. Some days the room needs your practical push to clear a real mess. Other days it needs you to set the toolbox down and let their feelings settle at their own speed. One plain question about whether they want a hand or just quiet company keeps your energy from bumping into their mood and turns it into something they can lean on."
+ },
+ {
+  "id": "synastry:mars:semisextile:mercury",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "mercury",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "synastry:mars~b_mercury:semisextile"
+  ],
+  "text": "Your hand is already on the door handle before they finish comparing two routes on the map. Your Mars and their Mercury sit side by side with a modest lag between movement and wording. You prefer to learn by starting; they prefer to sort the details aloud first. In routine exchanges, like texting about logistics or drafting a shared plan, that half-step difference produces small, harmless snags. Their follow-up questions can feel like mild static when you think the answer is obvious. Meanwhile, your terse replies can leave them wanting two more sentences of context before they agree. This is rarely a debate over who is smarter. You simply process urgency in a different order: your body moves first and edits later, while their mind edits first so the move stays clean. That subtle contrast actually carries a quiet perk. Your readiness to act keeps their thinking from spinning in endless drafts, because your impatience nudges ideas into the real world where they can be tested. In return, their habit of naming facts trims away careless shortcuts before your Mars wastes fuel on the wrong hill. Minor mix-ups clear fast as long as both of you treat the other's tempo as a habit rather than a jab. When they ask why you picked a certain route, they are usually gathering facts rather than doubting your nerve. When you cut a long talk short, you are eager to begin rather than bored with their mind. A brief cue works wonders between you: you give them one clear reason for your hurry, and they give you the short point before diving into footnotes. Under that light rhythm, your drive and their phrasing become useful neighbors that quietly sharpen each other. Neither person loses their natural gear, and small talk stops getting in the way of real progress."
+ },
+ {
+  "id": "synastry:mars:quincunx:mercury",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "mercury",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "synastry:mars~b_mercury:quincunx"
+  ],
+  "text": "Action and explanation rarely keep the same clock between you. Your Mars wants a straight shot from impulse to outcome, while their Mercury wants to examine the wording, weigh edge cases, and trace how the pieces connect. On a budget, a contract, or a tricky repair, an awkward cross-pull shows up fast. You throw a blunt move onto the table to break a stall, and they respond by pointing out three variables you did not mention. To your drive, their questions can sound like delay or nitpicking. To their mind, your haste looks like skipping the very facts that keep a plan from coming apart later. Arguments here seldom turn loud, yet they can feel oddly tiring because you are answering different questions. You are asking what happens next; they are asking whether the premise holds water. When you speak in bursts of heat, they hear sloppy logic. When they talk through every branch of a choice, you feel your momentum leak out of the room. Trying to force one style onto the other only deepens the knot. Your energy does not turn cool and analytical on command, and their mind does not shut off its questions just because you are ready to go. Real traction shows up when talk and movement take clear turns instead of cutting across each other mid-sentence. Giving their Mercury a set window to lay out the risks lets your Mars move without looking back. Letting you run a small real-world test gives their mind concrete proof it can never get from talk alone. You never quite think and move in one single motion, yet clean handoffs let your push and their clarity cover far more ground than either could manage solo."
+ },
+ {
+  "id": "synastry:mars:semisextile:venus",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "venus",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "synastry:mars~b_venus:semisextile"
+  ],
+  "text": "Your way of showing eagerness arrives a shade more direct than their way of receiving warmth. Between your Mars and their Venus, pursuit and appreciation sit right next to each other without matching tone automatically. You tend to express regard through effort, speed, and concrete gestures: showing up ready to help, pushing a shared outing forward, or speaking with plain enthusiasm. They notice texture, grace, and how an exchange feels in the moment. Because those two styles are one notch apart, small misses happen around taste and timing. A blunt compliment or a briskly chosen gift can catch them slightly off guard even when they know your heart is in it. Meanwhile, their subtle hint about what they would enjoy can fly past your radar while you are busy carrying out the plan you already picked. In a creative project or a casual dinner out, you might jump straight to logistics before they finish setting the mood. There is real pull and friendliness here, just at a low, everyday volume rather than loud sparks. Their sense of ease gently teaches your Mars that charm does not take extra muscle, and that slowing your approach by half a beat makes your energy much easier to welcome. In turn, your lively push keeps their taste from staying overly polite or passive. Around you, they often feel nudged to go after what pleases them instead of waiting for ideal terms. Friction stays light and easy to mend. When a social outing or a shared purchase feels slightly off, it is rarely a clash of values so much as a small difference in delivery. You show affection by moving things along; they show it by making the room feel good. A bit of attention to what puts them at ease lets your directness land as real care."
+ },
+ {
+  "id": "synastry:mars:quincunx:venus",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "venus",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "synastry:mars~b_venus:quincunx"
+  ],
+  "text": "Effort and charm speak different dialects in this connection. Your Mars measures interest by heat, drive, and visible action. Their Venus measures value by harmony, taste, and how pleasant an exchange feels. Because those two instincts solve different problems, you can pour real sweat into pleasing them and still miss what actually delights them. You might hustle to plan a party or finish a favor, only to find they cared far more about the tone of the evening than the speed of the prep. On the other side, their wish to keep things smooth can leave your drive unsure where you stand. You can wonder whether polite agreement means true warmth or quiet reluctance. In creative work or shared social plans, this off-axis timing creates awkward little stalls. Your bluntness can ruffle the mood they took care to build, while their soft cues can test your wish for a clear green light. Both of you bring genuine care, just paid in different currencies that do not convert automatically. Guessing what the other wants usually misses the mark here. Your gut instinct for action does not decode their sense of pleasure on sight, and their eye for grace does not always spot the sincerity inside your bluntness. Things loosen up fast once both people drop the mind-reading and state plain likes and dislikes. When they tell you directly what feels worthwhile, your Mars has a clear target it can hit with skill. When you let them know your haste is eagerness rather than pressure, they stop bracing against your pace. Even when your styles stay slightly out of step, plain talk keeps minor hurt feelings from piling up. The contact stays slightly quirky, yet that very quirkiness keeps the two of you paying fresh attention instead of running on stale habit."
+ },
+ {
+  "id": "synastry:mars:semisextile:mars",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "mars",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "synastry:mars~b_mars:semisextile"
+  ],
+  "text": "Two capable workers carrying opposite ends of a table can still bump shins if their strides sit two inches apart. Your Mars and their Mars run the same function of wanting, acting, and pushing back, yet your engines sit in neighboring gears. You rarely lock horns in a loud battle of wills. Instead, you notice mild, everyday rubs whenever you share a physical chore, cook in the same kitchen, or run through a busy list of errands together. One of you starts fast and takes short rests; the other warms up slowly and finishes in one long push. One vents anger in quick bursts and drops it five minutes later; the other keeps a cooler face and works the annoyance off in private. Those small gaps can spark brief flashes of impatience, mainly when you expect the other person to match your tempo. Because the mismatch is subtle, it slips past notice until you are both mildly tense over something tiny, like how the car got loaded or how fast a job gets wrapped up. Yet this side-by-side contact also carries quiet value. Watching how they handle a snag shows you a nearby tactic you seldom think to try. Seeing your pace gives them a fresh option when their usual method stalls. Competition here stays low-key and mostly useful, nudging both of you to stay sharp without turning shared work into a turf war. When you do get snappy over a small task, the heat usually drops once you realize you both wanted the same finish line in different order. The cleanest fix is dividing lanes rather than trying to march in step. Each person takes a clear piece of the job and keeps full say over how to run it, letting those two neighboring speeds get a surprising amount of work done."
+ },
+ {
+  "id": "synastry:mars:quincunx:mars",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "mars",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "synastry:mars~b_mars:quincunx"
+  ],
+  "text": "Shared ambition does not guarantee a shared track, and your two work styles can baffle each other fast. Your Mars and their Mars are built for different kinds of effort, different sparks of anger, and different clocks of stamina. During a messy deadline or a shared set of chores, the gap shows up in ten minutes. You go straight at one corner of the job while they circle around an angle you would never have picked. What feels decisive to you can look narrow or rash to them. What feels smart to them can look sideways or painfully slow to you. Even your fights follow mismatched rules. One of you wants to clear the air on the spot while the other steps away and acts later, leaving both sides feeling like the other refuses to meet the issue head-on. Because both of you guard your own way of working, small practical clashes tend to linger as low-grade awkwardness rather than blowing over cleanly. Trying to merge into one shared work style rarely holds past the first busy afternoon. Whenever one person forces the other's pace, useful fuel leaks into quiet grudge instead of results. Where this contact pays off is coverage. Precisely because your drives do not overlap, you spot different hazards and bring complementary stamina to a long stretch of work. One handles the quick sprint while the other handles the tricky detour; one pushes straight through while the other finds a clever side door. What feels awkward during a short errand often turns into real stamina across a tough week. Once both of you agree on the finish line and leave the exact route up to each worker, two mismatched engines accomplish more than two identical ones would."
+ },
+ {
+  "id": "synastry:mars:semisextile:jupiter",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "jupiter",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "synastry:mars~b_jupiter:semisextile"
+  ],
+  "text": "Your concrete push sits right beside their generous appetite for scale. Between your Mars and their Jupiter, hands-on effort and big-picture hope share a low fence without matching stride automatically. When you start working on a goal, their support arrives warm and fast, often widening the plan a notch beyond what you pictured. You might map out a simple road trip or a small side project, and they right away spot two extra stops or a wider crowd to invite. Most days that feels upbeat and welcome. Now and then, though, their breezy faith bumps lightly against your sense of what actually takes sweat to finish. You are the one counting the hours and hauling the gear, so an offhand promise from them can leave your Mars feeling mildly stretched. On their side, your focus on immediate steps can occasionally feel a touch tight before they finish enjoying the open sky. Friction stays light and friendly, showing up more as tiny debates over scope than real clashes of will. What makes this pairing quietly useful is how each habit trims the blind edge of the other. Your drive gives their broad hopes a real foothold, turning casual talk into an actual booking, draft, or start date. Their reach, in turn, nudges your Mars to aim higher than the nearest checkbox. Around them, you notice where you were spending strong fuel on small errands while a better opening sat one step away. Even when they get carried away with a grand idea, a calm reality check from you rarely dampens their mood for more than a minute. Brief checks on size keep things smooth. A quick check on what fits the actual calendar before goodwill adds extras lets your energy and their optimism move along with very little waste."
+ },
+ {
+  "id": "synastry:mars:quincunx:jupiter",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "jupiter",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "synastry:mars~b_jupiter:quincunx"
+  ],
+  "text": "You want a clear target you can hit before sundown; they want room to explore what the target means and where else it could lead. Your Mars and their Jupiter answer different questions about scale, risk, and timing. When a joint choice comes up, like a big purchase, a career move, or a group outing, the mismatch turns practical fast. You feel ready to narrow the choices and act, while they keep widening the frame, quoting broad principles, or trusting that loose ends will work out later. To your drive, their hope can look unmoored from the real labor required. To their sense of range, your brisk urgency can feel cramped or fixated on small snags. Both instincts hold real value, yet they seldom fit smoothly on the first try. You can agree on a joint effort and only realize midway through that you pictured a tight two-week push while they imagined a sprawling six-month adventure. Annoyance builds slowly if you feel stuck carrying the logistics of promises they tossed out lightly, or if they feel you keep clipping their enthusiasm down to size. Because this is an off-angle contact rather than a flat opposition, no single big talk fixes it for good. Instead, the pairing calls for regular checks on scope and sweat. Their broad view genuinely helps your Mars avoid pouring intense effort into goals too small to repay the work. Your grounded drive genuinely helps their Jupiter test which grand ideas can hold weight in real life. When one of you names the next concrete step and the other names the larger point, the friction turns productive instead of draining. With the real budget of time and energy on the table early, ambition and labor stay on decent speaking terms."
+ },
+ {
+  "id": "synastry:mars:semisextile:saturn",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "saturn",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "synastry:mars~b_saturn:semisextile"
+  ],
+  "text": "Right as your momentum gathers, a quiet practical question from them tends to tap you on the shoulder. Your Mars sits next to their Saturn, creating a low-volume rub between forward motion and careful standards. They are not standing in your doorway blocking the exit. They are more likely asking whether the budget covers it, whether the schedule holds up, or whether the hinge will last a year. When you are eager to act, that measured tone can feel like cool water on warm iron. On their side, your rush to begin before every loose end is tied down can bring a slight crease to their brow. Still, the friction stays polite and close to the surface. On a real job, like fixing a room or keeping a shared calendar upright, you see how quickly those two habits steady each other. Your drive nudges their Saturn past slow hesitation, reminding them that a fine blueprint still needs someone to pick up the hammer and start. Their rigor nudges your Mars to tighten a loose bolt before speeding off, sparing you the chore of redoing sloppy work a week later. Small snags here usually come down to tone rather than real opposition. You can read their caution as a quiet no, and they can read your speed as carelessness. In a shared budget or a tight deadline, that slight beat of doubt can irritate you for ten seconds and save you two hours the next day. A quick sentence showing you heard their concern before you move ahead clears away most of the static. Both speeds stay intact here: you keep your spark, they keep their care, and the brief pauses between you turn raw haste into work that actually holds up."
+ },
+ {
+  "id": "synastry:mars:quincunx:saturn",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "saturn",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "synastry:mars~b_saturn:quincunx"
+  ],
+  "text": "Your urge to move and their sense of duty pull from odd corners that seldom line up neatly. With your Mars touching their Saturn at this awkward offset, drive and caution keep catching on each other at strange moments. You launch into a task with full steam, only to hit a rule, a deadline, or a serious doubt from them that seems beside the point of what you were solving. In reverse, when they are guarding a firm promise or holding a long-term line, your sudden bursts of action can feel jarring or poorly timed to them. In shared duties or tight group work, this creates a stop-and-start rhythm that tests both people's patience. You can start feeling quietly watched even when they are just trying to prevent a costly slip. They can start feeling like the grim supervisor holding the brake even when they respect your nerve. Because this contact does not invite a loud tug-of-war, strain often shows up as sighs, delays, or quiet detours where you act without telling them just to dodge another round of warnings. Those silent shortcuts only pile up extra friction later. The dynamic shifts once both of you agree on the real guardrails before work begins. Their Saturn carries sharp judgment about cost, wear, and what holds up under strain, which can save your Mars from burning months on a shaky plan. Your Mars brings the heat and nerve to break a stale routine that their Saturn would endure for years. Once both of you treat caution and speed as separate jobs rather than competing votes, the odd timing stops feeling personal. Stating limits up front instead of dropping them mid-stride gives your energy open road and keeps their standards from feeling like a brick wall."
+ },
+ {
+  "id": "synastry:mars:semisextile:uranus",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "uranus",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "synastry:mars~b_uranus:semisextile"
+  ],
+  "text": "Just as you settle into a groove, they suggest a slight detour you did not see coming. Your Mars and their Uranus sit one notch apart, so your steady drive and their restless independence trade small, lively jolts in everyday plans. Nothing breaks apart or blows up; it feels more like a tiny static spark when two sleeves brush. You might have an afternoon mapped out cleanly, and they toss in an unplanned stop or a quirky new way to handle the errand. When you are already locked on the finish line, that small twist can spark a brief flash of impatience. Meanwhile, your focused push toward a set outcome can make their Uranus fidget slightly if it starts to feel like a closed track with no side exits. Still, the mood stays brisk and lively more often than it turns tense. Their odd angle often breaks up a stale habit you did not notice you were repeating, handing your Mars a quicker or smarter move than the one you had lined up. On the flip side, your readiness to act gives their stray sparks of insight a bit of real footing. An interesting tangent actually gets tried out before their mind jumps to the next notion. You may still sigh when they swap the route five minutes before you leave the house, yet half the time their detour turns out better than your original map. Friction stays short when nobody treats a minor pivot as a slight. Leaving a small buffer in the clock keeps your drive from snarling when they improvise, and naming which parts of a plan truly stay fixed gives their freedom room to play. Those small tweaks keep the pace crisp and easy to enjoy."
+ },
+ {
+  "id": "synastry:mars:quincunx:uranus",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "uranus",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "synastry:mars~b_uranus:quincunx"
+  ],
+  "text": "Momentum meets a sudden sidestep here, and the turn often arrives with zero warning. Your Mars likes to aim its force, commit to a line of work, and push through until the job is done. Their Uranus prizes open air, surprise, and the freedom to drop a script the second it feels stale. In a joint project or a multi-day trip, those two habits turn the rhythm jerky fast. Right as you gear up to carry out a plan you both talked over, they may question the whole point, switch tools, or pull back for space. Your drive is left holding unused steam, wondering why the rules shifted midstream. From their seat, your steady push can feel oddly tight, as if your follow-through were quietly boxing in their choices. Because this contact pulls across from the side rather than colliding head-on, you seldom have one clean fight over freedom versus duty. Instead, you run into a string of small jolts and awkward reschedulings that make both of you wary of locking plans too tightly. Waiting for them to march on your straight track keeps tripping your Mars up, while expecting you to drop concrete goals on a whim wears thin just as fast. You can spend a whole week building steam only to watch them veer left on a hunch, or they can feel crowded the moment you press for a firm arrival time. Modular plans work far better than rigid ones here. Splitting out the few pieces that truly require both of you from the pieces each person runs solo keeps your focus intact and leaves their independence unbothered. Under that loose frame, their sudden originality acts as a sharp reset whenever your drive hits a rut, instead of a wrench thrown into moving gears."
+ },
+ {
+  "id": "synastry:mars:semisextile:neptune",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "neptune",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "synastry:mars~b_neptune:semisextile"
+  ],
+  "text": "Clear edges and soft weather brush lightly in everyday moments here. Your Mars wants crisp edges, direct answers, and a clear moment to begin. Their Neptune leans toward mood, daydream, and impressions that resist being pinned down too fast. In everyday contact, like setting a time to meet or sketching out a loose creative idea, that mild gap creates brief patches of fog. You ask a plain logistical question and get back a warm, open-ended reply that leaves you unsure whether the plan is actually locked in. Meanwhile, your brisk habit of cutting straight to the point can feel a bit too bright or loud when they are still soaking in the mood of a room or letting a notion take shape. Nothing here turns harsh or sneaky on its own. It is simply a quiet seam between action and imagination. Given a small measure of patience, the blend turns quietly handy. Your practical drive gives their vision a steady handrail, helping a fine idea cross the line from wish into a real sketch, meal, or gathering. Their softer style cools off extra heat in your Mars, showing you that some moments respond better to grace and timing than to another round of pushing. Even a quiet afternoon errand feels slightly gentler around them, as if your sharp hurry softens by one degree without losing its point. Small mix-ups fade fast when you check concrete details in plain, calm words. Confirming the hour, the address, or who is bringing what takes ten seconds and clears the mist before annoyance gathers. Simple clarity on the basics lets your directness and their quiet artistry share the same room with ease."
+ },
+ {
+  "id": "synastry:mars:quincunx:neptune",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "neptune",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "synastry:mars~b_neptune:quincunx"
+  ],
+  "text": "Pushing forward and finding mist instead of solid ground is the core puzzle of this contact. Your Mars looks for traction, frank intent, and clear results. Their Neptune moves through ideals, unspoken hopes, and subtle moods that rarely arrive in neat bullet points. When you set out to pin down who owns which piece of a shared venture, or when you want a straight answer in a sticky moment between friends, your force can feel like it is sinking into soft sand. You walk away thinking an agreement was set, only to learn later that they heard a gentle wish rather than a firm promise. On their side, your blunt push can feel oddly stark against the delicate vision they were holding. Rather than argue back openly, they may drift quieter or sidestep the talk. That sideways fade tests your Mars far more than a flat no ever would, because you cannot push against a doubt nobody names aloud. Yet turning up the heat only makes their Neptune pull further into haze. You are both approaching the same moment with tools built for different worlds: one built to cut timber, the other built to paint water. Guessing fills the gap with frustration fast, leaving you feeling misled and leaving them feeling cornered. Steady ground shows up when you put key agreements in plain daylight while leaving room for their intuition where strict rules do not matter. Checking aloud that you both pictured the same date, cost, or outcome stops your effort from leaking into guesswork. In turn, their imagination widens your narrow focus and opens gentle, creative paths your drive would walk straight past."
+ },
+ {
+  "id": "synastry:mars:semisextile:pluto",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "pluto",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "synastry:mars~b_pluto:semisextile"
+  ],
+  "text": "A quiet depth sits just behind the wall whenever you assert yourself around them. Your Mars moves at the surface in clear, direct bursts of will and action. Their Pluto holds depth, privacy, and a strong wish for control beneath polite talk. Because this contact sits at a small offset rather than a full collision, you rarely step into open power struggles. Instead, you feel subtle shifts in the air during high-stakes tasks or touchy choices. You make a simple, candid move and catch a brief, weighted pause from them, as though they are testing the deeper motive behind what you saw as an ordinary step. On their side, your plain push gently nudges their habit of keeping cards close, bringing minor tensions into view a little sooner than they planned. That light rub tends to make you more deliberate with your energy. Around them, empty bluster feels thin, so your Mars naturally backs its moves with real resolve rather than loud noise. Meanwhile, your clean directness can feel oddly refreshing to their Pluto, proving that a blunt disagreement does not have to hide a secret plot. Even in routine money talks or planning calls, you notice how much calmer the room stays when every motive sits right on the table. Brief patches of guardedness pass fast when both people keep their speech plain. Stating what you want without extra drama gives them less reason to read between the lines. Hearing a real concern from them instead of silence shows your drive where the firm edge sits. Ordinary candor turns this low-key contact into quiet backbone, adding weight to your effort without turning daily life into a chess match."
+ },
+ {
+  "id": "synastry:mars:quincunx:pluto",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "pluto",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "synastry:mars~b_pluto:quincunx"
+  ],
+  "text": "What feels like a quick practical move to you can register as a question of deep leverage to them. Your Mars works in plain daylight: you want something, you act, you get irritated, you move on. Their Pluto reads the room at a much heavier depth, tracking stakes, trust, and who holds real sway beneath small talk. Because those two scales do not match cleanly, routine moments can suddenly grow strangely dense. Splitting control over shared funds or settling an ordinary disagreement may carry an odd weight you cannot quite name. You push for a fast answer and hit quiet, solid resistance. You step back, baffled, only to sense they still feel a serious issue went untouched. To their Pluto, your briskness can look like brushing past the real gravity of a choice. To your Mars, their guarded reserve can feel like hidden pressure where plain talk would have solved things in two minutes. Subtle tests of will leave both sides tired and empty-handed, and pretending the tension is not there rarely makes it fade. You can catch yourself acting louder just to get a clear reaction, while they grow quieter to keep hold of their footing. What breaks the logjam is naming the real stakes aloud before small rubs turn strategic. Slowing down long enough to ask what matters deeply to them in a choice keeps them from digging in silently. Hearing directly from them what feels non-negotiable lets your Mars respect the line without feeling steered from behind the curtain. Once hidden agendas step into daylight, your energy stops colliding with their depth. Surface speed and deep seriousness never fuse without effort here, yet steady plain speech keeps the power clean and usable."
+ },
+ {
+  "id": "synastry:mars:semisextile:chiron",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "chiron",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "synastry:mars~b_chiron:semisextile"
+  ],
+  "text": "Your everyday briskness occasionally brushes past an old sore spot they carry, rarely hard enough to bruise it, yet close enough that you both catch the wince. Your Mars moves with plain energy and a quick bias toward action. Their Chiron marks a place where they have felt awkward, raw, or hard-tested, and where they have also earned real craft and wisdom. In small moments, like stepping in to help with a skill they doubt or speaking fast during a minor snag, your casual directness can graze that tender edge. You meant only to save time or fix the glitch, and for a second they pull back or go quiet. On your side, seeing how carefully they handle that area can feel mildly puzzling at first, since your habit is to push straight past small stumbles without dwelling on them. Because the contact is mild, those brushes seldom turn into heavy scenes. Instead, they act as quiet nudges to pay closer mind to your tone. Their seasoned patience and awareness of what hurts can gently refine your Mars, showing you the thin line between useful firmness and careless roughness. At the same time, your matter-of-fact nerve around daily snags can steady them, proving that one slip does not spoil the whole day. Over repeated small moments, they see that your plain pace holds no sting, and you learn to spot the exact subjects where a lighter hand goes twice as far. Small courtesies carry real weight here. Checking whether they want a hand before stepping into their task, or softening a clipped remark with plain warmth, keeps your drive welcome rather than sharp. Modest care lets your strength and their hard-won insight sit side by side with genuine respect."
+ },
+ {
+  "id": "synastry:mars:quincunx:chiron",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "chiron",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "synastry:mars~b_chiron:quincunx"
+  ],
+  "text": "Well-meant urgency lands sideways here more often than you expect. Your Mars meets trouble by charging in, fixing what broke, and refusing to sit around with discomfort. Their Chiron holds an older, tender place where blunt fixes sting more than they help, and where confidence has grown slowly through hard-won skill. Put the two of you together when they are sorting out a mistake they already feel raw about, or trying work outside their comfort zone, and the gap shows right away. You step in with brisk tips or grab the wheel to clear the jam, sure you are being useful, only to see your push leave them feeling exposed or small. In the other direction, their careful pause around that sore spot can puzzle your drive. You are left wondering why a clean, simple fix runs into such cautious pushback. Both of you act in good faith, yet you are bringing a sprint mindset to ground that asks for slow, steady footing. Trying to toughen them up with blunt pep talks backfires fast, while tiptoeing around them completely leaves your Mars feeling cramped and fake. You may even pull back from helping at all after one awkward miss, which only adds distance where simple warmth was needed. The workable groove comes from checking before you step in. Letting them name what kind of backup actually helps turns your force into solid support instead of crowding their lane. Watching how they shape an old limit into quiet competence also teaches your Mars a kind of grit that pure speed never builds alone. The footing still calls for small adjustments, yet each honest pause turns awkwardness into steady trust."
+ },
+ {
+  "id": "synastry:mars:semisextile:true_node",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "true_node",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "synastry:mars~b_true_node:semisextile"
+  ],
+  "text": "Your ordinary readiness to start sits right next to the unfamiliar road they are learning to walk. Your Mars acts out of reflex, appetite, and direct nerve. Their North Node points toward skills, habits, and choices that still feel new and slightly awkward to them. Because this contact is mild and neighborly, you do not shove them toward change or turn their growth into a chore. Instead, your daily example quietly nudges them at the outer edges of old habit. Watching you speak up in a room, test a rough idea, or accept a small mess just to get moving gives them a low-pressure look at what forward nerve looks like in real life. Now and then, your pace runs half a step ahead of where they feel ready to go. You might expect them to jump into a new role when they still need a quiet hour to find their footing, sparking a brief flicker of hesitation. On your side, their careful curiosity about ground that feels second nature to you slows things down just enough to make you look twice at moves you usually run on reflex. That small pause serves you too, because explaining why you act the way you do sharpens your own aims. You rarely expect to learn much from someone just starting out in your strong suit, yet their fresh questions catch lazy habits you stopped noticing years ago. Nothing loud or grand has to happen for this pairing to pay off. Calm, low-key backing fits their learning curve far better than pressure, and leaving room for them to pick only the pieces of your pace that fit keeps the exchange generous and light."
+ },
+ {
+  "id": "synastry:mars:quincunx:true_node",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "mars",
+   "b": "true_node",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "synastry:mars~b_true_node:quincunx"
+  ],
+  "text": "Practiced instinct meets an unfamiliar learning curve on uneven ground here. Your Mars knows how to move fast, defend its corner, and act on what it wants without second thoughts. Their North Node marks the stretch of life where they are still clumsy, curious, and deliberately testing habits that do not come on reflex. When the two of you share a goal where you move by habit and they are still learning the ropes, cross-purposes show up quickly. Your crisp speed can pull them back into old, passive ways just to keep pace with you. Or your impatience with slow first drafts can make their new tries feel judged before they ever take root. From your chair, their careful trial-and-error can feel roundabout when your drive spots a much quicker shortcut right in front of you. Your seasoned habits simply solve a different task than the stretch they are practicing. Pushing them to copy your tempo misses the point of what they are building, while sitting on every ounce of your own energy leaves you restless and sour. The pairing works smoothly once both people notice whose frontier is on the table. When a job belongs to their new ground, letting their learning speed set the clock gives them real space to stretch while your blunt questions keep their plans tied to fact. When a moment calls for fast action rather than practice, your Mars takes the lead openly without asking them to mirror your style. Even when both of you stumble over the timing, owning the mismatch keeps irritation brief and practical. Clean handoffs let your force and their growing edge inform each other without getting tangled."
+ }
+]

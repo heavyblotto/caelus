@@ -3,6 +3,7 @@
  * after new slices land; do not edit the imports or the set list by hand.
  */
 import b2Stations from "../data/passages/b2-stations.json" with { type: "json" };
+import b2TransitHousesChiron from "../data/passages/b2-transit-houses-chiron.json" with { type: "json" };
 import b2TransitHousesJupiter from "../data/passages/b2-transit-houses-jupiter.json" with { type: "json" };
 import b2TransitHousesMars from "../data/passages/b2-transit-houses-mars.json" with { type: "json" };
 import b2TransitHousesMercury from "../data/passages/b2-transit-houses-mercury.json" with { type: "json" };
@@ -11,8 +12,13 @@ import b2TransitHousesNeptune from "../data/passages/b2-transit-houses-neptune.j
 import b2TransitHousesPluto from "../data/passages/b2-transit-houses-pluto.json" with { type: "json" };
 import b2TransitHousesSaturn from "../data/passages/b2-transit-houses-saturn.json" with { type: "json" };
 import b2TransitHousesSun from "../data/passages/b2-transit-houses-sun.json" with { type: "json" };
+import b2TransitHousesTrueNode from "../data/passages/b2-transit-houses-true-node.json" with { type: "json" };
 import b2TransitHousesUranus from "../data/passages/b2-transit-houses-uranus.json" with { type: "json" };
 import b2TransitHousesVenus from "../data/passages/b2-transit-houses-venus.json" with { type: "json" };
+import b2TransitsChiron1 from "../data/passages/b2-transits-chiron-1.json" with { type: "json" };
+import b2TransitsChiron2 from "../data/passages/b2-transits-chiron-2.json" with { type: "json" };
+import b2TransitsChiron3 from "../data/passages/b2-transits-chiron-3.json" with { type: "json" };
+import b2TransitsChiron4 from "../data/passages/b2-transits-chiron-4.json" with { type: "json" };
 import b2TransitsJupiter1 from "../data/passages/b2-transits-jupiter-1.json" with { type: "json" };
 import b2TransitsJupiter2 from "../data/passages/b2-transits-jupiter-2.json" with { type: "json" };
 import b2TransitsJupiter3 from "../data/passages/b2-transits-jupiter-3.json" with { type: "json" };
@@ -25,6 +31,17 @@ import b2TransitsMercury1 from "../data/passages/b2-transits-mercury-1.json" wit
 import b2TransitsMercury2 from "../data/passages/b2-transits-mercury-2.json" with { type: "json" };
 import b2TransitsMercury3 from "../data/passages/b2-transits-mercury-3.json" with { type: "json" };
 import b2TransitsMercury4 from "../data/passages/b2-transits-mercury-4.json" with { type: "json" };
+import b2TransitsMinorChiron from "../data/passages/b2-transits-minor-chiron.json" with { type: "json" };
+import b2TransitsMinorJupiter from "../data/passages/b2-transits-minor-jupiter.json" with { type: "json" };
+import b2TransitsMinorMars from "../data/passages/b2-transits-minor-mars.json" with { type: "json" };
+import b2TransitsMinorMercury from "../data/passages/b2-transits-minor-mercury.json" with { type: "json" };
+import b2TransitsMinorMoon from "../data/passages/b2-transits-minor-moon.json" with { type: "json" };
+import b2TransitsMinorNeptune from "../data/passages/b2-transits-minor-neptune.json" with { type: "json" };
+import b2TransitsMinorPluto from "../data/passages/b2-transits-minor-pluto.json" with { type: "json" };
+import b2TransitsMinorSaturn from "../data/passages/b2-transits-minor-saturn.json" with { type: "json" };
+import b2TransitsMinorSun from "../data/passages/b2-transits-minor-sun.json" with { type: "json" };
+import b2TransitsMinorUranus from "../data/passages/b2-transits-minor-uranus.json" with { type: "json" };
+import b2TransitsMinorVenus from "../data/passages/b2-transits-minor-venus.json" with { type: "json" };
 import b2TransitsMoon1 from "../data/passages/b2-transits-moon-1.json" with { type: "json" };
 import b2TransitsMoon2 from "../data/passages/b2-transits-moon-2.json" with { type: "json" };
 import b2TransitsMoon3 from "../data/passages/b2-transits-moon-3.json" with { type: "json" };
@@ -50,6 +67,9 @@ import b2TransitsSun1 from "../data/passages/b2-transits-sun-1.json" with { type
 import b2TransitsSun2 from "../data/passages/b2-transits-sun-2.json" with { type: "json" };
 import b2TransitsSun3 from "../data/passages/b2-transits-sun-3.json" with { type: "json" };
 import b2TransitsSun4 from "../data/passages/b2-transits-sun-4.json" with { type: "json" };
+import b2TransitsTrueNode1 from "../data/passages/b2-transits-true-node-1.json" with { type: "json" };
+import b2TransitsTrueNode2 from "../data/passages/b2-transits-true-node-2.json" with { type: "json" };
+import b2TransitsTrueNode3 from "../data/passages/b2-transits-true-node-3.json" with { type: "json" };
 import b2TransitsUranus1 from "../data/passages/b2-transits-uranus-1.json" with { type: "json" };
 import b2TransitsUranus2 from "../data/passages/b2-transits-uranus-2.json" with { type: "json" };
 import b2TransitsUranus3 from "../data/passages/b2-transits-uranus-3.json" with { type: "json" };
@@ -69,6 +89,7 @@ const set = (id: string, family: PassageSet["family"], data: unknown): PassageSe
 
 export const passageSets: PassageSet[] = [
   set("b2-stations", "transit-station", b2Stations),
+  set("b2-transit-houses-chiron", "transit-house", b2TransitHousesChiron),
   set("b2-transit-houses-jupiter", "transit-house", b2TransitHousesJupiter),
   set("b2-transit-houses-mars", "transit-house", b2TransitHousesMars),
   set("b2-transit-houses-mercury", "transit-house", b2TransitHousesMercury),
@@ -77,8 +98,13 @@ export const passageSets: PassageSet[] = [
   set("b2-transit-houses-pluto", "transit-house", b2TransitHousesPluto),
   set("b2-transit-houses-saturn", "transit-house", b2TransitHousesSaturn),
   set("b2-transit-houses-sun", "transit-house", b2TransitHousesSun),
+  set("b2-transit-houses-true-node", "transit-house", b2TransitHousesTrueNode),
   set("b2-transit-houses-uranus", "transit-house", b2TransitHousesUranus),
   set("b2-transit-houses-venus", "transit-house", b2TransitHousesVenus),
+  set("b2-transits-chiron-1", "transit-aspect", b2TransitsChiron1),
+  set("b2-transits-chiron-2", "transit-aspect", b2TransitsChiron2),
+  set("b2-transits-chiron-3", "transit-aspect", b2TransitsChiron3),
+  set("b2-transits-chiron-4", "transit-aspect", b2TransitsChiron4),
   set("b2-transits-jupiter-1", "transit-aspect", b2TransitsJupiter1),
   set("b2-transits-jupiter-2", "transit-aspect", b2TransitsJupiter2),
   set("b2-transits-jupiter-3", "transit-aspect", b2TransitsJupiter3),
@@ -91,6 +117,17 @@ export const passageSets: PassageSet[] = [
   set("b2-transits-mercury-2", "transit-aspect", b2TransitsMercury2),
   set("b2-transits-mercury-3", "transit-aspect", b2TransitsMercury3),
   set("b2-transits-mercury-4", "transit-aspect", b2TransitsMercury4),
+  set("b2-transits-minor-chiron", "transit-aspect", b2TransitsMinorChiron),
+  set("b2-transits-minor-jupiter", "transit-aspect", b2TransitsMinorJupiter),
+  set("b2-transits-minor-mars", "transit-aspect", b2TransitsMinorMars),
+  set("b2-transits-minor-mercury", "transit-aspect", b2TransitsMinorMercury),
+  set("b2-transits-minor-moon", "transit-aspect", b2TransitsMinorMoon),
+  set("b2-transits-minor-neptune", "transit-aspect", b2TransitsMinorNeptune),
+  set("b2-transits-minor-pluto", "transit-aspect", b2TransitsMinorPluto),
+  set("b2-transits-minor-saturn", "transit-aspect", b2TransitsMinorSaturn),
+  set("b2-transits-minor-sun", "transit-aspect", b2TransitsMinorSun),
+  set("b2-transits-minor-uranus", "transit-aspect", b2TransitsMinorUranus),
+  set("b2-transits-minor-venus", "transit-aspect", b2TransitsMinorVenus),
   set("b2-transits-moon-1", "transit-aspect", b2TransitsMoon1),
   set("b2-transits-moon-2", "transit-aspect", b2TransitsMoon2),
   set("b2-transits-moon-3", "transit-aspect", b2TransitsMoon3),
@@ -116,6 +153,9 @@ export const passageSets: PassageSet[] = [
   set("b2-transits-sun-2", "transit-aspect", b2TransitsSun2),
   set("b2-transits-sun-3", "transit-aspect", b2TransitsSun3),
   set("b2-transits-sun-4", "transit-aspect", b2TransitsSun4),
+  set("b2-transits-true-node-1", "transit-aspect", b2TransitsTrueNode1),
+  set("b2-transits-true-node-2", "transit-aspect", b2TransitsTrueNode2),
+  set("b2-transits-true-node-3", "transit-aspect", b2TransitsTrueNode3),
   set("b2-transits-uranus-1", "transit-aspect", b2TransitsUranus1),
   set("b2-transits-uranus-2", "transit-aspect", b2TransitsUranus2),
   set("b2-transits-uranus-3", "transit-aspect", b2TransitsUranus3),

@@ -1,0 +1,338 @@
+[
+  {
+    "id": "transit:uranus:semisextile:sun",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "sun",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:uranus~natal_sun:semisextile"
+    ],
+    "text": "Something small in how you present yourself starts to feel half a beat behind who you actually are. This thirty-degree contact between moving Uranus and your natal Sun rarely arrives with fireworks or sudden breaks. Instead, a light hum of restlessness gathers around your normal identity. It nudges you to tinker with habits, roles, and tastes that still mostly work. Because Uranus moves slowly across the sky, this weather stays with you for many months, and often past a full year.\n\nWhile the angle tightens, you tend to notice mild impatience with routines you normally defend. A work schedule, a look you wear out of habit, or the steady part you play among friends starts to itch just enough to invite small tests. Nothing forces your hand. Near each exact touch, those minor tests come into sharper focus. You might change how you start your mornings, pick up a new skill at work, or speak a little more plainly when a room bores you. Friends and coworkers rarely see a grand remake, yet they sense a fresher pulse in how you move through the day. People who know you well may notice you laughing more easily at old habits you used to guard with pride. Once Uranus pulls clear of the exact degree, the tweaks that truly fit become second nature. The passing whims drop away without making a mess.\n\nUranus reverses course each year, so this modest nudge usually visits three times, and at times up to five. A casual hunch on the opening sweep can get trimmed down to size on the backward turn, then settle into an easy new standard on the last pass. The real snag is brushing off the signal just because it stays quiet. Ignoring that low buzz leaves a dull film of boredom over your drive and confidence. You get the most out of this rare chapter when you allow small upgrades before staleness sets in. Testing fresh ways to spend your time keeps a solid life feeling awake. What stays with you afterward is a cleaner, lighter match between your outer persona and the person living inside it."
+  },
+  {
+    "id": "transit:uranus:quincunx:sun",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "sun",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:uranus~natal_sun:quincunx"
+    ],
+    "text": "A sideways pull between the life you stand behind and a sudden hunger for room defines this long chapter. Transiting Uranus forms a 150-degree angle to your natal Sun, setting your core purpose and your urge for freedom on two tracks that do not merge cleanly. You are not facing a blunt head-on clash where one side wipes out the other. Instead, you live with an off-beat strain that keeps asking for smart side doors over the better part of a year or longer.\n\nEarly on, as Uranus draws near the exact point, a vague edge creeps into your pride and stamina. Commitments you chose gladly can feel oddly tight on random mornings, while abrupt flashes of independence surprise even you. Around the peak passes, outside curveballs or quick shifts in your own drive show where your self-image has grown stiff. At work, a surprise switch in tools, bosses, or duties may ask you to bend without losing your craft. At home and in close ties, people who lean on your steady presence can feel puzzled when you suddenly need an evening off the grid. Pushing through as if nothing changed usually breeds quiet fatigue and sharp words over minor hassles. Once the exact hit loosens and begins to widen, the awkward edge cools down. You start to see which workarounds actually hold weight.\n\nBecause Uranus pauses and backtracks across the same strip of sky, you normally meet this odd angle three times, and at times more. The first pass flags the itch in plain daylight. A middle visit during the backward loop presses you to edit an overstep or rethink a rushed detour. The final pass lets you set separate hours for both your steady goals and your wilder streak. Clinging harder to an old script rarely calms this weather, yet blowing up sound plans only leaves regret behind. Giving your free side a real place on the calendar keeps your core direction intact. In the wake of this transit, your sense of self feels more supple, honest, and tough."
+  },
+  {
+    "id": "transit:uranus:semisextile:moon",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "moon",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:uranus~natal_moon:semisextile"
+    ],
+    "text": "Your daily sense of comfort picks up faint static during this slow Uranian transit to your natal Moon. Placed one sign apart in the sky, the urge for fresh air and your instinct for safety do not speak the same dialect. Yet neither tries to knock the other down. Across many months, and often past a full year, home life and private moods answer to quiet currents of renewal.\n\nBefore the angle reaches exactness, small tremors stir in the background of daily life. You might move a chair to a brighter corner on a whim, tire of meals you usually love, or react in a new way to a family habit that never irked you before. When the contact arrives at its sharpest point, brief bursts of clear feeling cut straight through autopilot. You spot how much of your comfort runs on old custom rather than what your body and heart want today. Small shifts in how you rest, cook, or unwind at night bring outsized relief. People who share your home may wonder why familiar rules feel slightly snug all at once, though calm, plain talk clears those ripples fast. As Uranus drifts past the exact degree, your nerves drop back into a steady rhythm that still feels like home, only airier.\n\nAnnual backward motion spreads this quiet tuning across several passes, most often three and at times five. What shows up as a mild domestic itch on the opening sweep can grow into a smart update to household chores by the middle pass. On the final touch, that fresher pattern locks in without fuss. Trouble tends to sprout only if you treat every brief mood shift like an emergency, or if you ignore your craving for lighter air indoors. Small, gentle tweaks in your personal space soothe your nerves far better than sweeping shakeups. By the time Uranus moves clear, your private sanctuary feels less dusty and far more awake to who you are right now."
+  },
+  {
+    "id": "transit:uranus:quincunx:moon",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "moon",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:uranus~natal_moon:quincunx"
+    ],
+    "text": "Warmth and breathing room keep stepping on each other's toes. Transiting Uranus is forming a quincunx to your natal Moon, putting your gut need for safety and a soft landing against a sudden wire in your nervous system that fires for distance and zero strings attached. Because these two needs run on clashing clocks, trying to feed both in the same hour leaves you wired and oddly out of sorts across months or a full year.\n\nAs the transit builds, sleep, meals, or household plans can turn subtly uneven. You might guard your alone time fiercely on Tuesday and feel strangely adrift by Friday, wondering why old comforts miss the mark. At the exact hits, a small shakeup at home, a sudden change in family plans, or a sharp wave of cool distance puts the mismatch in plain sight. Loved ones or housemates can read your need for space as a snub if it leaks out sideways. On the flip side, forcing yourself to play caretaker while your own tank is dry sparks quick, edgy moods. Once the angle widens and eases off, the hum dies down. You see how much strain came from acting like you only had one emotional gear.\n\nSlow outer-planet loops carry Uranus over this awkward spot three or more times before it leaves for good, revealing a tight home habit on the opening pass, inviting quieter boundary repair on the backward return, and settling a roomier living rhythm on the closing sweep. Neither total closeness nor cool distance solves the riddle on its own. What steadies your mood is taking turns cleanly, giving real care when you are present and claiming guilt-free quiet when you need to reset. Through that uneven stretch, you learn how to stay deeply anchored without turning your own comfort zone into a box."
+  },
+  {
+    "id": "transit:uranus:semisextile:mercury",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "mercury",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:uranus~natal_mercury:semisextile"
+    ],
+    "text": "Fresh thoughts arrive half a step off the beat of your normal mind while Uranus moves into a thirty-degree angle with your natal Mercury. Your focus does not shatter or run wild. Instead, small bright sparks tap at the edge of your daily logic, nudging you to refresh how you read, speak, and handle routine puzzles. Given how slowly Uranus crawls, this light mental tune-up stretches across months and often lasts more than a year.\n\nIn the lead-up to exactness, slight snags show up in your usual workflow. Familiar apps or filing habits start to feel clunky. Stock ways of pitching an idea fall a bit flat, and odd topics outside your normal field keep tugging at your sleeve. Around each exact hit, a few quirky insights turn out to be handy right away. A small tweak to how you take notes, run calls, or plan errands trims away hours of quiet drag. Stray chats with offbeat thinkers drop seeds that keep sprouting long after the talk ends. Even short trips and daily reading feel livelier when you stray a block off your usual path. Once Uranus inches past the exact degree, the buzz fades and leaves sharper mental habits behind without rattling your focus.\n\nUranus backs up once every year, so this modest mental nudge usually pays three to five visits. Early passes drop strange questions that seem half-formed at first glance. Middle passes let you test whether a clever shortcut holds up under real work. The last pass folds the best upgrades into how you write, plan, and talk every day. Because the pressure stays light, staying on mental autopilot is easy, and small hunches can slip past if you write them off as noise. Treating stray ideas as low-risk tests works well, especially when you write them down and check them with fresh eyes later. Over the full arc, your mind grows quicker at the edges while keeping the clear, steady logic you already trust."
+  },
+  {
+    "id": "transit:uranus:quincunx:mercury",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "mercury",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:uranus~natal_mercury:quincunx"
+    ],
+    "text": "Your mind wants neat rows while your intuition keeps darting sideways down unmarked alleys. When transiting Uranus reaches a quincunx to your natal Mercury, flashes of bright thought rarely show up in tidy order or at polite hours. They cut into careful work, scramble your normal talking points, and poke holes in plans you thought were nailed shut. Because this outer planet moves slowly, the mental shift runs for many months and often tops a full year.\n\nDuring the approach, scattered focus and minor schedule snags warn that your old system is running hot. Words can leave your mouth sharper or stranger than you meant, and dry paperwork feels twice as draining as usual. Around the exact hits, a surprise piece of news, a tech glitch, or an abrupt change of mind pushes you to rethink how you share facts and organize your day. Coworkers or kin may lose the thread of your leaps if you skip the middle steps. At the same time, stuffing your thoughts into stiff old scripts drains the spark right out of your voice. Once the aspect pulls off the exact mark, the static clears. You can tell which wild insights deserve real build time and which were just nervous chatter.\n\nRepeat visits are normal here as Uranus turns backward and then moves forward again, spreading the work across three or more rounds. The first hit often jars an automatic habit of speech or planning. A second pass during the backstep rewards slow editing and turning bold leaps into plain English. The final touch builds a sturdy bridge between order and fresh thought. Trying to hush every odd hunch only breeds brain fog, yet chasing every bright side trail wrecks your day. Keeping separate slots for routine work and free-form note-taking lets both sides breathe. When this chapter winds down, your voice carries fresh bite and a stronger knack for explaining strange truths in plain words."
+  },
+  {
+    "id": "transit:uranus:semisextile:venus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "venus",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:uranus~natal_venus:semisextile"
+    ],
+    "text": "Tastes, friendships, and daily pleasures go through a light refresh under this thirty-degree transit from Uranus to your natal Venus. Rather than shaking up love or money overnight, the season acts like cracking a window in a warm room. A cool draft of newness drifts through what catches your eye, who you enjoy spending time with, and what feels worth your cash. Because Uranus travels at a patient pace, this gentle breeze stays around for months, often past a full year.\n\nAs Uranus moves toward the exact angle, faint boredom touches your social calendar and style habits. Old favorite spots, standard weekend plans, or a closet full of safe picks can look slightly tired without feeling wrong. Near each exact touch, small breaks from your normal type feel lively and fun. You might click with a new friend far outside your usual crowd, warm up to music or art you once skipped, or make a crisp little update to your look or spending habits. In steady close bonds, tiny shifts in shared routines keep warmth fresh without rattling trust. Money choices also benefit from small, clever updates rather than big splurges. When the exact point slips behind and separation sets in, passing whims fade cleanly, leaving the fresher tastes that truly match you.\n\nYearly backward motion brings Uranus over this degree three times, and at times up to five. What pops up as a light curiosity on the first pass gets tested for real staying power on the middle visit, then folds smoothly into your social or creative life on the closing sweep. The only real trap is mistaking mild staleness for a deep flaw in a bond, or ignoring small urges for variety until affection feels flat. Low-stakes tests fit this sky cleanly, letting fresh air touch your friendships, art, and comfort without fuss. By the close of this stretch, your sense of style and closeness feels livelier and less tied to habit."
+  },
+  {
+    "id": "transit:uranus:quincunx:venus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "venus",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:uranus~natal_venus:quincunx"
+    ],
+    "text": "Warmth and free space pull at strange angles now. With transiting Uranus in quincunx to your natal Venus, you still care deeply about closeness, beauty, and easy peace, yet a restless streak keeps asking for air, novelty, or different ground rules. Neither side wants to wipe the other out. That is why the stretch feels awkward: old scripts for love, friendship, or money stop matching your real mood across many months, and often past a year.\n\nIn the buildup before exactness, polite habits in close ties begin to pinch in odd spots. You may feel sudden mixed feelings about a social duty, a surprising pull toward someone unlike your usual type, or choppy impulses with extra cash. Small aesthetic choices can feel oddly urgent too, as colors, rooms, or clothes you liked last year suddenly look flat. Around the exact contacts, the mismatch asks for plain adjustments. A partner or close friend might want cozy reassurance on the very night you crave total quiet by yourself. A shared budget or creative venture that once ran smoothly can need new terms because your tastes have shifted. Faking smooth harmony breeds quiet resentment under the table, yet bolting the moment things feel bumpy cuts off people you truly value. As Uranus separates from the exact point, the tense edge softens and reveals where frank talk eased the knot.\n\nBecause Uranus backtracks each year, this relational and money tune-up tends to unfold across three or more distinct passes. An early pinch gets exposed on the first sweep, unspoken rules surface for honest review during the retrograde return, and fairer, looser deals lock in as Uranus clears the degree for good. Creative work and personal style also wake up once you stop forcing a neat match and let bold contrasts sit side by side. What stays with you is a surer touch for loving people closely while keeping your own freedom and evolving taste intact."
+  },
+  {
+    "id": "transit:uranus:semisextile:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "mars",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:uranus~natal_mars:semisextile"
+    ],
+    "text": "Your usual gear ratio shifts by half a notch under this thirty-degree transit from Uranus to your natal Mars. Drive, nerve, and physical pace stay close to normal, yet tiny timing hiccups and quick bursts of restless zip nudge you to update how you get things done. Since Uranus crawls slowly across the zodiac, this low-key mechanical tune-up unfolds across many months and often runs past a year.\n\nAs the angle tightens toward exactness, light impatience pops up around slow setups, dull chores, and stiff work habits. You might feel sudden waves of get-up-and-go at odd hours, paired with mild annoyance when simple steps drag on. Routine errands or stale exercise plans can feel slightly dull, nudging you to look for faster, livelier methods. Around the exact hits, small clever workarounds pay off fast. Flipping the order of your morning, mixing up how you move your body, or hitting a stuck task from a side door clears drag that sheer sweat only made worse. In tense moments with coworkers or family, quick plain honesty stops minor gripes from piling up, as long as you hold back from snapping over small delays. When the separation widens, your daily tempo evens out and the smoother tactics stay right in your pocket.\n\nYearly retrograde loops normally carry Uranus over this spot three to five times. An early spurt of restlessness points out a clunky habit on the first touch. A backward pass lets you trim that fix into a smarter daily rhythm. The last pass turns it into easy, agile drive you barely have to think about. Trying to muscle every task through pure force misses the quiet gift here, while burning stamina on random tangents leaves jobs half-built. Small, focused tests with pace and craft give the extra spark clean work to do. Your willpower comes out running with less friction and a sharper eye for when to pivot rather than push harder."
+  },
+  {
+    "id": "transit:uranus:quincunx:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "mars",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:uranus~natal_mars:quincunx"
+    ],
+    "text": "Straight lines keep bending sideways across this long quincunx from transiting Uranus to your natal Mars. Your natural way of taking action, chasing goals, and burning off steam runs into odd timing, strange detours, and quick jolts of nervous voltage. Over many months, and often a full year or more, blunt forward push rarely gives you the clean win it used to unless you adjust your aim as you move.\n\nWhile the angle draws closer, restlessness builds in your muscles and your calendar. Plans stall for quirky reasons, gear or travel plans act up, and tiny delays spark more heat than they deserve. At work and at home, you can feel out of sync with other people's pace, eager to sprint while everyone else is still reading the rules. Near each exact touch, strain peaks around pace and control. You may feel split between grinding hard at a big target and tossing the whole plan aside just to feel free again. Rushing while keyed up raises the odds of clumsy slips and sharp spats, most of all with people whose tempo clashes with yours. Once the peak eases and Uranus pulls away, the heat cools down. You can tell which fights truly earned your fire and which odd detours kept you out of a dead end.\n\nUranus rarely wraps up a touch in one clean pass, as backward motion carries it across the same point three or more times. Getting caught off balance early shows where your effort is spread too thin, the retrograde turn slows the pace enough to rethink your plan, and the closing crossing lets you act with fresh skill rather than twitchy force. Physical outlets that blend movement with variety help drain spare voltage without wrecking your focus. Neither sitting on your hands nor charging blindly fits this off-beat angle. What works best is staying light on your feet, pacing bursts of drive, and letting surprise turns guide your grit toward smarter roads."
+  },
+  {
+    "id": "transit:uranus:semisextile:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "jupiter",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:uranus~natal_jupiter:semisextile"
+    ],
+    "text": "Quiet openings appear just past your usual skyline. Transiting Uranus forms a semisextile to your natal Jupiter, pairing your broad outlook and standing faith with quick updates and fresh angles. Placed thirty degrees apart, the two brush shoulders lightly across a long run of months, often stretching past a year, inviting modest updates to how you learn and grow.\n\nBefore exactness arrives, a soft itch of curiosity pulls at your long-range plans and standing beliefs. A book, a side class, a short trip, or an unusual point of view catches your eye, even though it sits slightly off your main road. Old moral certainties or tidy work plans feel a shade small around the edges, yet nothing cracks open in crisis. Around the exact hits, neat strokes of timing open side doors that feel quirky yet useful. You might meet someone from a different trade who sparks a sharp idea, spot a fresh twist for writing or teaching, or find a modest chance to stretch your skills without betting the farm. Nothing here asks for a wild leap of faith. As the contact eases and separates, the promising side trails stay open while passing novelties drift out of sight.\n\nBecause Uranus slows and backs up once a year, this light breeze of chance tends to visit three times, and at times up to five. What begins as a modest lead or quirky concept gets weighed against your deeper values during the backward sweep before folding into normal life on the final pass. The real risk is missing small doors because they show up in plain wrapping or look too minor to reshape your path. Staying open to modest edits in your outlook keeps your hopes fresh and real. Your beliefs come away less dusty, and your sense of what is possible carries a livelier, more original spark."
+  },
+  {
+    "id": "transit:uranus:quincunx:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "jupiter",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:uranus~natal_jupiter:quincunx"
+    ],
+    "text": "Grand plans meet quirky detours across this 150-degree transit from Uranus to your natal Jupiter. Your hunger to grow, trust big dreams, and push horizons does not mesh cleanly with Uranus's habit of poking holes in stale assumptions and trimming fat. Across a long stretch of months, and often past a year, your spirits stay lively, yet progress comes through uneven side steps instead of smooth sailing.\n\nAs the angle tightens, biting off too much happens faster than usual. You might feel tempted to chase a flashy shortcut, scale up a venture before the basics hold water, or defend a favorite theory even while fresh facts keep nudging against it. Conversations with teachers, mentors, or peers from outside your world can stir useful doubt about plans you thought were obvious. Around the exact hits, a surprise turn in schedules, travel, budgets, or group rules asks you to resize a big goal or reach it from a side street. In work and study, sweeping ideas bump into stubborn real-world quirks, pushing you to trim what looked effortless on a whiteboard. Friends and partners may also push back if your sudden optimism skips practical details they have to carry. Once Uranus moves past the exact mark and widens the gap, the awkward fog lifts. What stays standing is a leaner, tougher version of your first dream.\n\nBackward loops mean Uranus normally crosses this exact degree three or more times, spotlighting an oversized guess on the opening pass, rewarding honest edits and cleaner math during the backstep, and leaving a smarter style of growth in place by the last sweep. Treating surprise course edits as personal insults only stiffens your neck, while dumping sound long-range plans at the first bump wastes hard-won ground. Pairing bold curiosity with realistic limits keeps growth healthy and fun. Your hope ends up resting on sharper judgment, far better at pivoting when real life goes off script."
+  },
+  {
+    "id": "transit:uranus:semisextile:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "saturn",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:uranus~natal_saturn:semisextile"
+    ],
+    "text": "Small creaks in old frameworks ask for quiet upkeep. Sitting thirty degrees from your natal Saturn, transiting Uranus spots whatever has turned stiff or slow inside your duties, grit, and sturdy foundations. At this close neighboring angle, neither side tries to topple the other. Instead, a calm, steady tap runs across many months, often beyond a year, showing where light updates keep good work from turning brittle.\n\nDuring the approach, tiny snags pop up in setups you trust every day. A career routine, a house chore list, a budget habit, or a firm work rule shows mild wear, reminding you that lasting things still need oil on the hinges. You may notice yourself sighing at steps that used to feel automatic, sensing there has to be a cleaner way without throwing out the whole plan. Near each exact touch, clean upgrades slip into place with little fuss. You might trim dead weight from a workflow, hand off a task you kept gripping out of habit, or relax one stiff standard without lowering your craft. Bosses, elders, and long-term partners rarely fight these measured tweaks because the core frame stays visibly sound. Even your relationship to time softens slightly as better habits free up quiet pockets in the week. As Uranus pulls clear of the exact point, the updated setup settles smoothly and carries heavy loads with less strain.\n\nBecause Uranus backs up once a year, this steady tune-up usually spans three to five passes. Each revisit lets you spot a rusty joint, test a small fix under ordinary weight during the retrograde turn, and weave the cleaner design into daily habit once the direct sweep returns. Brushing off mild friction out of loyalty to the old way leaves needless weight on your back, while tearing down sturdy duties out of sheer boredom makes extra mess. Small, careful upgrades honor both solid ground and fresh air. Your commitments come out feeling lighter, sturdier, and far better built for the road ahead."
+  },
+  {
+    "id": "transit:uranus:quincunx:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "saturn",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:uranus~natal_saturn:quincunx"
+    ],
+    "text": "Duty and disruption sit awkwardly at the same table. Transiting Uranus forms a quincunx to your natal Saturn, pitting your appetite for firm rules, steady climbs, and kept promises against a sharp current of change asking whether those old rules still fit your life. Because the two aims follow clashing rulebooks, neither can erase the other. You spend many months, and often more than a year, balancing solid duty against a strong need for wiggle room.\n\nAs the angle closes in, a familiar tightness creeps around work, status, or long-standing chores. You may feel oddly fenced in by commitments you built with your own hands, then hit with guilt the instant you crave a break from them. Even family expectations or long-running money habits can start to feel heavier than the value they bring back. Around the exact contacts, outside shifts in bosses, timelines, or daily demands force crooked compromises. A trusty plan suddenly calls for an odd patch, or a fresh hunger for freedom makes an old duty feel twice as heavy. Digging your heels in against every shift brings stiff shoulders and burnout, while ditching real duties leaves messy bills and hurt trust behind. Honest talks with people who rely on you help redraw terms before tension boils over. Once the exact hit loosens and widens, the strain drops enough to show which walls deserve repair and which can come down cleanly.\n\nSlow retrograde backsteps bring three or more rounds across this pressure point, giving you room to see where rigid habits have grown costly, strip away stale fear on the backward revisit, and settle a workable frame that respects both steady craft and breathing space. Neat perfection rarely survives this kind of sky, yet calm grit paired with a knack for bending keeps the whole house standing. Your sense of duty stops feeling like an iron shell and starts acting like a clean frame you actively choose."
+  },
+  {
+    "id": "transit:uranus:semisextile:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "uranus",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:uranus~natal_uranus:semisextile"
+    ],
+    "text": "A subtle shift in how you claim your own lane colors this rare stretch as transiting Uranus reaches thirty degrees from its natal spot. Uranus takes more than eighty years to lap the sky, so this alignment visits only once or twice across a long life. It plays out slowly over many months and often past a full year. The feel is light rather than loud, registering as a mild gap between your familiar brand of freedom and the fresher tone of the world around you.\n\nAs the contact nears exactness, quiet restlessness hums beneath your usual quirks. Old habits of pushing back or standing apart that once felt bold can begin to look mildly set in stone, even to your own eyes. You might catch yourself defending a contrarian taste out of routine rather than genuine spark. Near the exact moments, small brush-ins with new tools, fresh groups, or different voices widen how you picture being yourself. In everyday life, this rarely sparks big walkouts. It shows up in modest moves, like learning a modern skill, letting go of a sharp opinion you kept mostly for shock value, or drifting toward a livelier social circle. Friends who know your stubborn streak may notice you trying fresh ideas with a lighter touch. When Uranus inches past the degree and begins to separate, the faint static fades and leaves your personal style feeling cleaner and less forced.\n\nBackward motion carries Uranus over this mark three times, and at times up to five, turning one small insight into an unhurried arc. An early hint that you have outgrown an old stance returns on the backward sweep for honest trimming, then settles easily on the last pass. Because the nudge stays soft, clinging to yesterday's version of being different is easy. Letting your sense of freedom grow in small, plain steps keeps you awake to the moment you actually live in. By the end of this rare season, your weirdest and truest traits feel fresher, calmer, and less on guard."
+  },
+  {
+    "id": "transit:uranus:quincunx:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "uranus",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:uranus~natal_uranus:quincunx"
+    ],
+    "text": "Your built-in urge for freedom rubs strangely against the shifting mood of the times. In a quincunx to your natal Uranus that comes around only once or twice in a lifetime, this long chapter runs for many months and often stretches past a year. It brings a peculiar, sideways itch: the old ways you broke free no longer scratch what bugs you today, yet the newer styles of independence around you can feel slightly foreign at first.\n\nWhile the aspect approaches exactness, a low hum of unease gathers around routines, circles, and goals that once stood for autonomy. You may catch yourself feeling half a beat out of step with shifting tech, group habits, or fresh social codes. Part of you wants to resist change out of pride, while another part wants to leap into something brand new overnight. Conversations with peers from different crowds can sharpen that contrast, highlighting where your own habits have quietly hardened. Around the exact contacts, awkward choices show where an old rebellion quietly turned into a rut. Work habits, side projects, or friendships built for an earlier version of you ask for patient retooling instead of a sudden slam of the door. Once the angle loosens and separates, the static drops away and makes clear which freedoms still belong to you.\n\nYearly retrograde turns spread this tune-up across three or more separate passes. Feeling slightly out of tune with the era on the first crossing gives way to candid self-edits during the backstep, until the last pass joins your lasting quirks with the real conditions of today. Digging in behind stale acts of defiance brings needless drag, while copying passing trends that do not suit your wiring leaves you empty. Real independence here means updating your methods while keeping your core truth intact. What remains afterward is a steadier, wiser kind of freedom."
+  },
+  {
+    "id": "transit:uranus:semisextile:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "neptune",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:uranus~natal_neptune:semisextile"
+    ],
+    "text": "Cool threads of clear air drift gently through your dream life. Transiting Uranus stands thirty degrees from your natal Neptune, a rare pairing of two slow outer planets that lingers across many months and often longer than a year. Neptune holds your daydreams, soft mercies, and quiet ideals, while Uranus brings crisp sight and quick awakenings. Sitting in side-by-side signs, they nudge each other lightly rather than clashing.\n\nAs the transit moves toward exactness, your inner life and creative moods grow mildly restless. Old daydreams, favorite escapes, or soft art habits can feel a shade foggy at the rim, inviting gentle reality checks that refresh rather than sting. You may notice small details in people or projects that you used to gloss over out of habit or goodwill. Around the exact hits, clean flashes of insight surface through sleep, music, quiet walks, or sudden moments of gut clarity. A hazy guess about a friend, a creative piece, or a private hope clears just enough for you to make a smart little tweak. If your work leans on art, care, or vision, small upgrades in craft help loose ideas land in real form on the page or in the room. Quiet time near water, sound, or fresh tools often sparks the clearest breakthroughs. Once Uranus drifts past exactness, that crisp edge blends softly back into your normal warmth and feel.\n\nYearly backward loops carry this light clearing over the same degree three to five times. An opening hunch can look faint at first, return with sharper edges during the backward sweep, and settle into calm knowing on the final pass. Writing off quiet flashes as random static wastes a real gift, while spinning grand tales out of tiny coincidences muddies the glass. Pairing wide imagination with simple, calm fact-checking works smoothly across the whole run. Your hopes come out less blurry, and your creative sense holds a cleaner, truer line."
+  },
+  {
+    "id": "transit:uranus:quincunx:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "neptune",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:uranus~natal_neptune:quincunx"
+    ],
+    "text": "Crisp wake-up calls cut across soft dreams at odd hours. This rare quincunx from transiting Uranus to your natal Neptune stays active for months and often past a year. It puts your sharp urge for clarity and space against your deep pull toward smooth unity, art, or quiet escape. Because neither side reads the other's map easily, life can feel slightly dreamy and jumpy at the same time until you find plain footing.\n\nDuring the buildup toward exactness, foggy moods can trade places with sudden spikes of wired alertness. Loud rooms, busy crowds, or unspoken tension in close bonds may hit your nerves harder than usual. At the same time, old habits of drifting off or tuning out stop giving the easy comfort they used to offer. Around each exact hit, a quirky clue shows where wishful thinking or loose limits have been draining your gas tank. In creative work, bright flashes arrive in bumpy waves that shrug off tidy plans. In love or friendship, a blunt quirk pokes a hole in a shiny image without wrecking the real bond hiding underneath. Even money or work favors can grow awkward if spoken promises were left too vague. As Uranus widens away from the exact point, both the haze and the buzz settle down, leaving a clear line between true gut sense and plain avoidance.\n\nBecause Uranus reverses every year, this odd balance plays out across three or more visits. A gentle bubble popped on the opening sweep gives way to quiet sorting during the backward return, so cleaner limits around time, rest, and care can take hold on the closing touch. Cold doubt works no better here than blind faith, since both throw away honest feeling. Plain daily anchors, clear agreements, and unhurried sleep help your system absorb the mixed notes. Your kindness ends up standing on firmer ground and bending far less when surprise hits."
+  },
+  {
+    "id": "transit:uranus:semisextile:pluto",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "pluto",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:uranus~natal_pluto:semisextile"
+    ],
+    "text": "Fresh air leaks quietly into tightly shut rooms. Transiting Uranus slips thirty degrees from your natal Pluto, a rare touch between two slow outer bodies that colors many months and often runs past a year. Pluto guards your strongest loyalties, gut defenses, and private habits of control, while Uranus brings light, curiosity, and nimble little shifts. At this modest angle, change moves through thin vents rather than loud blasts.\n\nWhile the contact tightens, mild tiredness gathers around old habits of grip, quiet power games, or closely held secrets that usually run below the surface. A faint itch hints that holding certain outcomes so tight burns more fuel than it protects. In work and close bonds, unspoken scorekeeping starts to look oddly stale once you notice how much space it steals. Around the exact hits, small reliefs arrive almost casually. You might answer with dry humor in a spot that once sparked a sharp guard, try a looser hand with shared money or family rules, or quietly drop a private vow you never tested in daylight. Nothing asks you to give up real grit or depth. Instead, spare tension bleeds off bit by bit, leaving clearer focus for what truly matters. Close friends and family may notice the room feels calmer around subjects that used to carry an edge. As Uranus separates from the exact point, those calmer responses take root with very little drama.\n\nAnnual backward motion normally brings three to five passes across this deep degree. What shows up as a brief private insight on the first pass gets tested in everyday pressures on the middle visit, then settles into easier self-command on the closing sweep. Because the nudge stays soft, stubborn reflexes can shrug it off fast if you stay on guarded autopilot. Letting small fresh angles into intense zones acts like a clean safety valve. Your inner will emerges less cramped and far more willing to let life breathe around the edges."
+  },
+  {
+    "id": "transit:uranus:quincunx:pluto",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "pluto",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:uranus~natal_pluto:quincunx"
+    ],
+    "text": "Deep control habits meet strange crosswinds under this rare quincunx from transiting Uranus to your natal Pluto. Slow-moving and persistent, the contact lasts for many months and often stretches past a year. It creates an awkward rub between your need for total inner footing and an insistent pull toward unscripted change. Rather than an open clash of wills, the strain acts like a deep itch in your gut that flares whenever you try to lock every detail down.\n\nIn the months leading into exactness, small shakeups carry far more emotional weight than they look like on paper. Shifts in shared money, office politics, or unspoken family rules can stir quick guard alongside a sudden urge to flip the whole board and walk off. Trust questions can feel touchy too, especially when someone alters a plan without asking first. Around each exact touch, stiff coping habits show their cracks. Gripping with white knuckles tends to draw odd pushback or leave you worn thin, yet cutting ties in a rush leaves heavy emotional dust behind. Plain, quiet edits work much better, most of all when you admit where a tight hold came from old fear rather than real need. Sharing the load instead of guarding every lever alone drops the room temperature fast. Once Uranus pulls clear of the exact point and begins to widen, the deep hum cools off and shows how much lighter life feels without round-the-clock watch.\n\nRetrograde motion stretches this rework across three or more visits, flagging a buried deadlock early, uncovering the older motive beneath it on the backward turn, and letting you set down needless control games while keeping your true grit on the final sweep. Neither weak surrender nor iron grip solves an off-angle transit like this. Frank self-honesty and steady bend carry you through in one piece. Afterward, your personal power feels less brittle and far better built to flex without snapping."
+  },
+  {
+    "id": "transit:uranus:semisextile:chiron",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "chiron",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:uranus~natal_chiron:semisextile"
+    ],
+    "text": "An old sore spot answers to gentle, offbeat fixes while transiting Uranus forms a semisextile to your natal Chiron. Chiron marks the tender place where past bruises shaped both your self-doubt and your wisest craft, while Uranus brings clean air and clever little side doors. Standing one sign apart, they work together softly across many months, and often past a full year.\n\nAs the angle draws closer, familiar tender points may flicker briefly in daily life, yet they carry less sting than usual. Instead of pulling you back into stale hurts, small snags hint that a simple change in habit could take the sharp edge off an old loop. You may catch yourself noticing an old trigger with mild curiosity instead of shrinking back on cue. Around the exact contacts, small finds surprise you with how well they work. A fresher way of speaking eases a long-standing social pinch, a smart tool removes a nagging work chore, or a casual line from a friend or teacher puts a private worry in kinder light. If you teach, coach, or look out for others, your hard-earned know-how picks up a bright, nimble touch that helps people without heavy drama. Even daily self-talk loosens up as you stop bracing for old mistakes. What once felt like a fixed flaw starts to look more like a craft you are still tuning. As Uranus pulls away from exactness, the new workaround blends smoothly into plain daily skill.\n\nBecause Uranus reverses every year, this light healing shift normally returns three to five times. What starts as a faint twinge paired with a fresh clue gets tested against real stress during the backward revisit before settling into a calmer, less guarded baseline on the closing pass. Chasing big dramatic cures misses the quiet charm of this season. Small, practical kindness toward your own tender limits works cleanly and lasts. An old bruise ends up taking far less space in your daily choices."
+  },
+  {
+    "id": "transit:uranus:quincunx:chiron",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "chiron",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:uranus~natal_chiron:quincunx"
+    ],
+    "text": "Surprise nudges poke an old tender spot from a blind angle while transiting Uranus reaches a quincunx to your natal Chiron. Across a slow stretch of many months, and often past a full year, your wish to break free and try new things rubs awkwardly against guardrails built around old hurts. You can feel eager to update one part of your life, only to get hit with a sudden wave of doubt or rawness that seems to drop out of clear sky.\n\nWhile Uranus moves toward the exact degree, quick guard can flare whenever you feel judged, misread, or caught without your usual shield. Old workarounds that once kept you safe start feeling heavy and clunky, yet dropping them outright feels too exposed. Small everyday mishaps can briefly echo bigger past wounds until you pause and see the present moment clearly. Around each exact touch, an odd twist of events, a blunt remark, or a sharp change in plans points out the gap between who you are becoming and the old pain you still brace against. In work, friendships, or helping roles, letting yourself be plainly human lands far better than acting bulletproof. Once the angle separates and widens, the raw nerve quiets down and leaves a clearer view of which shields you truly outgrew.\n\nSlow backward loops usually carry Uranus across this mark three or more times. The opening sweep uncovers the pinch in real time, the retrograde return invites cooler reflection with far less shame, and the closing pass helps you craft a quirkier, kinder way to honor your real limits without letting them run your whole day. Neither forced toughness nor hiding behind old walls eases this off-beat strain. Patient, honest self-respect bridges the gap bit by bit. Your tender spots stop feeling like flaws to hide and become plain facts you know how to live with."
+  },
+  {
+    "id": "transit:uranus:semisextile:true_node",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "true_node",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:uranus~natal_true_node:semisextile"
+    ],
+    "text": "Small lucky twists quietly nudge your compass while transiting Uranus makes a thirty-degree angle to your natal North Node. The North Node points toward the fresh ground where your life stretches forward, and Uranus brings sparks of timing and clean surprise. At this neighborly angle, the course edit stays modest and quiet across many months, often lasting beyond a full year.\n\nBefore the aspect reaches exactness, light curiosities tug your gaze toward people, crafts, or circles just past your normal turf. Nothing shouts for instant action, yet a stray invite or quirky side project keeps drifting back into view. Habits you leaned on for years still feel cozy, though they no longer hold your full attention the way they used to. Around the exact hits, brief meetings carry quiet staying power. A casual friend hands you a smarter way to work, a small shift in hangout spots widens your circle, or a crisp idea helps you step past a stale rut without making a big speech about it. In team work and friendships, calm curiosity gets you farther than stiff networking ever could. Little choices that look minor on Tuesday often line up neatly a few seasons later. As Uranus moves clear and starts to separate, the modest side paths that led somewhere real stay woven into your path while hollow distractions drop out.\n\nBackward motion normally carries Uranus over this degree three to five times, spacing the taps out so you can take them in at a human pace. A tiny hint on the first pass can look random, pick up clear meaning on the middle revisit, and turn into an easy step forward on the last sweep. Because the sky never yells here, clinging too tightly to old routines can let neat doors swing shut unnoticed. Saying yes to small, low-risk tests keeps your path alive and flexible. Looking back afterward, you tend to find yourself noticeably farther along your growth edge than you realized you were walking."
+  },
+  {
+    "id": "transit:uranus:quincunx:true_node",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "uranus",
+      "natal": "true_node",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:uranus~natal_true_node:quincunx"
+    ],
+    "text": "A sharp side road tests the route you thought you were walking. Transiting Uranus sits in quincunx to your natal North Node across many months and often longer than a year, setting your craving for instant personal freedom against the steadier growth edge your life is leaning toward. The two aims are not foes, yet they keep calling for different turns at the same corner.\n\nAs the contact tightens, restlessness tugs at teams, goals, or social ties that were meant to carry you forward. You may grow impatient with the slow work of building new habits, tempted to peel off alone just to feel light on your feet again. Plans that made neat sense to family or mentors can suddenly feel tight around the collar. Around each exact touch, a surprise shift in a group, an abrupt change of plans, or an odd side offer forces a tricky pick between priorities. Marching straight ahead on an old map feels oddly empty, yet dropping every shared tie for quick space can leave you far from the growth you truly want. Staying candid with allies about what needs to change keeps bridges intact while you adjust course. Once the exact pass loosens and widens, the static clears enough to show how an odd detour hooks right back into your wider path.\n\nBecause Uranus pauses and backs up each year, this course tune-up normally plays out across three or more visits. Shaking up a tidy guess early gives way to sorting real freedom from simple ducking out on the backward return, before the final touch weaves that strange detour into a richer, self-chosen road. Rigid blueprints rarely hold together in this kind of weather, yet nimble steering turns awkward bumps into sharp pivots. Your direction comes out far more unmistakably yours, shaped by live choices rather than hand-me-down plans."
+  }
+]

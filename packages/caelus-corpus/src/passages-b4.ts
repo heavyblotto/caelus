@@ -26,7 +26,39 @@ import b4LunationsNew from "../data/passages/b4-lunations-new.json" with { type:
 import b4ProfectionMonthHouses from "../data/passages/b4-profection-month-houses.json" with { type: "json" };
 import b4ProfectionYearHouses from "../data/passages/b4-profection-year-houses.json" with { type: "json" };
 import b4ProfectionYearLords from "../data/passages/b4-profection-year-lords.json" with { type: "json" };
+import b4ProgAspectsMars1 from "../data/passages/b4-prog-aspects-mars-1.json" with { type: "json" };
+import b4ProgAspectsMars2 from "../data/passages/b4-prog-aspects-mars-2.json" with { type: "json" };
+import b4ProgAspectsMercury1 from "../data/passages/b4-prog-aspects-mercury-1.json" with { type: "json" };
+import b4ProgAspectsMercury2 from "../data/passages/b4-prog-aspects-mercury-2.json" with { type: "json" };
+import b4ProgAspectsMoon1 from "../data/passages/b4-prog-aspects-moon-1.json" with { type: "json" };
+import b4ProgAspectsMoon2 from "../data/passages/b4-prog-aspects-moon-2.json" with { type: "json" };
+import b4ProgAspectsSun1 from "../data/passages/b4-prog-aspects-sun-1.json" with { type: "json" };
+import b4ProgAspectsSun2 from "../data/passages/b4-prog-aspects-sun-2.json" with { type: "json" };
+import b4ProgAspectsVenus1 from "../data/passages/b4-prog-aspects-venus-1.json" with { type: "json" };
+import b4ProgAspectsVenus2 from "../data/passages/b4-prog-aspects-venus-2.json" with { type: "json" };
+import b4Progressions1 from "../data/passages/b4-progressions-1.json" with { type: "json" };
+import b4Progressions2 from "../data/passages/b4-progressions-2.json" with { type: "json" };
+import b4Progressions3 from "../data/passages/b4-progressions-3.json" with { type: "json" };
+import b4Progressions4 from "../data/passages/b4-progressions-4.json" with { type: "json" };
+import b4ReturnCharts1 from "../data/passages/b4-return-charts-1.json" with { type: "json" };
+import b4ReturnCharts2 from "../data/passages/b4-return-charts-2.json" with { type: "json" };
+import b4ReturnCharts3 from "../data/passages/b4-return-charts-3.json" with { type: "json" };
+import b4ReturnCharts4 from "../data/passages/b4-return-charts-4.json" with { type: "json" };
 import b4Returns from "../data/passages/b4-returns.json" with { type: "json" };
+import b4SaAspectsJupiter from "../data/passages/b4-sa-aspects-jupiter.json" with { type: "json" };
+import b4SaAspectsMars from "../data/passages/b4-sa-aspects-mars.json" with { type: "json" };
+import b4SaAspectsMercury from "../data/passages/b4-sa-aspects-mercury.json" with { type: "json" };
+import b4SaAspectsMoon from "../data/passages/b4-sa-aspects-moon.json" with { type: "json" };
+import b4SaAspectsNeptune from "../data/passages/b4-sa-aspects-neptune.json" with { type: "json" };
+import b4SaAspectsPluto from "../data/passages/b4-sa-aspects-pluto.json" with { type: "json" };
+import b4SaAspectsSaturn from "../data/passages/b4-sa-aspects-saturn.json" with { type: "json" };
+import b4SaAspectsSun from "../data/passages/b4-sa-aspects-sun.json" with { type: "json" };
+import b4SaAspectsUranus from "../data/passages/b4-sa-aspects-uranus.json" with { type: "json" };
+import b4SaAspectsVenus from "../data/passages/b4-sa-aspects-venus.json" with { type: "json" };
+import b4SolarArcs1 from "../data/passages/b4-solar-arcs-1.json" with { type: "json" };
+import b4SolarArcs2 from "../data/passages/b4-solar-arcs-2.json" with { type: "json" };
+import b4SolarArcs3 from "../data/passages/b4-solar-arcs-3.json" with { type: "json" };
+import b4SolarArcs4 from "../data/passages/b4-solar-arcs-4.json" with { type: "json" };
 import b4SolarPhases from "../data/passages/b4-solar-phases.json" with { type: "json" };
 import b4ZrL1 from "../data/passages/b4-zr-l1.json" with { type: "json" };
 import b4ZrL2 from "../data/passages/b4-zr-l2.json" with { type: "json" };
@@ -64,7 +96,39 @@ export const passageSets: PassageSet[] = [
   set("b4-profection-month-houses", "timelord-profection", b4ProfectionMonthHouses),
   set("b4-profection-year-houses", "timelord-profection", b4ProfectionYearHouses),
   set("b4-profection-year-lords", "timelord-profection", b4ProfectionYearLords),
+  set("b4-prog-aspects-mars-1", "progression", b4ProgAspectsMars1),
+  set("b4-prog-aspects-mars-2", "progression", b4ProgAspectsMars2),
+  set("b4-prog-aspects-mercury-1", "progression", b4ProgAspectsMercury1),
+  set("b4-prog-aspects-mercury-2", "progression", b4ProgAspectsMercury2),
+  set("b4-prog-aspects-moon-1", "progression", b4ProgAspectsMoon1),
+  set("b4-prog-aspects-moon-2", "progression", b4ProgAspectsMoon2),
+  set("b4-prog-aspects-sun-1", "progression", b4ProgAspectsSun1),
+  set("b4-prog-aspects-sun-2", "progression", b4ProgAspectsSun2),
+  set("b4-prog-aspects-venus-1", "progression", b4ProgAspectsVenus1),
+  set("b4-prog-aspects-venus-2", "progression", b4ProgAspectsVenus2),
+  set("b4-progressions-1", "progression", b4Progressions1),
+  set("b4-progressions-2", "progression", b4Progressions2),
+  set("b4-progressions-3", "progression", b4Progressions3),
+  set("b4-progressions-4", "progression", b4Progressions4),
+  set("b4-return-charts-1", "return-chart", b4ReturnCharts1),
+  set("b4-return-charts-2", "return-chart", b4ReturnCharts2),
+  set("b4-return-charts-3", "return-chart", b4ReturnCharts3),
+  set("b4-return-charts-4", "return-chart", b4ReturnCharts4),
   set("b4-returns", "planetary-return", b4Returns),
+  set("b4-sa-aspects-jupiter", "solar-arc", b4SaAspectsJupiter),
+  set("b4-sa-aspects-mars", "solar-arc", b4SaAspectsMars),
+  set("b4-sa-aspects-mercury", "solar-arc", b4SaAspectsMercury),
+  set("b4-sa-aspects-moon", "solar-arc", b4SaAspectsMoon),
+  set("b4-sa-aspects-neptune", "solar-arc", b4SaAspectsNeptune),
+  set("b4-sa-aspects-pluto", "solar-arc", b4SaAspectsPluto),
+  set("b4-sa-aspects-saturn", "solar-arc", b4SaAspectsSaturn),
+  set("b4-sa-aspects-sun", "solar-arc", b4SaAspectsSun),
+  set("b4-sa-aspects-uranus", "solar-arc", b4SaAspectsUranus),
+  set("b4-sa-aspects-venus", "solar-arc", b4SaAspectsVenus),
+  set("b4-solar-arcs-1", "solar-arc", b4SolarArcs1),
+  set("b4-solar-arcs-2", "solar-arc", b4SolarArcs2),
+  set("b4-solar-arcs-3", "solar-arc", b4SolarArcs3),
+  set("b4-solar-arcs-4", "solar-arc", b4SolarArcs4),
   set("b4-solar-phases", "solar-phase", b4SolarPhases),
   set("b4-zr-l1", "timelord-zr", b4ZrL1),
   set("b4-zr-l2", "timelord-zr", b4ZrL2),

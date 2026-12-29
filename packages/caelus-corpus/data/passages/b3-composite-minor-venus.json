@@ -1,0 +1,226 @@
+[
+  {
+    "id": "composite:aspect:venus:semisextile:mars",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "mars",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:venus~mars:semisextile"
+    ],
+    "text": "Affection and initiative sit right next door in this bond, close enough to brush elbows without quite falling into step. What the pairing enjoys and what it pushes to get done do not fight each other, yet they rarely hit the same beat on the first try. A generous offer arrives with slightly too much briskness. A joint effort pauses to smooth over the mood and loses half its headway. Neither impulse means harm, and the gap between them is small, which is why it shows up mostly in ordinary timing rather than open clashes. When the two of you plan a gathering, tackle a shared chore, or trade ideas on a project, the tone shifts in little increments. One moment feels easy and gracious; the next turns sharp and task-focused before either person notices the gear change. Disagreements stay modest in size because goodwill sits right beside impatience. Still, a stray edge in a quick remark can sting more than intended, and an overly polite detour can stall a decision that only needed five blunt minutes. Small habits do the heavy lifting here. A brief check on tone before pushing ahead, or a plain request instead of a roundabout hint, usually clicks the two gears together without fuss. Whether the tie centers on shared work, family errands, or easy friendship, that minor offset between warmth and action keeps both gears distinct. Its quiet strength is range. Because liking and doing stay distinct instead of blurring into one reflex, the relationship can be cordial when tact is needed and direct when work needs finishing. Once both of you recognize those tiny half-beats as normal upkeep, your shared warmth and your forward drive work smoothly on the same afternoon."
+  },
+  {
+    "id": "composite:aspect:venus:quincunx:mars",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "mars",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:venus~mars:quincunx"
+    ],
+    "text": "Peaceful enjoyment and active pursuit run on separate calendars inside this relationship. What makes the connection pleasant and what drives it to act follow different habits, so trying to do both in the same breath often feels clunky. A relaxed afternoon gets interrupted by an abrupt urge to fix something, settle a debate, or reorganize a plan. Conversely, a focused stretch of shared work gets slowed down by sudden worry over whether everyone feels appreciated. Neither priority overrides the other, and neither fits comfortably inside the other's pacing. In day-to-day life, this awkward angle appears in how the pairing handles friction, tempo, and initiative. Blunt honesty can feel unexpectedly abrasive to the bond's softer side, while careful tact can make direct effort feel muted or evasive. When the two of you collaborate on a deadline, divide errands, or pick how to spend free time, the compromise rarely looks seamless. One side wants momentum; the other wants comfort and grace. Treating that mismatch as a flaw usually invites quiet irritation, since both impulses belong to the connection. The pairing functions far more cleanly when it stops forcing work and ease to wear the same clothes. Direct tasks go faster when everybody agrees that plain speech is not coldness, and social hours feel lighter when logistics stay off the table. Rather than promising effortless harmony, this angle asks for practical coordination between pace and warmth. Giving blunt effort its own hour and unhurried pleasure its own hour lets both sides of your shared life breathe without tripping over each other."
+  },
+  {
+    "id": "composite:aspect:venus:semisextile:jupiter",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "jupiter",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:venus~jupiter:semisextile"
+    ],
+    "text": "Good taste and big appetite share a thin wall in this pairing. The bond carries genuine warmth alongside an urge to widen the frame, yet those two qualities work at slightly different scales. One side cares about proportion, comfort, and the right detail; the other wants another guest at the table, another stop on the itinerary, or a grander promise. Because the offset is mild, it rarely causes real trouble. Instead, it produces small, recurring adjustments around how much is enough. A modest dinner turns a shade more elaborate than planned. A creative venture picks up an extra chapter or a bigger budget before the simpler version is finished. In conversation, praise and optimism flow easily between the two of you, though enthusiasm can occasionally gloss over a small preference that actually mattered. Even disagreements tend to be good-natured, usually centering on timing, spending, or how wide to cast the net rather than personal distrust. The subtle catch is mild drift. When generosity and charm nudge each other at the margins, small overcommitments pile up without any single choice looking reckless. Shared calendars get slightly crowded, or hospitality stretches a bit past what feels restful. A brief pause to check scale solves most of it. Matching the gesture to the actual room keeps the bond gracious without tipping into clutter. Whether this link connects coworkers, siblings, friends, or close companions, it brings a pleasant, forgiving atmosphere that benefits from light editing. When your shared warmth stays right-sized for the occasion, the relationship enjoys plenty of room without losing its eye for what actually feels good."
+  },
+  {
+    "id": "composite:aspect:venus:quincunx:jupiter",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "jupiter",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:venus~jupiter:quincunx"
+    ],
+    "text": "Every time this bond reaches for something larger, its sense of proportion has to scramble to catch up. Big hopes and quiet tastes do not use the same ruler here. That creates an odd wobble between what feels grand and what feels good up close. The pairing can dream up big trips, warm favors, or wide creative goals, only to find halfway through that the large plan crowds out simple joy. The reverse carries its own snag. Sticking only to safe, refined habits can leave the wider spirit of the tie feeling cramped or underfed. In daily life, that stretch shows up around money, hosting, and shared beliefs. Big ideals can bump awkwardly into plain comfort, as when a noble promise eats up the quiet afternoon both of you looked forward to. Jokes, praise, and offers can also overshoot the mark. They can sound grander than the concrete care sitting right in front of both of you. Neither half cancels out the other. The tie genuinely holds both selective taste and wide generosity, even though they refuse to blend into one smooth habit. Forcing every outing or shared job to please both sides at once often ends in mild fatigue or second thoughts. Taking turns works far better than blending. Some days belong to wide horizons and bold wagers. Other days belong to small, well-chosen comforts with nothing extra bolted on. Leaving room for both registers spares the pairing from treating every modest evening as too small or every big gesture as too much. The pairing steadies once your broad plans and your small comforts stop answering to the same scale."
+  },
+  {
+    "id": "composite:aspect:venus:semisextile:saturn",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "saturn",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:venus~saturn:semisextile"
+    ],
+    "text": "Warmth and duty keep polite company here, though they rarely move at the same clip. Inside this pairing, liking each other and keeping promises sit side by side without quite sharing one rhythm. Care is real, and follow-through is real. Still, a slight stiffness creeps in whenever schedules, budgets, or clear rules enter the room. A thoughtful gesture can start sounding like a chore ticked off a list. At the same time, a relaxed hangout can feel quietly nudged by a thought of something left undone. Because the friction stays low-key, it seldom turns harsh or cold. It shows up instead as tiny awkward beats. Someone hesitates before asking a small favor, overthinks how to split a bill, or lets plain updates crowd out simple warmth during busy weeks. Both of you may notice that steady help comes out faster than casual ease. Tenderness often lands best once the practical tasks are out of the way. Even in work ties, friendships, or family bonds, that small offset gives the link a careful, respectful tone. Minor habits smooth it out quickly. A plain word of thanks after a favor, or ten unhurried minutes of talk before checking the list, keeps duty from drying out the room. Once that small gear shift feels normal, care and accountability start reinforcing each other without fanfare. Over repeated seasons of ordinary life, brief bridges between effort and ease turn solid follow-through into something both of you clearly feel as regard."
+  },
+  {
+    "id": "composite:aspect:venus:quincunx:saturn",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "saturn",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:venus~saturn:quincunx"
+    ],
+    "text": "Serious duties and simple pleasure seldom share the same table in this connection. The pairing knows how to care, and it knows how to honor hard limits. Yet those two sides run on awkward, mismatched terms. When the two of you lean into ease, a faint sense of undone work or looming cost can linger in the corner. When the focus shifts to deadlines, budgets, or long-term duties, affection can suddenly feel stiff, guarded, or oddly out of place. Neither impulse is fake, and neither pushes the other away. The snag is simple fit. The rules that keep promises solid do not naturally make warmth feel free. In daily life, this shows up around time limits, shared costs, favors, and unspoken standards. Praise may feel earned only after heavy effort is finished. Light moments may get trimmed short by a sudden rush of guilt over chores or plans. If one side asks for clearer order while the other reaches for ease, both people can walk away feeling misread even when nobody meant to scold. No grade on fit or staying power hides inside this contact. Sturdy work teams, family ties, friendships, and close partnerships all hold this angle without doom or guarantee. The fix is practical rather than grand. Keeping clear agreements distinct from everyday fondness stops the ledger from policing every pleasant hour. Letting hard duties stay plain and free hours stay unguarded lets your real reliability and your real warmth live side by side without auditing each other."
+  },
+  {
+    "id": "composite:aspect:venus:semisextile:uranus",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "uranus",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:venus~uranus:semisextile"
+    ],
+    "text": "Steady affection and sudden curiosity sit half a step apart in what the two of you make together. This pairing values warm company and real kindness, yet a quirky streak of freedom hums right next door. Small surprises ripple the routine without shaking the base. A familiar outing takes a last-minute detour, an odd taste pops up out of nowhere, or a brief wish for solo air arrives and clears just as fast. Because the angle is light, it rarely brings big breakaways. What happens instead is a mild, ongoing itch for tiny updates. A habit that felt cozy last month can suddenly seem a shade stale. That quiet nudge gets the bond to swap venues, shuffle plans, or look at a shared task from a fresh side. Those small pivots can catch the comfort-loving half slightly off guard, leaving a brief beat of awkwardness before good humor returns. Social life and creative plans show this contact most plainly. The pairing draws lively company and offbeat choices, yet still likes clear manners and warm follow-through. Friction stays tiny when neither of you reads a quick change of pace as a drop in care. A fast heads-up before shifting plans covers most of the gap. Friends, kin, coworkers, and close companions all feel the same alert, uncluttered pulse here. Modest room for small surprises keeps the connection fresh while leaving its everyday goodwill firmly intact."
+  },
+  {
+    "id": "composite:aspect:venus:quincunx:uranus",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "uranus",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:venus~uranus:quincunx"
+    ],
+    "text": "Closeness and independence speak two different tongues inside this pairing. The bond truly likes warmth, grace, and steady regard. At the same time, an equally real current refuses to be boxed in by fixed rules. Because those two urges do not share habits, smooth routines can spark a sudden urge to shake the table. In turn, abrupt changes of plan can bruise softer hopes for steadiness. Neither side wants to wreck the other. They simply follow rival instincts that rarely feel comfy in the same hour. In everyday life, this shows up in timing, social norms, and personal space. Plans that looked firm can shift on short notice. An old habit borrowed from other bonds can suddenly feel tight here. Pressing for textbook etiquette often stirs quiet restlessness. Yet keeping everything loose and vague leaves the softer side of the tie feeling adrift. No verdict on loyalty or length lives in this geometry; any close tie can meet this same awkward pull between ease and freedom. What lowers the friction is dropping the borrowed playbook. When the two of you stop expecting closeness to look smooth, and stop treating solo space as a slight, fresh formats open up. Honest check-ins about free time, flexible plans for meeting, and plain notice when a habit pinches prevent sideways jolts. This tie works best on custom terms where freedom and warmth take clean turns instead of wrestling over the same afternoon."
+  },
+  {
+    "id": "composite:aspect:venus:semisextile:neptune",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "neptune",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:venus~neptune:semisextile"
+    ],
+    "text": "Real-world regard and quiet daydreaming brush past each other at the edges of this relationship. Right beside plain kindness and shared taste sits a soft mist that slightly shifts how signals land. The mismatch is gentle rather than sly. A polite nod gets read as a firm yes. A lovely afternoon glosses over a small cost, or a vague favor goes half-clear because nobody wanted to spoil a nice mood with details. In art, music, creative work, or simple hosting, this quiet link adds real grace. The pairing picks up tone, mood, and unspoken feeling faster than most. Even so, tiny slips appear wherever clear wishes meet loose goodwill. One side treats a plan as locked in while the other holds it as a rough sketch. A warm compliment carries a touch of wishful thinking that blurs a simple fact. Because nothing feels sharp or loud, minor mix-ups can sit quietly in the corner until someone checks in. Clearing the fog takes very little work here. A quick check on times, budgets, or plain wishes keeps soft kindness from drifting into mild confusion. That light haze at the margins stays charming rather than confusing once both people treat a warm nod as the start of a plan, not the final draft. Brief moments of plain speech keep the warm sympathy between the two of you anchored to what is truly on the table."
+  },
+  {
+    "id": "composite:aspect:venus:quincunx:neptune",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "neptune",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:venus~neptune:quincunx"
+    ],
+    "text": "What this bond pictures and what it can truly hold do not follow the same map. Plain care and wide dreams pull from odd angles here. Everyday kindness can feel strangely out of step with the rosy image floating right above it. One part of the tie wants clear signs of value: firm plans, fair swaps, and simple comfort. Another part drifts toward mercy, mood, or a quiet wish that things could work without limits or math. When an unstated hope meets a plain weekday, quiet letdown slips in sideways rather than through a loud fight. This shows up clearly in favors, shared money, art, and expectations of care. Giving can slide into stretching too thin when nobody sets a limit. A flattering image of the bond can also make plain feedback sound harsher than meant. Going the other way brings its own snag. Sticking strictly to cold facts can leave the shared dream life feeling flat or shut out. Neither side cancels out the other, and mixing daydream with daily math usually muddies both. The real craft here is keeping those two lanes clean instead of asking guesswork to carry daily agreements. Shared dreams, mercy, and art shine when they do not have to run the budget. Daily plans stay fair when nobody asks guesswork to stand in for a clear yes or no. Naming plain facts aloud lets your shared imagination stay a welcome gift instead of a quiet letdown."
+  },
+  {
+    "id": "composite:aspect:venus:semisextile:pluto",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "pluto",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:venus~pluto:semisextile"
+    ],
+    "text": "Lightness sits right beside real gravity in this pairing, split by only a thin threshold. Easy warmth, humor, and shared taste carry a faint current of weight that never wholly turns off. Most days the bond feels gracious and open. Still, a small choice over money, taste, or loyalty can brush a deeper nerve for a moment before settling back down. Because the angle stays quiet, it seldom sparks big power clashes. Instead, it shows up as small second thoughts, carefully phrased asks, or a mild hesitation to admit how much a tiny slight stung. Across shared work, friendships, kin ties, or close bonds, that low-key mix of grace and depth adds quiet substance. Polite gestures rarely feel hollow here, since both of you sense the deeper stakes sitting next door. The mild catch is indirectness. When polite manners carry strong undercurrents without naming them, small slights or quiet tests of trust can linger around the edges. Brief, plain talk resets the tone fast. Stating a real wish clearly, or flagging a small deal that feels uneven, keeps depth from leaking out sideways as quiet stubbornness. That quiet pairing keeps ordinary kindness grounded in what actually counts to both of you. Small, honest check-ins let that low-volume gravity serve as real steadiness rather than simmering behind smooth manners."
+  },
+  {
+    "id": "composite:aspect:venus:quincunx:pluto",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "pluto",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:venus~pluto:quincunx"
+    ],
+    "text": "Plain pleasantness and all-or-nothing depth sit at an odd angle in this bond. What the pairing enjoys lightly and what it feels deeply do not share the same habits. Smooth chats can suddenly feel loaded, while hard talks struggle to keep their warmth. A casual remark about a shared cost, a creative choice, or an outside friend can bump right into questions of trust, pull, or fairness. The reverse feels just as clunky. Keeping the tone light and smooth when a real stake needs honest air leaves heavy pressure humming behind polite smiles. Neither urge beats the other cleanly. The bond genuinely wants grace and ease, and it also refuses to leave real truths shallow. Because those two aims use different rules, turning every small preference into a major test wears out goodwill. Smoothing over real stakes does no better, since unspoken weight tends to show up later as quiet leverage or guardedness. This angle says nothing about whether a tie is healthy or lasting; the off-angle tug between charm and candor shows up in work teams, friendships, and family bonds alike. Working with it means telling small issues from big ones. Daily choices go smoother when they stay light and easy to trade, free of hidden loyalty checks. Real questions of trust, shared money, or fairness go better in plain daylight without polite wrapping that blurs the point. Knowing when a moment calls for ease and when it calls for full truth shields both the grace and the depth of your tie."
+  },
+  {
+    "id": "composite:aspect:venus:semisextile:chiron",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "chiron",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:venus~chiron:semisextile"
+    ],
+    "text": "Tenderness and an old bruise occupy side-by-side rooms in what the two of you share. Ordinary acts of warmth, hosting, or praise can lightly graze a mild sore spot around fairness, taste, or worth. Because this contact runs at low volume, it seldom tears open a deep wound. More often it feels like a quick wince. A casual critique of a favorite thing, a missed word of thanks after real effort, or a small tilt in who gives more can sting for a beat. Left untouched, those tiny nicks can make the pairing slightly shy with praise or favors. Noticed right away, they turn out surprisingly easy to soothe. One quiet asset here is sharp, gentle hearing. The pairing picks up small discomforts that louder bonds walk straight past, whether the link is a friendship, a family tie, a work team, or a close partnership. Small acts carry real weight in this setup. A quick nod of thanks, softer words during feedback, or a plain sorry after a rushed remark usually brings ease right back in minutes. Because fondness and rawness sit along such a thin seam, quiet tact goes much farther than grand apologies. When both of you tend those slight pinch points without making a big show of them, everyday kindness grows into an easy, reliable habit of repair."
+  },
+  {
+    "id": "composite:aspect:venus:quincunx:chiron",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "chiron",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:venus~chiron:quincunx"
+    ],
+    "text": "How this bond offers comfort and where it truly hurts rarely line up on the first try. Warm regard and a live sore spot sit at an awkward angle here. Well-meant soothing can miss the exact place that aches, while blunt talk about a tender point can feel oddly rough. One side reaches for ease, hoping a kind gesture or a quick shift of topic will calm the room. Meanwhile, the real ache around worth, fair play, or belonging sits untouched. Pressing straight into the bruise without warmth works no better, turning a wish to help into a stiff audit. In daily life, this shows up when giving feedback, asking for a hand, or sorting out lopsided favors. Praise can land sideways if old slights sit unspoken. Small debates over taste or effort can also poke deeper doubts about being valued. Every kind of shared bond runs into that mismatch when goodwill reaches for a stock gesture that misses the real nerve. The real craft is learning a less tidy style of care. Helpful kindness in this bond often looks a bit clumsy at first. It checks what truly helps rather than assuming the standard move will land. Leaving room for an awkward talk, and letting plain pleasure live alongside an unhealed bruise, keeps neither side trapped by the other. Once the two of you accept that real care rarely comes gift-wrapped, your pairing gains a steady patience that smoother ties seldom learn."
+  },
+  {
+    "id": "composite:aspect:venus:semisextile:true_node",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "true_node",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:venus~true_node:semisextile"
+    ],
+    "text": "Familiar comforts sit one small step off from where this bond is growing. What already feels smooth, pleasant, and well-liked between the two of you does not block the wider road ahead. Yet it does not pull the pairing down that road on its own either. Staying strictly inside cozy habits, known circles, or set routines feels nice at first and then mildly flat. Stepping toward newer ground takes only a modest stretch rather than a huge leap. That might mean testing a fresh project, meeting new faces, or updating how shared hours are spent. Because the nudge stays soft, it is easy to shrug off. A pairing can coast on real fondness for long stretches, only dimly noticing that its tastes stayed still while its real curiosity moved a step ahead. Small updates keep the two in tune. A new spot to meet, a fresh way to split shared chores, or an honest look at an old habit that no longer fits lets the tie mature without losing its warmth. Any bond built on genuine goodwill can feel that light tug, nudging shared taste just a half-step forward before habit hardens. Its quiet value is gentle momentum. Modest stretches past old favorites keep what you truly enjoy together in step with where the pairing is headed."
+  },
+  {
+    "id": "composite:aspect:venus:quincunx:true_node",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "true_node",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:venus~true_node:quincunx"
+    ],
+    "text": "What feels nice right away in this bond and what pulls it forward rarely point down the same street. Known comforts, shared tastes, and smooth social ease sit at an odd angle to the newer road where the tie stretches and learns. Leaning wholly into what already feels sweet keeps the mood warm, yet leaves a nagging hint that the pairing is dodging its own growth. Pushing hard toward fresh habits, wider circles, or unpracticed roles brings real motion, yet can leave the bond feeling dry if simple pleasure gets dropped along the way. In daily life, that trade-off pops up whenever old habits outgrow their frame. A work team may outgrow a cozy routine that stopped pushing its craft. Friends or kin may outgrow a polite habit that kept peace at the cost of plain truth. Neither comfort nor growth wins cleanly here. Asking unfamiliar ground to feel smooth on day one only stirs up impatience. The real craft is steady balancing: letting unfamiliar steps feel slightly clunky while still guarding plain hours for shared joy. When the pairing treats ease and stretch as two real needs instead of rivals, neither stalls the other. Giving the new road its turn while still tending what both of you truly value keeps the bond moving without draining its warmth."
+  }
+]

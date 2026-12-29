@@ -178,6 +178,63 @@ function atomFor(p: Passage): FactAtom | null {
         bodies: [w.body ?? "mercury"], salience: 2, text: "synthetic",
         body: w.body ?? "mercury", phase: w.phase ?? "combust", elongation: 4.0,
       } as unknown as FactAtom;
+    case "returnChart":
+      return {
+        id: `returnChart:${w.returnKind ?? "solar"}:${w.point ?? "asc"}`, kind: "returnChart",
+        bodies: w.point === "sun" || w.point === "moon" ? [w.point] : [],
+        salience: 3, text: "synthetic",
+        returnKind: w.returnKind ?? "solar", point: w.point ?? "asc",
+        sign: w.sign ?? "aries",
+        ...(w.house === undefined ? {} : { house: w.house }),
+      } as unknown as FactAtom;
+    case "locational":
+      return w.mode === "line"
+        ? {
+          id: `locational:line:${w.body ?? "sun"}:${w.angle ?? "asc"}`, kind: "locational",
+          bodies: [w.body ?? "sun"], salience: 3, text: "synthetic",
+          mode: "line", body: w.body ?? "sun", angle: w.angle ?? "asc", orb: 0.5,
+        } as unknown as FactAtom
+        : {
+          id: `locational:relocated:${w.angle ?? "asc"}`, kind: "locational",
+          bodies: [], salience: 3, text: "synthetic",
+          mode: "relocatedAngle", angle: w.angle ?? "asc", sign: w.sign ?? "aries",
+        } as unknown as FactAtom;
+    case "progression":
+      if (w.mode === "lunation") {
+        return {
+          id: "progression:lunation", kind: "progression", bodies: ["sun", "moon"],
+          salience: 3, text: "synthetic", mode: "lunation", phase: w.phase ?? "new",
+        } as unknown as FactAtom;
+      }
+      if (w.mode === "aspect") {
+        return {
+          id: `progression:aspect:${w.body ?? "sun"}~natal_${w.natal ?? "moon"}:${w.aspect ?? "conjunction"}`,
+          kind: "progression", bodies: [w.body ?? "sun", w.natal ?? "moon"],
+          salience: 3, text: "synthetic", mode: "aspect",
+          body: w.body ?? "sun", natal: w.natal ?? "moon",
+          aspect: w.aspect ?? "conjunction", orb: 0.4,
+        } as unknown as FactAtom;
+      }
+      return {
+        id: `progression:${w.body ?? "sun"}`, kind: "progression",
+        bodies: [w.body ?? "sun"], salience: 3, text: "synthetic",
+        mode: "placement", body: w.body ?? "sun",
+        sign: w.sign ?? "aries", house: w.house ?? 5,
+      } as unknown as FactAtom;
+    case "solarArc":
+      return w.mode === "angle"
+        ? {
+          id: `solarArc:angle:${w.body ?? "sun"}:${w.angle ?? "asc"}`, kind: "solarArc",
+          bodies: [w.body ?? "sun"], salience: 3, text: "synthetic",
+          mode: "angle", body: w.body ?? "sun", angle: w.angle ?? "asc", orb: 0.4,
+        } as unknown as FactAtom
+        : {
+          id: `solarArc:aspect:${w.body ?? "sun"}~natal_${w.natal ?? "saturn"}:${w.aspect ?? "conjunction"}`,
+          kind: "solarArc", bodies: [w.body ?? "sun", w.natal ?? "saturn"],
+          salience: 3, text: "synthetic", mode: "aspect",
+          body: w.body ?? "sun", natal: w.natal ?? "saturn",
+          aspect: w.aspect ?? "conjunction", orb: 0.4,
+        } as unknown as FactAtom;
     case "synastry":
       return w.mode === "overlay"
         ? {
@@ -199,6 +256,14 @@ function atomFor(p: Passage): FactAtom | null {
         bodies: [w.body ?? "sun"], salience: 2, text: "synthetic",
         body: w.body ?? "sun", sign: w.sign ?? "Aries", signDeg: 12,
         ...(w.house === undefined ? {} : { house: w.house }),
+      } as unknown as FactAtom;
+    case "compositeAspect":
+      return {
+        id: `composite:${w.a ?? "sun"}~${w.b ?? "moon"}:${w.aspect ?? "conjunction"}`,
+        kind: "compositeAspect",
+        bodies: [w.a ?? "sun", w.b ?? "moon"], salience: 2.5, text: "synthetic",
+        a: w.a ?? "sun", b: w.b ?? "moon", aspect: w.aspect ?? "conjunction",
+        orb: 1.0, strength: 0.75,
       } as unknown as FactAtom;
     case "lot":
       return {
@@ -338,6 +403,42 @@ function shiftedAtom(p: Passage): FactAtom | null {
   } else if (w.kind === "solarPhase") {
     clone.phase = w.phase === "combust" ? "under_beams" : "combust";
     clone.id = `solarPhase:${w.body ?? "mercury"}:${clone.phase}`;
+  } else if (w.kind === "returnChart") {
+    if (w.sign !== undefined) clone.sign = w.sign === "aries" ? "taurus" : "aries";
+    else if (w.house !== undefined) clone.house = (w.house % 12) + 1;
+    else {
+      clone.returnKind = w.returnKind === "solar" ? "lunar" : "solar";
+      clone.id = `returnChart:${clone.returnKind}:${w.point ?? "asc"}`;
+    }
+  } else if (w.kind === "locational") {
+    if (w.mode === "line") {
+      clone.angle = w.angle === "asc" ? "mc" : "asc";
+      clone.id = `locational:line:${w.body ?? "sun"}:${clone.angle}`;
+    } else if (w.sign !== undefined) {
+      clone.sign = w.sign === "aries" ? "taurus" : "aries";
+    } else {
+      clone.angle = w.angle === "asc" ? "mc" : "asc";
+      clone.id = `locational:relocated:${clone.angle}`;
+    }
+  } else if (w.kind === "progression") {
+    if (w.mode === "lunation") {
+      clone.phase = w.phase === "new" ? "full" : "new";
+    } else if (w.mode === "aspect") {
+      clone.aspect = w.aspect === "square" ? "trine" : "square";
+      clone.id = `progression:aspect:${w.body ?? "sun"}~natal_${w.natal ?? "moon"}:${clone.aspect}`;
+    } else if (w.sign !== undefined) {
+      clone.sign = w.sign === "aries" ? "taurus" : "aries";
+    } else if (w.house !== undefined) {
+      clone.house = (w.house % 12) + 1;
+    } else return null;
+  } else if (w.kind === "solarArc") {
+    if (w.mode === "angle") {
+      clone.angle = w.angle === "asc" ? "mc" : "asc";
+      clone.id = `solarArc:angle:${w.body ?? "sun"}:${clone.angle}`;
+    } else {
+      clone.aspect = w.aspect === "square" ? "opposition" : "square";
+      clone.id = `solarArc:aspect:${w.body ?? "sun"}~natal_${w.natal ?? "saturn"}:${clone.aspect}`;
+    }
   } else if (w.kind === "synastry") {
     if (w.mode === "overlay") {
       clone.house = ((w.house ?? 1) % 12) + 1;
@@ -354,6 +455,9 @@ function shiftedAtom(p: Passage): FactAtom | null {
     } else {
       clone.house = (w.house % 12) + 1;
     }
+  } else if (w.kind === "compositeAspect") {
+    clone.aspect = w.aspect === "square" ? "trine" : "square";
+    clone.id = `composite:${w.a ?? "sun"}~${w.b ?? "moon"}:${clone.aspect}`;
   } else if (w.kind === "lot") {
     if (w.sign !== undefined) clone.sign = w.sign === "Aries" ? "Taurus" : "Aries";
     else if (w.house !== undefined) clone.house = (w.house % 12) + 1;

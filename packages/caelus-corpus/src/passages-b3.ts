@@ -44,6 +44,13 @@ import b3CompositeHousesVenus from "../data/passages/b3-composite-houses-venus.j
 import b3CompositeJupiter from "../data/passages/b3-composite-jupiter.json" with { type: "json" };
 import b3CompositeMars from "../data/passages/b3-composite-mars.json" with { type: "json" };
 import b3CompositeMercury from "../data/passages/b3-composite-mercury.json" with { type: "json" };
+import b3CompositeMinorJupiterSaturn from "../data/passages/b3-composite-minor-jupiter-saturn.json" with { type: "json" };
+import b3CompositeMinorMars from "../data/passages/b3-composite-minor-mars.json" with { type: "json" };
+import b3CompositeMinorMercury from "../data/passages/b3-composite-minor-mercury.json" with { type: "json" };
+import b3CompositeMinorMoon from "../data/passages/b3-composite-minor-moon.json" with { type: "json" };
+import b3CompositeMinorOuter from "../data/passages/b3-composite-minor-outer.json" with { type: "json" };
+import b3CompositeMinorSun from "../data/passages/b3-composite-minor-sun.json" with { type: "json" };
+import b3CompositeMinorVenus from "../data/passages/b3-composite-minor-venus.json" with { type: "json" };
 import b3CompositeMoon from "../data/passages/b3-composite-moon.json" with { type: "json" };
 import b3CompositeNeptune from "../data/passages/b3-composite-neptune.json" with { type: "json" };
 import b3CompositePluto from "../data/passages/b3-composite-pluto.json" with { type: "json" };
@@ -52,6 +59,8 @@ import b3CompositeSun from "../data/passages/b3-composite-sun.json" with { type:
 import b3CompositeTrueNode from "../data/passages/b3-composite-true-node.json" with { type: "json" };
 import b3CompositeUranus from "../data/passages/b3-composite-uranus.json" with { type: "json" };
 import b3CompositeVenus from "../data/passages/b3-composite-venus.json" with { type: "json" };
+import b3SynastryChiron1 from "../data/passages/b3-synastry-chiron-1.json" with { type: "json" };
+import b3SynastryChiron2 from "../data/passages/b3-synastry-chiron-2.json" with { type: "json" };
 import b3SynastryJupiter1 from "../data/passages/b3-synastry-jupiter-1.json" with { type: "json" };
 import b3SynastryJupiter2 from "../data/passages/b3-synastry-jupiter-2.json" with { type: "json" };
 import b3SynastryJupiter3 from "../data/passages/b3-synastry-jupiter-3.json" with { type: "json" };
@@ -64,6 +73,18 @@ import b3SynastryMercury1 from "../data/passages/b3-synastry-mercury-1.json" wit
 import b3SynastryMercury2 from "../data/passages/b3-synastry-mercury-2.json" with { type: "json" };
 import b3SynastryMercury3 from "../data/passages/b3-synastry-mercury-3.json" with { type: "json" };
 import b3SynastryMercury4 from "../data/passages/b3-synastry-mercury-4.json" with { type: "json" };
+import b3SynastryMinorChiron from "../data/passages/b3-synastry-minor-chiron.json" with { type: "json" };
+import b3SynastryMinorJupiter from "../data/passages/b3-synastry-minor-jupiter.json" with { type: "json" };
+import b3SynastryMinorMars from "../data/passages/b3-synastry-minor-mars.json" with { type: "json" };
+import b3SynastryMinorMercury from "../data/passages/b3-synastry-minor-mercury.json" with { type: "json" };
+import b3SynastryMinorMoon from "../data/passages/b3-synastry-minor-moon.json" with { type: "json" };
+import b3SynastryMinorNeptune from "../data/passages/b3-synastry-minor-neptune.json" with { type: "json" };
+import b3SynastryMinorPluto from "../data/passages/b3-synastry-minor-pluto.json" with { type: "json" };
+import b3SynastryMinorSaturn from "../data/passages/b3-synastry-minor-saturn.json" with { type: "json" };
+import b3SynastryMinorSun from "../data/passages/b3-synastry-minor-sun.json" with { type: "json" };
+import b3SynastryMinorTrueNode from "../data/passages/b3-synastry-minor-true-node.json" with { type: "json" };
+import b3SynastryMinorUranus from "../data/passages/b3-synastry-minor-uranus.json" with { type: "json" };
+import b3SynastryMinorVenus from "../data/passages/b3-synastry-minor-venus.json" with { type: "json" };
 import b3SynastryMoon1 from "../data/passages/b3-synastry-moon-1.json" with { type: "json" };
 import b3SynastryMoon2 from "../data/passages/b3-synastry-moon-2.json" with { type: "json" };
 import b3SynastryMoon3 from "../data/passages/b3-synastry-moon-3.json" with { type: "json" };
@@ -72,6 +93,7 @@ import b3SynastryNeptune1 from "../data/passages/b3-synastry-neptune-1.json" wit
 import b3SynastryNeptune2 from "../data/passages/b3-synastry-neptune-2.json" with { type: "json" };
 import b3SynastryNeptune3 from "../data/passages/b3-synastry-neptune-3.json" with { type: "json" };
 import b3SynastryNeptune4 from "../data/passages/b3-synastry-neptune-4.json" with { type: "json" };
+import b3SynastryOverlaysChiron from "../data/passages/b3-synastry-overlays-chiron.json" with { type: "json" };
 import b3SynastryOverlaysJupiter from "../data/passages/b3-synastry-overlays-jupiter.json" with { type: "json" };
 import b3SynastryOverlaysMars from "../data/passages/b3-synastry-overlays-mars.json" with { type: "json" };
 import b3SynastryOverlaysMercury from "../data/passages/b3-synastry-overlays-mercury.json" with { type: "json" };
@@ -80,6 +102,7 @@ import b3SynastryOverlaysNeptune from "../data/passages/b3-synastry-overlays-nep
 import b3SynastryOverlaysPluto from "../data/passages/b3-synastry-overlays-pluto.json" with { type: "json" };
 import b3SynastryOverlaysSaturn from "../data/passages/b3-synastry-overlays-saturn.json" with { type: "json" };
 import b3SynastryOverlaysSun from "../data/passages/b3-synastry-overlays-sun.json" with { type: "json" };
+import b3SynastryOverlaysTrueNode from "../data/passages/b3-synastry-overlays-true-node.json" with { type: "json" };
 import b3SynastryOverlaysUranus from "../data/passages/b3-synastry-overlays-uranus.json" with { type: "json" };
 import b3SynastryOverlaysVenus from "../data/passages/b3-synastry-overlays-venus.json" with { type: "json" };
 import b3SynastryPluto1 from "../data/passages/b3-synastry-pluto-1.json" with { type: "json" };
@@ -94,6 +117,12 @@ import b3SynastrySun1 from "../data/passages/b3-synastry-sun-1.json" with { type
 import b3SynastrySun2 from "../data/passages/b3-synastry-sun-2.json" with { type: "json" };
 import b3SynastrySun3 from "../data/passages/b3-synastry-sun-3.json" with { type: "json" };
 import b3SynastrySun4 from "../data/passages/b3-synastry-sun-4.json" with { type: "json" };
+import b3SynastryToChiron1 from "../data/passages/b3-synastry-to-chiron-1.json" with { type: "json" };
+import b3SynastryToChiron2 from "../data/passages/b3-synastry-to-chiron-2.json" with { type: "json" };
+import b3SynastryToTrueNode1 from "../data/passages/b3-synastry-to-true-node-1.json" with { type: "json" };
+import b3SynastryToTrueNode2 from "../data/passages/b3-synastry-to-true-node-2.json" with { type: "json" };
+import b3SynastryTrueNode1 from "../data/passages/b3-synastry-true-node-1.json" with { type: "json" };
+import b3SynastryTrueNode2 from "../data/passages/b3-synastry-true-node-2.json" with { type: "json" };
 import b3SynastryUranus1 from "../data/passages/b3-synastry-uranus-1.json" with { type: "json" };
 import b3SynastryUranus2 from "../data/passages/b3-synastry-uranus-2.json" with { type: "json" };
 import b3SynastryUranus3 from "../data/passages/b3-synastry-uranus-3.json" with { type: "json" };
@@ -154,6 +183,13 @@ export const passageSets: PassageSet[] = [
   set("b3-composite-jupiter", "composite-placement", b3CompositeJupiter),
   set("b3-composite-mars", "composite-placement", b3CompositeMars),
   set("b3-composite-mercury", "composite-placement", b3CompositeMercury),
+  set("b3-composite-minor-jupiter-saturn", "composite-aspect", b3CompositeMinorJupiterSaturn),
+  set("b3-composite-minor-mars", "composite-aspect", b3CompositeMinorMars),
+  set("b3-composite-minor-mercury", "composite-aspect", b3CompositeMinorMercury),
+  set("b3-composite-minor-moon", "composite-aspect", b3CompositeMinorMoon),
+  set("b3-composite-minor-outer", "composite-aspect", b3CompositeMinorOuter),
+  set("b3-composite-minor-sun", "composite-aspect", b3CompositeMinorSun),
+  set("b3-composite-minor-venus", "composite-aspect", b3CompositeMinorVenus),
   set("b3-composite-moon", "composite-placement", b3CompositeMoon),
   set("b3-composite-neptune", "composite-placement", b3CompositeNeptune),
   set("b3-composite-pluto", "composite-placement", b3CompositePluto),
@@ -162,6 +198,8 @@ export const passageSets: PassageSet[] = [
   set("b3-composite-true-node", "composite-placement", b3CompositeTrueNode),
   set("b3-composite-uranus", "composite-placement", b3CompositeUranus),
   set("b3-composite-venus", "composite-placement", b3CompositeVenus),
+  set("b3-synastry-chiron-1", "synastry-aspect", b3SynastryChiron1),
+  set("b3-synastry-chiron-2", "synastry-aspect", b3SynastryChiron2),
   set("b3-synastry-jupiter-1", "synastry-aspect", b3SynastryJupiter1),
   set("b3-synastry-jupiter-2", "synastry-aspect", b3SynastryJupiter2),
   set("b3-synastry-jupiter-3", "synastry-aspect", b3SynastryJupiter3),
@@ -174,6 +212,18 @@ export const passageSets: PassageSet[] = [
   set("b3-synastry-mercury-2", "synastry-aspect", b3SynastryMercury2),
   set("b3-synastry-mercury-3", "synastry-aspect", b3SynastryMercury3),
   set("b3-synastry-mercury-4", "synastry-aspect", b3SynastryMercury4),
+  set("b3-synastry-minor-chiron", "synastry-aspect", b3SynastryMinorChiron),
+  set("b3-synastry-minor-jupiter", "synastry-aspect", b3SynastryMinorJupiter),
+  set("b3-synastry-minor-mars", "synastry-aspect", b3SynastryMinorMars),
+  set("b3-synastry-minor-mercury", "synastry-aspect", b3SynastryMinorMercury),
+  set("b3-synastry-minor-moon", "synastry-aspect", b3SynastryMinorMoon),
+  set("b3-synastry-minor-neptune", "synastry-aspect", b3SynastryMinorNeptune),
+  set("b3-synastry-minor-pluto", "synastry-aspect", b3SynastryMinorPluto),
+  set("b3-synastry-minor-saturn", "synastry-aspect", b3SynastryMinorSaturn),
+  set("b3-synastry-minor-sun", "synastry-aspect", b3SynastryMinorSun),
+  set("b3-synastry-minor-true-node", "synastry-aspect", b3SynastryMinorTrueNode),
+  set("b3-synastry-minor-uranus", "synastry-aspect", b3SynastryMinorUranus),
+  set("b3-synastry-minor-venus", "synastry-aspect", b3SynastryMinorVenus),
   set("b3-synastry-moon-1", "synastry-aspect", b3SynastryMoon1),
   set("b3-synastry-moon-2", "synastry-aspect", b3SynastryMoon2),
   set("b3-synastry-moon-3", "synastry-aspect", b3SynastryMoon3),
@@ -182,6 +232,7 @@ export const passageSets: PassageSet[] = [
   set("b3-synastry-neptune-2", "synastry-aspect", b3SynastryNeptune2),
   set("b3-synastry-neptune-3", "synastry-aspect", b3SynastryNeptune3),
   set("b3-synastry-neptune-4", "synastry-aspect", b3SynastryNeptune4),
+  set("b3-synastry-overlays-chiron", "synastry-overlay", b3SynastryOverlaysChiron),
   set("b3-synastry-overlays-jupiter", "synastry-overlay", b3SynastryOverlaysJupiter),
   set("b3-synastry-overlays-mars", "synastry-overlay", b3SynastryOverlaysMars),
   set("b3-synastry-overlays-mercury", "synastry-overlay", b3SynastryOverlaysMercury),
@@ -190,6 +241,7 @@ export const passageSets: PassageSet[] = [
   set("b3-synastry-overlays-pluto", "synastry-overlay", b3SynastryOverlaysPluto),
   set("b3-synastry-overlays-saturn", "synastry-overlay", b3SynastryOverlaysSaturn),
   set("b3-synastry-overlays-sun", "synastry-overlay", b3SynastryOverlaysSun),
+  set("b3-synastry-overlays-true-node", "synastry-overlay", b3SynastryOverlaysTrueNode),
   set("b3-synastry-overlays-uranus", "synastry-overlay", b3SynastryOverlaysUranus),
   set("b3-synastry-overlays-venus", "synastry-overlay", b3SynastryOverlaysVenus),
   set("b3-synastry-pluto-1", "synastry-aspect", b3SynastryPluto1),
@@ -204,6 +256,12 @@ export const passageSets: PassageSet[] = [
   set("b3-synastry-sun-2", "synastry-aspect", b3SynastrySun2),
   set("b3-synastry-sun-3", "synastry-aspect", b3SynastrySun3),
   set("b3-synastry-sun-4", "synastry-aspect", b3SynastrySun4),
+  set("b3-synastry-to-chiron-1", "synastry-aspect", b3SynastryToChiron1),
+  set("b3-synastry-to-chiron-2", "synastry-aspect", b3SynastryToChiron2),
+  set("b3-synastry-to-true-node-1", "synastry-aspect", b3SynastryToTrueNode1),
+  set("b3-synastry-to-true-node-2", "synastry-aspect", b3SynastryToTrueNode2),
+  set("b3-synastry-true-node-1", "synastry-aspect", b3SynastryTrueNode1),
+  set("b3-synastry-true-node-2", "synastry-aspect", b3SynastryTrueNode2),
   set("b3-synastry-uranus-1", "synastry-aspect", b3SynastryUranus1),
   set("b3-synastry-uranus-2", "synastry-aspect", b3SynastryUranus2),
   set("b3-synastry-uranus-3", "synastry-aspect", b3SynastryUranus3),

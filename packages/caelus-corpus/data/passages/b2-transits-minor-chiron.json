@@ -1,0 +1,338 @@
+[
+  {
+    "id": "transit:chiron:semisextile:sun",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "sun",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_sun:semisextile"
+    ],
+    "text": "A quiet mismatch shows up around how you present yourself and what still feels tender underneath. For months to a year, Chiron moves through the sign right next to your natal Sun at a mild thirty-degree angle. This contact arrives only twice in Chiron's long fifty-year orbit, and it works in a low voice rather than a loud crisis. Small moments point out where pride or self-reliance has been hiding a minor bruise. You still feel mostly like yourself, yet certain habits of shining, leading, or claiming credit feel off by half a step.\n\nAt work, you notice light friction whenever you push past your real limits just to look steady. A casual remark from a peer can catch you off guard. So can a project that asks for calm mentoring instead of solo brilliance. Even a minor delay in getting credit can nudge you toward a more honest stance. People notice when you drop the smooth front and admit what you are still learning. That small bit of candor often wins more trust than a polished show ever did.\n\nIn close ties, the shift plays out in ordinary details. You hear how quickly you brush off praise, or how fast you hide tiredness behind a bright smile. Letting a partner or friend see an imperfect corner of your week softens the air between you. Your energy holds up better when competence leaves room for plain truth.\n\nEarly on, while Chiron draws closer to your Sun, this stretch feels like vague unease about whether your daily efforts match who you really are. Near the exact pass, one or two clear talks or work turns make that small gap plain to see. Because Chiron often backs up in retrograde motion, the same quiet theme can circle back up to three times over the year. Each repeat gives you a second look at a proud habit before you set it down for good. Once Chiron moves clear, the slight self-consciousness fades.\n\nYou step out of this season with steadier self-respect. The vitality that once went into smoothing over tiny doubts now backs calmer work and warmer ties, simply because you no longer pretend every edge of your life is spotless."
+  },
+  {
+    "id": "transit:chiron:quincunx:sun",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "sun",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:chiron~natal_sun:quincunx"
+    ],
+    "text": "Your sense of purpose and an old tender spot keep missing each other by an awkward margin. Across months to a year, Chiron presses on your natal Sun from an oblique quincunx angle. Neither side wants to crush the other, yet your core goals and a stubborn inner sore spot run on different rules. You want to step forward with clear drive and pride. At the same time, a nagging self-doubt or odd calling tugs from the side and will not fit inside your usual self-image.\n\nIn your work life, this sideways pull often looks like a role or schedule mismatch. You may carry a visible title while nursing quiet doubt about one key skill. Or you may find that the very task people praise you for leaves the tender part of you worn thin. Straight willpower rarely fixes the snag. Pushing harder only makes the fit feel stiffer. What works far better is giving your goals and your repair work separate hours, so outward effort and honest rest take turns instead of fighting over the same day.\n\nLove and friendship show a similar quirk. It can feel odd to stand in full view while you are still sorting out who you want to be next. A friend may applaud your strength on the exact day you feel most raw. Plain speech about that split eases the strain faster than acting sure.\n\nThis uncommon chapter in Chiron's slow orbit builds gradually as the angle tightens. At first, a dull edge creeps into duties that ask you to look more certain than you feel. Around the exact hit, a clear hitch in energy, health, or creative plans shows right where your self-image has grown too tight. Chiron turns retrograde each year, so this odd tension often returns for a second and third visit. An early fix gets tested on the backward swing and smoothed out on the last pass. When Chiron pulls away, the stiff awkwardness softens into a handy skill.\n\nBy the close of this stretch, your identity feels less brittle and far more resourceful. You see that real vitality does not require erasing your quirks or old bruises, only shaping your days so both can breathe."
+  },
+  {
+    "id": "transit:chiron:semisextile:moon",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "moon",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_moon:semisextile"
+    ],
+    "text": "Small shifts in your daily comfort habits carry surprising weight right now. Your natal Moon feels a gentle thirty-degree nudge from transiting Chiron over many months to most of a year, a quiet meeting that comes rarely along Chiron's slow track. Rather than stirring up a storm of raw feeling, it acts like a light tap whenever your usual ways of soothing yourself fall short by an inch. Old family echoes or mild tiredness surface at the edge of plain routines, hinting at tiny tweaks in how you rest, eat, or tend your home.\n\nDomestic life and close bonds show this in small, telling scenes. You notice that a habit you picked up years ago to keep the peace now leaves you mildly drained. A relative's familiar tone might graze a sore spot you thought had healed long ago. You still care for the people around you with ease, yet you spot the exact moment when being helpful tips into ignoring your own quiet needs.\n\nWorkdays reflect the same subtle pulse. Your mood tracks the feel of your room, your lunch hour, and your sleep more closely than usual. Modest upgrades to privacy, lighting, or daily pace pay off far more than grand gestures. A little extra breathing room between tasks keeps minor irritation from sticking to you all evening.\n\nIn the early weeks before the angle grows tight, you may feel a faint unease in your gut, as if a favorite chair no longer fits your back quite right. Near the exact touch, a small home snag or candid family talk points out which comfort habit needs an update. Since Chiron stops and backtracks once a year, this gentle prompt often loops back across three passes. You test one small change, rethink it during the backward pause, and settle into a kinder pace on the last swing. Once Chiron moves on, those quiet edits stay in place without drama.\n\nEmotional steadiness grows here through tiny, humane upgrades. You start catching faint signs of tiredness or hurt while they are still whispers, long before they have to shout."
+  },
+  {
+    "id": "transit:chiron:quincunx:moon",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "moon",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:chiron~natal_moon:quincunx"
+    ],
+    "text": "What soothes you by instinct stops matching what actually helps, and the gap feels oddly stubborn. This quincunx between transiting Chiron and your natal Moon colors months to a year, returning only rarely along Chiron's fifty-year orbit. Your inner reflexes want warmth, steady walls, and familiar habits. At the same time, Chiron brings up a raw, offbeat need that will not calm down under your old fixes. The rub is rarely loud, yet it hums under your daily moods until you bend your usual routine.\n\nFamily ties and home life feel the mismatch most clearly. Needs keep turning up on clashing clocks. You may crave quiet retreat on the exact days when an old care duty asks for your hands. Or you may tend to someone close while feeling a quiet sting from an old hurt about being overlooked yourself. Work hours can feel slightly out of step too when private mood shifts refuse to line up with public plans.\n\nTrying to force calm through old comforts usually leaves you feeling more off-kilter. Creative trade-offs work much better. Odd forms of rest, frank talks about touchy moods, and letting home life look a bit different from last year take the sting out of the rub. Your feelings settle once you stop insisting that comfort must wear its old shape.\n\nWhile Chiron closes in on the exact spot, a strange edginess can show up at home or in your body, like a room that is always a hair too warm or too cool. At the exact pass, a plain moment makes it clear that an old coping reflex no longer fits, sparking a fresh workaround. Because Chiron often swings backward across the same degree, you tend to revisit this balance up to three times. The middle pass lets you trim weak boundaries, and the third locks in a sturdier daily beat. When Chiron moves off, that sense of working at cross-purposes fades.\n\nWhat stays behind is a broader, calmer sense of shelter. You find that emotional safety does not break when old habits flex; it grows stronger when your care matches who you are now."
+  },
+  {
+    "id": "transit:chiron:semisextile:mercury",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "mercury",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_mercury:semisextile"
+    ],
+    "text": "Everyday talks begin to show tiny pauses you usually glide right past. For several months up to a year, Chiron travels thirty degrees from your natal Mercury, bringing a mild, side-by-side edit to how you think, speak, and sort daily details. Chiron takes roughly fifty years to circle the sky, so this quiet tuning does not come around often. A phrase catches on your tongue, a pet explanation sounds slightly worn, or a small mix-up brushes an old sore spot about being heard.\n\nAt work, this period rewards careful trimming over big speeches. You spot where your usual shorthand skips a vital link, or where talking too fast covers up a nagging doubt about your own skill. Writing, teaching, and fixing small messes all go better when you slow down and put hard ideas into plain speech. A clear memo or patient question clears more ground than a slick pitch.\n\nIn friendships and family chats, minor timing slips teach you plenty about listening. Hearing someone finish a thought before you jump in with a smart fix softens the mood right away. Saying aloud that you are not sure about a point opens warmer, fairer talks. Your mind does not need to hold every answer to stay sharp.\n\nAs the transit builds on approach, your thoughts may feel lightly restless with half-formed questions or loose notes. Near the exact touch, one plain chat, bit of feedback, or new topic shows how a tiny shift in wording changes the whole feel of an exchange. Chiron's yearly retrograde loop often carries this degree across your chart up to three times. You catch a verbal habit on the first pass, trace where it started on the backward drift, and use a clearer voice on the closing run. Once Chiron steps clear, the light mental static lifts.\n\nYour thinking comes out a shade more patient and direct through these small edits. Words act less like armor against old awkwardness and more like a steady bridge to the people around you."
+  },
+  {
+    "id": "transit:chiron:quincunx:mercury",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "mercury",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:chiron~natal_mercury:quincunx"
+    ],
+    "text": "Tidy answers keep snagging on a feeling that will not lie flat on the page. Over months to a year, Chiron touches your natal Mercury from an awkward quincunx angle, setting up a slow stretch of off-beat mental tuning. Your mind likes clean boxes, sharp logic, and clear plans. Chiron brings in a messy insight or tender memory that refuses to follow neat grammar. You can grasp a problem well in your head and still go oddly tongue-tied when you try to name the part that hurts.\n\nWork and daily logistics can feel mildly cross-wired during this span. Notes get misread at strange hours, schedules call for sudden shuffling, or a tool you trust asks for a new grip. None of this means your wits are dull. Those little snags simply show where your mental map leaves out a real human fact. Slowing down to check plain details saves hours of clean-up later.\n\nIn close ties, talking past each other happens fast when one voice stays strictly cool while an unspoken ache sits in the room. Debating harder only widens the gap. Letting a talk stay slightly open, or using lived stories in place of tight logic, reaches people much faster. You learn that clumsy honesty beats a neat speech every time.\n\nWhile the angle narrows on approach, nagging second thoughts and small calendar glitches hint that your usual frame is missing a piece. At the exact pass, a frank talk, a steep learning bend, or a sudden hunch nudges you to change how you frame what you know. Chiron turns retrograde each year, so the same mental snag often loops back up to three times. The second pass lets you rethink an awkward phrase, and the third brings a grounded way of saying it. When Chiron pulls away, the strain between head and hurt eases.\n\nStep by step, you pick up a keener ear for what sits between the lines. Your intellect stops chasing airtight proofs and grows able to voice real, thorny truths without blinking."
+  },
+  {
+    "id": "transit:chiron:semisextile:venus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "venus",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_venus:semisextile"
+    ],
+    "text": "Affection and small pleasures ask for quiet tuning over the coming months. Your natal Venus receives a mild thirty-degree semisextile from Chiron across months to a year, a rare, low-key season inside Chiron's roughly fifty-year round. Nothing here feels loud or stormy. Instead, ordinary moments uncover tiny habits in how you offer warmth, weigh your own worth, or gloss over slight social discomfort. You may catch yourself saying yes to plans out of habit, or brushing past a small sting of envy before you see what it is pointing at.\n\nIn romance and close friendships, light edits change the feel of a bond. A slight tilt in who calls first, or a lingering shyness about naming what delights you, comes into plain sight without sparking a fight. Partners and friends tend to meet small honesty with relief. Warmth feels less like a chore once you stop smoothing over every tiny bump.\n\nCreative work, personal style, and money habits go through the same gentle trim. Your taste leans away from shiny showpieces toward textures, sounds, and rooms that bring real ease. Around spending or saving, you notice small quirks tied to old doubts about having enough, and you bring them back into scale without harsh rules.\n\nAs Chiron moves closer in the opening stretch, a faint flatness can drift through social routines, making polite small talk feel a bit thin. Around the exact touch, one clear exchange of care, a creative choice, or a frank check-in shows how a small dose of truth brings back ease. Because Chiron backs up in retrograde each year, this quiet theme often crosses your chart up to three times. An early insight gets room to soften during the reverse pause, then settles into daily grace on the final forward sweep. Once Chiron clears the angle, company feels less staged and much warmer.\n\nYou come away with a calmer, truer grasp of your own worth. Seeing that kindness does not have to be earned by shrinking yourself lets you enjoy both company and quiet on simpler terms."
+  },
+  {
+    "id": "transit:chiron:quincunx:venus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "venus",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:chiron~natal_venus:quincunx"
+    ],
+    "text": "Harmony and plain truth pull at awkward angles in your close ties and personal tastes. Across months to a year, transiting Chiron reaches a quincunx to your natal Venus, an uncommon stretch in its slow orbit. What you crave for peace, beauty, or easy warmth does not line up cleanly with a tender spot asking for care and candor. Rather than an open split or sharp row, you feel a lingering, slightly off-key rub. The smooth choice leaves a sore nerve aching, while naming the sore spot shakes up the polite surface.\n\nLove, friendship, and shared creative work show odd timing around closeness. One day you want warm play and steady reassurance, yet an older bruise around trust, worth, or belonging flares up from the side. Money and taste can show a like split, where real repair needs tug against what you usually spend energy or funds to enjoy. Trying to charm away the rub rarely lasts, and turning cold spoils the warmth you truly want.\n\nThings run much better when pleasure and frank repair take turns. Making space for imperfect affection, instead of waiting for seamless grace, lowers the pressure right away. A partner or close friend often relaxes when you admit that closeness feels both sweet and slightly raw.\n\nAs Chiron edges into range, low-grade grumbling or aesthetic restlessness hints that an old truce in how you relate has gone stale. Near the exact pass, a telling talk or choice around fairness and value brings the mismatch into full light, nudging an offbeat reset. Since Chiron swings retrograde each year, the same adjustment tends to return across three passes before the new footing feels natural. The backward turn tests whether a change is honest, and the closing swing settles the fit. Once Chiron separates, that nagging sense of being out of step in love and taste fades.\n\nIn its place sits a sturdier, less fragile kind of warmth. You learn that real care holds up under awkwardness far better than it holds up under polite acting."
+  },
+  {
+    "id": "transit:chiron:semisextile:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "mars",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_mars:semisextile"
+    ],
+    "text": "Your usual pace meets mild friction wherever an old sore spot sits right beside your drive. Over an extended stretch of months, transiting Chiron holds a subtle thirty-degree angle to your natal Mars. You keep your forward motion, yet tiny delays or minor body aches tap the brakes whenever haste outruns good sense. Effort pays off best now when it stays measured and alert rather than purely blunt.\n\nAt work and in hands-on tasks, you catch small snags in how you muscle past blocks. A chore that normally calls for sheer grit responds better to a small switch in tool, order, or timing. Working smarter by ten percent saves you from needless wear. In physical routines too, paying heed to a tight shoulder or choppy sleep keeps a mild niggle from turning into a real stall.\n\nAround anger and pushback, brief flare-ups can surprise you when someone grazes a private raw nerve. These sparks rarely swell into full fights. Instead, they give quick clues about where your guard stays set too high. In close ties, pausing for a beat before answering a sharp word keeps small scraps from dragging on.\n\nEarly on, while Chiron closes the gap, you may feel slight starts and stops, like gears clicking once before they catch. Around the exact touch, a plain test of patience or a short clash of wills shows the exact habit of overpushing that wears you down. Chiron's yearly retrograde turn often brings this light pressure back for up to three passes across the year. You spot a hasty reflex on the first sweep, look closely at it during the reverse pause, and act with cleaner aim on the closing pass. As the angle opens and clears, your drive runs smoother and feels far less edgy.\n\nQuiet steadiness takes the place of raw strain. You see that well-aimed action carries further than rushing, and that guarding a tender spot actually backs up your staying power."
+  },
+  {
+    "id": "transit:chiron:quincunx:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "mars",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:chiron~natal_mars:quincunx"
+    ],
+    "text": "Direct effort keeps glancing off the mark, calling for a side door instead of harder pushing. Transiting Chiron angles at 150 degrees to your natal Mars here, stretching across months to most of a year as a slow, uncommon tuning. Your natural style of jumping in, setting firm lines, or chasing a prize runs sideways into a tender spot that does not yield to sheer force. Pressing straight ahead brings odd stalls, quick fatigue, or strange pushback from people you did not expect to cross.\n\nAt work, this plays out as irksome detours where your usual bold move feels badly timed. A plan may drag until you fix a quiet flaw in the setup, or a rival's jab may sting harder than the facts warrant because it echoes an old bruise around skill or nerve. Your body can send the same hint when brute workouts or long hours hit a sudden wall.\n\nIn close ties, built-up heat leaks out sideways if you feel torn between stating your own wants and sparing someone who seems worn down. Indirect moves, paced output, and cooling off before you reply turn a stalling stretch into sharp tactics. Letting strength look calm and flexible gets you past walls that sheer push cannot budge.\n\nWhile Chiron moves toward exact contact, low restlessness and small work or body snags warn that raw drive is running too hot. Around the exact pass, a clear stall or moment of overreach shows right where force and tender limits have been pulling apart. Chiron often backtracks across this degree during its annual retrograde, so the shift tends to unfold in three parts: first sight of the snag, mid-course tweaks on the backward drift, and firm grasp of a smarter rhythm on the last pass. Once Chiron pulls clear, that awkward drag on your energy lifts.\n\nYour grit looks cleaner by the time this season wraps up. Instead of proving yourself by muscling past every ache, you lean on sharp timing and steady aim that save your strength for what counts."
+  },
+  {
+    "id": "transit:chiron:semisextile:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "jupiter",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_jupiter:semisextile"
+    ],
+    "text": "Quiet second thoughts nibble at the edges of your favorite beliefs. Over months to a year, Chiron passes thirty degrees from your natal Jupiter, offering a mild, neighborly check on your hopes, faith, and hunger to grow. Because Chiron needs roughly fifty years to complete one lap, this modest nudge shows up only now and then. Your wide outlook stays alive, yet small scenes point out where bright confidence has skipped past a tender detail. Rather than dimming your hope, this stretch trims your views into something truer and more useful.\n\nIn study, teaching, travel, or big career plans, small course edits pay off nicely. You notice that an old rule of thumb needs a kinder footnote, or that a peer or student learns far more from hearing how you handled a stumble than from neat advice. Around money and big bets, tiny checks on biting off too much keep your growth steady and sane.\n\nIn friendships and home life, humor and warm goodwill grow deeper when you stop using bright talk to rush past minor hurts. Sharing a candid doubt does not shrink your spirit; it lets other people relax around you. Big dreams feel much friendlier when they leave room for ordinary human bumps.\n\nWhile Chiron glides into range, a soft curiosity stirs around methods or views you once waved off as too small or too slow. Near the exact pass, a chance talk, a book, or a small hitch in a bold plan shows where a dash of humility sharpens your judgment. Chiron routinely turns retrograde over this span, so the gentle edit often arrives in two or three waves. An early thought sinks in during the backward drift, then weaves cleanly into your long plans on the closing pass. When Chiron moves on, your sense of reach feels calmer and well rooted.\n\nWisdom here grows in quiet margins rather than grand leaps. Your hope stays warm, yet it now holds the plain weight of someone who respects both wide skies and human limits."
+  },
+  {
+    "id": "transit:chiron:quincunx:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "jupiter",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:chiron~natal_jupiter:quincunx"
+    ],
+    "text": "Big plans and bright theories run up against a stubborn, tender detail they cannot swallow. With Chiron reaching a 150-degree quincunx to your natal Jupiter, a slow, uncommon stretch opens across months to a year. Your natural urge to stretch out, trust the big picture, and bet on good luck meets an awkward sore spot or plain limit that works by a totally different logic. Sheer cheer cannot cover the gap, yet dropping your broad hopes feels just as wrong.\n\nIn career reach, writing, study, or long trips, you may juggle an exciting opening beside a modest bruise that keeps breaking your stride. A teacher's blind spot may let you down, or you may see that your own bold talk clashes with a private doubt you have never faced. Close ties can feel slightly out of step too when sweeping promises run ahead of plain daily care.\n\nThe workable path lets vision and repair trade places. Scaling a bold plan to fit real hours, and letting lived bumps edit your grander rules, takes the strain out of the split. You do not have to shrink your world to respect a sore spot; you simply stop pretending the sore spot is not in the room.\n\nAs the angle closes in, a dull sense of being stretched too thin hints that big hopes are outrunning ground truth. Around the exact pass, a concrete hitch in timing, belief, or guidance shows where high aims and personal tenderness have been talking past each other. Since Chiron swings backward in retrograde each year, this balance often gets tuned across three passes. You trim excess on the first hit, question stale views on the reverse stretch, and find a workable fit on the third. Once Chiron separates, the pull between hope and plain fact eases.\n\nYour faith comes out sturdier for meeting real friction. You hold a more grounded warmth, able to dream wide without glossing over what still asks for patient care."
+  },
+  {
+    "id": "transit:chiron:semisextile:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "saturn",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_saturn:semisextile"
+    ],
+    "text": "Daily duties and old standards invite small shims rather than a full teardown. Chiron moves thirty degrees past or ahead of your natal Saturn during this stretch, tinting months to a year with quiet, steady tweaks to duty, limits, and grit. This mild contact rarely cracks solid walls. Instead, it points out tiny places where strict habits or harsh self-judging have grown tighter than the work really calls for.\n\nAt work, you spot small ways an outdated rule slows down fine craft. A slight change in order, a kinder tone with yourself after a minor slip, or sharing a load you normally haul alone makes heavy tasks feel lighter. Around bosses, elders, or formal offices, the air feels a touch more human once you see that stiffness often hides simple nerves on both sides. Even small delays feel easier to read when you stop treating every hitch as a mark against your character.\n\nYour body and home schedule gain from the same light touch. Modest shifts in how you sit, pace your chores, or guard your off-hours ease low-grade wear before it piles up. In close ties, dropping a tiny piece of grim duty opens space for real warmth without making you any less steady.\n\nOn the approach, mild tiredness around familiar tasks hints that willpower has been running a bit dry. Around the exact pass, a small test of patience or a slight shift in duty shows right where give supports strength instead of weakening it. Because Chiron's yearly retrograde loop often carries this degree across your chart up to three times, you get room to ease one tight rule on the first pass, check that the frame still holds on the reverse sweep, and keep the smoother rhythm on the final run. Once Chiron pulls past, the structure beneath your days feels calmer and better oiled.\n\nStaying power grows wiser here through small mercies. You keep your backbone and solid word while dropping the extra stiffness that never truly kept you safe."
+  },
+  {
+    "id": "transit:chiron:quincunx:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "saturn",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:chiron~natal_saturn:quincunx"
+    ],
+    "text": "Strict rules collide sideways with a sore spot that will not follow the book. This awkward quincunx pairs transiting Chiron with your natal Saturn across many months to a full year, a rare passage in Chiron's roughly fifty-year swing. Your drive for order, clean skill, and earned trust runs on a neat checklist. Chiron brings in an odd bruise or offbeat truth that refuses to be graded on that scale. Neither gripping tighter nor walking out on your duties fixes the rub. The real task is building a clever truce between solid order and human limits.\n\nIn career and civic work, you can feel wedged between formal demands and a private limit that pops up at awkward hours. Managers or stiff systems may seem deaf to the fine grain of your case, or your own inner judge may scold you for needing a custom fix. At home and in long bonds, old habits of toughing it out begin to creak under quiet wear.\n\nClever side-steps work far better than grim pushing. Shaping hours around honest energy, asking for offbeat help, and letting good craft include plain limits relieve the pinch. Order still matters to you; it simply needs room for real life to breathe inside it.\n\nWhile Chiron builds toward exact contact, a steady, low-grade knot gathers around duties that feel oddly misshapen for who you are now. Near the exact pass, a clear snag with red tape, health, or timing makes the poor fit plain, prompting you to rework the plan. Chiron turns retrograde each year, so this sideways press often comes around up to three times. A hurried patch on the first pass turns into a smart, lasting fix by the last direct sweep. When Chiron moves away, the grind of feeling judged by the wrong yardstick fades.\n\nYou walk out with a calmer, truer grasp of authority. Structure stops acting like heavy armor over old doubts and starts serving as a supple frame that fits your actual days."
+  },
+  {
+    "id": "transit:chiron:semisextile:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "uranus",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_uranus:semisextile"
+    ],
+    "text": "Your taste for fresh air and independence brushes softly against an older tenderness. A subtle thirty-degree angle links transiting Chiron to your natal Uranus, working gently over months to a year within Chiron's slow fifty-year orbit. Since Uranus also moves slowly, this mild contact touches both your personal spark and the wider restlessness you share with peers. Nothing calls for a wild leap. Small moments simply show how tiny acts of care keep your free streak steady.\n\nIn creative work, tech, or group projects, you notice small gaps between a fresh idea and what the room can take in right now. Adjusting your timing or laying out a new method with a bit of patience prevents needless pushback. Odd skills you picked up the hard way turn out to solve small snags nobody else saw coming. People listen more gladly when your fresh angles come paired with plain warmth.\n\nIn friendships and wider circles, an old pang about feeling like the odd one out flickers lightly, giving you an easy chance to smile at it and move on. You keep your independent voice without having to jolt people just to prove you are free. Small daily tweaks keep life lively without rattling your nerves.\n\nAs Chiron inches closer, light nervous buzz or stray bright hunches hint that one small corner of your week wants fresh air. Around the exact pass, an offbeat talk or tiny detour shows how a quirky knack can ease an old sore spot. Chiron's annual retrograde loop commonly sends this mild angle past your natal point up to three times. A bright spark catches your eye first, cools into a handy test on the backward drift, and clicks into place on the closing swing. Once Chiron moves clear, your spark feels calmer and less jumpy.\n\nFreedom becomes easier to live inside when it carries quiet care for yourself. Small, thoughtful trials carry you much further than abrupt moves ever could."
+  },
+  {
+    "id": "transit:chiron:quincunx:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "uranus",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:chiron~natal_uranus:quincunx"
+    ],
+    "text": "Sudden urges to break the mold fall out of step with a part of you that heals slowly. Chiron reaches your natal Uranus from a 150-degree blind corner here, tinting months to a year with an uncommon pull. Your restless side wants fast exits, clean breaks, and wide freedom. Chiron points to a tender, slow-moving spot that gets scraped whenever you bolt too soon. Both pulls are real, yet they keep different clocks that will not match up without careful pacing.\n\nIn work, group causes, and lively friendships, sudden starts can bring odd emotional hangovers. A sharp switch in plans or blunt bid for space may brush an old bruise around belonging, leaving you puzzled when freedom suddenly feels cold. On the flip side, staying glued to a careful healing plan can make your inventive streak feel boxed in and snappy. Even ordinary weeknights can show the tug when one part of you craves surprise while another simply wants quiet.\n\nGiving both impulses their own set hours eases the tug. Trying fresh ideas in small, low-risk tests while honoring the slower pace of real recovery stops the two sides from tripping each other up. Originality works better when it brings your tender half along for the ride.\n\nDuring the approaching months, choppy restlessness and odd little glitches warn that speed and tenderness are pulling apart. Around the exact pass, a sudden snag or frank insight shows where breaking free has doubled as a quick escape from discomfort. Because Chiron backtracks in retrograde once a year, this off-angle shift often unfolds across three passes. A jumpy first move calms down on the reverse pass and turns into a smart, humane workaround on the last sweep. As the transit moves off, the jolt between fresh change and steady care smooths out.\n\nYou end up with a rare mix of calm and originality without forcing them to look the same. Independence feels much cleaner once it no longer means outrunning what still hurts."
+  },
+  {
+    "id": "transit:chiron:semisextile:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "neptune",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_neptune:semisextile"
+    ],
+    "text": "Soft static clears between real kindness and the hazy habit of apologizing for yourself. Transiting Chiron eases into a thirty-degree semisextile with your natal Neptune, bringing months to a year of gentle sorting inside Chiron's fifty-year circuit. There is no harsh letdown here. Small, plain moments simply sort genuine insight from foggy self-doubt, showing tiny ways you drift off course when life feels mildly tense.\n\nArt, music, quiet reflection, and caring work gain from simple grounding. Adding one clear daily line or jotting down a passing hunch turns loose longing into real craft. Your sensitivity stays rich, yet it starts producing something you can hold in your hands rather than leaving you mildly adrift. Quiet routines that once felt dull begin to anchor your imagination in ways you can feel right away.\n\nIn close ties, soft empathy grows sharper once you stop soaking up every unspoken mood in the room as if it were your fault. Friends and family feel calmer when your care comes with clear edges. Around sleep, rest, and idle habits, tiny edits clear the fog without feeling strict. Honesty with yourself about simple fatigue keeps small worries from swelling into heavy moods.\n\nWhile Chiron glides closer to the exact degree, dreams or stray daydreams may carry faint echoes of old wishes or small regrets. Near the exact pass, a warm talk with a friend, a quiet creative turn, or a sudden bit of clarity shows where kindness needs a touch of plain fact to stay healthy. Since Chiron routinely turns retrograde over this stretch, the gentle lesson tends to loop back up to three times. You notice a soft blind spot on the first sweep, let it settle during the backward pause, and anchor it cleanly on the final forward pass. Once Chiron steps away, your inner weather feels lighter and much clearer.\n\nSensitivity stays a real gift, only now it comes with cleaner lines. You stay open to beauty and warmth without losing your own quiet footing."
+  },
+  {
+    "id": "transit:chiron:quincunx:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "neptune",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:chiron~natal_neptune:quincunx"
+    ],
+    "text": "Longing for an easy blur runs into an earthy ache that asks for clear eyes. When transiting Chiron makes a quincunx to your natal Neptune, the off-angle pressure lingers for months to a year in an uncommon chapter of its slow track. Your dreamy, hopeful half prefers soft light, quiet grace, and easy escape. Chiron sets down a plain, unvarnished sore spot that will not melt away in mist. Trying to daydream past the snag leaves you faintly worn out, yet cold doubt cuts off the gentle comfort you truly need.\n\nIn art, spiritual habits, and caring ties, mixed signals slip in easily. You may paint a rosy picture of someone who cannot give steady care, or pour quiet hours into fixing another person's mess while ignoring a real ache in your own week. At work, vague terms or unspoken hopes breed odd mix-ups that clear up only when someone puts the plain facts on the table. Even creative projects stall until you pair inspiration with a simple, workable checklist.\n\nKeeping dreams and daily repair on separate tracks clears the air. Letting music, rest, or prayer have their own set hours while tending sore spots with plain, grounded steps stops the two moods from muddying each other. Warmth holds up far better when it rests on honest ground.\n\nAs the angle tightens on approach, subtle fatigue, urges to tune out, or odd small letdowns hint that a sweet wish has drifted too far from daily life. Around the exact pass, one sober detail or candid talk parts the haze and shows how clear limits protect real tenderness. Chiron's yearly retrograde often carries this tuning across three passes. Sharp truth on the first pass softens during the backward review and turns into a livable habit on the closing sweep. When Chiron separates, the fog between dream and fact thins out.\n\nWhat settles in is a calmer, truer brand of care. Your hopes lose their brittle shine and gain the quiet strength of kindness that works in plain daylight."
+  },
+  {
+    "id": "transit:chiron:semisextile:pluto",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "pluto",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_pluto:semisextile"
+    ],
+    "text": "Guarded inner reserves soften by degrees through small, almost plain moments. Transiting Chiron nudges your natal Pluto from a mild thirty-degree angle here, doing quiet repair work over many months right beside your deep instincts for safety and control. Because both bodies travel slowly, this subtle angle works mostly below surface noise. It eases minor knots of doubt, secrecy, or quiet grit without pulling you into a heavy storm.\n\nIn close bonds and shared money or plans, tiny shifts toward plain speech go a long way. You catch small habits of holding back facts or bracing for a slight when simply asking a clear question costs far less energy. Trust grows quietly through small proof rather than grand vows. Even old family loyalties or private fears lose some of their sting when you bring them into normal daylight.\n\nAt work, your knack for reading what sits under the surface turns calmer and more helpful. You mentor others or untangle thorny snags without turning every bump into a test of will. Inner life feels steadier too, as quiet honesty with yourself replaces the old habit of burying minor hurts until they turn hard. A slight pause before reacting shows you how much power lies in simple restraint.\n\nEarly on as Chiron closes in, a light awareness of old defensive reflexes rises near the edge of your focus, like realizing your jaw has been clenched all morning. Near the exact pass, a low-key talk, private insight, or simple choice lets you loosen one small grip you no longer need. Chiron's yearly retrograde rhythm often brings this mild angle back across up to three passes. An early softening settles during the reverse pause and deepens cleanly on the last forward stretch. When Chiron moves clear, your emotional footing feels calmer and far less braced.\n\nReal strength here looks surprisingly plain. Letting minor tender spots breathe removes the need for thick armor, leaving your depth intact and much easier to carry."
+  },
+  {
+    "id": "transit:chiron:quincunx:pluto",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "pluto",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:chiron~natal_pluto:quincunx"
+    ],
+    "text": "All-or-nothing resolve hits an odd snarl where only modest, imperfect repairs do any good. This off-angle quincunx between transiting Chiron and your natal Pluto stretches over months to most of a year, a rare tune-up inside Chiron's fifty-year round. Your deeper instincts crave total mastery, clean makeovers, or airtight safety. Chiron surfaces a humble, sideways sore spot that cannot be conquered or wiped out once and for all. Pushing for a big breakthrough only knots the snag tighter, while ignoring the pull leaves a heavy hum running under your days.\n\nIn close ties, shared funds, and high-stakes work, power plays feel oddly off-kilter. You may catch yourself trying to steer every detail around a touchy issue just to avoid feeling bare, only to watch small loose ends slip through your grip. Trust takes shape awkwardly at first, built on small admissions of limit rather than sweeping oaths. Colleagues and partners respond best when you stay direct about what you can actually control.\n\nInside your own head, old habits of iron guard look slightly oversized for present troubles. Scaling those defenses down by hand works far better than forcing a dramatic overhaul. Modest fixes and patient give-and-take reach places that raw willpower cannot touch. Quiet self-awareness lets you notice when intensity is only covering a simple human ache.\n\nWhile Chiron closes toward exact contact, quiet tension around control, privacy, or old debts starts pressing at odd hours. Around the exact touch, letting go of a tight script or meeting a slight shift in leverage proves that light adjustment works where sheer force stalls. Since Chiron routinely turns retrograde across this spot, the tuning often arrives in three steps: spotting the old grip, testing a lighter touch on the backward swing, and keeping what holds up on the closing pass. As Chiron separates, that deep tug settles into steady grit.\n\nDepth stops asking for constant watchfulness. You see that living comfortably with rough edges brings a calmer kind of power than tight control ever gave you."
+  },
+  {
+    "id": "transit:chiron:semisextile:chiron",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "chiron",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_chiron:semisextile"
+    ],
+    "text": "An old personal sensitivity shifts a notch, sitting slightly differently beside who you are now. Over months to a year within its roughly fifty-year lap, transiting Chiron travels thirty degrees from your natal Chiron, marking a quiet hinge in how you carry your core tender spot. Nothing splits open with a crash. Instead, plain daily scenes show that a familiar ache or quirk no longer belongs in the exact corner of your life where it once sat.\n\nIn work, mentoring, and ordinary friendships, you begin to see how much handy skill has grown around a spot that once felt purely awkward. Someone asks for guidance on a snag you know inside out, or you shrug off a minor slight with real calm and realize how far your footing has moved. Small edits to self-care, daily lines, or the way you tell your own story make that quiet know-how easy to share.\n\nRather than keeping all eyes on the bruise itself, you notice the warm judgment it trained in you. Close friends often sense a gentler, less guarded tone in how you speak about past stumbles. Being honest about rough patches feels ordinary now instead of heavy.\n\nAs the angle narrows on approach, familiar memories or light echoes of an old doubt drift past without packing their former sting. Near the exact touch, a modest chat or quiet moment alone shows one small, stale habit of self-protection you can simply retire. Chiron's yearly retrograde loops often send this gentle marker across the exact degree up to three times. You notice the shift on the first pass, review old stories on the backward drift, and step into the fresher stance on the final sweep. Once Chiron pulls clear, the new ease feels completely natural.\n\nGrowth here arrives without fanfare or big speeches. The tender thread in your story simply moves a step closer to plain wisdom, ready to serve both you and the people around you."
+  },
+  {
+    "id": "transit:chiron:quincunx:chiron",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "chiron",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:chiron~natal_chiron:quincunx"
+    ],
+    "text": "Familiar ways of tending a lifelong sore spot stop fitting the shape of your present days. Across months to a year in its fifty-year circuit, transiting Chiron reaches a quincunx to your natal Chiron, marking an awkward, useful pivot in your long healing arc. The coping tools that once kept you safe and even won respect now hum on slightly the wrong pitch for what life asks today. Neither tossing out your hard-won sense nor repeating old scripts word for word clears the gap.\n\nThis off-angle stretch shows up clearly in how you help, teach, or guard yourself with others. A role where you always play the steady fixer may start to feel oddly draining. Or a tender theme may pop up in a brand-new setting where your usual moves fall flat. Close friends and partners may notice you pulling back or explaining too much at odd hours while you feel out a fresher response.\n\nTreating your old coping habits like rough drafts rather than fixed laws opens room for clever shifts. You keep the hard-earned kindness and sharp insight while updating the day-to-day habits around them. Small experiments in how you ask for support feel awkward at first, yet they quickly lighten the load.\n\nDuring the approaching stretch, a nagging sense of being slightly out of tune with your own routines warns that an older chapter of self-guarding has run its course. Around the exact pass, a clear moment in work, health, or friendship lays bare the stale fit, nudging an offbeat reset. Because Chiron backtracks in retrograde each year, this pivot often comes around in three turns: spotting the rub, testing new ground on the reverse pass, and settling into a revised pace on the closing sweep. When Chiron separates, that stiff self-awareness lifts.\n\nWhat emerges is a nimbler bond with your own past. Your core sensitivity stays part of your voice, only now it works alongside present life instead of tugging against it."
+  },
+  {
+    "id": "transit:chiron:semisextile:true_node",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "true_node",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_true_node:semisextile"
+    ],
+    "text": "Where your life is slowly heading starts making quiet use of a past bruise. A mild thirty-degree semisextile connects transiting Chiron to your natal North Node across months to a year, easing your future aims and your older sensitivities into neighborly work. The shift is low-key. Instead of throwing up dramatic forks in the road, plain meetings and small bids hint that a rough skill you picked up through trouble belongs right in your next chapter.\n\nIn career moves, local groups, and shared work, modest doors open where lived know-how counts more than shiny titles. A new peer, guide, or fresh room pulls out a quiet gift for calm fixing or honest listening that you barely noticed you had. Small steps into unfamiliar company feel gentler than usual when you realize your quirks help you connect. Even casual side projects can point out a useful direction you had not pictured before.\n\nIn private life, light shifts in who you spend time with back up healthier habits. You drift a shade further from stale patterns without having to slam any doors behind you. Following small sparks of curiosity keeps your forward step easy and unforced.\n\nWhile Chiron closes toward the exact spot, faint nudges toward new circles or modest fresh duties can feel a bit awkward at first brush. Around the exact pass, a timely word, plain meeting, or small practical move shows how an old tender lesson feeds right into forward motion. Chiron's regular retrograde turns mean this subtle alignment often crosses your chart up to three times over the year. An early hunch appears first, sits quietly during the backward review, and turns into a steady habit on the closing pass. Once Chiron moves on, that slight turn in direction feels woven right into daily life.\n\nMoving ahead does not ask you to drop your scars at the door. Here, plain honesty about where you have stumbled becomes the very footing that carries you forward."
+  },
+  {
+    "id": "transit:chiron:quincunx:true_node",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "true_node",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:chiron~natal_true_node:quincunx"
+    ],
+    "text": "The pull toward new growth feels oddly out of sync with an old habit of guarding yourself. Across months to a year, your natal North Node meets an uncommon quincunx from transiting Chiron, setting up a steady, off-angle tug between where life asks you to stretch and where an older bruise still hangs back. Stepping toward what is next feels right in your gut, yet each time you reach for it, sudden doubt, loyalty to old habits, or awkward timing tugs from the side.\n\nAt work and in wider social circles, real openings that fit your next chapter often show up in slightly clumsy wraps. You may feel drawn to a new role, group, or craft while quietly fearing that an old weak spot will give you away. In close ties, mild friction pops up when cozy routines pull back just as new duties call you forward.\n\nLeaping blindly over the hesitation tends to spark a snap-back, while waiting until every ache is gone keeps you stuck in place. Alternating small steps works much better: taking one real stretch into new ground, then pausing to tend the old worry it woke up. Both forward pull and quiet care get their turn.\n\nAs the angle tightens on approach, mild restlessness and clunky timing in your plans show where bold reach and self-guarding have been missing each other. Near the exact pass, a clear choice or telling talk points right to the defensive habit slowing your turn, opening room for a smart workaround. Since Chiron turns retrograde each year, you often meet this same adjustment across three passes. Each pass refines how you pair fresh risk with honest care until the final sweep clicks into place. Once Chiron separates, that odd feeling of stepping sideways into your own future fades.\n\nYou move on with far less inner tug-of-war. New ground feels truly livable once you stop insisting that every old scar vanish before you cross the line."
+  }
+]

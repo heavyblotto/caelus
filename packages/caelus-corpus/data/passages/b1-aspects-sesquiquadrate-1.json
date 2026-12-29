@@ -1,0 +1,332 @@
+[
+  {
+    "id": "natal:aspect:sun:sesquiquadrate:moon",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "moon",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:sun~moon:sesquiquadrate",
+      "aspect:moon~sun:sesquiquadrate"
+    ],
+    "text": "Your outer direction and your private mood rarely point down the exact same street. Because the Sun and Moon form a sesquiquadrate here, your conscious goals and your gut instincts live on a slight slant. They do not clash head-on like a full square, yet they never rest easily on autopilot either. A choice that looks right on paper can leave you strangely edgy by evening. Meanwhile, a cozy habit that comforts you at home may quietly slow down the ambitions you care about most. That nagging mismatch pushes you to tinker with how you live. Rather than settling into one fixed groove, you keep tweaking schedules, rooms, and commitments until daily life fits your actual aims. Work goes much better when your role leaves space for real temperament instead of demanding a stiff mask for eight straight hours. When a job runs strictly on willpower and ignores how you feel, quiet irritation builds until you snap over something tiny or pull back your effort. Family ties and early home life often echo this split, as though two different models of strength and care still share a hallway inside you. You may admire one way of living while instinct pulls you toward another. In love, people close to you sometimes feel caught between your confident daytime self and the more guarded, hungry mood that surfaces behind closed doors. Honest check-ins before small grievances pile up keep a close bond steady. Left unspoken, minor friction turns into sulking or sudden coolness that puzzles someone close to you. Your real strength is self-knowledge won through steady tuning. Most people assume their wants and their feelings agree until a crisis proves otherwise, whereas you feel the wobble early. That early warning sharpens your judgment, helping you spot when pride is overruling comfort or when comfort is stalling courage. Giving both halves an honest vote in how you spend your week builds a flexible, lived-in calm that holds up under real strain."
+  },
+  {
+    "id": "natal:aspect:sun:sesquiquadrate:mercury",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "mercury",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:sun~mercury:sesquiquadrate",
+      "aspect:mercury~sun:sesquiquadrate"
+    ],
+    "text": "Seen from Earth, Mercury stays too close to the Sun to form a 135-degree angle, so this sesquiquadrate shows up in heliocentric, harmonic, or non-geocentric chart work rather than a standard geocentric sky. Symbolically, it describes a lifelong slant between who you mean to be and how your mind talks through the day. Your ego and your intellect keep elbowing each other from an awkward corner. You can hold a bold personal belief and, three seconds later, hear a sharp inner critic pick holes in your own words. That restless cross-talk keeps you alert and hard to fool. It also breeds small, recurring snags in how you come across. In conversation, you sometimes hear yourself say something drier, blunter, or more defensive than you meant, especially when your pride feels brushed. A casual comment from a colleague can stick in your head all afternoon while you polish five smarter replies in silence. At work, the same crooked spark gives you an eye for flaws everyone else missed. Editing, research, debate, or any craft that tests ideas against hard facts gives your busy mind a solid bench. Without a real problem to chew on, though, your thoughts spin in tight sideways loops long after the room has moved on. Friends and partners like your wit and candor, yet they may wonder why a light remark turns into a point of honor. You relax fastest with people who can argue an idea cleanly without treating disagreement as a verdict on character. Because this pairing refuses lazy assumptions, it keeps pushing you toward cleaner speech. You catch yourself when cleverness is hiding doubt or when pride is refusing useful facts. That steady habit of self-editing forges a voice that is both personal and exact: candid enough to speak your own mind, and honest enough to revise a sentence the moment better proof arrives."
+  },
+  {
+    "id": "natal:aspect:sun:sesquiquadrate:venus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "venus",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:sun~venus:sesquiquadrate",
+      "aspect:venus~sun:sesquiquadrate"
+    ],
+    "text": "From Earth's orbit, Venus never moves past forty-eight degrees from the Sun, so a Sun-Venus sesquiquadrate belongs to heliocentric, harmonic, or other non-geocentric chart methods rather than an ordinary geocentric chart. As a symbolic link, it catches a chronic sideways pull between what makes you proud and what gives you pleasure. Your sense of purpose and your hunger for ease, beauty, and warmth rarely land cleanly on the same page. Part of you wants firm standing and clear effort, while another part longs for grace, softness, and being enjoyed simply as you are. When those two currents rub slightly off-center, you can swing between trying too hard to please and acting cooler than you feel just to guard your dignity. Money, taste, and personal style carry this same fretful edge. You may buy something lovely to soothe a bruised day, then resent the clutter or the bill. At other times you keep your rooms sternly plain while secretly missing color, comfort, and charm. Friends often ask for your eye when picking a coat, a gift, or a restaurant, because you spot what feels right in an instant. In romance, attraction often arrives with a small hitch. A partner whose warmth delights you may clash slightly with your pace, or a sensible match may feel flat until both of you make deliberate room for play. Socially, you bring genuine charm and an eye for what feels good, yet praise can land awkwardly if you suspect people only like your polished surface. Creative work comes alive once you accept a bit of rough contrast instead of insisting every piece look smooth and effortless. The quiet gift of this off-kilter tie is honest taste earned through trial and adjustment. You cannot coast on easy charm, so you discover what truly satisfies you rather than what merely looks impressive. As you grow franker about both your pride and your wish for sweetness, affection stops competing with self-respect. Your days gain a warm, distinct style that feels earned from the inside out."
+  },
+  {
+    "id": "natal:aspect:sun:sesquiquadrate:mars",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "mars",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:sun~mars:sesquiquadrate",
+      "aspect:mars~sun:sesquiquadrate"
+    ],
+    "text": "Force comes naturally to you, yet the angle at which it leaves your hands often surprises even you. A sesquiquadrate between the Sun and Mars sets your core will slightly off line with your fighting drive. The result is a steady hum of impatience that rarely switches off for long. Unlike a blunt collision where the battle sits right in front of you, this friction sneaks in sideways. Small delays, clumsy rules, slow traffic, or half-hearted peers can get under your skin far faster than a real crisis does. You carry strong drive and plenty of physical or mental grit, yet you can burn half your fuel pushing against minor snags before the main job starts. In work and shared projects, you hate waiting on slow groups and often jump in to fix a stalled mess yourself. That quick nerve wins respect when aimed at a real roadblock, though sharp timing or a clipped tone can stir up fresh static where none existed. Active sports, demanding craft, or hands-on repair work suit you well. They give your restless heat a real target instead of letting it bounce off nearby people. Even a busy morning goes smoother once you burn off extra steam early, whether through brisk work, lifting heavy boxes, or walking hard through the cold. In close love, desire and independence pull unevenly. You want real spark and plain speech, yet feeling managed or nudged sets off a brisk pushback that leaves a partner puzzled by the sudden edge. Your temper cools fast once the air clears, though others may still feel bruised by a hasty line you already forgot. What steadies this aspect is deliberate aim. Raw effort is never your shortage; the real craft lies in pacing your swings and checking whether a small annoyance deserves your fire. Measured timing turns that restless heat into clean stamina. You become the kind of person who breaks through stubborn obstacles with steady force, saving your strongest push for the fights that truly count."
+  },
+  {
+    "id": "natal:aspect:sun:sesquiquadrate:jupiter",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "jupiter",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:sun~jupiter:sesquiquadrate",
+      "aspect:jupiter~sun:sesquiquadrate"
+    ],
+    "text": "Big promises pull at you before you have checked whether your actual week can hold them. Here the Sun sits at a 135-degree tilt to Jupiter, linking your core identity with your hunger for growth, scale, and meaning on a restless pitch. Optimism is genuine in you, and people enjoy the warmth and wide sky you bring into a room. Still, a small slip keeps opening between your grand view and your everyday follow-through. You can say yes to three bold plans in one afternoon, thrilled by the reach of each one, then feel hemmed in and cross two weeks later when the fine print arrives. In work and study, boredom hits harder than tough labor. Narrow routines shrink your spirit until you reach for a bigger title, a wider field, or a loud gamble just to feel air moving again. Generosity runs strong here too, though pride can occasionally tilt it into picking up tabs, giving sweeping advice, or defending a point louder than the table asked for. Both money and hours thin out fast when hope outruns plain math. Friends still seek you out when they feel stuck, because your faith that a bigger door exists somewhere down the hall is real and catching. In love and friendship, you gravitate toward lively minds, shared travel, and people who refuse to think small. Yet you can bristle if a close friend gently points out a gap between what you predicted and what actually landed. The bright side of this uneven pull is hunger for real reach. Because a cramped box chafes you fast, you keep testing larger maps, fresh ideas, and bolder ways to spend your life. Pairing that natural sweep with simple accounting trims a sprawling wish list down to the pieces you truly want to carry. Confidence backed by work you have actually built carries real weight, lifting everyone near you without leaving your own week stretched thin."
+  },
+  {
+    "id": "natal:aspect:sun:sesquiquadrate:saturn",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "saturn",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:sun~saturn:sesquiquadrate",
+      "aspect:saturn~sun:sesquiquadrate"
+    ],
+    "text": "Part of you wants to stand in full daylight while another part keeps checking the ledger for mistakes. Your Sun and Saturn meet in a sesquiquadrate, placing spontaneous vitality and strict duty on slightly mismatched gears. That creates a quiet, chronic grind that rarely lets you coast. You take promises seriously and can outlast flashier peers through plain grit, yet a cool thread of doubt often shadows your wins. Even after you finish a tough job cleanly, a dry inner voice may point straight at the one loose nail nobody else saw. Dealings with bosses, elders, or formal rules carry this same slanted rub. You respect real craft and clear standards, yet heavy oversight makes your back stiffen. At the same time, loose or sloppy setups leave you uneasy about whether your work counts. On the job, you thrive in roles that reward skill, staying power, and calm weight, as long as you catch the habit of taking on thankless extra chores just to prove your worth. When fatigue builds, you turn crisp and formal, holding friends at arm's length so nobody spots a crack in your poise. Breaking huge goals into plain weekly steps helps you see real progress instead of staring only at what remains undone. In love, loyalty runs deep once given, though it rarely shows up in grand speeches. You prove care by showing up, fixing what broke, and carrying steady weight, even when asking for warmth or admitting you are tired feels oddly exposed. The real payoff of this crooked friction shows up across years rather than days. Easy shortcuts never sit right with you, so you build solid competence from the floor up. Little by little, the stern judge inside softens into a seasoned builder who knows a real standard from pointless self-punishment. Once you stop treating simple rest and joy as things you must earn twice, your quiet weight stands on its own without the constant brace."
+  },
+  {
+    "id": "natal:aspect:sun:sesquiquadrate:uranus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "uranus",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:sun~uranus:sesquiquadrate",
+      "aspect:uranus~sun:sesquiquadrate"
+    ],
+    "text": "Routine starts to chafe you long before anyone else notices the room has grown stale. A sesquiquadrate from the Sun to Uranus tilts your steady sense of self sharply against your thirst for freedom, fresh air, and invention. You do not have to play the loud rebel at every turn. Instead, a brisk static builds whenever habits or outside rules tighten around your elbows. A solid job, a social circle, or a weekly plan can suddenly feel two sizes too small, tempting you to jolt the table just to prove your choices still belong to you. That restless edge becomes a real gift in work that welcomes new tools, odd angles, or sharp problem solving. You spot tired habits fast and have zero taste for doing things a slow way purely because people always have. Friction hits when you bolt before a good idea gets time to bear fruit, or when you argue the reverse side of a fair plan simply because someone else spoke first. You come alive in groups and friendships full of quirky, self-directed minds who never ask for lockstep agreement. People count on you for the sharp left-field question that wakes up a sleepy room and breaks a stale tie. In love, closeness holds best when both people keep distinct hobbies and unpoliced hours. Crowded schedules or jealous questions spark an instant urge to step back and breathe. Even domestic chores go smoother when you leave room to bend the routine instead of marching by the clock. Because this off-angle buzz keeps nudging you out of sleepwalk, your life resists hardening into a copy of someone else's script. Choosing your shifts on purpose keeps small annoyances from snapping the wire. Real breathing room woven directly into your daily commitments lets your originality shape a life that is unmistakably yours, flexible enough to evolve without breaking what you value."
+  },
+  {
+    "id": "natal:aspect:sun:sesquiquadrate:neptune",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "neptune",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:sun~neptune:sesquiquadrate",
+      "aspect:neptune~sun:sesquiquadrate"
+    ],
+    "text": "Clear plans have a habit of softening at the edges just as you reach for them. Your Sun stands sesquiquadrate to Neptune, setting your wish for a firm, visible self on a slant against deep feeling, daydream, and porous empathy. You pick up moods, symbols, and unspoken tones that blunt people walk right past. Still, turning those fine impressions into solid daytime choices takes steady effort. One morning you feel bright with purpose; by late afternoon, a quiet fog or sudden drop in drive can make the same goal look strangely far away. That mild drift shows up most around work and calling. Stiff, joyless routines drain your spirit fast, while music, art, design, care work, or tasks tied to a humane aim wake up your best self. Even there, wishful thinking can blur plain facts. You may trust a smooth pitch without checking the numbers, or linger inside a fuzzy setup rather than speak a clean no. Quiet mornings alone, steady sleep, and a clear table help your mind separate real insight from idle worry before the day fills up with other people's noise. In romance and friendship, your kindness is real and deeply felt, yet it is easy to paint a glowing picture onto someone new and then feel quietly bruised when plain flaws appear. Trying to rescue people or soaking up their confusion blurs your own aims faster than open conflict ever would. Simple, plain limits protect your warmth far better than silent withdrawal ever can. Because this angle hums softly in the background instead of announcing itself with loud alarms, clear check-ins matter. Concrete habits, plain budgets, written plans, and creative outlets keep your lively imagination from leaking sideways into dodge or weariness. As your eye for detail grows sharper, you stop mistaking softness for weakness or shine for truth. What grows in its place is a grounded grace: a life open to beauty, mercy, and wonder while keeping both boots firmly on the floor when real choices come due."
+  },
+  {
+    "id": "natal:aspect:sun:sesquiquadrate:pluto",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "pluto",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:sun~pluto:sesquiquadrate",
+      "aspect:pluto~sun:sesquiquadrate"
+    ],
+    "text": "Small matters rarely stay small once your pride or your instincts get involved. The Sun and Pluto sit 135 degrees apart here, putting your conscious will on a taut, slanted wire beside fierce focus, private grit, and questions of control. From the outside you often look calm and composed. Underneath, though, a sharp current tracks who holds leverage, what stays unsaid, and where a quiet concession might cost you your footing. Rather than blowing up at every bump, tension tends to gather off to the side until a minor slight pulls a surprisingly heavy reply out of you. At work, that keen focus is a real asset. You dig into tangled messes, fix broken setups, and outlast tense stretches that send softer peers hunting for the door. Still, friction with bosses or stiff rules can snag you if you read every firm limit as a covert test of rank. You respect people who speak plainly and hold their own ground without cheap games, and you lose patience fast with polite stalling. In close bonds, you want real candor beneath polite talk and loyalty that holds when life turns rough. At the same time, hiding your softer side or quietly steering outcomes behind the curtain breeds the very mistrust you dislike. Letting ordinary days stay light and unguarded costs far less than keeping constant watch. Dropping a finished chapter, an old grudge, or an outgrown habit rarely comes smoothly. You tend to grip hard until the strain itself convinces you to open your hand. The lasting gift of this sesquiquadrate is fearless honesty with yourself. Half-measures leave you uneasy, so you are built to cut through sham and rebuild what has gone stale. When you aim that deep stamina at honest craft and plain speech instead of silent tug-of-wars, your presence carries real weight. People feel someone who can walk through heavy storms without blinking and without needing to rule the room."
+  },
+  {
+    "id": "natal:aspect:sun:sesquiquadrate:chiron",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "chiron",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:sun~chiron:sesquiquadrate",
+      "aspect:chiron~sun:sesquiquadrate"
+    ],
+    "text": "Confidence with you rarely looks smooth from the inside, even when other people see someone fully capable. In this chart, the Sun forms a sesquiquadrate to Chiron, rubbing your wish to stand out cleanly against an old tender spot around being seen, judged, or found short. It seldom arrives as a dramatic crash. More often it shows up as a quiet sting when praise sounds slightly off, or a sudden urge to step back right after entering the light. You may over-prepare for plain tasks so nobody can catch a slip, or wave off credit with dry humor before anyone looks too close. Yet that exact sore spot makes you sharp at noticing when someone else feels clumsy, left out, or unsure of their footing. Teaching, craft, advising, and hands-on mentorship suit you well. You know from lived truth how bumpy real skill looks while it is growing, so you never talk down to learners. Friction sneaks in when you pour warm patience into helping others while holding yourself to a harsh rule that leaves no room for rough drafts. You may hide a half-finished piece of work for months out of sheer embarrassment, even when friends would gladly cheer the early spark. In love and friendship, your care runs deep, though an old bruise around dismissal can make you read a partner's tired mood as quiet rejection. Pulling back behind a cool wall only stretches out the ache, while plain words clear the air far faster than pride expects. Humor and plain honesty about your sore spots quickly take the sting out of them. Nothing about this slant asks you to stay small or hidden. Each honest step you take while still feeling imperfect chips away at the myth that other people hold some smooth secret you missed. Earned skill and plain candor become the exact traits people trust in you, giving you a seasoned presence that puts rooms at ease simply by staying real."
+  },
+  {
+    "id": "natal:aspect:sun:sesquiquadrate:true_node",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "true_node",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:sun~true_node:sesquiquadrate",
+      "aspect:true_node~sun:sesquiquadrate"
+    ],
+    "text": "The person you already know how to be keeps bumping elbows with the person your choices keep pulling forward. Here the Sun sits sesquiquadrate to the North Node, placing your everyday sense of self at a nagging tilt against your wider appetite for growth and new ground. Old habits, known roles, and safe routines fit like a soft coat at first. Yet staying inside them too long stirs up a dull, sideways unease that refuses to settle. On the other hand, stepping into fresh rooms, newer circles, or bolder goals can feel slightly awkward to your pride, as though you are wearing shoes you have not broken in yet. At work and in public life, this quiet rub shows up whenever a familiar lane stops stretching you. You may hover at the edge of a real opening, fixing small details and waiting to feel fully sure. Soon enough you notice the itch only eases once you cross the line and learn as you go. Friendships and team projects give useful push here. Meeting people whose outlook differs from your family past or old crowd shakes loose stale habits you stopped seeing. Even small changes in your routine, like taking a fresh route, learning an unfamiliar skill, or speaking first in a new group, wake up real energy right away. In close bonds, small snags appear if someone expects you to stay identical to who you used to be, or if you lean too hard on outside approval before backing your own step. Honest friends who enjoy watching you stretch become your best company. The bright turn of this aspect lies in steady, honest course-shifts rather than wild leaps. Small breaks from autopilot, made week by week, pull your pride and your hunger for new ground onto the same side. Growing comfortable as a learner in fresh rooms turns that persistent inner nudge into a clear compass, pointing you toward a wider and truer life."
+  },
+  {
+    "id": "natal:aspect:moon:sesquiquadrate:mercury",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "mercury",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:moon~mercury:sesquiquadrate",
+      "aspect:mercury~moon:sesquiquadrate"
+    ],
+    "text": "Your feelings and your sentences often arrive five minutes apart. Because the Moon forms a sesquiquadrate to Mercury, emotional instinct and crisp reasoning sit slightly out of step. What your gut senses and what your mouth explains do not always match on the first try. When something stings, you can either talk right past the hurt with brisk logic or blurt out a sharp line driven by mood before cooler sense catches up. Late at night, a minor daytime rub can turn into a long replay in your head, testing what someone meant and how you wish you had replied. In work and study, that lively cross-current pays off once you give it clear tracks. You recall small details full of human color, catch subtle shifts in a meeting's tone, and write or speak best when facts stay tied to real life rather than dry rules. Snags creep in around plain choices, where second-guessing a good plan because of a brief low mood slows your stride. Family talks and kitchen-table habits carry plenty of subtext here. You pick up every sigh and pause, yet you can also read extra blame into a tired relative's blunt tone. Writing thoughts down or talking through a tangle with a trusted friend often unties the knot in five minutes flat. In love, most mix-ups come down to timing and phrasing rather than lack of warmth. A partner may hear quick problem solving as brush-off when you meant to help, or meet clipped quiet while you are still sorting a tangle of feeling into words. What smooths this crooked signal is a short pause to check whether your head is guarding a sore mood. As you grow steadier at naming simple feelings in plain words instead of talking circles around them, keen sight and deep memory start backing each other up. You end up a sharp listener and a vivid, candid speaker who makes people feel truly heard."
+  },
+  {
+    "id": "natal:aspect:moon:sesquiquadrate:venus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "venus",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:moon~venus:sesquiquadrate",
+      "aspect:venus~moon:sesquiquadrate"
+    ],
+    "text": "Wanting to be liked and wanting to feel safe do not always ask for the same move from you. A sesquiquadrate linking the Moon and Venus tilts your core emotional needs slightly off line from your taste for grace, charm, and social ease. You truly love warm rooms, good food, pleasant company, and kind manners, yet a small restless hum runs under those comforts. To keep the mood light, you may nod along, host warmly, or swallow a gripe, only to feel quietly cross later because nobody noticed what you actually wanted. At other times the pull swings the reverse way. A hungry mood sends you reaching for quick treats through impulse buys, rich snacks, flattery, or easy charm that fades right after it lands. In romance, you bring real sweetness and thoughtful care, though you can test love sideways by hinting instead of asking straight out. A partner who takes your pleasant smile at face value may miss the deeper longing underneath until your warmth cools all at once. Home life and friendships shine when your rooms feel both welcoming and honestly lived in, not staged for visitors. Cooking for close friends, rearranging a corner until the light sits right, or sharing quiet music brings real relief when your nerves feel frayed. Your eye for beauty is lively too, often drawn to fresh twists and rich contrast instead of bland polish. Even money choices steady once you ask whether a purchase brings lasting ease or only patches a brief dull mood. What loosens this mild chronic knot is dropping the polite act when something really counts. Closeness grows far sturdier when you risk a brief blunt moment to name a true preference rather than smiling and keeping score. Once niceness stops working overtime as a shield, your native warmth opens into real care. You become easier to please and easier to love, free to enjoy beauty, rest, and affection cleanly without the faint sourness of holding back."
+  },
+  {
+    "id": "natal:aspect:moon:sesquiquadrate:mars",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "mars",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:moon~mars:sesquiquadrate",
+      "aspect:mars~moon:sesquiquadrate"
+    ],
+    "text": "Irritation rises in your chest faster than you can usually name what upset you. Here the Moon sits 135 degrees from Mars, setting your tender instincts slightly askew from your fighting drive. That slant breeds a brisk, prickling heat that flares over small everyday snags. You feel life vividly and answer in real time, which gives you clear nerve, fierce loyalty, and zero taste for fake politeness. Still, because the rub lands sideways, a cluttered sink, a tight schedule, or a clumsy joke can draw a sharp snap before you notice you were simply tired, worried, or sore underneath. Home and family life carry a lively spark here. You stand up hard for the people in your corner and hate seeing anyone bullied, yet sharing a roof with you runs smoother when everyone has space to move and vent cleanly. At work, you bring strong bursts of speed and hate dragging your feet on problems that beg for action. The catch comes when routine critique feels personal, turning a plain edit into a quick turf fight. Brisk walks, hard chores, sports, or hands-on making act like an open vent for that simmering buzz, keeping it from spilling across the dinner table. You also bounce back quicker than most people once a rough talk ends, ready to laugh and cook supper while someone else is still cooling off. In love, heat and honesty draw partners close. Clearing the air outright beats cold silence every time, as long as the volume fits the actual gripe. Partners who meet your frankness without shrinking or sulking discover how fiercely warm and steady your loyalty truly is. The real craft of this sesquiquadrate lies in catching the softer feeling hiding half a beat behind your glare. Once you spot that link early, anger stops grabbing the wheel and turns into clean fuel for care, grit, and plain truth. You keep all your fire and quick nerve without bruising the very people you mean to guard."
+  },
+  {
+    "id": "natal:aspect:moon:sesquiquadrate:jupiter",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "jupiter",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:moon~jupiter:sesquiquadrate",
+      "aspect:jupiter~moon:sesquiquadrate"
+    ],
+    "text": "Enough is a moving target for your moods. Your Moon makes a sesquiquadrate to Jupiter, placing everyday emotional comfort slightly off beat with a hopeful, wide appetite that always wonders what else sits on the table. You carry a warm heart, an easy laugh, and a real knack for making guests feel welcome and well fed. Yet plain quiet rarely holds your interest for long. A bright week can nudge you to over-promise, spend freely, or invite three more people and two extra jobs than your hours truly hold. Then, when weariness catches up, that same big urge tilts into grumpy restlessness, making ordinary days feel stingy or cramped. Family stories and early beliefs often mix real warmth with tall tales here. You may feel deeply loyal to your roots while still itching to outgrow the narrow views you grew up around. With home budgets and daily habits, loose guardrails work far better than stern rules, because strict cutting back only sets off a bigger splurge later. Travel, fresh neighborhoods, and lively stories around a big table refill your spirits fast, especially when routine life starts feeling too small. In romance and close friendship, people love your humor, warmth, and wide heart. Even so, a partner can feel brushed past if you rush to cheer them up instead of sitting beside a quiet, heavy hour. Leaving room for plain silence beside your easy laughter deepens trust right away. Your bright mood is honest, not phony, yet it sometimes tries to outrun plain grief or dullness before either has had its say. The true strength of this bouncy slant is fast recovery paired with lively wonder. You shake off gray spells quicker than most and carry warmth into stiff rooms wherever you walk. As you tune your appetites to what genuinely feeds you rather than sheer size, big-heartedness stops draining your shelf. What stays is an open, sturdy way of living that honors both simple quiet and real plenty."
+  },
+  {
+    "id": "natal:aspect:moon:sesquiquadrate:saturn",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "saturn",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:moon~saturn:sesquiquadrate",
+      "aspect:saturn~moon:sesquiquadrate"
+    ],
+    "text": "Feelings in you tend to pass through a checkpoint before they reach your face. A sesquiquadrate between the Moon and Saturn puts your simple need for warmth and shelter at a cool, slanted angle against caution, duty, and emotional thrift. You are not cold inside; in fact, your loyalties run far deeper than casual peers guess. Yet an awkward stiffness often steps forward right when comfort is offered or needed, as if leaning on someone else might fail or cost too much later. Early family chores or a house where practical duty came ahead of easy hugs can echo in that reflex. You step up fast to shoulder everyone else's trouble while shrugging off your own weariness. At work, that steady nerve wins deep respect. You keep clear focus when peers panic, finish dull jobs without fuss, and earn trust from people who prize grit over loud talk. The hidden bill shows up as dry emotional tightness, a gray weight that creeps in whenever duty crowds out play, rest, and warm company. In close love, you take your time opening up. Partners can misread your guarded pace as cool distance until they notice how faithfully you stand beside them when life hits hard. Even then, small unspoken hurts can harden into stiff politeness if you wait too long to voice them. Home brings deep calm when it is clean, orderly, and genuinely yours, though treating domestic comfort as another strict chore steals the softness right out of it. Simple pleasures like a quiet meal, warm blankets, or an unhurried walk count as real upkeep, not wasted hours. Ease grows here through small, regular candor instead of huge speeches. Letting trusted friends see an ordinary rough day, accepting a hand without racing to pay it back, and keeping open hours for plain rest all soften that old brace. That careful guard slowly deepens into steady tenderness: real staying power paired with warm kindness that shelters others without leaving your own cup dry."
+  },
+  {
+    "id": "natal:aspect:moon:sesquiquadrate:uranus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "uranus",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:moon~uranus:sesquiquadrate",
+      "aspect:uranus~moon:sesquiquadrate"
+    ],
+    "text": "Settling down sounds cozy right up until the walls feel two inches too close. Here the Moon forms a sesquiquadrate to Uranus, pulling your wish for home and steady rhythm on a sharp slant against an electric hunger for space, change, and free air. Your moods can flip cleanly from warm closeness to sudden fidgets in one afternoon. People who thought they had your habits mapped out often blink when you suddenly change plans. Stiff family scripts, heavy home rules, or clinging care make you twitch almost at once, even when you truly love the people involved. Rather than breaking out in loud scenes, this tension leaks sideways as quirky routines, brisk shifts in taste, or cool spells when you simply need an hour alone. Home suits you best when it stays light and flexible, a space you can rearrange, walk out of, and come back to without feeling watched. You also pick up sudden hunches about people and shifts in mood long before others catch on, even when you cannot explain how you knew. On the job, flat sameness wears down your spirit fast, whereas varied tasks, odd hours, or fresh puzzles keep your instincts sharp and bright. Friendships often cross odd lines of age, craft, or background, because lively minds matter more to you than tidy labels. In romance, you click best with brisk, self-reliant partners who own full lives of their own and never treat a quiet night apart as a slight. Plain talks about solo time stop the sudden cool pullbacks that otherwise puzzle someone close to you. What turns this jumpy buzz into a gift is spotting your need for fresh air early, long before mild crowding turns into a sharp exit. When your week holds built-in change and unpoliced quiet, your heart stops swinging between warm pull and quick flight. You become vivid, frank company: someone who brings bright wit and real freshness into home and love without giving up steady care."
+  },
+  {
+    "id": "natal:aspect:moon:sesquiquadrate:neptune",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "neptune",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:moon~neptune:sesquiquadrate",
+      "aspect:neptune~moon:sesquiquadrate"
+    ],
+    "text": "You pick up the weather of a room before anyone has finished taking off their coat. With the Moon angled 135 degrees to Neptune, your daily feelings and home habits sit slightly out of focus beside vivid dreams, soft empathy, and a sponge-like sense of mood. Bright glare, loud crowds, or unspoken strain around the house wear you down quicker than plain labor. You can feel foggy or mildly cross by dusk without spotting a clear cause. Because your mood drinks in what floats near you, it takes a moment to sort which worry belongs to you and which one came off a friend, a relative, or the morning news. That same thin skin feeds true music, art, gentle humor, and fine instinct. Quiet corners, time near water or trees, and real sleep rinse your head clean. Family stories and early home memories can feel slightly hazy or tangled with unspoken wishes, leaving you quick to sense distress in relatives before anyone names a problem. At work, sterile rooms and sharp office politics wear you thin, whereas creative projects, music, craft, or patient service let your soft radar shine. Small snags slip in sideways when you dodge a blunt talk or a dull bill by drifting into daydream, easy treats, or fuzzy promises you later regret. In love and friendship, care flows easily, yet painting someone brighter than they are or absorbing their mess breeds quiet sourness once plain reality steps forward. Close partners enjoy your warmth and subtle ear most when you also say clearly what you want for supper, how your week looks, and when you need quiet. Plain speech keeps closeness clean instead of misty. Anchoring this sesquiquadrate never calls for turning tough or cold. Simple daily rails like real meals, neat books, and clear words give your wide feeling dry ground to stand on. As you split true hunch from drifting mist, your soft kindness grows sturdy and clear, offering deep shelter to the people you love without losing your own ground."
+  },
+  {
+    "id": "natal:aspect:moon:sesquiquadrate:pluto",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "pluto",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:moon~pluto:sesquiquadrate",
+      "aspect:pluto~moon:sesquiquadrate"
+    ],
+    "text": "Light chat rarely holds you for long because you already sense what sits beneath the floor. Your Moon sits sesquiquadrate to Pluto, putting ordinary emotional life on a taut slant against deep instinct, fierce privacy, and an urge to stay in charge of soft ground. Even when your week looks calm on top, heavy tides move out of sight. Tiny slights, half-truths, or a flat shift in a loved one's voice land right away. Once a doubt takes hold, it can hum quietly for days while you weigh whether to speak plainly or pull the blinds shut. Family ties and old household rules often carry serious weight here, training you early to read motives fast and keep your tender spots well tucked away. Privacy at home matters deeply to you; a quiet door you can close at the end of a loud day resets your mood cleanly. At work, that sharp radar and iron staying power serve you well in crisis, research, care fields, or any spot where polite fog blocks real repair. You do not scare off when facts get ugly, and friends often call you first when a true mess hits. In close love, you give fierce devotion and look for real depth back. Yet the same strong grip can tighten into quiet jealousy, silent tests, or keeping score whenever you feel bare. Letting an old hurt close for good, or watching a home choice play out without steering every piece, asks for steady practice. When a hard chapter ends, you rebuild from the root up rather than slapping fresh paint over cracks. The true strength of this slanted pressure is emotional nerve that refuses flimsy stories. Bringing hot feelings into plain daylight while they are still small spares you and the people close to you the dark storms that brew in silence. Tight watchfulness can gradually give way to steady, fearless loyalty: deep enough to sit beside anyone through hard truth, and calm enough to leave loved ones free."
+  },
+  {
+    "id": "natal:aspect:moon:sesquiquadrate:chiron",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "chiron",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:moon~chiron:sesquiquadrate",
+      "aspect:chiron~moon:sesquiquadrate"
+    ],
+    "text": "You spot where other people ache long before you admit you are sore yourself. Here the Moon stands sesquiquadrate to Chiron, setting your daily need for shelter, food, and belonging on a tender slant against an old bruise around care, trust, or being overlooked. That sore point rarely shouts. Instead, it tugs sideways during plain moments, like cooking for a full table while skipping your own rest, or feeling oddly stung when a small kindness goes unseen. Early family days may have taught you to read moods fast and stay useful, leaving a stubborn shyness about asking for simple warmth with nothing offered in trade. Home and memory sit close to the surface for you, so small gestures like a shared pot of soup or a friend remembering your bad week land with surprising weight. In work and local circles, that quiet eye turns you into a calm mentor, host, or steady helper whom worn-out people trust on sight. You never flinch at raw spots or hand out glossy slogans, because you know firsthand how uneven real comfort feels. People often tell you things they never meant to share aloud, simply because your presence feels steady and unjudging. Friction slips in when you jump into fixing friends or partners, spending your best hours tending their moods while hiding your own weariness until brittle coolness creeps in. In close love, plain truth steadies far more than looking flawless. Saying straight out that you feel thin or want company lets someone truly meet you instead of guessing behind your capable smile. Quiet hours where nobody needs anything from you refill your patience fast. Because this gentle rub keeps surfacing in ordinary habits, it asks for plain care toward yourself rather than grand leaps. Treating your own hunger, sleep, and wish for home with the same matter-of-fact respect you give everyone else slowly eases the old pinch, turning hard-won care into warm, lasting ease."
+  },
+  {
+    "id": "natal:aspect:moon:sesquiquadrate:true_node",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "true_node",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:moon~true_node:sesquiquadrate",
+      "aspect:true_node~moon:sesquiquadrate"
+    ],
+    "text": "Familiar routines soothe you quickly, yet staying inside them too long leaves a quiet itch. A sesquiquadrate from the Moon to the North Node tilts your gut habits and family reflexes slightly against the newer path your life keeps nudging you toward. Known comforts, old neighborhoods, inherited views, and well-worn emotional roles feel safe the moment stress hits. Still, clinging tightly to what already feels cozy leaves you faintly restless, as though your real appetite lives three streets past your usual turn. Family bonds sit right at the hinge of this pull. You may feel real fondness for your roots while still sensing that certain household scripts or unspoken duties no longer fit who you are becoming. Holidays, big moves, or fresh career steps can stir up a brief tug of guilt, as if wanting a wider room somehow criticizes where you started. At work and in public choices, your spirit wakes up whenever you step into a setting that stretches your habits, even if the first month feels bumpy and unscripted. New neighborhoods, unfamiliar skills, and wider circles of friends slowly prove that safety does not live only in the past. In romance and friendship, it is easy to slide into old caretaking roles out of pure reflex, then feel boxed in once the pattern hardens. Bonds that last are the ones where both people leave room to outgrow early scripts without treating fresh growth as disloyalty. Simple daily habits that fit how you live now, rather than old family routines, keep your mood steady while everything else expands. Nothing here asks for a harsh cut from your past. The real shift happens through ordinary, steady steps that keep one foot on solid earth while testing wider ground. Staying calm inside the mild awkwardness of a new room instead of rushing back to autopilot builds surer footing every week. Homesickness for an easier yesterday softens into quiet trust that you can make shelter wherever your growth leads."
+  },
+  {
+    "id": "natal:aspect:mercury:sesquiquadrate:venus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "mercury",
+      "b": "venus",
+      "aspect": "sesquiquadrate"
+    },
+    "atomIds": [
+      "aspect:mercury~venus:sesquiquadrate",
+      "aspect:venus~mercury:sesquiquadrate"
+    ],
+    "text": "In an Earth-centered sky, Mercury and Venus stay within about seventy-six degrees of each other and never reach a 135-degree span, placing this sesquiquadrate in heliocentric, harmonic, or non-geocentric chart work rather than a standard geocentric chart. Symbolically, it traces a lively, crooked gap between saying what is exact and saying what lands smoothly. Your sharp mind and your taste for grace, charm, and social ease rarely agree on the first try. When you aim for plain truth, a line can come out drier or sharper than you meant. When you polish a remark to keep peace, you walk away annoyed that you softened your real point. That small tug-of-war gives your talk and taste a crisp edge once you work with it. Writing, design, teaching, editing, trade, or quick banter all fit you well, because you spot both clumsy logic and flat style at once. Empty flattery bores you, yet ugly bluntness grates on your ear just as fast; you want things to make sense and feel good together. Friends often turn to you to smooth over a tricky email, mediate a small dispute, or pick the right words for a delicate toast. Snags pop up around small social mix-ups and daily choices. Picking a gift, setting up a room, or choosing where to eat can turn into funny overthinking as logic argues with pleasure back and forth. Creative hobbies that join craft with taste, such as music, layout, cooking, or crisp writing, give that restless pairing a happy home. In love and friendship, clever play is real glue for you. Even so, teasing can sting if your quick tongue outruns your tact, just as polite smoothing-over can leave an honest gripe half-hidden. What brings both sides into step is warm, plain candor. You never have to trade truth for grace or charm for honesty. As you keep tuning how clarity and kindness share one sentence, that small verbal static becomes clear personal flair: a voice that stays bright, fair, and thoughtful even when a talk turns tricky."
+  }
+]

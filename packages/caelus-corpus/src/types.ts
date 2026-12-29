@@ -37,6 +37,9 @@ export type CellFamily =
   | "eclipse"
   | "planetary-return"
   | "solar-phase"
+  | "return-chart"
+  | "progression"
+  | "solar-arc"
   // B3: two charts against each other.
   | "synastry-aspect"
   | "synastry-overlay"
@@ -57,6 +60,7 @@ export type CellFamily =
   | "varga-frame"
   | "varga-d9"
   | "yoga"
+  | "locational"
   // B6: the degree layer -- ten-degree faces and degree symbols.
   | "ten-degree-face"
   | "degree-symbol";
@@ -88,6 +92,9 @@ export const LENGTH_BANDS: Record<CellFamily, { min: number; max: number }> = {
   eclipse: { min: 180, max: 500 },
   "planetary-return": { min: 300, max: 700 },
   "solar-phase": { min: 120, max: 350 },
+  "return-chart": { min: 250, max: 600 },
+  progression: { min: 250, max: 600 },
+  "solar-arc": { min: 250, max: 600 },
   // B3. Inter-chart aspects run essay-length like natal aspects; overlays
   // and composite placements sit a band below.
   "synastry-aspect": { min: 250, max: 650 },
@@ -110,6 +117,7 @@ export const LENGTH_BANDS: Record<CellFamily, { min: number; max: number }> = {
   "varga-frame": { min: 150, max: 400 },
   "varga-d9": { min: 200, max: 500 },
   yoga: { min: 200, max: 500 },
+  locational: { min: 250, max: 600 },
   // B6. Faces run as chips; degree symbols are the corpus's shortest form.
   "ten-degree-face": { min: 120, max: 300 },
   "degree-symbol": { min: 80, max: 200 },

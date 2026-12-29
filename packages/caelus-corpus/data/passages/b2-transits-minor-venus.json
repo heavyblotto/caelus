@@ -1,0 +1,338 @@
+[
+ {
+  "id": "transit:venus:semisextile:sun",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "sun",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "transit:venus~natal_sun:semisextile"
+  ],
+  "text": "A small gap opens between what looks good right now and what truly feels like you. When transiting Venus forms a semisextile to your natal Sun, your sense of taste and your core identity sit in neighboring lanes that do not merge on their own. Nothing major breaks. Instead, you notice slight mismatches in how you present yourself, what you buy, or how much warmth you bring into a room. You might dress to please a crowd and feel half a step off in your own skin. On another day, you push ahead with a personal aim while forgetting the simple grace that smooths the path. In friendships and love, light tweaks in tone matter far more than grand gestures. A casual remark lands better when it holds real fondness rather than stiff manners. Close peers respond quickly to small signs that you actually enjoy their company, not just their approval. At work, your projects gain from a modest polish, a cleaner layout, or a warmer greeting, though too much ornament hides the plain strength of what you built. Money choices show the same mild rub. An impulse buy can look charming for an afternoon while failing to match the life you actually lead. Because Venus travels fast, this light weather tends to pass within a few days, though an occasional retrograde cycle can bring her back across the same point up to three times over an extended stretch. In those longer loops, a brief question of style turns into a deeper check on how your outward warmth matches your real pride. As the aspect builds, a faint itch to soften a rough edge or freshen your look gathers in the background. Right at the peak, a concrete choice often appears, such as joining a gathering on your own terms or trimming a plan so your energy stays intact. Once the contact starts to fade, the slight self-doubt lifts, and whichever honest tweak worked best remains useful. Over time, these modest visits teach a quiet skill: you learn how to welcome ease and grace without trimming away the real shape of who you are."
+ },
+ {
+  "id": "transit:venus:quincunx:sun",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "sun",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "transit:venus~natal_sun:quincunx"
+  ],
+  "text": "Keeping the room happy and standing squarely in your own aims do not line up neatly right now. Transiting Venus quincunx your natal Sun brings an awkward stretch between your wish for harmony and your basic sense of who you are. Neither urge wants a fight, yet both ask for your time in ways that clash. Saying yes just to keep the peace can leave you quietly resenting the loss of your afternoon. Pushing your own agenda without softening your manner can make people seem cooler than you hoped. Social life shows this split first. You may accept an invite out of fondness, arrive feeling slightly out of place, and realize your taste and your stamina run on separate clocks. Even with people you genuinely love, small choices like picking a restaurant or deciding how late to stay out can feel oddly charged. In creative work or at the office, feedback stings more than usual because your pride and your wish to be liked are tugging sideways. A fair critique can sound personal when you are working hard to stay agreeable. Spending asks for a calm eye too, since buying approval or chasing quick treats to soothe bruised pride rarely helps for long. Trying to force both demands into one neat act fails quickly here. Giving warmth its own hour and personal focus its own clear slot eases the strain far better. As Venus closes in on the exact mark, a nagging social tiredness or mild doubt about how you come across tends to grow. At the peak, one clear trade-off stands out, showing where bending over backward costs too much self-respect. Once the planets pull apart, the awkwardness thins and clearer borders return around your time and goodwill. Most years this brief detour fades after several days of direct travel. When a Venus retrograde catches this stretch of your chart, the same off-beat puzzle repeats twice more across a longer season. Those return passes push a deeper shift in how you offer care without dimming your own light, leaving you steadier at staying warm while remaining unmistakably yourself."
+ },
+ {
+  "id": "transit:venus:semisextile:moon",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "moon",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "transit:venus~natal_moon:semisextile"
+  ],
+  "text": "Your taste for pleasant company and your quieter need for plain comfort sit slightly out of step right now, creating a low-volume offset between social grace and inner mood as transiting Venus reaches a semisextile to your natal Moon. What looks lovely on your calendar can feel mildly tiring when the hour arrives. Meanwhile, a quiet night at home may stir a faint wish for warmer lighting, better food, or softer company. Small household details carry extra weight. Fresh sheets, a good meal, or clearing one messy corner lifts your spirits faster than any grand outing. Your body notices sensory shifts right away, from the chair you work in to the noise level in a cafe. With kin and close friends, warmth travels best through easy, simple acts rather than heavy talks. Making tea, sending a brief check-in, or sharing a relaxed walk lands better than trying to resolve old family knots on the spot. You might notice a tiny gap between how tender you feel inside and how smoothly you show it, or catch yourself smiling warmly when your body simply wants rest. Money spent on home goods, meals, or daily comforts feels tempting now, and modest items that genuinely ease your week hold up better than showy treats. Because adjacent signs share little common ground, the mood nudges rather than shakes you. While Venus draws closer to exactness, mild restlessness gathers around daily habits, hinting that some small piece of your routine wants care. Around the peak, a light shift in plans, such as moving dinner earlier or keeping a visit brief, keeps both your manners and your nervous system happy. As the aspect eases off, the faint static fades and home life feels a touch kinder. Left to direct motion, the visit runs its course in a handful of days. If Venus slows and turns retrograde near this degree, her back-and-forth swing brings two more touches across a longer stretch. Those extra passes let you tune how your private needs and social joys back each other up, sharpening your eye for what truly restores you rather than what merely looks cozy."
+ },
+ {
+  "id": "transit:venus:quincunx:moon",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "moon",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "transit:venus~natal_moon:quincunx"
+  ],
+  "text": "Affection and inner safety pull at odd angles here, leaving you slightly unsure how much warmth to give or take. With transiting Venus in quincunx to your natal Moon, your social desires and your gut instincts follow separate clocks. You can care deeply for someone and still feel grated by their timing, their noise, or the way they ask for closeness. Just as easily, you may long for tenderness while sending out signals that look cool or busy. Home life and close ties feel this off-kilter pull most plainly. Agreeing to host, soothe, or socialize when your reserves run low breeds quiet crankiness that catches you off guard later. Yet pulling all the way into a shell can leave you lonely and wondering why nobody called. Family dinners, shared errands, or small favors can highlight the gap between what you gladly do out of love and what quietly drains your mood. Comfort habits feel mild strain too. Rich snacks, soothing buys, or old distractions offer quick relief that wears thin if your real need is sleep or an honest check-in. Even your taste in rooms, clothes, or music can feel briefly unsettled, torn between wanting elegance and craving worn-in ease. Nothing here calls for a fight or a sharp break. Plain, modest fixes work far better, such as stating how much energy you really have before resentment builds. As the contact builds toward exactness, a faint edginess creeps into home routines, often showing up as polite overgiving. At the height of the transit, one clear timing clash or crossed wish makes the gap easy to spot. Once the planets begin to separate, the static thins out, and whatever gentle limit you set starts to feel natural rather than cold. On a normal swing, the whole arc passes quickly and fades within days. During a Venus retrograde season, though, the planet can cross this exact mark three times over weeks or months. That longer stretch turns a passing domestic snag into a real shift in how you care for yourself while staying open to love, slowly breaking the habit of trading private peace for surface charm."
+ },
+ {
+  "id": "transit:venus:semisextile:mercury",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "mercury",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "transit:venus~natal_mercury:semisextile"
+  ],
+  "text": "Words come out a hair too blunt or a hair too polite until you find the middle pitch. Under this semisextile from transiting Venus to your natal Mercury, gracious tone and plain fact sit slightly apart. Everyday chats, short notes, and casual plans carry tiny timing bumps. You might type a friendly note, pause because it reads stiffer than you felt, and tweak two words before it sounds warm. In work talks or deals, charm and clarity want to team up, yet they need a brief beat to align. A direct ask lands far better when wrapped in simple grace, while too much sugar hides what you actually want. Negotiations over schedules, rates, or shared duties move nicely when you keep the tone light without letting key numbers slide into fog. Writing, layout tweaks, and small buys gain from this mild friction too. Your eye catches little snags in wording, color, or design that you would normally skim right past. Even routine errands or short trips can carry a pleasant surprise if you leave five extra minutes instead of rushing from task to task. Social talk runs smoother on warm curiosity than on debate, and a gentle question keeps a room open where a sharp fix would chill it. Friends appreciate a listening ear that does not rush to solve every story. As Venus nears the exact spot, you may catch yourself redoing short replies or feeling mildly torn over minor errands and plans. Right at the peak, things click through a quick edit, a clear plan, or a kind note sent at the right hour. Once the aspect widens again, the slight hesitation drops away and talk flows with ease. Venus normally clears this light touch inside a few swift days, leaving just the helpful edits behind. In seasons when her retrograde loop sweeps back across this degree, the same topic returns across two or three visits over weeks. That longer span lets an ongoing talk, draft, or deal settle until tone and truth match cleanly, building a sharper ear for speech that stays honest without losing human warmth."
+ },
+ {
+  "id": "transit:venus:quincunx:mercury",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "mercury",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "transit:venus~natal_mercury:quincunx"
+  ],
+  "text": "Your head and your tastes keep reading from separate scripts during this transit, as transiting Venus in quincunx to your natal Mercury puts fondness and logic at an awkward tilt. What charms you does not quite add up on paper, and what makes total sense feels strangely dry. Talks with partners, friends, or peers can snag on small mix-ups where warm intent gets tangled in literal words. You might try to share a feeling and sound as if you are reading a list of facts. Or you may soften a practical point so much that the other person misses the real deadline. Even light texts or emails can land sideways when humor or affection depends on tone the page cannot carry. Money, taste, and schedule calls show the same sideways tug. The smart choice feels dull, while the lovely choice brings small snags you cannot ignore. Shopping, booking travel, or signing off on a creative brief goes better when you check the fine print separately from the mood. Trying to force reason and longing into one neat verdict rarely works while the aspect lasts. Letting your head check the facts first, and giving taste its own turn right after, brings cleaner results than spinning in circles. In creative work, drafting freely and editing later keeps your inner critic from chilling good style. While the angle tightens, minor mental static gathers, often showing up as rewritten notes or awkward small talk. At exactness, one clear mix-up or quirky choice calls for a plain shift in how you state what you want. As Venus pulls clear of the mark, the crossed wires loosen and you see where simple speech would have spared you hassle. Direct speed keeps this visit short, lasting only several days from start to finish. If Venus turns retrograde over this exact spot, however, the theme stretches across a longer season in three distinct passes. An old talk or mental habit comes back for a second look and a final fix until kindness and candor stop tripping over each other, leaving your daily speech warmer without blurring what you truly mean."
+ },
+ {
+  "id": "transit:venus:semisextile:venus",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "venus",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "transit:venus~natal_venus:semisextile"
+  ],
+  "text": "Something in your current mood nudges your usual tastes by a slight fraction of a turn. When transiting Venus forms a semisextile to your natal Venus, present pleasures sit right beside your native style of love and beauty. They stand close enough to compare and just far enough apart to notice. You are not remaking your values or shaking up your ties. Instead, a familiar habit starts looking a touch worn at the edges, and a modest update catches your eye. Maybe a room calls for warmer light, a bond feels better at a slower pace, or a small buy favors lasting craft over old habit. Creative tastes stir in the same low-key way, drawing you toward a color, sound, or texture slightly outside your standard picks. In romance and friendship, the contact highlights minor gaps in rhythm or style. You enjoy the people around you, yet a tiny shift in how you share time keeps warmth fresh instead of stale. Simple outings work better than elaborate plans, especially when both sides stay open to small changes in mood. Money choices stay low in stakes, favoring small trims to daily clutter or simple upgrades that lift ordinary comfort. Reviewing a small subscription or tidying a closet feels oddly rewarding now. As the aspect applies, a quiet itch for change builds, often showing up as mild pickiness toward clothes, meals, or plans. Right around the exact hit, one easy swap or tasteful tweak lands with clean joy, showing how little work it takes to wake up your sense of beauty. Once Venus moves past the mark, the faint fussiness drops off and your baseline style feels sharper. Moving direct, Venus touches this point briefly and is gone inside a few days. When her retrograde loop falls across this stretch of sky, the gentle nudge becomes a multi-week rhythm of three passes. That longer run invites a real check on whether your spending, style, and ties still fit the person you are now, keeping your sense of pleasure alive without demanding a dramatic overhaul."
+ },
+ {
+  "id": "transit:venus:quincunx:venus",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "venus",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "transit:venus~natal_venus:quincunx"
+  ],
+  "text": "What usually delights you does not quite fit the shape of this week, and what is on offer feels slightly foreign to your habits. With transiting Venus in quincunx to your natal Venus, your native way of loving, spending, and enjoying life sits at an off-angle to the mood around you. You can step into a nice room and still feel oddly out of tune with the pace, the chatter, or the style. In close ties, give-and-take can feel uneven. One warm act lands too strong while another comes across cooler than you meant, even when both sides mean well. Someone you care about may show love in a dialect you do not naturally speak, asking for a little translation before you assume neglect. Taste and budget choices carry the same mild awkwardness. Buying your usual treat may fail to lift your mood, while a new option looks slightly strange until you test it on a small scale. Social gatherings can highlight how much your real values differ from passing trends, leaving you quietly relieved when you stop trying to force enthusiasm. Self-worth can dip lightly if you judge your own charm by someone else's yardstick. The transit does not ask you to ditch your tastes, only to loosen your grip on one fixed script for joy. While Venus draws closer to the exact spot, faint boredom with old comforts grows, sparking small tests that miss slightly on the first try. Right at the peak, a clear contrast in taste or fairness calls for an honest fix, such as splitting a plan anew or voicing a wish out loud. As the angle fades, ease returns and you spot which unfamiliar detail widened your range. A single direct pass runs swiftly and finishes within days. When a retrograde station catches this degree in a longer loop, three spaced passes across a month or two revisit your bonds, budgets, and personal style until a sturdier balance holds. Such off-beat seasons make your joy less fragile whenever life stops matching your favorite mold."
+ },
+ {
+  "id": "transit:venus:semisextile:mars",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "mars",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "transit:venus~natal_mars:semisextile"
+  ],
+  "text": "Pace and grace miss each other by half a beat right now, asking for a lighter touch than usual. A subtle semisextile from transiting Venus to your natal Mars introduces a slight timing offset between your wish to attract and your urge to push ahead. Your drive wants a straight line while your social sense hints that a softer turn works better. In love or creative work, that subtle friction adds nice spark once you catch it. A quick move paired with genuine charm lands far better than either rushing in hard or waiting on the sidelines. Flirting, pitching an idea, or starting a joint plan goes smoothly when eagerness leaves room for the other person to answer. At work and in team projects, small tempo gaps pop up. You may feel ready to wrap up a task while a peer wants one more friendly chat, or catch yourself softening a note that sounded sharper than you meant. Money choices carry a faint nudge between fast wants and lasting taste, so taking one quiet minute before clicking buy saves small regrets. Physical energy and leisure sit side by side here too. Active pleasure, like a brisk walk with a friend, cooking a lively meal, or clearing a desk to good music, fits better than pure rest or heavy strain. As Venus nears the exact angle, mild impatience rubs lightly against your wish to stay pleasant. The exact crossing rewards one neat shift in timing, pausing a beat before you speak or pairing blunt truth with real warmth. Once the planets pull apart, the minor stutter clears and action moves smoothly with desire. In direct motion, the transit stays brief and wraps up in a few days. Should a Venus retrograde send her back over this exact mark, up to three passes stretch across several weeks or more. Those return visits give you time to tune how drive and charm work together in a real project or close bond. Taken lightly, these recurring checks sharpen your timing, proving that simple grace carries your effort farther than raw speed."
+ },
+ {
+  "id": "transit:venus:quincunx:mars",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "mars",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "transit:venus~natal_mars:quincunx"
+  ],
+  "text": "Desire and tact keep stepping on each other's heels during this awkward visit, where transiting Venus in quincunx to your natal Mars puts your warm, peace-seeking side and your bold drive on tracks that do not line up cleanly. You want closeness and ease, yet you also want your own way without having to explain yourself twice. In love or close friendships, small timing snags can spark quick heat that feels louder than the cause. One person wants to talk slowly while the other wants fast action, and neither rhythm looks wrong on its own. Staying overly sweet while annoyed only bottles the stress up inside, while snapping out blunt frustration chills the fondness you still feel. Work ties and joint chores show the same sideways rub when you try to stay polite about a pace that secretly grates on you. Creative work and spending show a matching tug. Impulse pushes for quick action or a bold buy, while taste holds back because the piece still looks unfinished. Physical restlessness can also bleed into social moods if your body has been sitting still too long. Because this aspect brings off-angle strain rather than a direct clash, neither force nor endless pleasing fixes it. Giving raw energy a clean physical outlet and saving tender talks for a calmer hour lets both halves breathe without crashing. As Venus tightens toward the exact degree, a prickly hum builds under daily routines, making tiny delays or mixed cues harder to laugh off. Around the peak, one clear clash of speed or wish shows that charm cannot mask annoyance forever. As the contact widens again, tempers cool and a practical trade-off restores easy flow. Most direct visits come and go swiftly over several days. When Venus retrogrades across this degree, though, return contacts stretch the theme over a longer arc. You revisit how you handle attraction, heat, and personal space across three passes until a fairer pace clicks, making it easier to stay honest about what you want without turning every gap in rhythm into a fight."
+ },
+ {
+  "id": "transit:venus:semisextile:jupiter",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "jupiter",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "transit:venus~natal_jupiter:semisextile"
+  ],
+  "text": "Modest joys and big plans share the same week right now, though not quite on the same scale. Through a semisextile from transiting Venus to your natal Jupiter, daily pleasure sits at a gentle offset from your wider hunger for growth, warmth, or fresh ground. The mood stays bright and friendly, yet small questions of proportion ask for a light hand. You might say yes to a rich meal, a lively outing, or a bold new plan and then spot that your budget or calendar needs a minor trim to stay comfy. Hosting, trip planning, and group ideas all carry a warm buzz, though high spirits can briefly outrun simple limits. Study, reading, or creative talks benefit from this buoyant air as well, sparking pleasant exchanges that widen your outlook without demanding heavy labor. In close ties, goodwill flows fast, and keeping promises slightly smaller than your peak excitement ensures you still enjoy keeping them next week. Friends welcome your open spirit, and simple shared treats beat grand gestures that leave you tired. Money habits lean cheerful rather than wild, often showing up as two extra items slipped into a cart because everything looks inviting at once. A brief glance at the total keeps the mood light without spoiling the fun. As Venus edges toward exactness, upbeat mood rises beside a faint pull to stretch your time or wallet by a fraction too much. Right at the peak, trimming a plan down by ten percent usually hits the sweet spot where joy and plain sense meet. Once the angle begins to separate, the mild overreach settles into calm good cheer and steady warmth. At her normal forward pace, Venus glides past this mark in a handful of days. During a retrograde stretch, her backward and forward sweeps touch the degree up to three times over weeks or months. That longer arc turns a brief check on scale into a fuller tune-up of how giving and sensible limits fit together. With practice, these light touches help you savor plenty without needing every good hour to outgrow the room."
+ },
+ {
+  "id": "transit:venus:quincunx:jupiter",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "jupiter",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "transit:venus~natal_jupiter:quincunx"
+  ],
+  "text": "The comfort you want today sits at an odd angle to the bigger life you hope to build. Transiting Venus quincunx your natal Jupiter sets immediate pleasure and social ease slightly crosswise to your larger beliefs, goals, or thirst for room to grow. You can feel warmly drawn to someone whose outlook or long-range path pulls elsewhere, leaving you unsure how much shared ground is real and how much is polite gloss. Conversations about travel, beliefs, or future plans can hit small awkward beats where fondness wants agreement while honesty spots real differences in scale. Money and lifestyle habits show the same off-beat split. Small treats, showy buys, or big favors feel grand in the moment while tugging lightly against a wider saving plan or core value. Even at cheerful gatherings, you may catch yourself over-promising to keep the mood high, only to find later that your week has no real slot for what you offered. Work and study feel a mild pinch too when comfort tempts you to coast right as a larger project asks for wider reach. Shrinking your principles just to stay liked feels cramped, yet preaching at dinner ruins good warmth just as fast. Quiet course-correction works best here, trimming puffed-up plans while keeping real kindness intact. Giving small pleasures a sensible cap keeps your wider goals free to breathe. Approaching the exact hit, upbeat restlessness builds alongside minor scheduling snags or rosy math. At the peak, one sharp contrast between easy pleasure and wider purpose calls for a sober, practical tweak instead of another stretch. As Venus separates, clear sight returns and you see where modest restraint actually guarded your freedom. On a regular forward run, this quick detour wraps up inside a few days. When a Venus retrograde catches this degree, three passes spread across a slower season, giving you repeated chances to bring daily joys into line with your wider path. That steady tuning builds an easy warmth that honors both affection and scale."
+ },
+ {
+  "id": "transit:venus:semisextile:saturn",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "saturn",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "transit:venus~natal_saturn:semisextile"
+  ],
+  "text": "Pleasure and duty sit in adjoining rooms here, close enough to hear each other through the wall as transiting Venus makes a semisextile to your natal Saturn. Your quiet taste for warmth and ease rubs lightly against your built-in sense of order, work, and timing. Neither side shuts the other down, yet moving between them takes a small, steady gear shift. While resting or sharing a good meal, a corner of your mind recalls an open chore. While working hard, you notice how much smoother the effort feels when your space looks clean and welcoming. Even brief breaks work better when they have a real start and stop instead of drifting into guilty delay. In close bonds, care lands best through quiet, steady follow-through rather than big speeches. Arriving on time, keeping a small word, or lending plain help speaks louder now than flowery praise. Older friends, mentors, or long-time ties often feel oddly grounding during this stretch, reminding you that warmth lasts longer when it rests on trust. Money choices lean careful and calm, favoring sturdy goods, plain repairs, or tidy fixes over quick impulse treats. Creative tasks respond well to modest structure too, turning loose beauty into something finished. Because the angle is light, any stiffness stays mild once you give both sides a fair nod. As Venus draws close to exactness, a soft sense of limits or chores gathers at the edge of your social mood. At the exact crossing, a clean small balance takes shape, such as wrapping up one needed task before relaxing fully so guilt stays out of the room. Once the aspect separates, that slight rub fades, leaving your routines calmer and your breaks sweeter. Moving direct, Venus clears this gentle contact in a few short days. If a retrograde loop unfolds over this spot, three passes stretched across a month or two turn a minor daily check into a longer season of tuning duties, budgets, and simple rewards. Light visits like these prove that order need not starve warmth, and plain joy need not derail serious work."
+ },
+ {
+  "id": "transit:venus:quincunx:saturn",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "saturn",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "transit:venus~natal_saturn:quincunx"
+  ],
+  "text": "Warmth meets a dry layer of duty here, making rest feel faintly earned rather than free. Under a quincunx from transiting Venus to your natal Saturn, your wish for love, beauty, or ease runs into the solid weight of caution, chores, or strict standards. You may long to soften in good company while feeling oddly stiff, picky with yourself, or stuck on what still needs repair. In close ties, small daily burdens or quiet rules can cool the room even when real loyalty holds firm. One side wants light joy while real tasks wait on the table, and pretending either one is not there keeps the strain alive. You can also feel strangely guarded when someone offers praise or affection, checking for the catch before letting the kindness land. Budgets and craft feel this sideways pinch too. Tight saving can feel grim, yet casual spending sparks instant guilt, and creative work stalls when harsh self-critique inspects a rough draft too soon. Work obligations or family expectations can crowd an evening you meant to enjoy, asking for nimble rescheduling instead of quiet gloom. Treating duty as the foe of love gets nowhere. Honest timing and plain limits work much better, naming what is owed and keeping even a short, guilt-free slot for warmth so both needs get respect. As Venus closes toward exactness, mild reserve or tiredness with heavy routines tends to creep in. Right at the peak, one concrete snag between a chore and a pleasure calls for a sober, real-world swap. Once the planets pull apart, the chill thaws and you feel how much lighter life gets after dropping harsh standards. Direct travel carries Venus past this point inside several swift days. When a retrograde swing sends her back over the same degree, three passes across an extended stretch revisit the trade-off between duty and joy until a fairer shape holds. Quiet poise grows from that work, freeing pleasure from guilt and serious work from grimness."
+ },
+ {
+  "id": "transit:venus:semisextile:uranus",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "uranus",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "transit:venus~natal_uranus:semisextile"
+  ],
+  "text": "A light gust of curiosity brushes past your usual habits of comfort and company while transiting Venus forms a semisextile to your natal Uranus. Cozy routines meet a mild contrast from your taste for fresh air, freedom, and surprise. You are unlikely to shake up a bond or flip your week upside down during this quick brush, yet stale patterns suddenly look a bit flat at the edges. A fresh walking path, a lively chat with a quirky peer, or one bold touch in your room or wardrobe gives more lift than usual. Even tiny swaps in music, meals, or how you start your morning wake up your senses faster than grand plans. In close ties, small breathing room keeps warmth awake. Light shifts in how you spend an evening spark good cheer where strict routine feels dull. Friends who think differently or carry unusual stories feel extra fun to be around now, adding crisp flavor without asking you to remake your life. Creative tasks gain from playful minor turns, trying an odd color, beat, or tool before deciding what stays. Money habits carry a light itch for novelty too, making clever little upgrades tempting while big wild buys stay easy to pause and weigh. Because this adjacent angle works at low volume, the spark stays bright and easy to steer. As Venus nears the exact mark, faint boredom nudges at predictable social or style habits. Around the exact pass, a small unplanned detour or fresh view lands cleanly, waking up your mood without rattling deeper ties. Once the contact separates, the restless hum calms down and keeps whichever tiny shift truly helped your day. In direct motion, this breezy pass lasts only a few days. In years when Venus turns retrograde across this spot, three spaced visits over a longer season let you test gentle changes in style, company, and personal space at an easy pace. Small doses of fresh air keep steady affection lively without drama."
+ },
+ {
+  "id": "transit:venus:quincunx:uranus",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "uranus",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "transit:venus~natal_uranus:quincunx"
+  ],
+  "text": "Closeness and elbow room refuse to share the same chair while this aspect is active. Transiting Venus quincunx your natal Uranus sets up an awkward tug between your wish for warm connection and your wired-in need for space, surprise, and unscripted hours. Plans that felt snug last week can suddenly feel a touch too tight, yet stepping sharply back leaves you missing the warmth you just left. Close bonds show this off-beat jolt through tiny schedule quirks, abrupt mood turns, or a sudden urge to do things your own way mid-plan. A friend or partner may expect steady routine right when you crave an open afternoon, creating a small spark of friction neither side meant to light. Style and spending impulses turn jumpy too. An odd purchase or fast look change tempts you as a quick route to feeling free, though the buzz fades fast when the real itch is plain boredom. Creative projects can feel fidgety as well, pulling you to scrap a solid draft just to feel a jolt of newness. Crushing your need for space breeds twitchy strain, while blowing up steady ties over a brief whim makes a mess you do not want. Simple, honest turns work far better, shifting the scene or taking a solo afternoon without treating space as rejection. While Venus edges closer to exactness, edgy restlessness gathers beneath polite habits. At the peak, a sharp shift in mood or a last-minute detour makes the pull between bond and freedom hard to dodge, calling for a nimble change of plan. As Venus separates, calm balance returns and the jumpy buzz settles into clear sight. A normal direct pass wraps up swiftly over several days. If a retrograde loop traps this exact stretch of sky, three contacts across several weeks or months stretch the work out, letting you reshape how freedom lives inside your closest ties. Real loyalty and fresh air can share a life when neither tries to swallow the other."
+ },
+ {
+  "id": "transit:venus:semisextile:neptune",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "neptune",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "transit:venus~natal_neptune:semisextile"
+  ],
+  "text": "A soft haze of longing sits right beside your plain sense of what works and what pleases you. Under this semisextile from transiting Venus to your natal Neptune, solid tastes meet a light margin of gentle dreams, art, or tender feeling. Daily pace turns a shade softer, and music, film, good light, or quiet talk can touch you more easily than usual. Even a brief pause by a window or an unhurried walk through a pretty street refreshes your mind more than usual. At the same time, minor details can blur around the rim. You might trust a friend to catch a quiet hint, miss a small fee on a bill, or drift in a warm daydream while a plain chore waits. Work that calls for crisp numbers or strict schedules feels mildly dry compared to open imagining, so double-checking times and figures keeps small slips harmless. In love and friendship, kindness flows freely, yet stating small plans out loud keeps tiny mix-ups from growing in the dark. Creative work gains from this mild openness. Letting a line, tune, or sketch wander briefly before editing yields warmer, richer work than tight control alone. Spending leans mildly dreamy, drawn to lovely treats or sweet gifts that stay fine as long as the price stays modest. As Venus comes into exact range, your feel for mood and beauty rises softly beside a touch of haze around clocks and lists. Around the exact hit, one clear flash of art or quiet care shines brightest, paired with a gentle nudge to check small facts before saying yes. Once Venus moves away, the thin mist clears cleanly, keeping the warmth and fresh mood without the fog. Direct motion carries this mild stretch through in a few calm days. When Venus retrogrades across the same mark, three passes spread over a slower stretch give you steady time to tell true care and art apart from passing wishful gloss. You grow surer at welcoming softness and beauty while keeping one calm foot on solid ground."
+ },
+ {
+  "id": "transit:venus:quincunx:neptune",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "neptune",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "transit:venus~natal_neptune:quincunx"
+  ],
+  "text": "Real affection and private fantasy miss each other slightly here, bringing quiet moments of letdown or mild fog. With transiting Venus in quincunx to your natal Neptune, plain human ties and concrete pleasures sit at an odd tilt to your ideals, longing, or urge to merge and save. You may look at a real friend, partner, or craft piece and feel a soft ache because it falls short of a glowing image in your head. On the other hand, you can give too much or blur a clear limit out of pity, hoping someone will guess your needs without your spelling them out. Unspoken hopes sit right behind polite favors now, and small hurts show up when reality refuses to follow the quiet script. Money and taste carry similar mist. Something looks magical from across the room, yet a close look shows upkeep, cost, or plain flaws that cool the charm. Creative work can stall briefly when the grand mood in your chest feels hard to shape into actual paint, notes, or words on a page. None of this calls for cold doubt or shutting your heart tight. Plain facts paired with gentle care handle the gap best, checking details calmly and letting real people stay human instead of casting them in a dream. As Venus tightens toward the exact degree, wistful moods and quiet mix-ups build, often showing up as misreading a tone or feeling faintly drained after polite company. At the peak, one modest reality check lays bare the gap between the dreamed script and the real deal, inviting a clean tweak. Once the planets pull apart, the fog lifts and ordinary warmth feels sturdier when you stop asking it to work magic. Moving forward, Venus finishes this brief spell inside a few days. If a retrograde loop sweeps back across this degree, three spaced returns over a month or two peel back a deeper romantic, artistic, or money illusion until honest care replaces quiet wishful thinking. In the wake of that clarity, your dreams learn to support real love instead of competing with it."
+ },
+ {
+  "id": "transit:venus:semisextile:pluto",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "pluto",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "transit:venus~natal_pluto:semisextile"
+  ],
+  "text": "Under plain daily manners, a deeper current of wanting and power hums at low volume as transiting Venus makes a semisextile to your natal Pluto. Light social grace sits right next door to intense emotional instincts, sharpening your sense of what goes unsaid in normal talks. Surface poise holds steady, yet you catch tiny shifts in loyalty, pull, or leverage that usually slip right by. You might feel a quick flash of envy over a small remark, lean toward art or stories with darker grit, or spot a quiet string tied to an easy favor. Even in friendly work circles, you notice who holds real sway behind polite smiles and how small courtesies shift the air. Shared bills, favors, and close deals benefit from plain openness during this brief window. Sorting out a small tilt early stops it from gathering silent weight later on. In love or close friendship, one honest question goes much farther than subtle testing, since quiet depth responds well to clean trust. In creative work or personal look, paring back busy extras leaves something cleaner and far more striking than heavy polish. Because this is a subtle adjacent touch, depth rarely flares into loud drama unless suspicion feeds it. Treating those quick flashes as calm facts keeps your balance steady. As Venus draws toward the exact mark, your nose for hidden motives or deeper wants sharpens lightly. Right at exactness, one quiet bit of candid truth or a clean line clears stale air without turning a small fix into a power game. Once the aspect starts to fade, the quiet edge softens and trust feels a touch more solid. At normal direct speed, this brief check finishes inside a few days. If a Venus retrograde swings back across the same point, three contacts over a longer stretch turn a faint signal into a deeper look at desire, trust, and shared stakes. You grow easier with emotional depth while keeping your everyday warmth light and clear."
+ },
+ {
+  "id": "transit:venus:quincunx:pluto",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "pluto",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "transit:venus~natal_pluto:quincunx"
+  ],
+  "text": "Light social ease runs into deeper emotional currents that do not yield to surface charm. Because transiting Venus stands quincunx your natal Pluto, daily warmth, taste, and fairness sit at an awkward angle to deeper urges for control, depth, or total candor. A minor clash over plans, cash, or attention can suddenly feel packed with far more weight than the surface issue explains. You might catch yourself smiling smoothly while quietly keeping score, or pressing for proof of care in a way that weighs down the room. Small favors can feel strangely loaded too, making you wonder what is owed in return before you even accept them. Close bonds and shared money feel this off-angle rub most clearly. Giving way just to buy calm leaves a tight knot of silent grudge, while pushing for full control chills the very closeness you hoped to guard. Money talks with partners, family, or business peers go better when hidden fears come out in calm daylight rather than peeking through nitpicks over small receipts. Creative taste can split right down the middle too, pulled between wanting a warm, easy look and craving stark, raw truth. Neither pleasing nor force settles a quincunx cleanly. Calm, plain shifts work far better, naming the real stake in simple words without turning a small border into a threat. As Venus closes in on exactness, a quiet unease grows around any polite habit that hides a deeper strain. At the peak, one charged moment or sharp pang of possessiveness shows where smooth manners stopped working, nudging a real change in terms. Once the angle widens again, the heavy air clears and plain honesty feels far cleaner than silent games. On a straight direct swing, the spell lasts only several days. When a retrograde phase holds Venus around this degree for an extended stretch, three passes revisit the same pull between warmth and control until fairer give-and-take sets in. Real depth enters close ties much more smoothly once mutual ease stops getting traded away."
+ },
+ {
+  "id": "transit:venus:semisextile:chiron",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "chiron",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "transit:venus~natal_chiron:semisextile"
+  ],
+  "text": "A familiar sore spot sits quietly beside your daily wish for ease and warmth over these days, nudged by a semisextile from transiting Venus to your natal Chiron. Ordinary joy brushes lightly against an older tender place around belonging, taste, or feeling enough. Nothing harsh tears open. Instead, a stray word, a tiny social bump, or a quick glance in the mirror can stir a brief echo of self-doubt before you even name why. You may feel oddly shy in a room where you usually chat with ease, or notice how quickly an old memory of feeling left out colors a small delay in a reply. In close ties, soft honesty works wonders here. Admitting a small shy spot instead of hiding behind slick manners opens the door to real warmth. You may also find yourself unusually tuned in to someone else's quiet ache, offering a plain kindness or small gesture that lands far deeper than either of you guessed. Craft, art, and daily care favor forgiving, simple touches over sleek polish. Small fixes to your space, body comfort, or schedule feel quietly soothing now. Money choices go better when you notice whether a small buy springs from real liking or a faint wish to patch a bruised mood. As Venus nears the exact angle, mild tenderness around how others receive or value you rises at the rim of normal chats. Right at the peak, one unforced act of kindness, aimed at yourself or a friend, gently takes the edge off the sting. Once the planets pull apart, the raw note settles down, often leaving warmer self-respect behind. Moving direct, Venus clears this soft brush in a handful of days. If her periodic retrograde swing comes back over this mark, three gentle passes spread across weeks or months turn a brief nudge into a steadier stretch of quiet repair. Bit by bit, these modest touches loosen old habits of guarding yourself against plain warmth."
+ },
+ {
+  "id": "transit:venus:quincunx:chiron",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "chiron",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "transit:venus~natal_chiron:quincunx"
+  ],
+  "text": "Charm cannot quite cover an older ache here, and trying to smooth it over only makes the mismatch louder. Under this quincunx from transiting Venus to your natal Chiron, your wish for ease, grace, and welcome sits at an awkward angle to a sore natal spot around feeling clumsy, unchosen, or slightly outside the circle. In social or romantic hours, a minor misread or missed cue can sting sharper than the facts warrant. A brief hesitation from a friend, a lukewarm reply, or an offhand joke about style can hit an old bruise before your rational mind catches up. You might catch yourself bending over backward to win warmth, or pulling back coolly so nobody sees where you feel raw. Another familiar pattern is fussing kindly over everyone else's comfort while quietly dodging your own tender place. Spending and appearance echo the same split, where polishing the outside briefly hides self-doubt without truly easing it. Creative craft can feel strangely exposed too, making honest work look rougher to your eyes than it actually is. Because this rub hits off-angle rather than head-on, forced confidence rarely fools anyone, least of all you. Letting a small flaw show without rushing to cover it eases the pinch far cleaner than another coat of social armor. As the transit applies, quiet self-comparison or stiff caution creeps into company that normally feels light. Right at the exact hit, one clumsy moment or honest twinge highlights where polish has been standing in for real closeness, inviting a simpler, kinder shift. Once Venus separates from the mark, the sting fades and steadier self-respect settles back in. In direct flight, this brief spell comes and goes inside a few days. When a retrograde loop brings Venus back over the exact same spot, up to three passes across a month or two open a slower, richer change in how worth and openness fit together. Honest warmth rarely asks you to hide every scar."
+ },
+ {
+  "id": "transit:venus:semisextile:true_node",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "true_node",
+   "aspect": "semisextile"
+  },
+  "atomIds": [
+   "transit:venus~natal_true_node:semisextile"
+  ],
+  "text": "Small choices about company and comfort quietly brush against your longer path of growth right now. With transiting Venus semisextile your natal North Node, what feels sweet today meets a low-key nudge from the road your life is slowly moving down. Nothing forces a huge leap. Instead, casual social hours, small tastes, and everyday value calls drop gentle hints about what belongs in your next stretch. A quick chat with a friendly peer can open a helpful door, or one modest tweak in how you spend an evening leaves you noticeably brighter than sticking to old habit. Even your taste in books, rooms, or creative skills may lean a shade toward the future, picking up small details that matter more months later than they look today. In friendships and work ties, small bits of goodwill carry quiet lift, especially when you lean slightly toward people whose outlook stretches yours in a good way. Warm manners do quiet work here, helping useful alliances start without stiff networking. Money and style calls show the same light fork. A simple choice that backs your growing aims feels cleaner than coasting on stale comforts out of pure habit. While Venus draws closer to exactness, soft curiosity wakes around fresher company, tastes, or habits sitting just beside your usual track. Right at the exact crossing, a quiet invite, small opening, or easy change of taste lines your daily joy up a shade closer to where you want to go. Once the two points part, that gentle nudge settles in smoothly, letting whichever small habit fit you best keep running without fuss. On a direct pass, the window stays brief and slips past within several days. If a retrograde loop carries Venus back over this stretch, three visits across weeks or months make clear which ties, joys, and values truly travel forward with you as life shifts. Across many rounds, these light touches show that real growth often moves through small, gracious steps rather than loud breaks."
+ },
+ {
+  "id": "transit:venus:quincunx:true_node",
+  "family": "transit-aspect",
+  "when": {
+   "kind": "transit",
+   "transit": "venus",
+   "natal": "true_node",
+   "aspect": "quincunx"
+  },
+  "atomIds": [
+   "transit:venus~natal_true_node:quincunx"
+  ],
+  "text": "What feels warm and familiar today sits slightly sideways to the road your life is asking you to walk. As transiting Venus makes a quincunx to your natal North Node, cozy habits, old ties, or easy approval pull unevenly against the newer ground stretching you ahead. You can care sincerely for a friend, a routine, or a home comfort and still sense that staying wholly inside it keeps your world too small. Social plans and promises show this split first. Saying yes out of warm habit can squeeze out a newer interest or peer who actually feeds where you are headed, while cutting off old plans feels colder than you mean to be. You might also meet someone who nudges your growth forward yet feels slightly outside your usual taste or social comfort zone, asking for an open mind before quick judgment. Cash and taste carry the same off-beat pull, setting safe, known treats against modest spends of time or effort on fresh growth. Work alliances feel the mild angle too when keeping everyone pleased slows a needed step into unfamiliar skill. Neither freezing out warmth nor clinging to old comfort zones resolves the angle neatly. Practical mid-course shifts work far better, tuning your calendar or social mix in small, kind steps so you stretch forward without burning good bridges behind you. As Venus moves into exact range, mild restlessness builds around habits or ties that feel snug yet slightly outgrown. At the peak, one concrete choice puts known ease on one side and a slightly awkward step toward growth on the other, calling for an honest trade-off. Once the contact separates, the strain eases and you see more clearly how to carry real care into new ground. Moving direct, Venus clears this off-angle touch within days. When a retrograde station holds her over this degree, three passes across a longer season turn a brief fork in the road into a steady reshape of your ties and values. A supple heart keeps loving without mistaking old comfort for its final stop."
+ }
+]

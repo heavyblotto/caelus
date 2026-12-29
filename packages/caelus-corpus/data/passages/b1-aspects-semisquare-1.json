@@ -1,0 +1,332 @@
+[
+  {
+    "id": "natal:aspect:sun:semisquare:moon",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "moon",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:sun~moon:semisquare",
+      "aspect:moon~sun:semisquare"
+    ],
+    "text": "What you want to build in daylight rarely matches what settles your spirit at night. With your Sun and Moon forty-five degrees apart, conscious purpose and private instinct run on slightly different tracks. This is not a dramatic civil war inside you. It feels closer to a tight, recurring hum between ambition and comfort. Whenever life slips onto autopilot, that small mismatch nudges you awake again. You may hit a goal you worked hard to reach and notice your mood staying oddly flat. On a quiet weekend, you sink into rest and still feel an itch to prove yourself before noon. Small daily choices bring this out clearly, from how you structure a morning to whether you accept a social invitation when you would rather stay in. In work, that lively pull often keeps you sharp. You dislike coasting, and the mild unease between pride and habit pushes you to adjust schedules and refine your methods. Roles that look fine on paper but drain your daily spirit seldom keep you for long. People close to you can sometimes misread those quick shifts. You appear decisive and composed in public while feeling unsettled in private. Friends or partners may look surprised when a small domestic snag carries more heat than the moment seemed to ask for. Home life matters deeply to you, yet the way you arrange your space often takes several rounds of tinkering. It needs to feel both restful and true to the person you are becoming. You also notice quickly when your stated values drift away from your daily habits. Your mood flags the gap long before your pride wants to admit it. That restless edge softens once you treat it as a working gauge rather than a nuisance to push past. Checking whether a choice feeds both your direction and your quiet need for ease catches small compromises early. Over the years, that steady back-and-forth produces a clear kind of honesty: a life whose outer commitments actually fit the person living inside them."
+  },
+  {
+    "id": "natal:aspect:sun:semisquare:mercury",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "mercury",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:sun~mercury:semisquare",
+      "aspect:mercury~sun:semisquare"
+    ],
+    "text": "Viewed from Earth, the Sun and Mercury never separate past about twenty-eight degrees. A forty-five-degree angle between them appears in heliocentric, harmonic, or non-geocentric chart work rather than a standard geocentric sky. Symbolically, it points to a crisp rub between who you take yourself to be and the way your mind explains it. Your thoughts move fast around your own identity. You test your convictions, poke at weak phrasing, and revise what you just said five minutes after leaving a room. You care about being understood cleanly, which gives your speech and writing an alert, direct edge. At the same time, pride and intellect trip over each other in small ways. You might defend a half-baked opinion longer than you mean to because admitting an error feels oddly personal. On other days, you undercut a solid point with a sharp side remark before anyone else can question it. Even in private, your inner commentary rarely goes quiet; you rehearse explanations in the shower and spot better answers long after a meeting ends. In study, teaching, or creative work, this tight friction makes you a thorough editor of your own output. First drafts rarely satisfy you. You spot fuzzy logic fast, both in other people's claims and in your own plans. Close friends notice that you think out loud with real heat. Everyday chats turn into lively debates where small word choices matter more to you than they do to most listeners. When you feel misquoted or brushed aside, irritation spikes fast, even over a tiny detail. Yet that exact sensitivity keeps your mind nimble. You seldom settle into lazy slogans or borrowed views, because an inner critic keeps checking whether your words still match your actual stance. Once pride stops treating every mental edit as a loss of face, that back-and-forth becomes genuine craft. Your voice grows direct, spare, and reliable, shaped by the steady habit of testing what you say against what you stand behind."
+  },
+  {
+    "id": "natal:aspect:sun:semisquare:venus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "venus",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:sun~venus:semisquare",
+      "aspect:venus~sun:semisquare"
+    ],
+    "text": "Standing fully in your own skin and keeping the room warm do not always pull in the same direction for you. At forty-five degrees, Venus sits near its widest reach from the Sun in Earth's sky. That tight angle sets personal will at a lively stretch against the urge to please, attract, and enjoy. You care about how things look, sound, and feel. When a room, an outfit, or a chat sits slightly off balance, you spot the snag right away. In social life, a quiet tug plays out under your charm. Part of you genuinely enjoys warmth, good manners, and being well liked. Another part bristles the moment politeness asks you to trim back an honest preference. Small concessions leave a faint sting afterward, especially when you agreed too fast just to smooth a moment over. You might laugh along at a dinner table and then replay the evening on the ride home, wishing you had stated what you really thought. In love and close friendship, affection matters deeply, yet easy flattery rarely satisfies you. You want to be valued for your real character rather than your best behavior. Tiny slights around taste, effort, or fairness can nag at you until you bring them into the open. That same restless eye shows up around money, pleasure, and personal style. You may fuss over purchases, redo a corner twice, or feel a brief pinch between wanting fine things and wanting to stay self-directed and unbought. Work involving design, presentation, diplomacy, or sharp taste often brings out your best. Your itch with lazy polish pushes you to refine what others leave rough. What steadies this dynamic is finding out that real grace has a spine. When charm stops acting like a mask and your true tastes show plainly, the small inner tug loses its bite. Warmth and self-respect back each other up, leaving you with ties and creative choices that feel both inviting and unmistakably yours."
+  },
+  {
+    "id": "natal:aspect:sun:semisquare:mars",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "mars",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:sun~mars:semisquare",
+      "aspect:mars~sun:semisquare"
+    ],
+    "text": "A steady spark of impatience hums just beneath the surface of your days. With the Sun and Mars in a tight semisquare, your core pride and your urge to act push against each other in close quarters. You do not wait gracefully for slow systems, vague answers, or half-hearted work. Even minor snags can raise your heat faster than the issue really deserves. A delayed reply, a clumsy tool, or someone hedging around a simple choice gets under your skin right away. Yet that exact bristle is also your engine. Where other people shrug and put up with a broken routine, you feel a crisp physical nudge to step in, fix it, or start fresh on cleaner terms. You tend to work in concentrated bursts, tackling stubborn tasks head-on before frustration has time to build. At work, you bring brisk drive and little patience for wasted motion. Tight deadlines wake you up, and you often shine when a project stalls and someone has to force movement again. Friction can still flare with peers who move at a slower pace or question your methods too closely. In close ties, your blunt candor keeps the air honest, though minor debates can turn competitive before either side meant to keep score. A quick apology usually comes easily to you once the heat drops, because you prefer clean air over lingering silence. You also turn that sharp edge inward on days when your output lags behind your goals. Active movement, hands-on tasks, and clear contests suit you far better than long stretches of passive waiting. Bottled-up drive sours quickly into nitpicking or short-tempered restlessness. With experience, you tell the difference between a real test worth your heat and a trivial snag trying to steal your afternoon. Aiming that quick fire at solid work turns a prickly edge into dependable grit. People come to rely on your readiness to act when things stall, while you enjoy the clean reward of effort that hits its mark."
+  },
+  {
+    "id": "natal:aspect:sun:semisquare:jupiter",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "jupiter",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:sun~jupiter:semisquare",
+      "aspect:jupiter~sun:semisquare"
+    ],
+    "text": "Your plans have a habit of outgrowing the space you first cleared for them. A semisquare between the Sun and Jupiter sets your grounded sense of self at a lively tilt against your hunger for scale, meaning, and wider skies. You rarely stay happy with a small version of anything for long. Even when life runs smoothly, a brisk inner itch hints at a bigger stage, a bolder claim, or a richer chapter just past the next bend. That buoyant drive makes you enterprising, open-handed, and ready to back your own hunch when cautious people hang back. You often spot fresh chances early simply because you expect doors to open when you knock on them. Trouble mostly creeps in along the margins. High spirits can nudge you to promise a week's labor by Tuesday or stretch a budget on a hopeful guess. You take on an extra project before the last one is tied off, then feel a sharp flash of annoyance when small chores pile up. Ordinary limits can feel like a personal insult aimed at your stride. Even a minor delay or a cautious question from a colleague can prick your pride if you feel your vision is being shrunk down. In social rooms and lively chats, your warmth pulls people in. Pride can still puff a casual opinion into a speech the moment someone pokes a hole in your grand view. Work goes best when it leaves real room to study, travel, teach, or scale up an idea. Narrow, repetitive duties make you fidgety and short-tempered fast. In love and friendship, you bring big-hearted plans and brisk generosity, and stingy thinking grates on you at once. Partners sometimes have to ground the schedule when grand gestures run ahead of plain follow-through. Matching large aims to real sizing turns that hunger into lasting momentum. Picking commitments you can finish cleanly never shrinks your spirit; it lets your finest ambitions actually land rather than scatter into bright, half-built promises."
+  },
+  {
+    "id": "natal:aspect:sun:semisquare:saturn",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "saturn",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:sun~saturn:semisquare",
+      "aspect:saturn~sun:semisquare"
+    ],
+    "text": "An exacting inner gauge follows almost everything you put your name on. With the Sun semisquare Saturn, vitality and discipline sit in a tight, slightly dry dialogue. This rarely looks like a sweeping crisis or a hard stop. Instead, it feels like a steady, low pressure to tighten the bolts, earn your spot twice, and catch the weak joint before anyone else sees it. You take your word seriously and dislike sloppy shortcuts. In work and practical life, that earns quiet trust, because people see that what you build holds up under real weight. Even on small tasks, you prefer solid preparation over improvised charm, and you feel mildly uneasy whenever you have to wing an answer. The harder side is how rarely you grant yourself an unguarded win. Praise can leave you mildly doubtful, as if the other person missed a flaw you already spotted. A small error may linger in your mind for days while a major success barely counts for an hour. Around senior peers, rules, or authority figures, a subtle stiffness often creeps in. Part of you respects true skill, while another part bristles at being graded or boxed in by rigid standards. You may push yourself to outwork expectations just so nobody holds leverage over your standing. In private life, that guarded habit can make you look cooler or more self-contained than you really feel inside. You pick up extra duties out of reflex, then feel a dry sting when nobody notices how much weight you carry without a complaint. Unhurried play takes some warming up, because a watchful corner of your mind keeps checking the clock or listing unfinished tasks. Still, this crisp friction builds deep staying power. As years pass, the harsher edge of self-criticism mellows into calm, honest craft. You come to tell the difference between a standard that serves the work and a nagging doubt that only drains morale. What remains is a sturdy, earned poise that needs no applause to know its own worth."
+  },
+  {
+    "id": "natal:aspect:sun:semisquare:uranus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "uranus",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:sun~uranus:semisquare",
+      "aspect:uranus~sun:semisquare"
+    ],
+    "text": "Predictable routines start feeling tight around the collar much sooner for you than for most people. When the Sun forms a semisquare to Uranus, your core self and your drive for freedom rub together with a dry, bright spark. You do not need dramatic upheavals to prove you stand on your own. Still, small rules, stale habits, and scripted roles set off a quick inner twitch. You spot outdated methods early and poke at them with a blunt question, an odd workaround, or a sudden shift in pace. Waiting around in rigid lines or nodding along to empty customs drains your patience fast, even when the stakes are small. At work, that alert current makes you inventive and sharp. Roles that leave room for fresh tools, trial runs, or independent calls bring out your finest ideas. Close oversight does the opposite, waking up a contrarian streak almost by reflex. You are often the person who quietly builds a smarter shortcut while everyone else still follows last year's manual. Friends and partners enjoy your wit, candor, and allergy to fake social games. They can still feel caught off guard when you change plans at short notice or step back just as things grow cozy and settled. Sometimes you push back on a sensible plan simply because it landed as an order instead of your own choice. That prickly autonomy can leave behind small detours, unfinished switches, or jittery moods whenever you linger too long inside a dull setup. Even your personal style and tastes resist neat labels, shifting whenever an old habit starts looking too familiar. Even so, the restlessness serves an honest purpose: it keeps your life awake and true to your real wiring. Building breathing room into your commitments on purpose changes the whole tone of it. Your fresh thinking stops leaking out as small rebellions or sudden exits. You put that energy into practical invention, updating tired systems and staying unmistakably yourself without jolting everyone around you just to breathe."
+  },
+  {
+    "id": "natal:aspect:sun:semisquare:neptune",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "neptune",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:sun~neptune:semisquare",
+      "aspect:neptune~sun:semisquare"
+    ],
+    "text": "Clear-cut goals have a way of softening at the edges just as you go to pin them to a neat schedule. With the Sun semisquare Neptune, conscious drive meets a quiet, lingering pull toward vision, sympathy, and longing. Purely mechanical wins rarely feed you for long. Even when a plan makes crisp business sense, a faint unease creeps in if the effort feels dry or cut off from something finer. This tight angle gives you a keen ear for mood, beauty, and unspoken shifts in a room. Creative craft, music, writing, and quiet care for overlooked people all draw naturally on that gift. Solitude and unhurried quiet matter more to your energy than you may admit to busy peers, because constant noise blurs your inner compass. At the same time, small pockets of haze slip into daily choices. You can waver over a firm stand, doubt your own worth after one cool glance, or read warmer motives into a person than plain facts support. In money and practical deals, fuzzy terms are your chief trap. When prices, dates, or duties stay vague, quiet letdowns tend to follow. You may drift into daydreaming or put off a hard call rather than face a messy detail head-on. Saying yes when you are unsure is another small habit that quietly wears on your pride later. Close ties bring out both your deep gentleness and your dislike of blunt clashes. You often feel a shift in someone's mood before they say a word, yet silence can read like rejection if you skip checking the plain truth. The real strength of this aspect wakes up when intuition and solid facts sit at the same table. Putting clear dates, written terms, and direct questions around your ideals keeps small illusions from wearing down your confidence. Once your keen feeling has sturdy rails beneath it, it stops pulling you off track and becomes a quiet gift for seeing meaning, nuance, and grace where others only see routine."
+  },
+  {
+    "id": "natal:aspect:sun:semisquare:pluto",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "pluto",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:sun~pluto:semisquare",
+      "aspect:pluto~sun:semisquare"
+    ],
+    "text": "Even ordinary disagreements can carry an undertow of stakes that you feel before anyone raises a voice. A semisquare between the Sun and Pluto joins personal will to a probing, tireless undercurrent. Nothing about it has to look loud on the surface. Underneath, though, a steady pressure keeps you alert to motive, leverage, and whatever a room is trying to gloss over. Shallow fixes and polite dodging grate on you fast. Once you spot a crack in a plan, a tie, or your own habit, part of you keeps worrying at it until the real matter sits in plain light. Small talk with someone who is clearly hiding their real angle makes you impatient and sharp. In work, that intense focus brings real grit for tough problems, research, reform, or high-stakes talks where others blink first. People notice your steadiness under pressure, even when they cannot quite read what you are thinking behind a calm face. Control is where the friction bites sharpest. When a setup feels slightly loose, you may hold facts back, grip the wheel harder, or dig in over a small point of pride just to show you cannot be pushed around. Shared money, joint plans, or uneven favors also spark quick watchfulness when terms feel lopsided. Close ties run deep and loyal, yet small tests of trust can simmer below deck if you stay quiet instead of naming what stung. You also put yourself through periodic quiet overhauls, dropping habits, roles, or aims that no longer ring true. Those shifts usually follow a stretch of dry unrest that no easy distraction could soothe. Because you read power cleanly, people seldom fool you, though hunting for hidden motives where none exist can sour a simple afternoon. Your focus carries far greater force when you save it for matters that truly call for depth. Leaving small irritations alone instead of turning them into silent contests gives your life a grounded, unmistakable weight."
+  },
+  {
+    "id": "natal:aspect:sun:semisquare:chiron",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "chiron",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:sun~chiron:semisquare",
+      "aspect:chiron~sun:semisquare"
+    ],
+    "text": "Pride and a quiet sore spot share the same narrow hallway in your life. With the Sun semisquare Chiron, your urge to stand tall rubs right up against an old tender nerve around worth, skill, or fitting in. Small slights can sting sharper than you ever show on your face. A casual critique, an overlooked effort, or a brief sense of standing outside the group can draw a quick inward flinch, even when everyone around you sees someone steady and able. You may answer that pinch by working twice as hard to stay beyond blame. On other days, you step back from the spotlight right when your voice would have helped the room most. Taking clean credit for a win can feel oddly awkward, as if pointing to your own work invites someone to hunt for cracks in it. Yet that exact tender rub sharpens your eye for what is honest. You spot empty polish fast, and you carry real patience for anyone learning a hard craft or finding their footing late. In work and creative life, roles that blend solid skill with teaching, editing, repair, or practical guidance suit you well. You know how things crack and how to steady them without talking down to anyone. Colleagues often bring their unfinished drafts or thorny mistakes to you first because your feedback stays direct without turning cruel. In love and friendship, plain truth beats smooth charm every time. You breathe easier with people who admit their own rough spots and grow stiff around anyone who insists on looking flawless. What shifts your ground over the years is seeing that the old ache never cancels out your strength. It deepens it instead. Once you stop hiding occasional doubt behind armor or extra labor, your presence grows warmer and far easier to trust. People believe your encouragement because it sounds lived-in rather than rehearsed, and your own poise gets sturdier once it stops depending on pretending you never bruise."
+  },
+  {
+    "id": "natal:aspect:sun:semisquare:true_node",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "true_node",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:sun~true_node:semisquare",
+      "aspect:true_node~sun:semisquare"
+    ],
+    "text": "Stepping toward what genuinely stretches you rarely feels smooth on the first try. When the Sun forms a semisquare to the North Node, your settled sense of self sits slightly out of line with the road pulling your growth forward. Familiar ways of leading, winning respect, or holding a room still come easily to you. Yet leaning too hard on those well-worn habits leaves a faint, nagging unrest behind. Meanwhile, the fresh skills, teams, or arenas that truly widen your life often feel mildly clumsy at the start. Your timing or poise feels half a beat off, as if you have to relearn how to stand. Even when an invitation clearly excites you, a small defensive voice may mutter that you look sharper doing what you already mastered years ago. In work and public life, this shows up as a steady nudge to outgrow an older label that once fit fine. Staying strictly in the lane you already know starts to feel cramped, while stepping into a newer role briefly strips away the comfort of looking polished. Friends and partners often mirror that same pull. You find yourself drawn to people whose aims jostle your habits, even when their pace or style rubs your pride the wrong way at first. Social rooms that expect you to stay exactly as you used to be soon feel tight and airless. Minor snags or awkward false starts around big moves can tempt you to retreat to safer ground. Still, the old ground never stays cozy for long once you have seen past it. The quiet gift of this angle is how firmly it keeps you from coasting on past credit. Each time you sit through a short spell of beginner's awkwardness to pick up a new skill or enter a fresh circle, your sense of aim wakes back up. Bit by bit, the gap between who you already know yourself to be and where your life is reaching closes, turning that persistent itch into a steady compass."
+  },
+  {
+    "id": "natal:aspect:moon:semisquare:mercury",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "mercury",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:moon~mercury:semisquare",
+      "aspect:mercury~moon:semisquare"
+    ],
+    "text": "Head and gut keep interrupting each other in your everyday speech. With the Moon semisquare Mercury, private instinct and quick analysis sit close enough to jostle from morning to night. Your mind stays busy turning moods into words, lists, and clear reasons. That makes you alert, well spoken, and quick to catch what sits between the lines of a casual remark. You read pauses, facial shifts, and tiny changes in a message almost before you finish reading the sentence. Friction starts the moment logic tries to outvote an honest feeling. You can talk yourself out of a real gut reaction with a neat, tidy argument. An hour later, a sharp flash of grumpiness hits because the underlying feeling never got a fair hearing. Just as often, a brief mood slips straight into your phrasing. A text, an email, or a quick kitchen reply picks up a snippy tone before you meant to sound harsh. Making everyday decisions can stall briefly when your mind favors one tidy option while your stomach quietly says no. In daily work, you spot subtle human details that others walk right past, especially clues about how a group actually feels about a plan. Still, quiet worry can scatter your focus whenever private stress stays unspoken. Family talks and close friendships run lively and chatty, with small bumps over tone more often than over facts. You hold onto exact words long after the other person moved on, replaying a tiny exchange in your head while making dinner. Writing things down or talking a knot through with one trusted friend clears the static fast. Seeing a feeling in plain, short sentences lets your head and gut agree again. As that habit deepens, the restless buzz stops turning into loops of second-guessing. Your speech keeps its warm quickness while gaining clean precision, making you someone who can name tender truths directly without losing touch with how they really feel."
+  },
+  {
+    "id": "natal:aspect:moon:semisquare:venus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "venus",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:moon~venus:semisquare",
+      "aspect:venus~moon:semisquare"
+    ],
+    "text": "Pleasing the eye and soothing the gut ask slightly different things of you. A semisquare between the Moon and Venus tilts your quiet need for safety against your taste for grace, beauty, and social ease. You care deeply about warmth, good hosting, and rooms that feel cared for. Even a small touch, like good light, fresh flowers, or a hot meal, lifts your whole evening. Yet small mismatches pinch harder than you expect. A rushed tone from someone close, an uneven share of effort in a friendship, or a habit of smoothing over tension to keep things pretty leaves a mild ache under your smile. You notice right away when affection feels hurried or perfunctory, even if the other person meant no harm at all. In love and close circles, you want steady reassurance while also hoping affection stays light and graceful. When those two wishes rub together, you may bend too far to keep the peace. Soon after, a quiet sulk creeps in if the care does not come back your way. Everyday choices at home can echo that same slight friction: wanting a space that looks stylish to guests while also wanting a soft couch where nothing feels precious. Comfort habits and spending carry a similar small tug. Lovely treats, cozy objects, or open-handed hosting brighten a gray afternoon fast, though impulse buys can leave you frowning at the receipt later. In creative or team work, that picky, warm eye serves you well. You keep adjusting colors, phrasing, or small details of welcome until a space feels genuinely kind rather than stiffly styled. Friends count on you to remember small likes and spot when someone feels left out at a table. Life grows noticeably calmer when plain honesty holds the same rank as sweet manners. Speaking up about a small hurt while it is still fresh keeps courtesy from turning sour inside you. Your natural warmth then shines freely in ties that feel both gracious and real."
+  },
+  {
+    "id": "natal:aspect:moon:semisquare:mars",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "mars",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:moon~mars:semisquare",
+      "aspect:mars~moon:semisquare"
+    ],
+    "text": "Your temper keeps a short, practical fuse whenever your comfort or your people feel crowded. With the Moon and Mars in a semisquare, gut feeling and quick action sit shoulder to shoulder. Emotions do not stay quiet in the corner for long; they generate brisk heat that wants an outlet right away. You seldom nurse silent grudges for months. Annoyance shows up in your body fast, and sitting on it makes you fidgety, blunt, or sharply dry. Small home snags can set off a quick flare that surprises anyone who only knows your warm side. Clutter in a shared room, short sleep, or a last-minute twist in household plans tests your patience right away. When something breaks or goes sideways, you want it handled now rather than talked over for an hour. Yet that exact briskness makes you wonderfully ready when someone actually needs a hand. You do not freeze or wring your hands in a pinch. You get up, tackle the mess, and back the people you love without waiting to be asked. In family and close romance, candor and heat keep things vivid. Lively bickering can still pop up over chores, speed, or small habits if neither side takes a breath before answering. Still, your storms clear quickly, and you rarely hold back warmth once an honest point has been aired. Work with real problems to fix, steady motion, or hands-on room suits your mood far better than slow, boxed-in routines that trap your drive. Hunger, fatigue, and tight days sharpen the scratchiness fast, so plain daily care makes a bigger dent in your mood than you might guess. A brisk walk, a hot meal, or twenty minutes of physical effort often resets your temper faster than any long talk. Once those bright flashes of irritation act as cues to move, tidy, or speak straight instead of snapping at whoever stands nearby, the air clears fast. What starts as quick friction matures into sturdy courage and practical drive, keeping your home and close ties vigorous."
+  },
+  {
+    "id": "natal:aspect:moon:semisquare:jupiter",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "jupiter",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:moon~jupiter:semisquare",
+      "aspect:jupiter~moon:semisquare"
+    ],
+    "text": "Your heart often says yes half a beat faster than your calendar or stamina can comfortably back up. A semisquare between the Moon and Jupiter joins emotional warmth to a lively hunger for plenty, humor, and wider meaning, set at a slightly restless slant. You want home to feel open-handed, bright, and full of life. When someone close feels down, your first move is to feed them, cheer them up, or point to a bigger sky. That natural lift makes you easy to enjoy and warmly welcoming, and people often leave your kitchen feeling lighter than when they walked in. Scale is where the recurring tension lives. When moods dip or days turn gray, you may reach for oversized comfort. Extra spending, packed weekends, bold promises, or carrying everyone else's troubles can leave your own tank dry before you notice. Even good news can get you revved up fast enough that you stack three big plans onto a week that only holds one. A mild rub can also show up between the family customs you grew up with and the wider ideas, trips, or beliefs you picked up on your own. Small bursts of guilt or heated dinner-table speeches can flare when those two worlds nudge each other. In work and group life, you lift morale quickly and bring real heart to big plans. Small routine chores, though, can make you testy when your mind is already eyeing the next bright chance. Close ties thrive on humor, shared stories, and room to roam, stumbling mainly when warm promises outrun steady daily follow-through. Partners and friends love your optimism and simply appreciate knowing what you can truly deliver on a Tuesday night. Pacing your giving without shutting down your warmth changes everything here. When you gauge your real stamina before offering the whole house, your generosity stays steady and joyful, leaving both you and the people near you genuinely fed."
+  },
+  {
+    "id": "natal:aspect:moon:semisquare:saturn",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "saturn",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:moon~saturn:semisquare",
+      "aspect:saturn~moon:semisquare"
+    ],
+    "text": "Relaxing with nothing left on your list can feel strangely suspicious to you. With the Moon semisquare Saturn, private feeling and watchful duty sit at a crisp, dry angle that keeps your guard lightly raised even on calm days. You check your emotional ground carefully before leaning on anyone. Habits of quiet self-reliance tend to start early and stick around. You become the steady person who recalls the practical details, locks the doors, and keeps a cool head when a room gets rattled. Others lean on your calm without always seeing how much quiet effort goes into holding it steady. You rarely spill your worries onto the first person who asks how you are, preferring to sort a mess out privately before sharing the news. The small daily rub is how fast duty steps on softness. A warm evening can get cut short by nagging thoughts about next week's chores. Sometimes a tender feeling tightens into polite cool distance before it ever reaches words. You may play down your own wants, telling yourself a letdown is too small to bring up, until a dry, heavy mood creeps in by the back door. Even small gestures of care from others can feel mildly awkward at first, because you are far more practiced at giving support than sitting still to receive it. Around home and money, clear order and steady habits truly soothe you. Still, clinging too tightly to small routines can stir friction with looser partners or relatives. Work often rewards your patience, loyalty, and clean follow-through, especially where steady caretaking counts more than flash. The deeper ease of this aspect arrives when dependability makes room for gentleness too. Finding out that asking for plain help never weakens your footing softens the tight rim around your feelings. Over time, that dry emotional discipline matures into quiet strength: you offer real, lasting shelter to the people you love while finally letting yourself rest inside it as well."
+  },
+  {
+    "id": "natal:aspect:moon:semisquare:uranus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "uranus",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:moon~uranus:semisquare",
+      "aspect:uranus~moon:semisquare"
+    ],
+    "text": "You want a settled home base and still bristle the moment a routine starts acting like a fence. When the Moon sits forty-five degrees from Uranus, daily habit and the need for personal freedom jostle in tight, lively quarters. Your mood can turn faster than you expect, tipped by a flash of insight, a packed schedule, or someone assuming they know how you feel before you speak. You carry a bright, quick instinct about rooms and people. Often you catch a clever fix or an unspoken snag in a single glance, long before others notice anything is off. At home, strict old customs rarely fit you cleanly. You move chairs around on a whim, keep odd hours when an idea grabs you, or crave pockets of quiet alone time just to hear your own thoughts. Even small domestic ruts, like eating the exact same meal on the exact same night every week, can suddenly make you restless enough to shake things up on impulse. Close ties gain much from your candor, humor, and refusal to play heavy social games. Still, partners or kin can feel slightly jolted when real warmth shifts suddenly into a cool need for elbow room. Clingy habits or guilt-heavy rules wake up an instant reflex to step back, even from people you deeply love. You care honestly, yet you need affection to leave the windows open. At work, you handle sharp turns well and bring fresh air to stale setups, while plain repetition wears your spirits thin fast. Unexpected travel, varied hours, or projects that let you experiment keep your mood bright and steady. That jumpy edge loses its sting once you build open space right into your daily life instead of waiting until you feel penned in. Clear, kind agreements about alone time keep closeness feeling chosen rather than tight. When breathing room holds a steady spot on your calendar, your feelings stay lively, inventive, and warmly loyal, giving friends and loved ones a crisp care that never turns stale."
+  },
+  {
+    "id": "natal:aspect:moon:semisquare:neptune",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "neptune",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:moon~neptune:semisquare",
+      "aspect:neptune~moon:semisquare"
+    ],
+    "text": "The unspoken weather of a room settles into your mood before anyone offers a single word of news. With the Moon semisquare Neptune, daily feelings meet a soft, slightly uneasy pull toward daydream, sympathy, and quiet yearning. You catch fine shifts in tone, stray griefs, and half-hidden hopes with almost no effort. That gives you a tender eye for music, art, stories, and anyone carrying a rough day in silence. Even a casual remark or a song on the radio can linger in your feelings for hours, coloring how the rest of the afternoon lands. Sorting out which feeling actually belongs to you is the harder daily habit. After loud crowds or tense company, your own mood can turn faintly foggy, leaving you worn out, wistful, or mildly touchy without a clear cause on the surface. In close ties, deep kindness is your natural strength, yet unspoken hopes can blur simple deals. You might sense someone's frown and hurry to smooth things over before checking whether it was even about you. At other times, you cling to a rosy view of a person or plan until tiny real-world snags force a plainer look. Saying no to a sad story feels harder for you than for most people, so small favors can quietly stack up until you feel drained. Living spaces shape your calm far more than most people guess. Clutter, harsh light, or tense housemates wear your spirits down fast, while water, music, quiet corners, and full sleep restore you cleanly. In work, creative or helping fields make rich use of your fine ear, so long as dates and duties stay written in plain ink. Fuzzy plans breed quiet worry quickly for you. Deep feeling works best alongside direct check-ins. When you ask straightforward questions before guessing at hidden tones, small doubts stop drifting into hurt, and your bright empathy stays clear and genuinely comforting."
+  },
+  {
+    "id": "natal:aspect:moon:semisquare:pluto",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "pluto",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:moon~pluto:semisquare",
+      "aspect:pluto~moon:semisquare"
+    ],
+    "text": "Small shifts in tone rarely stay small once they land inside you. A semisquare between the Moon and Pluto threads a sharp, probing current through ordinary emotional life. From the outside, you may run daily affairs with calm, plain order. Underneath, an alert radar scans for fake cheer, buried anger, or subtle power plays. You bond deeply and guard your private world well, opening the inner room only to people who have proved they handle truth cleanly. Polite surface warmth never convinces you on its own; you watch how someone acts when things get inconvenient before letting your guard down. Trouble starts with how tightly a feeling can grip the moment something looks slightly off. A casual slight, a half-truth, or an odd dip in someone's warmth can wake quiet doubt or a stubborn urge to test where you really stand. You may replay a tiny change of expression in private, looking for a deeper motive even when the other person was simply tired. In home and family life, stale habits get cleared out in brisk, decisive sweeps. You cannot stay at ease inside a setup once you sense it has gone hollow or dishonest. That same depth makes you fiercely loyal and strikingly steady when hard trouble hits someone you love. You do not flinch from raw grief or blunt facts, and you step up when lighter friends fade out. At work, you read group currents fast and bring sharp staying power to tasks needing discretion, research, or clean overhaul. Minor office games still grate on your nerves when left to simmer without plain speech. Naming small irritations while they are still easy to mend keeps this strong emotional tide clear. Speaking straight rather than watching in silence to see what unfolds gives real trust room to grow, turning private armor into steady, clear-eyed devotion."
+  },
+  {
+    "id": "natal:aspect:moon:semisquare:chiron",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "chiron",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:moon~chiron:semisquare",
+      "aspect:chiron~moon:semisquare"
+    ],
+    "text": "The attentive way you look after other people grows straight out of knowing how sharply small neglects can sting. With the Moon semisquare Chiron, daily emotional habits brush steadily against a tender old spot around belonging, ease, and being truly heard. Ordinary moments can tap that nerve without warning. A forgotten promise, a hurried tone from someone close, or the feeling that you carry a room's mood while nobody asks how you are doing hits deeper than you let on. Instead of making a fuss, you may grow quiet inside or double down on being useful to everyone else. Even in a lively family gathering or a close circle of friends, a fleeting sense of standing half a step outside the warmth can cross your mind before anyone else notices. That exact tender rub, though, gives you rare practical grace. You spot quiet loneliness at the edge of a room and hear the pause behind a cheerful voice. Your kindness lands well because it fits the real moment instead of offering hollow cheer. People open up to you on park benches, in kitchens, and after meetings because you never make someone feel silly for hurting. In work, teaching, craft, hosting, or plain counsel often bring out your best. People feel right away that your care comes from real life rather than polite script. Home matters deeply as a refuge where you can set down the shield and stop tending everyone else's mood. Friends and partners who listen without rushing to patch you up mean far more than big shows of praise ever could. Real ease grows once you extend the same patient care to your own rough days that you hand so freely to a friend in need. You loosen the old caretaker reflex every time you accept plain, small help from the people who love you, and that old ache matures into warm, steady wisdom."
+  },
+  {
+    "id": "natal:aspect:moon:semisquare:true_node",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "true_node",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:moon~true_node:semisquare",
+      "aspect:true_node~moon:semisquare"
+    ],
+    "text": "Familiar comfort pulls one way while your real curiosity keeps tugging you down a different street. When the Moon forms a semisquare to the North Node, your old emotional habits sit at a brisk, nudging angle to the fresh ground where your growth picks up speed. Staying inside known family ways, old friend circles, or easy routines brings quick comfort. Soon, though, a nagging restlessness creeps in whenever you linger there too long. Turning the other way brings its own small rub. Stepping into newer groups, wider duties, or fresher habits can stir a brief wave of homesickness or quiet doubt before you find your feet. Even simple changes to your daily rhythm can make you hesitate for a beat, torn between the ease of what you know by heart and the pull of what lies ahead. This steady tug shows up most at ordinary forks in the road rather than grand turning points. You weigh keeping a family custom intact against answering a newer pull, or balance guarding quiet privacy with showing up in a larger room. Close ties throw the contrast into plain view when someone dear to you prefers the old script while your instincts are gently outgrowing it. You may feel briefly guilty for wanting different habits, yet pretending nothing has shifted only leaves you irritable at home. In work and daily life, small steady trials outside your usual groove work far better than waiting to feel fully settled before you move. Nothing about this angle asks you to turn cold toward your roots or drop what shaped you. Its real nudge is to bring your private warmth into wider spaces where it has room to stretch. Each time you build a fresh habit that feels both honest and slightly bold, your sense of safety grows to match your aim, and new ground starts to feel surprisingly like home."
+  },
+  {
+    "id": "natal:aspect:mercury:semisquare:venus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "mercury",
+      "b": "venus",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "aspect:mercury~venus:semisquare",
+      "aspect:venus~mercury:semisquare"
+    ],
+    "text": "First drafts in your mouth or on the page almost always carry a slight tug between sharp candor and good grace. Because Mercury and Venus regularly stretch forty-five degrees apart in Earth's sky, this semisquare works as a brisk, everyday rub between sharp thought and social charm. You notice phrasing, tone, and visual balance with keen speed. A clunky line, a stiff compliment, or a sloppy piece of layout catches your eye at once and keeps nagging until it looks right. In talk, that gives you bright wit and a taste for lively banter with a tiny, playful sting underneath. People enjoy how fast you turn an observation into a crisp, memorable line, even when you tease a little closer to the bone than you planned. Awkward moments arise whenever bluntness and tact pull apart. You may stall over a tough note, rewriting it three times so it stays warm without blurring its point. On another day, you drop an overly cool remark and wish a second later you had wrapped it in a bit more kindness. Small social awkwardness lingers in your head longer than it needs to, sending you back over what you said to check whether it landed cleanly. In love and friendship, good talk, thoughtful notes, and shared taste mean a great deal to you. Small verbal bumps or tone-deaf replies can still sour your mood faster than larger flaws. Shopping, room design, or creative picks can set off mild back-and-forth fussing, since your sharp eye spots every tiny flaw in the thing your taste just fell for. In work touching writing, editing, styling, sales, or talks, that picky itch turns into real craft: you polish until an idea lands cleanly and feels effortless. Friction eases once blunt truth and good manners stop acting like rivals. Clear words are often the kindest gift you can hand someone, and a touch of warmth makes an honest edit far easier to hear. As those two habits sharpen each other, your voice and work grow both crisp and inviting."
+  }
+]

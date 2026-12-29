@@ -1,0 +1,377 @@
+[
+  {
+    "id": "natal:aspect:jupiter:conjunction:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "jupiter",
+      "b": "vesta",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:jupiter~vesta:conjunction",
+      "aspect:vesta~jupiter:conjunction"
+    ],
+    "text": "Small chores rarely hold your gaze unless they tie into a wider aim. Jupiter conjunct Vesta joins your hunger for growth and meaning with your deep gift for steady focus. When a craft, a field of study, a cause, or a trade wins your loyalty, you do not dabble at the edge. You give it whole seasons. You read wide, ask big questions, and grow a modest worktable into a living body of work that reaches far past one room. Teaching, writing, law, publishing, mentoring, or long research often feel natural to you because sharing what you have learned keeps your own fire warm. For some people, deep focus narrows their view. For you, steady craft widens the whole map. Quiet hours at your desk or bench feed your optimism, and a clear purpose makes daily sweat feel clean and worthwhile. At home, your space tends to gather books, maps, and signs of long study, yet you still guard quiet blocks where nobody interrupts your train of thought. People close to you pick up on that generous spark immediately. You bring cheer, blunt honesty, and real staying power to the people you choose. At the same time, you need open room to chase your own questions without someone leaning over your chair. Sheer scale is where the real trouble begins. Because focus and big appetite share the same seat, one good task can swell into six huge plans before the first draft cools. You can say yes to too many students, clients, or wide bets, sure that your stamina will stretch to cover every worthy aim. Strong faith in your own code can turn loud under stress too. When you pour years into one worldview, pushback from a peer can tempt you to lecture rather than listen. Burnout wears a bright smile here: a packed week, loud laughs, and a worn body running on fumes. Scale holds up best when it answers to real hours and plain limits. Picking one or two worthy aims to claim the bulk of your week keeps your drive both honest and sturdy. As your judgment trims the spare noise away, your focus stays wide and generous without spilling past the walls that keep your best work standing."
+  },
+  {
+    "id": "natal:aspect:jupiter:sextile:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "jupiter",
+      "b": "vesta",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:jupiter~vesta:sextile",
+      "aspect:vesta~jupiter:sextile"
+    ],
+    "text": "Good timing shows up whenever you pair quiet craft with an open hand. Jupiter sextile Vesta builds a live link between your steady focus and your knack for spotting wider doors. Nothing pushes you to use this gift by force. Yet every time you step out from your workroom to teach, publish, swap skills with distant peers, or test a larger stage, your craft comes back sharper than before. You carry a sound eye for which ideas can truly grow. Many people stay stuck in narrow drills or chase bright fads with zero follow-through. You can spot a real opening and give it the calm hours it takes to bear fruit. Work in schools, books, travel trade, editing, coaching, or civic craft fits this mix well, above all when you choose when to open the door and when to work behind a shut latch. Home stays bright when books, good talk, and clean quiet share the same roof. Even ordinary weekdays gain lift when you save an hour to study something bigger than your current to-do list. With partners and close friends, you value people who bring fresh questions to the table and honor your need for clear solo mornings. Short trips, good meals, and room for separate skills keep warmth alive without crowding your desk. Playing too small is the easy trap when nothing forces your hand. You can grow so fond of your tidy bench and calm pace that you wave off larger offers. Telling yourself the work is not ready yet keeps life safe while slowly turning neat focus into a narrow track. On busy weeks, saying yes to friendly side favors can also crowd out the real craft you meant to tend. Stepping toward one bold task while guarding your daily quiet wakes up the best of this aspect. Each small bet you back with steady follow-through proves that wide reach and calm self-rule work smoothly as allies, carrying honest skill farther than you first planned."
+  },
+  {
+    "id": "natal:aspect:jupiter:square:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "jupiter",
+      "b": "vesta",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:jupiter~vesta:square",
+      "aspect:vesta~jupiter:square"
+    ],
+    "text": "Two loud appetites keep jostling each other for charge of your week. Jupiter square Vesta builds live friction between your urge to roam, bet big, and widen the frame and your real need for a quiet room and one craft done cleanly. On Monday you want to back the bold plan, book the far trip, and promise a grand overhaul. By Thursday your nerves ache for stillness, fewer dates, and long blocks where nobody pings you for another update. That cross-pull sparks huge output once you learn its beat. Restless hunger keeps your craft from growing stale, while steady focus stops big dreams from drifting off as hot air. At work, you shine in roles that pair big vision with real skill, yet only when you keep a firm hand on how many irons sit in the fire at once. Home often mirrors this split too, flipping between an open porch full of guests and a bolted study where you crave dead quiet. Overpromising is a steady trap here. Bright faith tells you a week holds twice as many fresh hours as it really does. You stack aims until your focus snaps, then duck calls and lock the door just to catch your breath. You can also swing between grand talk and lonely, picky overwork, grinding through fatigue to pay off bets made in a sunny mood. Close friends and partners sometimes struggle to read your beat. One month you are warm, open, and hungry for road trips; the next you pull inside your shell because your quiet store ran dry. Sharp rows over fairness, ethics, or wasted time can flare too, above all if someone treats your hours lightly or tries to box in your plans. Real force arrives when you treat this push-pull as a plain gauge instead of a flaw. When big aims start eating your sleep and your best craft, the pinch is telling you to trim the list rather than push harder. Cutting two good plans so the strongest one gets your undivided effort turns restless drive into solid achievement, giving wide hopes real ground to stand on."
+  },
+  {
+    "id": "natal:aspect:jupiter:trine:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "jupiter",
+      "b": "vesta",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:jupiter~vesta:trine",
+      "aspect:vesta~jupiter:trine"
+    ],
+    "text": "Devotion feels warm and unforced in your hands, rarely tight or grim. Jupiter trine Vesta links your sense of meaning with your staying power so smoothly that hard craft often carries a quiet lift. You trust that patient effort leads somewhere real. That calm faith sees you through long bouts of study, writing, shop work, or care that would wear down more jaded peers. Good teachers, timely travel, and fresh openings tend to meet you halfway, mostly because you stay ready and treat your skills with steady respect. At work, people see that you hold both the wide map and the fine seam without looking rushed. You lay out hard ideas in plain words, keep spirits up during long hauls, and shape home or studio rooms that feel warm without losing their clean order. Even in quiet solo seasons, your mood stays buoyant because learning feels like a pleasure rather than a chore. Friends and partners value your open heart and the way you back their growth while still tending your own bench cleanly. People feel welcomed in your space without ever sensing that you lost your own center. Natural flow can still dull your follow-through. Because broad vision and steady focus get along so lightly, you can cruise on natural grace and stop testing your own craft. A task that flows fast can tempt you to skip tough edits, trust next week to fix loose ends, or stack pleasant invites until your real hours grow thin. Good luck can dull your edge too. Fine plans sit happily on the shelf while you enjoy talking about them over coffee, yet the hard finish never quite gets done. Fatigue can also sneak up behind cheerfulness when you take on too many friendly pledges without noticing the math. Plain deadlines and blunt feedback from peers you trust keep ease from slipping into drift. Bringing real rigor to the gifts that already meet you turns warm confidence into lasting work. Your calm stamina and wide view build sturdy things that lift other people while keeping your own craft crisp and honest."
+  },
+  {
+    "id": "natal:aspect:jupiter:opposition:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "jupiter",
+      "b": "vesta",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:jupiter~vesta:opposition",
+      "aspect:vesta~jupiter:opposition"
+    ],
+    "text": "Other people often act as the loud weight on the far end of your quiet room. Jupiter opposite Vesta stretches a live pull between wide reach, bold ideas, and open roads on one side and your guarded hearth and single craft on the other. Rather than sitting neatly at the midpoint, you often swing between the two poles. In one stretch you throw yourself into wide travel, big networks, or sweeping group plans, then wake up frayed and starved for a shut door and one plain task. In the next stretch you guard your quiet track so tightly that the wide world starts knocking through restless partners, bold bosses, or old friends who push you to aim higher and step back into the world. At work, you may feel torn between growing your public reach and keeping the hands-on craft small enough to touch every piece yourself. Partnerships often act out both ends of this pull directly. You can pair up with loud, roving types who stretch your sky while you hold the calm craft behind the scenes. At other times you play the bold dreamer until a partner points out the unpaid bills and thin quiet back home. Sharp talks over beliefs, schedules, and how much space belongs to the crowd versus private life can pop up again and again. Saying yes to big outward roles while secretly resenting the loss of your studio hours leaves both camps worn thin. The pull eases when you stop casting wide reach and quiet focus as rivals that must beat each other. Big views need a guarded desk where real pages or goods get made. A tight craft goes stale if fresh air never blows past the sill. Letting outside voices widen your sight without handing them the keys to your calendar changes the feel of your week. Both sides of the pull can share honest hours under one roof, letting you roam far, teach wide, and still return to a calm center that stays wholly yours."
+  },
+  {
+    "id": "natal:aspect:saturn:conjunction:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "saturn",
+      "b": "vesta",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:saturn~vesta:conjunction",
+      "aspect:vesta~saturn:conjunction"
+    ],
+    "text": "Half-done jobs bother you the way a stone in a boot bothers a long walker. Saturn conjunct Vesta forges hard grit, clear limits, and deep focus into steady endurance. When you pledge yourself to a trade, a household task, a long book, or a person, you stay past the first thrill and straight through the gray middle until the work holds real weight. Cheap tricks leave you cold. You trust plain rules, honest sweat, sharp tools, and the quiet standing earned over years rather than loud boasts. Bosses, peers, and family spot fast that you do not blink when a load turns heavy. Serious duties land on your desk early and often because people know you guard the finish line. Solo blocks with clear order calm your nerves and let you build sturdy work that outlasts passing noise. At home, you prefer solid things built to wear well over flashy clutter, and you keep a tidy corner where your mind can settle cleanly. In close ties, your care speaks through clean deeds: bills paid on time, vows kept in bad weather, and steady shelter for the people you claim. Friends may notice you rarely hand out sweet fluff, yet you are the first voice they call when real trouble strikes. Grim dryness dressed up as honor is the hardest snare here. Since duty and personal focus sit fused in one frame, plain rest can feel faintly wrong, as if locking the shop at five meant slacking off. You can clench your jaw, haul everyone else's loose ends in silence, and walk straight into bone-deep fatigue while telling the room you are fine. A cold inner judge waits right beside that grit, scoring small slips as proof that you must work harder and ask for less warmth. Strong rules exist to back a living person, not to carve a stone wall. Guarding plain hours for rest, light laughs, and help from trusted hands takes nothing from your strength. Letting warmth sit beside rigor shifts dry toil into calm skill, giving you craft that stands firm and a life that feels good to live inside."
+  },
+  {
+    "id": "natal:aspect:saturn:sextile:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "saturn",
+      "b": "vesta",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:saturn~vesta:sextile",
+      "aspect:vesta~saturn:sextile"
+    ],
+    "text": "Clean habits turn your quiet focus into work people can set their clocks by. Saturn sextile Vesta pairs plain structure with steady craft, handing you a strong team whenever you choose to put both to work. You do not need a late rush or a loud crisis to get neat order in place. A sound weekly grid, a clear bench, and firm limits on static let you build real mastery inch by inch without frying your nerves. Long jobs that scare off flashier peers feel plain and doable to you. You break a five-year goal into calm daily blocks and guard the hours it takes to see them through. Mentors, seasoned colleagues, and well-run teams respect your calm tone quickly, trusting you with real weight because you watch quality without making a scene. Fields that prize steady care, from craft trades and money work to editing, architecture, or long study, reward your reliable pace whenever you step forward. Home runs best on simple rhythms too: clean rooms, paid bills, and quiet nights that restore your head after busy days. In close relationships, your word holds weight. You show loyalty through steady follow-through and clear borders, so people know where they stand and learn to honor your solo time. Playing it too safe is the main drawback. When your habits hum along at a modest pace, you can stay back from bigger stages and tell yourself every edge needs one more polish first. Playing safe keeps errors rare, yet it can also park real skill inside narrow roles you outgrew years ago. Weeks can slowly go dry as well when every hour carries a useful tag and plain play drops off the page. Even a good schedule needs blank afternoons where nothing has to prove its worth. Putting your calm order behind one bolder, harder aim cracks that polite roof open. Steady pacing gives larger craft the stout floor it needs, proving that clear bounds and warm focus can lift far heavier loads than safe habit alone ever guessed."
+  },
+  {
+    "id": "natal:aspect:saturn:square:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "saturn",
+      "b": "vesta",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:saturn~vesta:square",
+      "aspect:vesta~saturn:square"
+    ],
+    "text": "Claiming clean, quiet hours for what matters most can feel like pushing past a stiff gate. Saturn square Vesta sets up sharp friction between duty, hard rules, and outside weight on one side and your need for guarded focus on the other. Demanding households, tight jobs, or lean seasons can leave you convinced that your own craft waits at the back of the line until every chore, bill, and boss is fed. Even when the room is empty, a stern voice in your head can test your work, asking if it is useful enough, sharp enough, or finished enough to earn its space. That pressure drives you to work twice as hard just to justify sitting at your own desk. Stiff necks, late nights, and quiet burnout show up fast when you treat every hour like a test you must pass. At work, you may feel hemmed in by slow bosses or thick red tape right when your hands are itching to build something clean. You can also freeze on the far side of the same pressure: putting off a dear draft out of fear of cool eyes, or building thick walls around your workspace so no critic gets a shot at you. Home can turn into another list of chores if you never claim one quiet corner purely for your own restoration. In love and family life, plain duty can crowd out soft warmth. You carry heavy loads without complaint while finding it hard to let anyone see how tired you really feel, or how badly you want a plain break. Over time, working through that strain builds deep self-respect. Every hurdle that tries to squeeze out your craft forces you to sort real duty from borrowed guilt. Saying a plain no to hollow demands feels raw at first, then clean and sturdy. Once your high standards stop barking like a harsh judge and start working like a solid fence around your real craft, the tight knot eases. You build calm, earned standing that outside delays cannot shake, turning patient sweat into work that truly lasts."
+  },
+  {
+    "id": "natal:aspect:saturn:trine:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "saturn",
+      "b": "vesta",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:saturn~vesta:trine",
+      "aspect:vesta~saturn:trine"
+    ],
+    "text": "Patience rarely feels like a heavy tax to you. Saturn trine Vesta lets steady grit and quiet focus back each other up with very little inner noise. When you sit down to learn a hard trade, steer a tight budget, fix up an old room, or carry a long job to the end, your beat settles in naturally. You grasp without long talks that real quality grows from plain daily care. Loud hype and fast tricks slide right off your sleeve, while clean skill and kept promises earn your lasting trust. At work, peers and friends lean on your cool head during wild weeks because you guard your time cleanly without turning cold or stiff. Long-term stewardship comes easily, and people sense that whatever sits in your care will still be sound five years from now. Your home shows that same solid footing: bills stay sorted, tools sit where they belong, and a calm room waits at the end of a loud day so you can come back to yourself. Partners appreciate your deep steadiness and the solid base you build once you give your word. You rarely make scenes about needing solo quiet because you weave it calmly into the week from day one. Comfort can quietly turn into a rut here. Because staying on track takes so little fight, you can keep tending a stale job, a dull routine, or a modest goal long after the spark left it, simply because the wheels still turn without a squeak. Safe mastery can make fresh risk look needless until your weeks feel oddly gray and too tidy. Leaning so hard on solo grit can also keep you from asking friends for a hand or letting unplanned fun mess up a clean day. Sometimes life asks you to drop a well-oiled habit just to see what else your hands can build. Stretching toward a harder craft and saving unscripted hours for plain joy keeps that calm rhythm alive. When steady skill stays limber enough to welcome new ground, your quiet poise turns into a rare anchor for both your own craft and the people who count on you."
+  },
+  {
+    "id": "natal:aspect:saturn:opposition:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "saturn",
+      "b": "vesta",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:saturn~vesta:opposition",
+      "aspect:vesta~saturn:opposition"
+    ],
+    "text": "Tending your own flame often puts you right across the table from heavy outside rules. Saturn opposite Vesta sets formal duty, strict judges, and hard walls straight across from your private hearth and personal craft. In daily life, that split often walks in wearing a human face: a stern boss, a demanding supervisor, a stiff board, or a sober partner who seems to grade how every hour of your week gets spent. You can feel trapped in a cold standoff. Hand all your prime hours to official tasks and your own work goes dark; bolt the study door to protect your craft and cool disapproval drifts through the wall. At other moments the chairs trade places. You step into the strict role, pressing hard rules on the room while someone close pulls back to guard their own space. At work, large workplaces and rigid ladders can feel crushing, yet walking totally away from structure leaves you missing a solid yardstick for your effort. Home and close ties feel the pinch too whenever chores, family duties, or tight budgets crowd out quiet time to breathe and think straight. Strain piles up fast when you read every outside limit as a brick wall, or twist yourself out of shape trying to please a judge who rarely nods. Pulling back into lone distance feels safer on the rebound, tempting you to think your craft only stays intact behind locked doors and cold manners. Plain air enters when you split true duty from heavy guilt. Solid rules do not have to crush personal devotion, and guarding quiet space does not mean ducking real vows. Direct talk about fair loads, clear due dates, and what hours belong strictly to your own bench turns quiet grudge into clean terms. Stepping out of silent defense lets you notice which outside rules actually protect your work and which ones only drain it. As public weight and private craft both claim honest space in your week, the tight pull eases into calm poise. You meet serious duties on time while keeping your own inner room warm and wholly yours."
+  },
+  {
+    "id": "natal:aspect:uranus:conjunction:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "uranus",
+      "b": "vesta",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:uranus~vesta:conjunction",
+      "aspect:vesta~uranus:conjunction"
+    ],
+    "text": "Copycat drills drain your focus faster than heavy labor ever could. Uranus conjunct Vesta fuses deep, steady craft with a sharp jolt of self-rule and fresh thought. You lock in hardest when a trade, a tech puzzle, an art form, or a daily rhythm lets you invent your own path instead of marching down someone else's stale manual. People often notice the odd pairing in how you work. You can stay glued to a hard problem for six straight hours, yet stiff clocks and mindless rules make your skin crawl on sight. Independent studios, offbeat fields, fresh tools, and custom hours keep your mind awake and razor-sharp. Once an original idea clicks, your concentration runs hot and clean, finding angles that trained experts walked right past. Home feels best when it serves your real nerves rather than tidy custom: quiet, light on clutter, and free of nosy eyes. In love and close friendships, you bring blunt truth and deep respect for another person's free space. Bonds last when a partner sees that your sudden pull toward solo work is plain upkeep, not cold distance. High mental voltage brings its own sharp hazards. Constant buzz can turn crisp focus into wired strain, keeping your thoughts racing at two in the morning while your body begs for dark sleep. You can also drop a fine project the week it turns steady, mistaking plain follow-through for a cage and chasing the next bright flash before anything ships. Guarding your free hand too sharply can lock out sharp peers who genuinely want to build beside you, leaving you carrying both the spark and every dull chore alone. Free thought and staying power do not have to fight over the same chair. Plain physical breaks, honest rest, and sticking with a bold idea past its first bright jolt turn wild sparks into finished craft. The buzz settles into a clean frame, and your offbeat focus stops frying your nerves to build fresh, sturdy work nobody else could match."
+  },
+  {
+    "id": "natal:aspect:uranus:sextile:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "uranus",
+      "b": "vesta",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:uranus~vesta:sextile",
+      "aspect:vesta~uranus:sextile"
+    ],
+    "text": "Smart tools and clean shortcuts wake up your focus without wrecking your peace. Uranus sextile Vesta opens a brisk, agile link between your love of free thought and your talent for steady craft. Whenever you test a fresh method, clear dead steps out of your studio, or trade notes with sharp, offbeat peers, your daily work catches a clean rush of fresh air. You rarely blow up a good rhythm just to stir noise. Instead, you spot stale habits early and tune them up while keeping the core craft sound. Work in tech, design, civic change, open study, or solo trades fits your hand well, above all when calm desk hours sit beside brisk bursts of trial and error. Colleagues appreciate how smoothly you fix clumsy systems without turning the whole office upside down. Your home often mixes quiet shelter with clever setups that keep daily fuss low, freeing more of your week for what truly holds your mind. Friends and partners value your candid voice and the easy, uncluttered space you hold in close ties. You give loved ones wide room to stay themselves and bloom when your own odd hours meet the same calm grace. Underuse is the real blind spot when nothing shakes up your routine. Clinging to safe old drills keeps days smooth, yet it leaves your sharper, bolder side parked in the shed. Keeping bright side-notes locked in a private folder instead of folding them into your real work quietly caps what you build. You may also talk yourself out of fresh peers or unusual tools because your current groove works well enough on paper. Taking one clean chance on an odd idea keeps your focus limber and bright. Small, real trials teach you which clever tweaks actually save energy and which ones just add noise to the bench. Each time you back a smart tweak with steady follow-through, your craft stays fresh without sliding into static, giving you both calm shelter and wide creative air."
+  },
+  {
+    "id": "natal:aspect:uranus:square:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "uranus",
+      "b": "vesta",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:uranus~vesta:square",
+      "aspect:vesta~uranus:square"
+    ],
+    "text": "Calm routine and sudden itch pull hard against each other across your week. Uranus square Vesta sparks live friction between your hunger for clean, quiet focus and an equally fierce urge to bolt the moment a habit starts feeling tight. Just as you sweep the bench and settle into deep work, a wild ping breaks in, a brand-new hunch hijacks your screen, or a sudden wave of boredom makes you want to scrap the whole plan and head out the door. Flip the coin, and too much static leaves your nerves raw and aching for a locked room where nothing rings or moves. That stop-start beat tires out both you and the people who share your roof or desk. Good jobs can stall halfway through because the slow middle sets off an urge to tear down the whole frame and start fresh. In offices built on stiff rules and tight oversight, your focus snaps fast; you work far better when you can vary your hours and own the method. Home life feels that buzz too, swinging between calm solitude and sudden late-night rearrangements when the walls feel too close. Partners and close friends can feel blindsided when your warm, steady care flips overnight into a blunt call for total solitude and zero questions. Defending an odd work clock with a stiff chin can also spark sharp rows with bosses or housemates who only asked for a plain heads-up. Even so, that restless streak keeps your craft from ever going dead or stiff. The tension pushes you to build looser, smarter frames that hold real focus without nailing the windows shut. Short sprints, planned shifts of scene, and clean solo breaks let the current move through your work instead of blowing the fuse. Honest check-ins with the people who share your roof keep your changing pace from reading like sudden retreat. Stopping the fight against every limit turns your restless streak into an inventive motor, driving bold craft all the way past the finish line."
+  },
+  {
+    "id": "natal:aspect:uranus:trine:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "uranus",
+      "b": "vesta",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:uranus~vesta:trine",
+      "aspect:vesta~uranus:trine"
+    ],
+    "text": "Self-rule sits lightly on your frame while you work. Uranus trine Vesta pairs sharp, original thought with steady focus so smoothly that doing things your own way rarely calls for a fight. You build fresh workflows with ease, shape offbeat home rooms that calm your exact nerves, and keep live curiosity moving through long jobs without losing the thread. People often admire how cleanly you hold your own line inside noisy offices or loud trends. You pick up useful new gear, drop empty fuss, and guard your quiet hours without turning sharp or prickly. Work in design, indie tech, offbeat arts, open study, or solo trades fits this light, clear grip well. Even when you share a team, you carve out an independent lane where fresh ideas turn into working craft without stirring office drama. Your private space tends to stay airy and uncluttered, giving your fast brain clean corners to recharge. Among friends and partners, you bring crisp candor and warm, easy freedom. You build honest ties where two free people share a table easily and still keep their own shut doors when work calls. Effortless independence has a quiet downside. Because working solo on your own terms feels natural, you can slide into cool distance, ducking slow team talks or messy give-and-take simply because flying alone goes faster. Quick smart fixes can also tempt you to glide past dull, vital prep, leaving fine plans lighter than they deserve to be. Staying totally sealed off from honest outside pushback keeps your work odd yet sometimes strangely far from the real people it could help. A gentle nudge from a blunt colleague can feel needless when everything runs smoothly in your head. Letting sharp peers poke holes in a draft and staying through the unglamorous polish phase adds lasting weight to ideas that already come easily. Free air tied to plain follow-through and warm human touch gives your fresh craft both spark and lasting weight."
+  },
+  {
+    "id": "natal:aspect:uranus:opposition:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "uranus",
+      "b": "vesta",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:uranus~vesta:opposition",
+      "aspect:vesta~uranus:opposition"
+    ],
+    "text": "Neat plans have a strange knack for meeting wild plot twists right at your front door. Uranus opposite Vesta sets sudden change, free agents, and jolts of novelty straight across from your need for a calm, guarded center. Much of the time that tension walks in wearing somebody else's shoes. A restless peer shakes up the workplace rules mid-week, a breezy partner runs an odd clock that cuts through your quiet study, or shifting work markets keep jarring your best stretch of craft. You try to lock down a steady desk, and the outer world seems to send bright static straight through the window. At other times the poles flip right inside you. You spend months guarding a crisp, fixed room until a sudden flash of dullness makes you kick the table over just to breathe wide air. Swinging back and forth wears your nerves thin. Gripping fixed habits too hard makes outside shifts land like a shock, while chasing nonstop change leaves your deepest skills scattered in bits. In work life, abrupt exits can cost you months of solid groundwork right before the payoff lands. In close bonds, plain words about space save a world of static. Quiet anger builds fast when you let someone rattle your hours in silence, then walk out cold the night your fuse pops. Telling loved ones when your door is closed and when you are wide open keeps small quirks from turning into sudden rifts. The real shift lands when outside shakes start reading like live news rather than spite. A grounded center does not crack when a fresh face or an odd idea knocks at the gate; it bends its shape while keeping the core fire lit. Stating clear quiet blocks out loud while saving planned room for surprise lets both sides share one house. Learning to bend your schedule slightly without dropping your tools keeps sudden shifts from costing you whole weeks of momentum. Little by little, the tug between shelter and freedom settles into an agile beat, keeping your craft intact even when the sky outside flips overnight."
+  },
+  {
+    "id": "natal:aspect:neptune:conjunction:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "neptune",
+      "b": "vesta",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:neptune~vesta:conjunction",
+      "aspect:vesta~neptune:conjunction"
+    ],
+    "text": "Mood shapes your focus as directly as daylight shapes a room. Neptune conjunct Vesta blends quiet craft with vivid imagination, fine feeling, and an open ear for everything left unsaid around you. When you pour full care into music, art, prose, care work, calm study, or attentive service, your output holds a hush and grace that hard grit alone never mimics. You pick up faint shifts in tone and hidden grief long before anyone names them. A calm room behind a shut door lets you sort those live echoes into clean art or useful care. Loud rooms, harsh lights, and cold rush drain your frame fast, making regular solo quiet a daily necessity rather than a treat. At home, soft order, gentle sound, and clean air restore your stamina faster than long trips ever could. Friends and partners feel an easy, unguarded mercy near you whenever you are rested and whole. People sit down beside you and exhale, sensing that they do not need to wear stiff armor in your company. Openness this deep carries real risk once edges soften too far. Without clear limits, quiet care blurs into silent self-loss. You can pour long hours into saving worn-out friends, chasing a misty dream, or soaking up a loud room's mood while your own bills, sleep, and unfinished craft drift out of sight. Fog slips into the studio too. A work looks bright and whole in your head, yet pinning it down in plain words, clean cuts, or real budgets feels slick and harsh, tempting you to drift off instead of facing a rough draft. Paying bills or naming fair rates can feel oddly awkward until plain scarcity forces your hand. Simple anchors shield this fine flame well. Clear work blocks, tidy desks, fair pay for your hours, and a plain no when your tank drops low keep open feeling from turning into gray fatigue. Held inside honest edges, your artistic vision turns soft mercy into real craft that comforts and steadies the ordinary world around you."
+  },
+  {
+    "id": "natal:aspect:neptune:sextile:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "neptune",
+      "b": "vesta",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:neptune~vesta:sextile",
+      "aspect:vesta~neptune:sextile"
+    ],
+    "text": "Quiet hunches turn surprisingly solid the moment you sit down and hand them real tools. Neptune sextile Vesta lays a soft, usable bridge between your imagination and your gift for steady craft. When you carve out calm time for music, sketching, walks, tending plants, or deep listening, fresh answers drift smoothly into your daily work without a single forced push. You carry a light, sure touch for sensing what a room, a client, or a rough page truly lacks under the surface chatter. Paths that join gentle care with real skill, such as design, photo work, editing, health care, or thoughtful advising, reward this calm link whenever you actively step into it. Even practical trades feel warmer in your hands because you notice small touches of beauty and comfort others miss. Home feels peaceful when soft light, plain order, and screen-free nights sit at the center of the week, giving your senses clean rest after noisy days. In close bonds, your kindness feels warm and unhurried. You spot small comforts that ease a tired partner's load while still keeping clean sight of your own solo hours. Friends trust your calm ear and rarely feel rushed or judged in your room. Nothing forces this blend into action, so leaving it half-tended is the main risk. Packed weeks full of errands and loud feeds can drown out your finer sense until daily craft feels flat and dry. On the other side, floating inside pleasant dreams without putting hands to wood, ink, or code leaves good visions hanging in thin air. Polite habits can also keep you putting off creative hours until every chore looks spotless, which rarely arrives on time. Showing up steadily at a real bench turns faint sparks into work people can hold and use. Even twenty calm minutes with actual materials teaches you more than an afternoon spent chasing vague inspiration. Keeping one foot in plain daily habits and the other open to quiet nuance lets empathy stay grounded instead of draining, bringing rare warmth and clean skill into common days."
+  },
+  {
+    "id": "natal:aspect:neptune:square:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "neptune",
+      "b": "vesta",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:neptune~vesta:square",
+      "aspect:vesta~neptune:square"
+    ],
+    "text": "Holding a clean line around your hours takes real nerve when mist keeps slipping under the door. Neptune square Vesta sets up live friction between wide sympathy, daydreams, and bright hopes on one side and the crisp focus needed for real craft on the other. You want to give your best self to something true and useful, yet static walks in wearing soft coats. A friend in pain eats your whole afternoon, a glowing daydream makes routine edits feel drab, or a sudden fog of fatigue blurs your list right when real work comes due. At work, vague roles and muddled promises wear your focus down fast, leaving you unsure where your job stops and someone else's mess begins. Home can drift into clutter or sleepy avoidance whenever stress climbs and hard choices wait in the hall. Letdowns cut deep here too. You can pour months of quiet faith into a cause, a workplace, or a partner only to spot late that you were serving a rosy sketch instead of the actual facts sitting right across the desk. With loved ones and close friends, guilt often muddies the water: saying you need a closed door feels cold, so you stay past your limit and quietly burn out instead. Under strain, slipping into screens, long naps, or wishful drift feels kinder than drawing a plain line and risking someone's hurt look. Through all that trial and error, your judgment grows sharp. Each time loose limits leave your tank dry, you see a sharper gap between true kindness and quiet self-erasure, and between real art and soft escape. Writing clear terms down, checking plain facts before pledging long hours, and guarding a few firm mornings for concrete work sweeps the haze out fast. Simple routines like neat lists, honest rest, and regular check-ins keep your kindness from getting tangled in unspoken rescue work. As your limits grow sturdy without turning cold, your imagination stops leaking away in drift. Instead, it feeds warm, clean craft that holds its true shape in broad daylight."
+  },
+  {
+    "id": "natal:aspect:neptune:trine:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "neptune",
+      "b": "vesta",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:neptune~vesta:trine",
+      "aspect:vesta~neptune:trine"
+    ],
+    "text": "Deep calm settles over you fast when a task holds gentle grace or human care. Neptune trine Vesta weaves imagination and steady focus together with almost zero static. You slip into a soft, unhurried flow while painting, playing tunes, writing, tending soil, nursing others, or shaping a peaceful home, often losing track of the clock in the cleanest way. People exhale simply sitting near you while you work because your effort rarely carries sharp panic or loud elbows. Subtle instinct helps you glide past small rows, finding the gentler word or cleaner line without straining. In work life, roles tied to music, visual craft, patient care, writing, or steady service feel like second nature, and colleagues often turn to you to smooth rough edges in a room. Home matters deeply as a soft shelter; a quiet lamp, tidy corners, and calm hours away from screens restore your focus quickly. With partners and dear friends, warm presence counts for far more than big displays. You offer a calm harbor and catch unspoken moods fast, blooming alongside partners who honor your need for hushed solo hours to rinse your mind clean. When good flow comes without effort, sharp boundaries can fade. When good feeling arrives with little push, you can wait around for the right mood instead of sitting down on gray, plain mornings. A gentle dislike of blunt refusal can also let small favors stack up until your private energy quietly fades without a single harsh word. Friends may lean on your calm heart without ever realizing your own cup ran dry. Since your craft feels natural, you may even undercharge for real sweat or shy away from claiming honest credit for what you built. Pairing your quiet grace with plain due dates and clear limits keeps your edge bright. Saying a kind no on busy weeks protects the gentle reserve that makes your care worth having in the first place. Simple structure protects open feeling instead of boxing it in, letting your subtle art and steady mercy land solidly in daily life."
+  },
+  {
+    "id": "natal:aspect:neptune:opposition:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "neptune",
+      "b": "vesta",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:neptune~vesta:opposition",
+      "aspect:vesta~neptune:opposition"
+    ],
+    "text": "Loose fog from the next room can drift straight over your desk if you leave the latch open. Neptune opposite Vesta stretches a live line between wide mercy, misty hopes, and blurred walls on one hand and your deep need for a crisp, self-owned center on the other. This split plays out right inside close bonds and shared rooms. You can draw partners, clients, or friends who lean hard on your calm steadiness while keeping their own plans vague, pulling your best hours into endless fixing while your own craft sits cold. At other moments the poles swap sides. You chase a bright spell or lose your outline inside someone else's charm, then snap back behind a locked door in sore fatigue once the shine wears off. At work, foggy deals, shifting promises, or noble causes with sloppy budgets can drain whole seasons of your best focus before you look up and check the numbers. Home can feel leaky too when you carry everyone else's heavy moods through the front door and struggle to tell which ache belongs to you. Foggy signals wear you down far faster than honest fights ever do. When clear terms stay unsaid, you end up guessing what the room wants, giving extra hours in silence, and feeling quietly bruised when nobody guards your peace the way you guard theirs. Sharp sight grows once you stop casting soft care and plain borders as foes. True kindness holds up only while you remain a whole, rested person with your own shut door and your own real task. Asking blunt, warm questions about who owns what, and spotting early when a sweet claim lacks plain facts, calms both ends of the wire. Keeping a plain record of your own hours and honest wants stops subtle drift before it starts. Open heart and clean self-rule can share one table, leaving your ties far more honest and your quiet craft lit without sinking under somebody else's tide."
+  },
+  {
+    "id": "natal:aspect:pluto:conjunction:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "pluto",
+      "b": "vesta",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:pluto~vesta:conjunction",
+      "aspect:vesta~pluto:conjunction"
+    ],
+    "text": "Light curiosity rarely lasts long with you once a task truly claims your mind. Pluto conjunct Vesta fuses total focus with deep nerve and fierce staying power. When you take up a craft, a hard dig, a repair job, or a real vow, you cut straight to the root. Thin paint and polite fluff fall away fast until you hit what is raw and true. Idle chatter and empty chores drain your force in minutes. Deep study, tough repair, finance, investigation, crisis care, or fearless art calls out your deepest drive. Privacy shields that strong fire. You like to build big drafts out of view until they stand firm on their own legs, and you guard your quiet rooms with sober care. Home acts as a true vault for your stamina; a closed lock and an uncluttered desk let you shed outside static and return to full strength. When you trust someone fully, half-truths and shallow courtesy quickly lose their place. You stay put beside trusted people through rough storms when light friends slip out the side door, yet casual small talk leaves you restless and cool. That same strong heat turns tough once focus tightens too far. Deep aim can lock into grim grip, turning a worthy craft into a dark grind that crowds out meals, sleep, and plain joy. Guardedness and turf fights creep in fast too, above all if someone pokes at your tools or crowds a job you view as your own turf. Grinding straight past bone-deep wear while telling no one how thin your store has grown ends in a sharp halt. Real force never needs bolted blinds around the clock. Letting spent seasons close cleanly, easing your grip on results you cannot force, and letting one or two blunt friends into your workspace keep your depth clean rather than heavy. With fresh air moving through the room, your fierce focus rebuilds broken ground from the bottom up without scorching the hands that hold the tools."
+  },
+  {
+    "id": "natal:aspect:pluto:sextile:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "pluto",
+      "b": "vesta",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:pluto~vesta:sextile",
+      "aspect:vesta~pluto:sextile"
+    ],
+    "text": "Quiet repair is one of your strongest real skills whenever you choose to pick up the tools. Pluto sextile Vesta pairs calm, steady focus with a sharp eye for what needs pruning, deep cleaning, or fresh roots under the surface. You do not need a loud crash to clear dead wood. When you actively turn your mind toward a stuck process, an aging trade, a messy budget, or a stale habit, you strip out what broke and rebuild it sturdier with very little noise. Work in research, editing, medicine, land care, money cleanup, or tough craft gains real edge from your steady hand and keen sense for hidden levers. Colleagues notice early that you do not panic when files tangle or funds run short; you shut the door, trace the root flaw, and mend it cleanly. Home runs best when clutter stays cleared and calm rooms let you shed the dust of loud days. Around friends and partners, you bring tight trust and grounded care. People hand you heavy truths freely because you keep secrets locked and face rough hours without blinking or gossiping. You also spot unspoken tension in a room early and prefer an honest talk over polite denial. Because nothing forces your hand, it is easy to let that knack for deep repair sit unused. Sticking to smooth, polite tasks keeps days light while leaving your real gift for deep renewal parked on the shelf. You can spot plainly that a role or routine went stale yet coast right along out of neat habit instead of stepping in to remake it. Waiting until discomfort grows loud wastes the subtle poise you already hold. Aiming your crisp focus at real, demanding upgrades wakes up the full power of this link. Choosing one stubborn flaw in your craft or schedule and mending it from the roots turns steady skill into visible momentum. Each chosen overhaul proves that quiet craft and deep nerve work cleanly side by side, giving both your work and your home a stout, self-renewing core."
+  },
+  {
+    "id": "natal:aspect:pluto:square:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "pluto",
+      "b": "vesta",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:pluto~vesta:square",
+      "aspect:vesta~pluto:square"
+    ],
+    "text": "Focus rarely stays calm when strong currents cut straight across your bench. Pluto square Vesta builds sharp friction between raw drive, control fights, and deep itch on one hand and your need for quiet, unbroken craft on the other. Trying to keep a clean rhythm often collides with high-stakes workplaces, pushing personalities, or inner heat that shoves you into all-or-nothing runs. You can lock onto one aim so hard that resting feels unsafe, pushing past every clear warning from your body until hard burnout forces you to drop the load and start fresh. Turf fights flare fast too. When a boss, peer, or partner crowds your space or tries to steer your clock, your guard snaps up hard, turning a tiny clash into a cold test of wills. At home, guarding your quiet corner can feel urgent and fierce, as if letting noise through the door meant losing grip on your own mind. You may also pour fierce hours into fixing broken setups or tough people long past the point of fair return, mistaking grim grip for true strength. Close ties feel the pressure whenever unspoken scores sit under tidy manners, or when you hide how exhausted you feel so nobody sees a soft spot. Yet every hard clash burns off what is fake or thin in your list. Under real strain, you find rare backbone and the nerve to walk clean away from vows that quietly bleed you dry. Spotting tight drive early, before honest work turns into a clenched fight for control, shifts all that heat onto firm stone. Naming clear limits out loud instead of fighting silent defense keeps your strength whole. Letting small struggles go and saving your real fire for work that actually earns it breaks the cycle of secret exhaustion. Stepping away from grim control frees your hands to work cleanly again. Steered with plain honesty, that strong inner motor lets you clear dead patterns and build deep, sturdy craft that holds firm when real storms roll in."
+  },
+  {
+    "id": "natal:aspect:pluto:trine:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "pluto",
+      "b": "vesta",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:pluto~vesta:trine",
+      "aspect:vesta~pluto:trine"
+    ],
+    "text": "Rough storms sharpen your gaze instead of breaking it apart. Pluto trine Vesta links deep staying power with steady focus in an easy flow that lets you handle heavy work with calm hands. You cut past light chatter on instinct, placing your hours on the exact hinge that truly shifts a job, a home, or a craft for the better. Long runs of deep study, quiet repair, crisis help, money care, or raw creative making feel natural rather than grim because real effort refills your strength when the work rings true. People sense quiet weight around your desk and bring you hard knots they would never hand to a jittery peer. You rebuild tangled projects without bragging or making a show of strain, and your home often holds that same calm shelter where tired friends feel grounded fast. Inside close bonds, your care stays fierce, private, and rock-solid through hard seasons; you keep confidences safe and back loved ones with zero need for loud praise. Carrying heavy work so smoothly has a quiet downside. Because you can haul heavy loads with a calm face, you can bury real wear out of sight or lean so hard on quiet solo grip that you balk at letting anyone else touch the wheel. You may also miss how intense your quiet focus feels to gentler people, leaving partners or peers feeling shut out when they simply hoped for an open chair. Staying too neat and self-contained can keep fresh warmth out while everything looks fine on the surface. Asking trusted allies for blunt views and letting them see half-built drafts keeps deep poise from turning sealed off. Giving yourself plain days off without guilt reminds your body that strength lasts longer when it breathes. Pairing steady nerve with warm talk and real rest brings deep renewal to your craft and calm ground to every room that relies on you."
+  },
+  {
+    "id": "natal:aspect:pluto:opposition:vesta",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "pluto",
+      "b": "vesta",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:pluto~vesta:opposition",
+      "aspect:vesta~pluto:opposition"
+    ],
+    "text": "Deep ties and high-stakes rooms keep testing how cleanly you hold your own center. Pluto opposite Vesta places intense power plays, joint pulls, and big shifts right across from your guarded hearth and solo focus. In daily life, that pull often walks in through strong-willed partners, demanding workplaces, or heavy groups that seem to ask for total loyalty on their own terms. You can swing hard between both ends. One season you pour your whole mind into a gripping tie or intense shared push until your private craft fades out. The next season you slam the latch shut and pull back alone to win back full say over your clock and head. At work, joint budgets, fierce bosses, or high-pressure teams can make protecting your quiet desk feel like a daily tug-of-war. Home life mirrors that split too whenever shared space turns into a subtle contest over who sets the tone and who gets the last word. Quiet control games tire you out faster than open rows ever could. When someone leans on guilt to pull you out of your quiet room, or when you steer things from the shadows so nobody sees you off guard, cold grudge builds until a clean snap feels like the only door out. Even solo tasks can carry an itch to prove your weight against a strong rival or a harsh inner judge. The standoff thaws once deep ties and firm self-rule stop looking like sworn foes. Close bonds and big shared jobs hold up cleanly when both people guard clear solo turf and speak straight about money, hours, and trust. Walking straight into hard talks instead of hiding behind locked walls clears hidden power plays fast. Naming what stays strictly yours before strain piles up keeps both respect and closeness alive. Your quiet fire stays steady right inside deep human bonds, turning high-voltage ties into an honest mirror that leaves both your craft and your circle far stronger."
+  }
+]

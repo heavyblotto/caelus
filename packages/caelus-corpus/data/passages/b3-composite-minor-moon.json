@@ -1,0 +1,282 @@
+[
+  {
+    "id": "composite:aspect:moon:semisextile:mercury",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "mercury",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:moon~mercury:semisextile"
+    ],
+    "text": "A slight delay sits between what this bond feels and what it puts into words. Composite Moon and composite Mercury stand one sign apart, so mood and talk run on nearby tracks instead of fusing into one reflex. Neither side shouts over the other. A feeling lands first and the right words arrive a beat later, or a quick remark slips out before either person notices how tender the topic is.\n\nIn daily life, this shows up as small edits at the edge of ordinary talk. One person makes a plain remark about schedules, groceries, or a work draft, and the tone lands a shade off from the mood in the room. Nothing blows up. There is a brief pause, a second sentence to clear up what was meant, and a mild reset before the day moves on. Your shared rhythm leans on these quick checks. Dry jokes sometimes need a tiny footnote, and plain news gets told twice, once in haste and once when the room is calm, so both people hear the same version. Even short messages sent across a busy afternoon can read slightly crisper or cooler than the actual mood behind them.\n\nBecause the rub stays light, it is easy to skip that quick check and assume the other person caught the subtext. Over busy weeks, skipped beats can leave a thin layer of mild guesses sitting between you. Paid a little care, though, that tiny gap turns useful. It gives a mood a second to land before rushed words flatten it, and it keeps plain facts from carrying more emotional heat than they deserve. Small pauses between a feeling and its phrasing let the two of you catch a drift before a minor misread sticks."
+  },
+  {
+    "id": "composite:aspect:moon:quincunx:mercury",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "mercury",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:moon~mercury:quincunx"
+    ],
+    "text": "Logic and comfort rarely speak the same dialect inside this bond. Composite Moon and composite Mercury stand at an odd angle, so the pair's feelings and its plain thinking run on mismatched clocks. When the two of you reach to soothe a sore mood with a tidy list of facts, the facts feel beside the point. When a simple planning question gets met with unspoken feelings, the choice stalls in midair.\n\nThis is not a loud clash. It feels more like two honest aims showing up at the wrong hour. Inside one room, the pairing can run two parallel talks at once without meaning to. One track wants warmth, ease, and the quiet comfort of being heard. The other track wants clear facts, sharp sense, and a workable plan. Asking a single exchange to feed both tracks usually leaves both half full. A tender check-in drifts into arguing over word choice or small details from last month. Meanwhile, a plain planning talk over chores, travel, or a shared task picks up vague static that nobody knows how to name. Both people walk away feeling slightly missed even though both meant well.\n\nTaking turns works far better here than forcing a neat blend. This bond runs best once it accepts that clear sorting and warm care do not always fit in the same ten minutes. Some hours are for facts, lists, and clean choices made with a cool head. Other hours are for plain company where nobody tries to fix a thing or win a point. Neither side outranks the other, and neither can stand in for the other. Keeping practical talks apart from quiet check-ins spares your shared hours from asking one chat to do two rival jobs."
+  },
+  {
+    "id": "composite:aspect:moon:semisextile:venus",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "venus",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:moon~venus:semisextile"
+    ],
+    "text": "Warmth and polish stand side by side here without sharing one doorway. Composite Moon and composite Venus sit thirty degrees apart, leaving a quiet step between what makes this bond feel safe and what makes it feel graceful. Real care and real liking are both present, yet they do not always arrive in the same box. A lovely gesture can miss the plain detail that settles the room, while a cozy habit can feel deeply loyal yet lack a touch of charm.\n\nThat gap turns up in modest, everyday choices. Picking a spot to eat, hosting friends, trading small favors, or setting the tone for a shared task can show a tiny gap between ease and taste. One urge reaches for what is plain, familiar, and unguarded. The next-door urge wants grace, good manners, or a bit of style. Neither side fights the other, so taste rarely turns into a real dispute. Instead, the pairing trims softly at the edges. A blunt habit gets softened with kindness, a stiff social gesture relaxes so both people can exhale, and small gifts slowly grow closer to what actually lands.\n\nMild rubs like this often sit in the background as a quiet wish that ease looked smoother or that charm ran deeper. Left unexamined, the pair can mistake polite harmony for deep comfort, or assume that plain routine leaves no room for small treats. This contact makes no claim about how long a tie lasts, and it carries no verdict on closeness. It simply points out that comfort and grace are neighbors rather than twins. Affection grows steadier once the two of you stop asking every graceful gesture to double as deep safety."
+  },
+  {
+    "id": "composite:aspect:moon:quincunx:venus",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "venus",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:moon~venus:quincunx"
+    ],
+    "text": "What truly settles this pairing rarely looks like what delights it. Under composite Moon quincunx composite Venus, the bond's gut needs and its sense of style, pleasure, and grace follow unrelated rules. Being smooth, polite, or charming can feel out of reach right when plain comfort matters most. At other times, sinking into unguarded habit leaves the pair's taste for beauty, warmth, and praise feeling ignored.\n\nDay to day, this makes an odd balancing act rather than open strife. Keeping the air pleasant can quietly ask someone to tuck away a tired mood or a blunt need so the evening stays light. On the flip side, being fully frank about messy feelings can take the shine off a shared outing, meal, or celebration. Gifts, compliments, and warm hosting can miss the mark by an inch, not from coldness, but because the language of ease and the language of delight do not match on their own here. What feels soothing to one side of the bond can look plain or dull to the other, and what looks gracious can feel slightly staged.\n\nTrying to make every shared hour both deeply cozy and stylish tends to drain the room. This angle works much better once the two of you stop treating those aims as rivals. Plain care gets valued as it is, even when it looks scruffy, quiet, or dull. Shared fun, humor, and good taste get enjoyed for their own sake without carrying the weight of fixing deeper needs. Giving plain comfort its own space and shared pleasure its own stage keeps the bond from trading one kind of care for the other."
+  },
+  {
+    "id": "composite:aspect:moon:semisextile:mars",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "mars",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:moon~mars:semisextile"
+    ],
+    "text": "Rest and forward motion sit just off beat in what the two of you share. With composite Moon semisextile composite Mars, the bond's need for ease and its drive to act sit on neighboring degrees that do not lock in on their own. There is no loud war between care and push here. Instead, a mild itch hums at the edge of routine, nudging the pairing to move a beat before both people feel set.\n\nThis small gap shows up in plain timing. Just as the bond settles into a cozy groove, a chore, an errand, or a quick burst of drive calls for action. Just as pace picks up on a shared job or weekend plan, a tired mood or a sore spot asks for a short break. Brief sparks of haste can flare when one pace rubs the other. Someone speaks a touch briskly while the other is still waking up, or a minor delay feels strangely irksome for five minutes. Most of the time the snag stays small and fades fast once both people see that the rub is about tempo, not ill will.\n\nLeft alone, that light buzz can turn into petty rushing or quiet foot-dragging over dull tasks. Met with plain notice, though, the contact gives the tie a useful pulse. Ease does not go stale, since Mars keeps tapping the glass with real work to do and small plans to finish. Action does not turn harsh, since the Moon stays close enough to guard human limits and remind the pair when a pause is due. Those small nudges keep shared habits awake, turning mild restlessness into steady upkeep instead of a fight."
+  },
+  {
+    "id": "composite:aspect:moon:quincunx:mars",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "mars",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:moon~mars:quincunx"
+    ],
+    "text": "Direct action tends to catch the soft side of this bond off guard. Composite Moon and composite Mars sit at an uneven, awkward slant, putting protective habits and bold drive on rival clocks. When the pairing moves fast to fix a mess or speak bluntly, the warm core of the tie can feel bruised. When the bond slows down to protect everyone's mood, drive stalls out and turns into clumsy doubt.\n\nUnlike a square that starts a clear clash, this angle works from the side. Plain firmness gets read as coldness, and gentle care gets mistaken for weak nerve. The two of you often wrestle with timing more than aim. A blunt push that helps clear a logjam on a crisp morning lands badly during a tired night. Waiting for the room to feel calm can hold up needed work until small chores stack up and breed quiet irritation. Even honest anger feels awkward to place here: held back too long, it leaks out sideways; blurted out too fast, it rattles the comfort both people value.\n\nNeither warmth nor nerve has to give way, and this angle carries no harsh verdict on the tie. What works here is clean switching rather than a messy mix. Getting jobs done takes crisp, blunt push that nobody reads as a personal slight, while resting and catching up need a slow hour where nobody pokes at the next task on the list. Once both sides stop apologizing for their own tempo, effort and rest stop stepping on each other's toes. Clear lines between work sprints and quiet rest let your drive stay sharp without bruising the bond's trust."
+  },
+  {
+    "id": "composite:aspect:moon:semisextile:jupiter",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "jupiter",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:moon~jupiter:semisextile"
+    ],
+    "text": "Daily shelter and bigger plans nudge each other gently in this pairing. Composite Moon sits thirty degrees from composite Jupiter, pairing private ease with an urge for wider scope in a light, uneven way. The two aims do not clash hard, yet they rarely ask for the same size of room. One likes a snug circle, familiar meals, and steady care. The other looks one block past it for fresh ideas, open doors, or a warm stretch.\n\nScale and appetite are where this mild offset shows up most clearly. A simple visit quietly picks up two extra stops. A bold plan pauses for a beat while both people check whether time, cash, and rest can genuinely back it up. Your shared life tends to grow in small steps rather than big swings. Warmth shows up through small perks, a wider table, a shared book or trip, or trying one new spot without giving up old haunts. Each impulse keeps the other honest in quiet ways that rarely make headlines.\n\nThe minor snag here is light overreach. Good cheer can stretch just past what an ordinary week can hold, leaving a mild pinch of fatigue, tight budgets, or shifted plans. On the other side, clinging too hard to small habits can make shared cheer feel slightly muted for a while. Even then, the fix stays easy. The Moon keeps Jupiter's bright hopes tied to real comfort and lived limits. Jupiter keeps the Moon's habits from shrinking into a tight rut. Modest stretches of scope and warmth fit the two of you far better than grand vows that outrun daily energy."
+  },
+  {
+    "id": "composite:aspect:moon:quincunx:jupiter",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "jupiter",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:moon~jupiter:quincunx"
+    ],
+    "text": "Big hopes and small daily needs pull at odd angles in this tie. With composite Moon quincunx composite Jupiter, what brings snug safety and what brings wide hope run on different scales. Grand plans, loud cheer, or bold trips can sail right past a small hurt sitting at eye level. At the same time, wrapping the bond tight in safe habit can make its wider curiosity feel boxed in and slightly restless.\n\nThis gap shows up whenever the pairing tries to answer a small worry with big pep talks. A broad promise that things will work out fine can leave a real care feeling skipped, even when the warmth behind it is true. In the other direction, guarding routine too hard can make travel, study, shared projects, or fresh social ties feel like a chore instead of a lift. The two of you can feel tugged between keeping the base quiet and throwing every door wide open. Generosity can also miss its mark in small ways, offering something grand when what was truly wanted was quiet presence on an ordinary evening.\n\nA tidy middle road rarely forms on its own here, since both urges keep different beats. What helps is letting each scale live without asking one to prove the other. Small acts of care and steady follow-through keep trust firm on plain days. Bigger stretches into new talk, shared trips, or bold ideas give the bond fresh air. Neither aim cancels the other, and the chart makes no promise on how long a tie holds. Sizing shared plans in uneven pieces lets your larger hopes breathe without leaving quiet daily upkeep behind."
+  },
+  {
+    "id": "composite:aspect:moon:semisextile:saturn",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "saturn",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:moon~saturn:semisextile"
+    ],
+    "text": "Care and duty brush past each other in quiet, plain ways here. Composite Moon and composite Saturn sit one sign apart, linking soft feeling with steady rules at a mild thirty-degree tilt. This does not bring the heavy chill of a major hard contact. Instead, it drops small notes into daily life showing that warmth and follow-through need tiny trims to stay in step.\n\nPlain scenes bring that tilt into view. A warm chat pauses for a minute to check a due date or sort a bill. A kind offer comes with a clear limit pinned to it so nobody gets stretched thin. A sudden whim gets trimmed down to what both people can truly back up. The two of you tend to spot quickly when promises get loose or when rules turn stiff. Warmth and accountability do not oppose each other here. Softness reminds rules not to grow cold or dry, and rules remind softness that showing up on time is its own kind of care. Trust grows through dull, repeatable habits more than big speeches.\n\nSkipped over, that light rub can look like mild stiffness, where plain tasks quietly crowd out slow talk and unhurried company. Too much slack has its own small cost, leaving a nagging sense that shared errands keep slipping through the cracks. Given a bit of care, though, the contact builds quiet strength. Small vows kept cleanly lay a firm floor for trust, while plain kindness keeps shared work from turning into dry grind. When daily duties stay light enough to leave space for plain warmth, the two of you earn a sturdy kind of ease."
+  },
+  {
+    "id": "composite:aspect:moon:quincunx:saturn",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "saturn",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:moon~saturn:quincunx"
+    ],
+    "text": "Easy warmth and heavy duty keep odd hours inside this bond. With composite Moon quincunx composite Saturn, the wish for open comfort and the pull of limits, work, and firm promises sit at an awkward slant. Duty knocks right when the pair wants to unwind. Soft needs rise up at the exact hour when focus, thrift, and self-control are called for. Neither side is wrong, yet the two rarely fit cleanly inside one hour.\n\nBecause the angle sits off to the side, strain often feels like quiet guilt rather than a sharp fight. Resting or sharing a slow laugh can carry a faint sense that some chore, bill, or promise is being dodged. Tending only to work, rules, or long plans can leave the soft heart of the tie feeling dry and slightly lonely. Small requests for reassurance sometimes hit a brisk, practical wall, while plain reminders about deadlines can feel colder than anyone meant. No bond with this mark is bound for coldness or forced to stay stiff. It simply lacks a built-in bridge between care and tasks.\n\nThe steady fix is plain and practical. Clear terms about what work must get done, paired with clean hours where nobody keeps score or brings up a checklist, stop duty and warmth from tripping each other up. Firm limits feel safer once they stop posing as coldness, and soft needs land better once they respect real time and energy. Treating firm duties and plain comfort as separate shifts rather than rival loyalties lifts much of the quiet guilt from what you share."
+  },
+  {
+    "id": "composite:aspect:moon:semisextile:uranus",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "uranus",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:moon~uranus:semisextile"
+    ],
+    "text": "Familiar habits in this bond never stay fully fixed for long. Composite Moon sits adjacent to composite Uranus, placing cozy routine right next to a quiet spark of freedom and surprise. This rarely brings wild shocks or sudden breaks. Instead, light detours, odd jokes, and minor shifts of plan ripple along the rim of whatever daily track the pairing builds.\n\nSmall bends in routine show how this contact works. A usual meet-up shifts to a new cafe on a whim. A trusty habit gets tweaked to try a fresh trick or save an hour. One person needs a quiet afternoon off script without anything being wrong between you. The two of you tend to build an easy knack for light curveballs and quirky rhythms that outsiders might find slightly random. Habit still grounds the tie and still feels good, yet it works best when the seams stay a little loose rather than pinned down tight.\n\nA tiny snag can show up when fatigue makes small changes feel jumpy, or when holding too tight to one script brings mild boredom and static in the room. Sometimes an offbeat joke or a sudden swap of plans catches the softer mood half a step off balance, and an ordinary Wednesday suddenly feels mildly unsettled. Even then, the trim is light. A quick heads-up before shifting plans, or a short beat of calm when a weird idea drops into a quiet room, settles things fast and keeps goodwill intact. Those small breaks from script keep your shared routine fresh without forcing a sharp split from what already works."
+  },
+  {
+    "id": "composite:aspect:moon:quincunx:uranus",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "uranus",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:moon~uranus:quincunx"
+    ],
+    "text": "Closeness and freedom refuse to share one rulebook in this pairing. Under composite Moon quincunx composite Uranus, the wish for steady safety and the pull toward space, change, and fresh air obey completely different instincts. Too much close habit can spark a sudden urge for room that catches both people off guard. Too much loose space can leave the warm center of the tie feeling adrift and hard to reach.\n\nThis off-angle pull does not label the bond fragile or hint at a split. It shows why common scripts of closeness often feel oddly tight or oddly thin here. A sudden change of plans can sting more than anyone meant, while an unspoken rule to stay always on call sparks quiet pushback. Small swings show the pattern: a warm, steady week gets followed by an abrupt need for solo air, and neither person quite knows how to explain the turn without sounding cold. Both instincts carry real value, yet each guards a need that sits outside the other's line of sight.\n\nStuffing this tie into a standard mold brings jerky starts and stops. The pairing runs far smoother once it builds its own pace on purpose. Plain words about solo time, paired with firm touchpoints that keep the warm thread intact, take the shock out of the swings. Space stops looking like coldness once trust has clear anchors, and warmth stops feeling like a trap once room to try new things is part of the deal. Custom habits that guard both steady contact and sudden air fit the two of you far better than borrowed norms."
+  },
+  {
+    "id": "composite:aspect:moon:semisextile:neptune",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "neptune",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:moon~neptune:semisextile"
+    ],
+    "text": "A faint mist sits between plain needs and shared daydreams here. With composite Moon semisextile composite Neptune, daily moods rest right beside a quiet thread of empathy, art, and soft guesses. The mix stays light rather than blinding. Mostly it gives the bond a gentle sense of tone, where feelings get picked up before words arrive and kindness holds a soft, quiet glow that eases tense days.\n\nBecause the two bodies sit next door without clicking tight, small smudges appear on plain details. One person guesses the other knows what is needed without saying it out loud. A mild wish turns quietly into an unspoken hope. A shared plan stays dreamy a bit longer than daily clocks prefer, so start times, favors, or small errands blur around the edges. Your bond often feels kind, restful, and quietly attuned, yet now and then it needs a gentle tap back toward plain facts so everyone stands on the same floor.\n\nThe drift stays mild enough that nobody feels tricked, which is why small mix-ups can float unexamined for days. Someone nods along to keep the mood sweet while silently hoping the plan shifts later, or assumes a quiet sigh will speak for itself. One plain question clears the air fast, since neither person hides much here and goodwill stays strong underneath. When concrete care and soft empathy trade quick notes, the pairing keeps its gentle glow without sliding into guesswork. Simple, plain check-ins protect the quiet grace of your bond while keeping small mix-ups from turning foggy."
+  },
+  {
+    "id": "composite:aspect:moon:quincunx:neptune",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "neptune",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:moon~neptune:quincunx"
+    ],
+    "text": "Plain daily care and high ideals rarely meet on level ground in this tie. Composite Moon quincunx composite Neptune sets real, earthy needs at a slant to big dreams, wide mercy, and shared fantasy. Soft ideals can float right past what the room truly needs today. Blunt chores and plain limits can feel oddly harsh to the bond's dreamy, tender side.\n\nBrief letdowns followed by quiet resets mark how this angle plays out. The pairing can hold a bright dream of how patient, warm, or selfless it wants to be, only to bump into plain hunger, tight cash, or tired nerves. Sticking strictly to chores and cold facts, though, leaves a quiet ache for art, peace, humor, or open wonder. Now and then, the two of you read silence as consent or pin a soft wish onto a plain act, only to feel puzzled when reality looks less magical than the picture in mind. Kindness can also stretch past healthy limits before anyone notices the drain.\n\nNothing here calls for doubt or warns against trust. This angle simply asks for calm reality checks so ideals stay linked to real care. Naming what is doable today guards the pair's kindness from quiet fatigue and unspoken blame, and it spares both people from guessing what the other secretly hoped for. Saving room for music, daydreams, or slow walks keeps daily habits from going dry and purely functional. When warm vision lifts the pairing while plain habits hold daily trust, your shared life stays clear without turning dull."
+  },
+  {
+    "id": "composite:aspect:moon:semisextile:pluto",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "pluto",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:moon~pluto:semisextile"
+    ],
+    "text": "Under plain comfort, a quiet current of depth hums just off to the side. Composite Moon sits thirty degrees from composite Pluto, placing daily ease right next to deeper themes of trust, loyalty, and change. This is not the stark heat of a major hard contact. Instead, it works in short, quiet moments where an ordinary habit shows how much the tie truly weighs.\n\nQuiet moments carry the proof, even when they look mild from outside. A plain boundary turns out to hold real weight. A quick remark brushes a private nerve that neither person meant to touch. A small favor opens a deeper thought about fairness, power, or who leans on whom. The two of you rarely live in big drama, yet neither can call the bond light. A keen awareness sits close to the surface, quietly noting who shows up, what stays unsaid, and where trust stands firm or wears thin.\n\nWith the hum staying low, it is easy to gloss over brief spikes of weight and slide back into light chat. Skipping them too often can let small grudges or silent scorekeeping sit quietly in the corner until an unrelated issue trips them. Naming them with calm, plain honesty clears the room fast and turns that background depth into steady grit. The pairing does not need big scenes to stay real; small doses of truth keep the air clean and trust solid. Once the two of you catch those subtle shifts in weight early, candor stays easy without turning every plain moment into a test."
+  },
+  {
+    "id": "composite:aspect:moon:quincunx:pluto",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "pluto",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:moon~pluto:quincunx"
+    ],
+    "text": "Simple refuge and deep change pull in odd, uneven ways for this bond. With composite Moon quincunx composite Pluto, the wish for light ease and the pull toward raw truth, privacy, and intense trust follow clashing clocks. Keeping things bright and light can leave heavy feelings unaddressed out of sight. Digging for total candor at the wrong hour can shake the quiet calm the pairing leans on.\n\nThis awkward fit does not brand the tie unsafe or promise power fights. It shows how strangely mismatched the volume knobs can feel. A small dispute over chores, plans, or privacy can abruptly feel loaded with huge stakes that surprise both people. Yet a real shift in life can spark an urge to change the topic and pour tea, as if the big truth is too heavy for the kitchen table. Learning when an hour calls for plain shelter and when it calls for brave truth is a craft the two of you refine through lived moments rather than theory.\n\nBoth comfort and candor have their rightful place here, and banning either one leaves the tie lopsided. Endless digging tires out the simple warmth that makes company good. Constant dodging leaves deeper trust, old loyalties, and quiet fears untouched until they leak sideways. The bond handles its weight best in paced rounds, facing hard facts squarely when they rise and returning cleanly to plain ground afterward without lingering suspicion. Light, easy hours placed beside rare deep talks keep the pairing from mixing up surface calm with hiding or raw heat with care."
+  },
+  {
+    "id": "composite:aspect:moon:semisextile:chiron",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "chiron",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:moon~chiron:semisextile"
+    ],
+    "text": "Old soreness brushes against plain habit in small, glancing ways here. Composite Moon and composite Chiron sit one sign apart, placing daily care right beside a quiet tender spot that never fully fades. Rather than ripping open huge wounds, this minor angle brings brief, familiar twinges in plain hours, showing where a gentler touch goes a long way.\n\nEveryday exchanges keep the rub small and very human. A well-worn joke lands a shade sore on a tired day. A kind offer of help feels slightly clumsy or misses what hurts by an inch. An old worry about fitting in or being counted on flickers briefly, then settles back into normal chat. The two of you tend to catch these small stings without making a crisis out of them. A brief sorry, a softer voice, or a gentle change of pace clears the air and leaves a bit more tact behind. Over months, the pairing learns the exact shape of those quiet edges.\n\nSuch a slight pinch is easy to shrug off and rush past as if nothing happened. Giving it modest care turns clumsy beats into real skill, because the same small tenderness rarely needs to be tripped over twice once it is seen clearly. Step by step, the bond learns plain tact, picking up what truly helps instead of leaning on stock lines or hurried fixes. Care stops feeling like walking on glass and starts feeling grounded. Through many small repairs, the two of you build a steady knack for tending sore places without treating the whole bond as fragile."
+  },
+  {
+    "id": "composite:aspect:moon:quincunx:chiron",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "chiron",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:moon~chiron:quincunx"
+    ],
+    "text": "Usual ways of offering comfort often miss the sorest spot in this pairing. Under composite Moon quincunx composite Chiron, the bond's automatic care and its deeper hurt sit at an awkward tilt, so stock soothing can land slightly off target. Kind warmth can brush a tender nerve by mistake, while tending an old bruise head-on can break up the easy flow of a plain day.\n\nThis off-angle touch does not mean the tie exists just to hurt or to mend, nor does it predict how things turn out. It marks a quiet learning curve around care. The two of you often find that what calms most people falls flat here, while what truly helps looks plain, specific, or slightly odd. At times, quiet company beside each other beats any pep talk or warm hug. At other times, saying plainly that a moment feels raw brings more ease than trying to smooth it over with cheer. Even well-meant advice can land sideways until both people learn to listen first.\n\nForcing a neat cure rarely lands well here, because Chiron's tender spots answer more to patient witness than to clever fixes. Once the pairing stops reading clumsy care as coldness, trial and error turns into honest skill. Both people grow less guarded about saying what misses the mark and quicker to notice what actually brings relief. Kindness grows less slick and far more true, shaped by what genuinely lands rather than borrowed scripts. Once care stops aiming to look tidy and stays homemade instead, your bond offers firm steadiness right next to its unfinished edges."
+  },
+  {
+    "id": "composite:aspect:moon:semisextile:true_node",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "true_node",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "composite:moon~true_node:semisextile"
+    ],
+    "text": "What feels easy and what pulls this bond forward sit one small step apart. Composite Moon semisextile composite North Node links familiar habits with a fresh path of growth at a quiet thirty-degree margin. The pairing does not face a stark choice between snug safety and new ground. Instead, it meets gentle, steady nudges to reach slightly past old habits without losing its sense of home.\n\nModest shifts carry that pull without making noise. A long friendship opens a door to a new circle. A working pair tries a fresh method right beside proven ways. Relatives find a slightly freer way to check in without breaking old trust. Each stretch feels just new enough to ask for light focus, yet small enough not to rattle daily ease. Since the nudge stays soft, busy weeks make it easy to fall back on old habits and skip the stretch without noticing right away. Still, the mild pull returns whenever routine starts feeling a bit too tight or overly safe.\n\nNothing harsh forces this shift, and the aspect makes no promise on outcomes or years ahead. Its real gift is calm, low-friction change that respects the bond's real pace and leaves room for both people to catch their breath between small stretches. Each modest move past automatic habit brings fresh life into the tie while keeping trust whole, practical, and grounded. Familiarity stops acting like a ceiling and turns into a quiet base to step out from. Small, steady steps past familiar ground let the two of you grow into fresh space without losing the ease that anchors you."
+  },
+  {
+    "id": "composite:aspect:moon:quincunx:true_node",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "moon",
+      "b": "true_node",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "composite:moon~true_node:quincunx"
+    ],
+    "text": "Staying cozy and moving toward shared growth rarely point down the same road here. With composite Moon quincunx composite North Node, the bond's snug reflexes and the new path that stretches it sit at an awkward slant. Clinging only to what feels easy can leave the pairing's larger aim feeling stalled. Chasing fresh aims too hard can leave both people feeling tired and short on plain safety.\n\nUneven pivots, rather than one smooth arc, mark how this angle moves through shared habits. The bond can thrive for a stretch inside trusty routines, then see that its next step calls for a fresh skill, new place, or different style of teamwork that feels clumsy at first. Stepping into that new role shakes up cozy habits for a while and exposes small gaps in how you lean on each other. Coming back to safe ground for a rest can feel like losing speed, even when the rest is needed. Neither urge is wrong, and the angle hands out no verdict on whether the tie belongs together.\n\nSince ease and growth do not line up neatly here, the pairing works best by letting them take turns instead of asking one habit to do both jobs. Steady care refills the nerve needed for new stretches, and fresh roles keep shared habits from turning stale or cramped. Progress arrives in uneven chapters, with stretches of bold experiment followed by quiet consolidation at home base. Regular pivots between safe shelter and new aims let what you share keep growing without needing one neat map."
+  }
+]

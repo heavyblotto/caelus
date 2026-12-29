@@ -1,0 +1,377 @@
+[
+  {
+    "id": "natal:aspect:jupiter:conjunction:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "jupiter",
+      "b": "mean_lilith",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:jupiter~mean_lilith:conjunction",
+      "aspect:mean_lilith~jupiter:conjunction"
+    ],
+    "text": "Small creeds run out of air fast in your company. Jupiter conjunct Black Moon Lilith fuses the urge to reach wide with a raw refusal to shrink for a polite crowd. You want room to think aloud, roam far, and test every rule against real life rather than taking any claim on faith. When a boss, a club, or a social circle asks you to trim your hunger so the mood stays mild, something big pushes back right away. There is very little gap between your sense of truth and your voice. If an idea rings hollow or self-serving, you say so out loud, often with dry wit and more heat than the table planned for. That combined nerve gives you real reach in study, travel, writing, law, or bold ventures of your own. You spot narrow rules at a glance, raise blunt questions others swallow, and back projects that timid groups dismiss as too wild. People who feel boxed in by stale manners often breathe easier near you, because your plain speech grants them quiet room to drop their own act. Even strangers sense that you do not trade dignity for polite nods, which makes your praise land with unusual weight whenever you give it. Love and friendship follow the same wide grain. You want peers with spine, bright minds, and zero taste for guilt games. Sweet praise bores you, and moral scolding turns you cold on the spot. You thrive beside people who enjoy fierce debate, wide travel, and frank laughter without turning every sharp view into a personal grudge. The trouble arrives when honest reach tips into sheer excess. Because growth and defiance share one seat, any fair limit can look like a fence built to cage you. You may promise more than your calendar holds, talk right over softer voices, or mock a sincere belief just to prove nobody steers your mind. Walking off from good work before it ripens can also wear the disguise of noble freedom. Deeper balance arrives once you split wide living from loud refusal. Plain truth needs no soapbox to hold weight, and keeping a fair word does not shrink your sky. As your aim steadies, the heat turns warm rather than bruising: big candor paired with real fairness, able to open tight rooms without burning down the house."
+  },
+  {
+    "id": "natal:aspect:jupiter:sextile:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "jupiter",
+      "b": "mean_lilith",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:jupiter~mean_lilith:sextile",
+      "aspect:mean_lilith~jupiter:sextile"
+    ],
+    "text": "Good humor rarely hides your spine for long. Jupiter sextile Black Moon Lilith builds a handy link between broad sight and plain self-rule. Like any sextile, it works as a live skill that opens up once you put it to use. You spot moral show and cramped group habits fast, yet you do not have to flip a table to name them. One clear question, a wider frame, or a dry laugh often breaks up a stiff room faster than a fight ever could. In work tied to teaching, writing, trade, travel, or advising others, that mix gives you real reach. Peers and clients trust your take because your hope stays honest. You hunt for real openings without glossing over the rough facts lying underneath, so groups often turn to you when stale habits block a smart leap. Money and ventures benefit from the same clear eye, since you spot inflated claims before signing your name to them. In close bonds, you bring open air and clean talk. Friends know you never punish them for wanting a bigger life, and they often call you first when they need an honest mirror without a lecture. Partners feel respected when you state your own terms cleanly instead of sulking behind polite nods. Even so, a sextile does almost nothing while parked on a shelf. Since social warmth comes easily to you, you can slip into playing the wry bystander who sees every flaw in a setup, trades sharp jokes with a few close pals, and still stays inside a cramped job rather than making the bold move you truly want. Staying liked can slowly dull your edge when ease costs less sweat than frank action. The gift wakes up only through active use: pitching the odd plan, turning down a deal with bent terms, or walking onto fresh ground even when cautious peers raise a brow. Each plain step taken in good faith widens the floor beneath your feet. In time, your blend of wide vision and honest nerve stops living as side talk and becomes a lively way to open doors for yourself and for anyone ready to step through them."
+  },
+  {
+    "id": "natal:aspect:jupiter:square:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "jupiter",
+      "b": "mean_lilith",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:jupiter~mean_lilith:square",
+      "aspect:mean_lilith~jupiter:square"
+    ],
+    "text": "Part of you wants to trust the big promise while another part checks the fine print for a leash. Jupiter square Black Moon Lilith sets your hunger for growth, meaning, and generous reach at a hard angle to your raw instincts for freedom and blunt truth. Those two drives grind on each other whenever a big step asks you to join a group, trust a guide, or sign on to a shared creed. You feel drawn to wide fields, bold study, and large bets, yet the instant a teacher, boss, or club hints at blind loyalty, your guard shoots up. What looks like sudden pride to onlookers is really an inner clash between wanting a big stage and refusing to pay for it with fake praise. In work, cash, and public talk, that push can swing between two pricey habits. During upbeat runs you may bid too high, say yes too fast, or chase risky bets just to prove nobody caps your height. You can take on huge plans out of pure nerve and then resent the tight deadlines that follow. Once let down, the swing reverses hard: you can slam the door on loyal allies, write off whole trades as rigged, or lecture peers with sharp heat when their slogans fail to match their deeds. Close love feels the tug too. Warm giving sits right beside a fierce dread of owing favors, so taking help or sharing big plans can spark a sudden sharp pull-back. You want room to roam and honest affection at once, yet small misunderstandings over shared beliefs can flare faster than either person expects. Still, hard angles build tough sense through real wear. Every clash with a slick sales pitch or an overblown bet hones your judgment. You learn how to tell real room to grow from empty hype, and how to stay sharp without turning sour. Keeping both your wide hunger and your blunt eye awake builds rare steadiness. You stop mistaking fair limits for defeat and stop seeing every mentor as a jailer, leaving you with bold beliefs that have stood up to real wind."
+  },
+  {
+    "id": "natal:aspect:jupiter:trine:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "jupiter",
+      "b": "mean_lilith",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:jupiter~mean_lilith:trine",
+      "aspect:mean_lilith~jupiter:trine"
+    ],
+    "text": "Taking up full space rarely sparks an inner debate for you. Jupiter trine Black Moon Lilith links big faith, wide curiosity, and plain self-rule in a smooth stream. Speaking your mind and claiming wide room feel natural from the start. While others fret over whether a frank view might chill a room, you voice it lightly and keep going. That calm nerve draws people in. Strangers often read you as someone with open roads ahead, and jobs built on big ideas, travel, teaching, publishing, or bold trade tend to fit your stride without cramming you into tiny boxes. Narrow scolding bounces off you fast, because your sense of worth does not wait on local nods. When a field grows stale or small-minded, you look past the wall and find a wider lane with little panic. Friends and lovers enjoy the roomy air around you. There is little petty scorekeeping, frank warmth shows up right on the surface, and you genuinely cheer when the people you love outgrow stale molds. People often feel braver after an hour in your kitchen or at your table, because you treat wide ambition and blunt truth as ordinary parts of a good life. Like every smooth trine, though, ease brings its own blind spots. Since staying free costs you fairly little sweat, you can coast on raw luck and skip the dull homework that helps big plans last. Bold promises can outrun real follow-through, and blunt lines tossed off in high spirits can bruise folks who carry far more social risk than you do. You may also wonder why pals or coworkers do not just walk away from bad spots the way you can, missing the real bills or family ties holding them in place. Looking closer at steady upkeep and at other people's footing gives your wide stride real weight. Trust in yourself carries much farther once you notice how rare that ease truly is. Pairing your breezy honesty with solid follow-through keeps the open space you love strong enough for others to stand in beside you."
+  },
+  {
+    "id": "natal:aspect:jupiter:opposition:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "jupiter",
+      "b": "mean_lilith",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:jupiter~mean_lilith:opposition",
+      "aspect:mean_lilith~jupiter:opposition"
+    ],
+    "text": "Grand promises rarely stay abstract for you; they usually arrive across the table in the voice of a boss, guide, or partner. Jupiter opposite Black Moon Lilith pulls a live wire between grand ideals, moral warmth, and wide reach on one side and sharp doubt, firm lines, and plain speech on the other. Since oppositions often play out through people you meet, you keep facing the far half of this pair in guides, bosses, rivals, or bold partners. When you stand in blunt doubt and guard your own turf, the room seems full of loud preachers who promise the sky, skip over messy facts, and expect warm applause. When you step out boldly as the optimist, teacher, or big dreamer, someone close steps up to poke holes in your case and name every hidden bill. That seesaw can turn good talks into tug-of-war matches over who holds the true map. In work and study, you feel torn between joining large halls with real reach and walking out to guard your own unvarnished voice. A tempting offer may bring wide doors alongside unspoken moral strings, forcing you to decide what stays for sale and what stays strictly yours. In love and friendship, one side chases big trips and wide plans while the other guards raw limits, setting off sharp swings between high cheer and cool distance. Arguments over what counts as fair, free, or honest can run hot because neither side wants to yield moral ground. With time, the pattern points to a plain truth: neither end belongs only to the person sitting opposite you. Both the huge appetite for meaning and the fierce refusal to flatter live inside your own ribs. Trying to act from just one pole invites outside people to keep handing you the other half at tense times. Faith grows much sturdier once you let your own tough questions live inside it instead of aiming them only at outside talkers. Your self-rule also softens from pure pushback into real warmth, letting wide vision and plain truth sit cleanly in the same pair of hands."
+  },
+  {
+    "id": "natal:aspect:saturn:conjunction:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "saturn",
+      "b": "mean_lilith",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:saturn~mean_lilith:conjunction",
+      "aspect:mean_lilith~saturn:conjunction"
+    ],
+    "text": "Rank alone never buys your respect. Saturn conjunct Black Moon Lilith welds steady grit and strict standards straight onto raw self-rule, leaving you with a quiet, load-bearing spine that refuses to bow to empty titles. You weigh rules, bosses, and old customs by one blunt test: do they hold up in real life, or do they just demand quiet obedience? Where a plan is sound, your staying power is fierce. You can carry heavy work for years without cheering sections, face grim facts other people dodge, and hold firm lines without raising your pitch. Coworkers learn fast that sweet talk slides right off you while real craft earns deep trust. In money and daily living, you prefer lean, sturdy footing that answers to nobody else's mood, because owing favors feels like handing away your keys. Still, fusing Saturn's stern guard with Lilith's sharp refusal can turn inward with real bite. A strict inner judge may police your own hungers, treating rest, plain warmth, or soft need as weak spots someone could press against you. You may bottle up blunt dissent for months in the name of duty, carrying a crooked load with tight jaws, then cut a tie with cold finality once the weight crosses your line. People rarely see the storm coming because you kept your face calm right up until the lock clicked shut. In love and family life, your loyalty runs deep and real, shown through steady action more than pretty lines. Yet stiff pride can make asking for help feel like defeat. Doing every heavy lift solo keeps you clear of unfair strings, though it can turn self-rule into a tight fort where nobody gets close enough to share the day. Real calm enters once discipline stops acting like thick armor against exile. Your high bar stays intact even when humor, rest, and plain care share the room. Self-command feels far lighter when your grit protects your own freedom rather than locking your warmth behind stone walls, giving you earned weight that steadies people instead of keeping them at arm's length."
+  },
+  {
+    "id": "natal:aspect:saturn:sextile:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "saturn",
+      "b": "mean_lilith",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:saturn~mean_lilith:sextile",
+      "aspect:mean_lilith~saturn:sextile"
+    ],
+    "text": "Firm limits hold better when you give them a sturdy frame. Saturn sextile Black Moon Lilith joins patient craft with honest self-rule, acting as a steady skill that answers well whenever you choose to lean on it. Rather than swinging between quiet compliance and sudden blowups, you carry a real knack for setting clear terms that guard your space in broad daylight. In jobs, contracts, craft, or team roles, you catch shaky deals early and lay out fair bounds without heat. People often take blunt answers from you that would spark a feud coming from a louder voice, since your words stay calm and tied to plain facts. Steady savings, clear books, and solid skills also work well as quiet anchors for your freedom, letting you turn down crooked offers without fear. Over time, peers start asking how you keep your hours clean and your promises realistic, because your no sounds neither defensive nor cold. In close friendships and love, this angle backs sturdy trust: deals named out loud, promises kept without hidden bills, and room for two whole lives to stand side by side. You show care by being dependable without asking anyone to shrink in return. The catch with a sextile is quiet drift. Because you handle daily work smoothly, you can fall into mild patience and put up with dull ruts or small slights far too long, leaving your sharp judgment parked on the side until annoyance finally wakes it up. Polite endurance can look responsible from the outside while quietly draining your spark. The knack sharpens through active use: holding the clear talk while stakes stay small, trimming tasks that drain your hours, and building routines that suit your real grain rather than someone else's mold. Plain terms stated calmly build a life that neither begs for outside nods nor burns fuel on petty fights. Put to work day by day, your patience and your blunt spine turn self-rule from a rare stand into solid ground under your shoes."
+  },
+  {
+    "id": "natal:aspect:saturn:square:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "saturn",
+      "b": "mean_lilith",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:saturn~mean_lilith:square",
+      "aspect:mean_lilith~saturn:square"
+    ],
+    "text": "Duty and pushback share a narrow hall in your chest. Saturn square Black Moon Lilith locks the urge for order, real standing, and solid work in a steady grind against the fierce refusal to be steered or toned down. You feel the weight of a promise deeply, often stepping in when a hard task needs an adult hand. Yet the moment rules turn stiff or bosses talk down to you, an iron counterforce digs in its heels. That cross-grain tension shows up sharp around hierarchies, elders, strict offices, and long duties. Staying inside a tight ladder can start feeling like a slow vise, while walking out fast can stir heavy guilt over leaving earned ground behind or seeming flaky. Many folks with this square swing between grim stretches of tight-lipped duty and abrupt breaks that shock peers who assumed all was fine. Money and long-term plans can catch the same heat, pulling you between building a safe base and hating every cage that safety seems to demand. In private life, the same rub plays out between guarding your name and letting raw truth breathe. You may judge yourself hard for wanting wide room, then snap at loved ones who ask for simple follow-through, hearing a plain request as a bid to own your clock. Friends who push guilt or play by rigid scripts hit a wall fast, yet your own quiet fear of failing keeps you working twice as hard as anyone asked. None of that friction goes to waste. Every clash with a cold gatekeeper or a bloated duty builds sharp sense. Through real push and pull, you sort true craft rules from mere control dressed up in neat clothes. Growing steady here looks less like quiet obedience and much more like clean ownership of your own bar. Once fear of blame stops locking you into bad deals, and pride stops wrecking sound work just to prove you are free, that old grind turns into rare grit: a tested spine able to carry real weight strictly on your own terms."
+  },
+  {
+    "id": "natal:aspect:saturn:trine:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "saturn",
+      "b": "mean_lilith",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:saturn~mean_lilith:trine",
+      "aspect:mean_lilith~saturn:trine"
+    ],
+    "text": "Saying no rarely speeds up your pulse. Saturn trine Black Moon Lilith lines up calm grit with natural self-rule, giving you a quiet poise that neither begs for nods nor picks loud fights with authority. You pace long work well, read the true rules of a room fast, and keep clean edges without needing heat to back them up. In fields that prize cool sense, steady craft, management, or solo work, that calm tone opens doors quietly. Peers notice that group pressure fails to push you into praising weak plans, and your blunt notes land well because they rest on real detail rather than passing mood. You rarely waste years arguing with broken offices; you either fix the frame cleanly or build a sturdier lane of your own. Friends and partners count on your word. Once you commit, you show up without loud show, and you grant other people the same clean privacy you want for yourself. Love with you feels anchored and adult, free of needy tests or sudden mood swings. Still, easy flow holds a quiet snare. Since self-reliance comes so smoothly, you can slide into cool distance, fixing tough things alone for so long that loved ones assume you never want warmth or help. You may also keep a stale routine or a neat emotional wall standing simply because it runs smoothly and asks nothing messy of you. When others stumble over weak lines or fear of blame, sharp impatience can rise under your calm face, hiding how steep that hill feels to someone without your steady feet. Even your own softer hungers can go unfed if cool control becomes your default pose. Being solid counts for far more when the wall keeps an open gate. Letting trusted folks see real feeling behind your cool poise, and testing tidy habits against fresh aims now and then, keeps quiet grit from turning into stone. Used with warmth as well as spine, your calm self-rule becomes sturdy shelter that people respect and trust."
+  },
+  {
+    "id": "natal:aspect:saturn:opposition:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "saturn",
+      "b": "mean_lilith",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:saturn~mean_lilith:opposition",
+      "aspect:mean_lilith~saturn:opposition"
+    ],
+    "text": "Every strict rulebook seems to cross your path sooner or later. Saturn opposite Black Moon Lilith draws a sharp split between order, duty, and stern judgment on one end and raw freedom and blunt refusal on the other. As oppositions tend to do, this tug shows up vividly through other people and formal walls. In stretches when you claim bold room and speak plainly, you seem to meet stiff judges at every turn: the rigid boss, the cold board, the partner who greets each wild plan with a long list of risks. It can feel as if the room always appoints someone to check your pass and narrow your lane. In stretches when you take the chair as the steady planner and hold the line, someone untamed walks up across the desk, poking at your neat order and naming whatever you pushed out of sight. Career choices often turn on tests of standing, ladders, or public rules, asking whether you will shrink to fit a tight mold or earn real weight without trading away your plain voice. Contracts, shared bills, and family duties bring the same test: any silent compromise turns heavy fast and invites a sudden clash. Close bonds carry a twin dance. One side hauls the serious schedule while the other guards raw personal air, breeding quiet heat unless both sides trade loads fairly. If you stay locked on only one end, you either end up policing a partner you secretly envy or rebelling against a caretaker you quietly rely on. The real turning point arrives once you spot both poles inside your own chest. The stern critic you dislike in outside bosses echoes your own tough standards, and the fierce boundary you defend belongs right beside your power to build things that last. Outside judges lose most of their bite the day you own both the builder and the rebel together. Writing clear deals you truly stand behind, and keeping your own bar honest without crushing your raw spark, turns old standoffs with authority into clean, steady self-rule."
+  },
+  {
+    "id": "natal:aspect:uranus:conjunction:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "uranus",
+      "b": "mean_lilith",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:uranus~mean_lilith:conjunction",
+      "aspect:mean_lilith~uranus:conjunction"
+    ],
+    "text": "Canned scripts blow a fuse in your patience right away. Uranus conjunct Black Moon Lilith fuses quick flashes of insight directly with wild self-rule, giving you a personal radar that catches fake polish, quiet steering, and stale habits in seconds. Thinking for yourself happens by reflex, not by strain. When a room hints at polite assent or hands you a tidy part to play, something bright and sharp sidesteps the mold at once, often dropping one odd truth that changes the whole table. That quick candor gives you a clear edge in tech, craft, research, design, reform, or solo trades where fresh eyes beat old ruts. You see dead rules early and refuse to prop up a weak plan just to spare someone's pride. Teams that truly want breakthroughs love your nerve, while stiff offices that worship habit quickly feel too small to hold you. Friends and partners soon notice that clingy control cools your warmth faster than a blunt clash ever could. You thrive beside peers who like crisp talk, sudden turns, and wide breathing room, where affection never looks like a leash. Even in close ties, you stay fiercely loyal to honest friends who let you keep your odd pace and private sky. The snag sits right inside the speed of your exits. Since freedom and raw refusal sit in one tight knot, normal closeness or slow daily upkeep can start feeling like a closing trap. You may walk away from a fine team at the first touch of pressure, shock a dull crowd purely to rattle stale air, or mistake reflex pushback for true originality. Cutting cords cleanly is a useful skill, yet pulling it on sheer reflex leaves half-built chapters strung behind you. Freedom holds far more power once it builds something fresh instead of only bolting from tight rooms. Staying put through a few plain middles, and telling a real cage apart from an honest human tie, turns restless sparks into steady nerve that remakes stale ground without leaving you permanently outside it."
+  },
+  {
+    "id": "natal:aspect:uranus:sextile:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "uranus",
+      "b": "mean_lilith",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:uranus~mean_lilith:sextile",
+      "aspect:mean_lilith~uranus:sextile"
+    ],
+    "text": "Stale gridlock often shows you a side door nobody else spotted. Uranus sextile Black Moon Lilith offers a nimble, personal knack that pairs fresh thinking with honest self-rule. Unlike rougher angles that blow doors off their hinges, this link lets you bring up odd facts and smarter paths with a light hand, as long as you actually put the skill in play. When coworkers or pals get stuck guarding tired roles, your crisp angle slices through polite fog without turning the room into a war zone. That talent suits design, editing, tech, strategy, and group reform, anywhere clear updates beat empty slogans. People often marvel at how cleanly you drop a dated habit and test a better tool while everyone else is still arguing over how things used to run. In friendship and love, you prize lively curiosity over tidy scripts. You leave other people wide space to stay odd, and you explain your own unusual lines plainly enough that trusted folks adjust instead of panicking. Partners tend to breathe easier once they see that your need for fresh air comes with honest warmth rather than cold withdrawal. Still, a sextile waits on your choice; it never shoves you forward by force. When days feel smooth or packed, you can leave your sharpest ideas strictly in your head, trading sly jokes on the side while keeping tired habits running because real change asks for steady follow-through. Sitting on the sidelines with clever notes keeps life safe, yet it wastes the real bite of your sight. The gift wakes up through small, live tests: trying out a fresher work rhythm, voicing the candid fix inside the meeting rather than out in the hall, or letting a close tie grow past old terms before dullness creeps in. Putting that bright, odd clarity to real work turns private wit into daily freedom. Across the years, small brave updates add up to a life cut cleanly to your own shape, fresh and honest without needing a big blast just to keep moving."
+  },
+  {
+    "id": "natal:aspect:uranus:square:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "uranus",
+      "b": "mean_lilith",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:uranus~mean_lilith:square",
+      "aspect:mean_lilith~uranus:square"
+    ],
+    "text": "Even crowds that call themselves free-thinking can feel tight around your neck. Uranus square Black Moon Lilith sets two bold strains of freedom against each other inside you: the cool, restless urge to invent and stay loose rubs hard against the gut-level demand for raw, unfiltered self-rule. You push back on stale rules, yet you bristle just as fast inside hip clubs or clever teams that still guard quiet codes about how a rebel ought to talk. Heat rises fast whenever a setup tries to own your pace or sand down your sharp edge. At work, sudden clashes with stiff systems or sharp turns in direction push you toward solo space where nobody polices how you solve a problem. You may build something fresh with fierce focus, then grow restless the week peers try to turn your bright method into a fixed manual. In close love and friendships, the rub brings abrupt weather. You may crave fierce, bare truth one week and need sudden cool space the next, leaving partners guessing whether a sharp line means a short breather or a full goodbye. Small hints of jealousy or routine can trip your alarm fast, even when nobody meant to box you in. Fast walkouts are the classic snag here. When sparks fly, flipping the board or going dark overnight feels clean for ten minutes, though it can snap ties that only needed frank new terms. Pulling sudden shocks just to test who stays also wears down loyal hearts faster than you realize. Friends who genuinely like your wild side still want to know you will talk through a bump before disappearing. Even so, that sharp jolt works as real training. Every sudden flare trains your ear to tell true freedom apart from twitchy flight. Staying in the chair after the spark hits, naming what feels tight without blowing up the whole floor, builds a steadier kind of nerve. Letting cool sight and raw truth work side by side turns that restless rub into bold, lasting shifts that answer to your real aims rather than passing static."
+  },
+  {
+    "id": "natal:aspect:uranus:trine:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "uranus",
+      "b": "mean_lilith",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:uranus~mean_lilith:trine",
+      "aspect:mean_lilith~uranus:trine"
+    ],
+    "text": "Walking past a tired rule costs you almost no sweat. Uranus trine Black Moon Lilith links personal originality with plain self-rule along an easy, open track. You read unspoken social codes fast, decide without guilt which ones ring empty, and step around them as lightly as stepping past a puddle. Because you waste very little fuel begging for nods or fighting old habits, your drive flows straight into fresh work, lively talk, and candid peers. Creative craft, tech, media, writing, and solo ventures suit your stride, especially places where sharp updates beat stiff rank. Even when a field shifts overnight, you stay calm and find a useful lane before the dust settles. Friends and lovers often feel lighter around you. You rarely cling, you dislike petty traps, and your blunt lines land clean instead of mean. People who felt odd in stiff circles often relax fast in your company, because you treat difference as ordinary and honesty as a gift. Your knack for updating a home, a craft, or a friendship without big drama keeps daily life fresh. Yet smooth ease brings a subtle risk worth seeing clearly. When change and cool space come without effort, drifting off the moment a good project turns dull can feel far too painless. You may drop roles, hobbies, or pals smoothly without noticing that steady motion kept nothing around long enough to take deep root. Cool nerves can also hide how sharp your sudden turns feel to folks who build trust inch by inch. A light shift in plans that feels obvious to you can hit like cold wind for someone who counted on your steady track. Explaining your moves out loud costs little and spares loyal allies needless worry. An easy stride counts most when you aim it at work and ties worth keeping past the first bright flash. Backing your light-footed freedom with plain warmth and real follow-through turns breezy difference from a pleasant escape into fresh work that actually leaves a mark."
+  },
+  {
+    "id": "natal:aspect:uranus:opposition:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "uranus",
+      "b": "mean_lilith",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:uranus~mean_lilith:opposition",
+      "aspect:mean_lilith~uranus:opposition"
+    ],
+    "text": "Sudden, hard-to-pin people have a habit of walking straight into your life. Uranus opposite Black Moon Lilith stretches a personal, live wire between quick disruption and cool distance on one end and raw, gut-level self-rule on the other. Since oppositions show up strongly in mirrors, close ties, friends, and work teams often play out both sides right in front of you. Whenever you anchor yourself in blunt honesty and ask someone to hold steady, a flaky partner, sudden rule shift, or restless peer scrambles the board out of nowhere. Whenever you lean into cool distance and chase the next bright turn, someone close pushes back with fierce personal lines and refuses to be brushed off lightly. Jobs inside fast-changing fields or loose groups bring the same tug. You can swing between backing bold new fixes on Monday and guarding your own clear turf against noisy chaos by Friday, puzzled why other people keep rocking the boat right when you wanted calm. In love, bright sparks can catch fast with folks who guard freedom just as fiercely as you do, followed by sudden standoffs the day closeness asks for a steady beat. Trying to stay cool while craving raw truth keeps both people guessing which version of you will walk through the door next. The seesaw calms once you stop casting the other person as either the wild runner or the heavy anchor. Both the cool inventor who craves wide air and the candid core that refuses weak deals live inside you. Neither side cancels the other out once you stop outsourcing half the tension to peers and lovers. Giving your odd side room inside honest commitments keeps sudden exits from doing your talking for you. Bringing your sharp nerve and your honest heat to the same table takes plain speech: calling out shifts before you bolt, and welcoming fresh turns without trading away your firm terms. Held together, that live tension turns jarring splits into bright, candid bonds where real space and real loyalty feed each other."
+  },
+  {
+    "id": "natal:aspect:neptune:conjunction:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "neptune",
+      "b": "mean_lilith",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:neptune~mean_lilith:conjunction",
+      "aspect:mean_lilith~neptune:conjunction"
+    ],
+    "text": "Other people tend to paint big tales onto you before they ask one plain question. Neptune conjunct Black Moon Lilith blends porous feeling and deep imagination right into untamed self-rule, creating a quiet, hard-to-pin presence that catches heavy guesses from a room. You read soft moods, slick dodges, and sweet cover stories at once, seeing straight past shiny gloss even while you feel its pull. That mix carries rare weight in art, music, film, writing, design, or listening work, where showing raw truth without neat sugar makes what you build stay in people's heads. Even in ordinary jobs, you catch unspoken drift long before the spreadsheet shows a leak, sensing who is faking confidence and who is quietly worn thin. In daily life, though, letting mist and blunt spine share one chair makes footing tricky. Since being boxed in or misread grates on you, you can slip out a side door into quiet drift, daydreams, or vague replies rather than arguing over terms. Then it stings when others fill your silence with wild stories of their own, treating you as mysterious or cold when you only wanted room to breathe. In love, rich charm can draw you into foggy deals or toward partners who look deep and sad, followed by sharp frost the morning plain facts break the spell. Checking out through sleep, screens, or quiet flight can also wear the coat of bold freedom when it is really fatigue from soaking up too much unspoken mood. Friends who truly know you learn that plain questions unlock far more warmth than flattery ever does. Regular time alone to clear other people's noise out of your head keeps your own instincts sharp and unhurried. Imagination serves you far better once your real edges stay clear in plain light. Naming what you want before haze rolls in, and checking strong hunches against simple facts, clears out most of the guessing games. Clear eyes awake inside your deep feeling let your creative reach and personal pull keep all their quiet force without costing you solid ground."
+  },
+  {
+    "id": "natal:aspect:neptune:sextile:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "neptune",
+      "b": "mean_lilith",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:neptune~mean_lilith:sextile",
+      "aspect:mean_lilith~neptune:sextile"
+    ],
+    "text": "Soft rooms rarely dull your sense of what is really going on. Neptune sextile Black Moon Lilith links lively imagination and warm mercy with clean line-keeping, acting as a quiet craft you can reach for whenever a tender spot needs plain truth. You feel the sore underside of a crowd without feeling pressed to play along with neat lies. That mix helps in writing, design, art, mediation, and care fields, where setting an awkward fact inside a human story lets people hear it without snapping their shields shut. Colleagues notice that you catch subtle shifts in mood early and still keep your feet on real numbers, making you a steady hand during tricky group changes. Friends often bring you messy secrets because your warmth carries neither fake syrup nor cold scorn; you listen all the way down and still refuse to flatter self-deception. In romance, this link backs gentle care that keeps both spines intact, as long as you voice your lines out loud rather than hoping soft hints do the lifting. Shared art, music, quiet travel, and unhurried talks feed your closest bonds far better than stiff plans ever do. Like any sextile, the knack stays quiet while left untouched. On cruise control, mild manners or dreamy drift can blur your edge right when one plain sentence would save months of guesswork. You may spot a murky deal at work or a quiet ache in a bond and wait far too long for the air to clear by itself, hoping polite silence counts as mercy. Letting soft sympathy excuse bad faith slowly drains both your trust and your focus. Using the skill on purpose means pairing your gut read with direct words while stakes stay light, and giving your creative pull real daily craft instead of letting it float loose. Soft sight grows strong the moment it walks beside plain speech, letting you guard your own turf cleanly without ever turning cold at heart."
+  },
+  {
+    "id": "natal:aspect:neptune:square:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "neptune",
+      "b": "mean_lilith",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:neptune~mean_lilith:square",
+      "aspect:mean_lilith~neptune:square"
+    ],
+    "text": "Warm mercy pulls your guard down right before your sharpest doubt snaps it back up. Neptune square Black Moon Lilith puts the wish to soften, blend, and believe a sweet story at cross grain with the fierce urge to peel off masks and guard your own path. That push-and-pull runs a clear loop through work, love, and private mood. Drawn by pity, art, or big dreams, you can skip past missing facts, sign on to vague terms, or bend too far for someone who looks lost. You genuinely hate turning cold on a hurting soul, so you give extra rope even while a faint bell rings in the back of your head. Then the haze clears all at once, exposing a lopsided deal, and your mood swings hard into cold doubt or a stark cutoff. People on the far side rarely grasp how fast open warmth turned into a shut iron gate. Team craft, charity, or shared ventures spark the same rub whenever nice hopes take the place of written terms: fuzzy deals breed quiet heat in you much faster than plain debate ever does. Wanting to tune out can also fight your tough pride, pulling you toward drift, fantasy, or quiet escape right when a clear line wants blunt words. Even close friends can feel puzzled when you vanish for a week instead of simply saying you ran out of gas. Learning to voice quiet fatigue before resentment builds keeps small blurs from turning into full cutoffs. Still, walking through that fog more than once builds sharp eyes. Each rough wake-up trains you to test big promises in daylight before handing over your trust, and to tell real kindness apart from slow self-erasure. Soft feeling stops costing your balance once plain facts share the room. Calm refusals spoken early, without needing anger to fuel them, stop your tender sight and your firm spine from wrestling for the wheel, letting you stay open and creative while keeping both feet on solid ground."
+  },
+  {
+    "id": "natal:aspect:neptune:trine:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "neptune",
+      "b": "mean_lilith",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:neptune~mean_lilith:trine",
+      "aspect:mean_lilith~neptune:trine"
+    ],
+    "text": "Heavy crowd pressure tends to slide right past you without leaving a mark. Neptune trine Black Moon Lilith moves rich imagination, soft timing, and natural self-rule along one easy stream, letting you slip clear of stiff molds without loud fights. You read mood and quiet motive almost by osmosis, telling sincere rooms from slick theater at a glance, and you guard your own pace with calm grace rather than sharp sparks. Art, music, film, design, writing, and quiet care work gain real depth from that smooth honesty: you catch raw human feeling plainly, giving tough themes a clean poise that disarms guarded folks. Even in practical work, you have a light touch for sensing when a room is tired of stiff slogans and ready for a more honest pitch. Friends and lovers often find your presence soothing, since you rarely police anyone's choices and leave generous room for quiet space. People tend to drop their stiff social armor near you because nothing in your manner asks them to perform. Yet smooth water hides a subtle catch. Since slipping past heat feels so easy, blunt talks can start looking ugly or needless, tempting you to fade quietly out of a job, a plan, or a tie rather than naming a clean stop. You may smile, nod, and step out the back door while the other person still thinks you agreed. That quiet fade protects your mood for a week, yet it leaves unfinished knots trailing behind you in jobs and close circles. You can also assume peers catch your soft cues as clearly as you catch theirs, leaving foggy terms floating in the air while confusion grows on their end. Quiet freedom keeps its true shape much longer once you back soft grace with plain words wherever real stakes sit. Putting clear lines around cash, clocks, and shared deals keeps easy charm from blurring into drift, so your fluid poise and calm candor build real trust rather than floating right past it."
+  },
+  {
+    "id": "natal:aspect:neptune:opposition:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "neptune",
+      "b": "mean_lilith",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:neptune~mean_lilith:opposition",
+      "aspect:mean_lilith~neptune:opposition"
+    ],
+    "text": "Sweet fog keeps showing up across the table and asking you to call it solid ground. Neptune opposite Black Moon Lilith stretches a personal split between dreamy hope, soft edges, and tender longing on one side and stark truth and firm bounds on the other. In real life, that seesaw shows up most clearly through partners, pals, and close circles. When you stand solidly in blunt fact, you keep meeting people who dodge clear answers, lean on helpless moods, or wrap messy acts in pretty excuses, casting you as the cold realist who pops the warm bubble. It wears on you to play the lone adult checking receipts while everyone else prefers nice haze. Tip the scale the other way, and when you nurse a rosy wish or glide past a plain bill, someone close turns razor-sharp and calls your bluff without softening a word. Shared money, joint art, and love ties test this line hard, exposing every hopeful promise that never got stated in daylight. A creative partner who hates contracts or a lover who talks in lovely hints forces you to see where charm stopped matching reality. Trying to save folks who duck their own weight, or slipping into bitter fog the day a hero cracks, keeps the swing rocking back and forth. Both habits fade once you stop expecting any partner to stay either spotless or helpless. Real steadiness grows once you claim both ends as your own. The hunger for beauty, rest, and deep kindness belongs to you just as much as the clear eye that refuses to buy thin tales. Neither urge has to crush the other when both sit on the table in plain view. Plain truth and soft care belong on the same side instead of facing off like foes. Stating clear terms early while leaving honest room for art, rest, and mercy breaks the loop of bright spells and harsh wake-ups, turning a tricky mirror into clean, human trust."
+  },
+  {
+    "id": "natal:aspect:pluto:conjunction:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "pluto",
+      "b": "mean_lilith",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:pluto~mean_lilith:conjunction",
+      "aspect:mean_lilith~pluto:conjunction"
+    ],
+    "text": "Quiet power plays rarely stay hidden once you step into the room. Pluto conjunct Black Moon Lilith packs deep human sight, tough will, and raw self-rule into one concentrated presence. You read silent leverage, buried aims, and subtle threats almost before anyone speaks, and backing down to keep a tense table smooth is not in your build. That unblinking calm draws strong reactions fast. Some folks hand you their hardest truths within an hour because you never blink at rough facts; others grow stiff for no clear reason, sensing that cheap polish fails around you. Work tied to crisis, digging for facts, money stakes, turnarounds, or hard craft rewards your nerve, since you stay clear-eyed right where high pressure and blunt truth meet. When an office or project sits in denial about a rotting beam, you are usually the one willing to pull off the plaster and face what sits beneath. In love and shared cash, mild polite ties leave you cold. You want full honesty, clean stakes, and partners strong enough to match your depth without pulling hidden strings. Once someone earns your trust, your backing is fierce and steady through the worst weather. The risk of so much packed force is living like a fort under siege. When betrayal stings, the urge to slam doors for good, hide every soft spot in total silence, or treat normal bumps as a fight to survive can cut you off from true allies. Holding quiet leverage just to feel safe costs far more peace than it buys, keeping your guard locked high long after the threat moved on. Friends who care for you cannot reach past armor built for a war that ended years ago. Real strength needs no hidden edge or scorched exits to prove its weight. Letting trusted folks reach you without endless tests of loyalty softens that dense force, turning an intimidating presence into calm, steady grit that clears dead wood and holds strong for everyone near you."
+  },
+  {
+    "id": "natal:aspect:pluto:sextile:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "pluto",
+      "b": "mean_lilith",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:pluto~mean_lilith:sextile",
+      "aspect:mean_lilith~pluto:sextile"
+    ],
+    "text": "Hidden pressure points make sense to you faster than they rattle you. Pluto sextile Black Moon Lilith joins steady depth and quiet nerve with candid self-rule, acting as a sharp personal skill that answers well whenever you choose to pick it up. While tense groups either sweep a lopsided deal under the rug or blow up in loud fights, you can trace the true motive below the surface and point out a clean fix. That calm, clear touch fits editing, research, money work, craft repair, and mediation, anywhere stripping dead weight without wrecking sound walls counts. Peers often ask your read on tricky talks because you see who holds real sway and who is only making noise. In close friendships and love, you carry a real knack for clean mending: naming envy, uneven loads, or quiet control early enough that trust grows thicker instead of souring. Letting go of stale habits also comes cleaner for you once you truly decide, cutting a dead tie without hauling old spite into the next year. Shared money and joint work tend to run smoother when you bring your quiet candor to the table at the start. Still, a sextile works as an open door rather than a shove. Left on the shelf, all that sharp sight can stay locked inside private study. Watching power games from the back row and staying mute to skip hassle lets crooked terms drag on far longer than they should, feeding a quiet cynicism you never wanted. Private sharpness only helps a room once you step forward and put it on the table. Putting the skill into real play means speaking plainly while a tilt is still tiny, resetting shared bills or work roles in daylight, and turning your own blunt eye onto old personal guards as well. Calm candor used early clears deep ground with very little rubble, turning sharp human insight into steady, lived command."
+  },
+  {
+    "id": "natal:aspect:pluto:square:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "pluto",
+      "b": "mean_lilith",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:pluto~mean_lilith:square",
+      "aspect:mean_lilith~pluto:square"
+    ],
+    "text": "Half-hearted deals do not last long in your life. Pluto square Black Moon Lilith locks the fierce hunger for depth, shared stakes, and solid grip at a grinding angle against the equally fierce refusal to be steered, owned, or tamed. Both pulls run deep and personal, so fights over space rarely stay mild or polite. In jobs, large groups, and money ties, you tend to butt heads with stiff gatekeepers or entrenched cliques that test how far you will bend. Even a small attempt to manage your work through guilt or silent pressure can ignite instant pushback. Inside yourself, the same rub pulls hard between craving full, unguarded closeness and throwing up a steel wall the second someone gets close enough to sway your mood or choices. Love and business ties can catch fierce heat right away, then hit sharp standoffs over trust, privacy, and who sets the ground rules. You want someone strong enough to stay in the room with your raw truth, yet strength in another person can set off instant radar for a hidden power grab. When cornered, you may dig in behind cold silence or cut cords fast to grab back the wheel, even while part of you aches for the deep bond you just walked away from. Yet hard angles forge real grit through steady heat. Every rough standoff burns off thin illusions about power and shows where your own tight grip mirrors the very control you hate in others. One tough pass at a time, you build the rare nerve to stay present inside heavy stakes without giving up your spine or turning love into a duel. True grit stops needing a foe just to stay awake. Pairing your hunger for depth with plain, open lines converts the old grind into clean self-command that faces hard turns, deep trust, and real change without flinching."
+  },
+  {
+    "id": "natal:aspect:pluto:trine:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "pluto",
+      "b": "mean_lilith",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:pluto~mean_lilith:trine",
+      "aspect:mean_lilith~pluto:trine"
+    ],
+    "text": "Charged rooms rarely knock you off your feet. Pluto trine Black Moon Lilith lines up deep grit, clear nerve, and honest self-rule along one smooth track, giving you a steady cool under stress that people spot right away. When a plan cracks, a bond hits a raw patch, or a hard truth hits the floor, you slice past panic and handle what sits in front of you. Dropping dead roles, weak deals, or drained seasons comes with strikingly little fuss. You know when a chapter is done and step cleanly into what comes next, leaving very little bitterness behind on the road. That cool spine fits turnaround work, deep craft, research, money care, listening fields, and leadership where steady nerve carries real weight. People often lean near you during tough shakes because your poise says the roof is not falling in. Close pals and partners value your fierce loyalty and the lack of cheap games, knowing your care holds firm when hard rain hits. You rarely poke at sore spots for sport, yet you never lie to smooth over a real crack either. Still, effortless depth carries a quiet cost. Because your cutoffs look so calm and final, you can miss how stark they feel to someone still sorting through messy grief, shutting down a talk before the other person catches their breath. Self-contained grit can also make it far too easy to stay sealed behind cool poise, reading everyone else cleanly while keeping your own doubts and needs locked out of view. Others may assume you never bruise simply because you recover out of sight. Letting close allies in before a crisis passes takes small, deliberate trust, yet it keeps your poise from turning lonely. Calm weight reaches its full force when quiet strength stays willing to be met halfway. Voicing your real stakes out loud instead of making silent rulings on your own keeps your steady presence warm, turning smooth poise under heat into deep, two-way trust."
+  },
+  {
+    "id": "natal:aspect:pluto:opposition:mean_lilith",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "pluto",
+      "b": "mean_lilith",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:pluto~mean_lilith:opposition",
+      "aspect:mean_lilith~pluto:opposition"
+    ],
+    "text": "Intense folks rarely leave you mild, and you rarely leave them mild either. Pluto opposite Black Moon Lilith pulls a personal, high-stakes line between deep weight and tight merging on one end and untamed self-rule and blunt refusal on the other. Since oppositions act like mirrors across a table, this tug steps right onto the floor through magnetic partners, forceful bosses, sharp rivals, or heavy family ties. When you stand squarely in blunt freedom, someone nearby often tries to tighten the grip, pull quiet guilt strings, or push at your lines until sparks fly. When you step into a firm, steering role to guard what counts, an unapologetic rebel pushes straight back against your hold and points at every stiff corner of your plan. Shared cash, close love, and turf-heavy jobs turn into testing grounds where hidden strings rot fast. Any lopsided deal around money, credit, or loyalty gets dragged into bright light sooner or later, because neither side can stand pretending all is even for long. You may feel drawn to strong minds who refuse easy answers, only to discover that two fierce wills need clear ground rules before warmth can settle in. Silent tests of loyalty wear out even the toughest bond, whereas blunt talks about money, privacy, and shared effort clear the air fast. Walking out to slip past someone's grip, only to find the exact same power dance waiting in the next room, is the surest hint that both halves of this line live inside you. Your appetite for real depth and full truth sits right across from your refusal to be owned. Holding weight and freedom in your own two hands shifts old duels into plain talks among equals. Claiming your own share of real power out in daylight, instead of handing it off to fierce rivals or lovers, lets the sharp tug-of-war give way to clean, fearless ties strong enough to carry heavy truth without flinching."
+  }
+]

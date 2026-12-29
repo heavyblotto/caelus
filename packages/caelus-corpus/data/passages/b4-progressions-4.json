@@ -1,0 +1,268 @@
+[
+ {
+  "id": "prog:lunation:last_quarter",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "lunation",
+   "phase": "last_quarter"
+  },
+  "atomIds": [
+   "progression:lunation"
+  ],
+  "text": "Old answers still work on paper, yet they have quietly stopped convincing you. The Progressed Last Quarter phase opens a stretch of roughly three and a half years inside your nearly thirty-year inner lunation cycle. Its theme is honest editing. You are no longer laying down the track you started at your last progressed New Moon, nor are you standing in the bright harvest of the Full Moon phase. Instead, your inner calendar turns toward sorting. Beliefs that fit nicely ten years ago, job titles you earned fair and square, or family expectations you carried out of habit start feeling slightly out of tune with who you are now. Nothing outside has to crash for this tension to register. Secondary progressions trace inner growth at a day for a year, so the shift arrives first as a steady, quiet impatience with autopilot. At work, you may drop busy side duties that go nowhere, or rethink what real success looks like to you. In close bonds, polite assumptions give way to plainer talks about what both people actually want next. The snag is calling revision failure, then either gripping a stale script too tightly or tearing down solid ground just to feel bold. You do not need to burn down a whole house to remodel one room. Sorting what genuinely holds weight from what runs purely on habit clears wide space without needless mess. Questioning an old rule with calm curiosity keeps your values alive instead of museum-bound. Choosing what deserves the next decade of your care leaves you lighter, sharper, and ready for the quieter closing chapter ahead."
+ },
+ {
+  "id": "prog:lunation:balsamic",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "lunation",
+   "phase": "balsamic"
+  },
+  "atomIds": [
+   "progression:lunation"
+  ],
+  "text": "Every long season needs a quiet winter before spring can hold. Entering the Progressed Balsamic phase brings you into the closing stretch of a nearly thirty-year inner lunation cycle, lasting about three and a half years before a brand-new progressed New Moon opens. Secondary progressions map inner ripening rather than outer fate, so life rarely posts a loud sign announcing this turn. You feel it instead as a steady drop in hunger for noise, rivalry, and chasing prizes that once lit you up. Projects finish cleanly or lose their pulse on their own. Ties that belonged to an earlier chapter wind down with far less drama than you feared. Your mind drifts more often toward solitude, memory, quiet reading, and distilling what the last three decades actually taught you. In career and daily work, forcing giant brand-new launches from scratch can feel oddly uphill right now. That drag never means your best years are gone. It is simply the quiet pace of compost turning into fresh soil. Wrapping up loose ends, forgiving old detours, sorting archives, and giving honest grief to what ended suit this stretch far better than loud hustle. Friends or peers may ask why you seem less eager to fight every battle, yet the calm inside you is real. Treat these years as saving seed rather than staring at bare dirt. Quiet hunches that visit you now often wait patiently until the new cycle begins to sprout. Give yourself permission to rest between chapters without demanding an instant five-year blueprint. Letting finished chapters close with grace leaves your hands free for what comes next."
+ },
+ {
+  "id": "prog:aspect:sun:conjunction:moon",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "moon",
+   "aspect": "conjunction"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_moon:conjunction"
+  ],
+  "text": "What you want to build and what actually feels right inside finally speak the same tongue. Your progressed Sun has caught up with your natal Moon, blending conscious direction straight into your oldest emotional instincts. Unlike a quick transit from outside, nothing has to shove you here; the pull grows from within. Priorities around home, family, belonging, and emotional truth step right to the center of your identity. Work that once looked smart on paper may lose its shine if it drains your daily peace. Roles that let you build, care, or create from genuine feeling come alive instead. Because the Sun advances at a day-for-a-year pace of about one degree per year and never turns backward, this meeting unfolds in one steady sweep lasting roughly two to three years. It builds quietly across a year, peaks in clear focus, and settles gently afterward. Many people reshape where they live, deepen a family bond, or reset household routines during these seasons so outer life matches inner rhythm. Your mood and your sense of purpose back each other up closely right now, which makes fooling yourself much harder to pull off. If a habit or commitment drains you, your gut tells your head without delay. Watch only for treating every passing mood as final law, since steady habits still carry you across tired days. Use this rare inward alignment to make grounded choices your future self can live inside happily. Notice how easily warm company gathers around you when your outer choices stop contradicting your inner needs. Letting plain emotional honesty guide your calendar leaves you wholly at home in your own life."
+ },
+ {
+  "id": "prog:aspect:sun:square:moon",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "moon",
+   "aspect": "square"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_moon:square"
+  ],
+  "text": "Growth rarely fits smoothly inside yesterday's comfort zone. A progressed Sun squaring your natal Moon opens a steady internal crossroad where who you are becoming rubs squarely against old emotional habits. Your natal Moon holds your reflexive ways of seeking safety, family loyalty, and daily comfort. At a sharp ninety-degree angle, your evolving aims press right against that baseline. You may feel tugged between adult ambition and quiet domestic peace. Routines that soothed you five years ago can suddenly feel small or stiff. At work, stepping into a larger role may stir private worry about neglecting home or losing familiar support. Inside family and close bonds, unspoken bargains surface because you can no longer play an old soothing part without quiet resentment. Moving forward roughly a degree each year with no backward loop, your progressed Sun holds this inner tension active across a couple of years or slightly longer. Since progressions map inner maturation rather than a sudden outside blow, the real repair happens through steady, everyday choices. Neither ignoring your emotional needs nor shrinking back into stale safety fixes the pinch. Look cleanly at which comfort habits still feed you and which ones merely keep you timid. Plain talks about shared household load, firmer hours for rest, and letting loved ones meet the person you are today untangle most of the knot. Give old family loyalties honest respect while refusing to let them keep writing your current calendar. Strain between direction and comfort never means you picked the wrong path. Updating your shelter to match your real size turns restlessness into solid confidence."
+ },
+ {
+  "id": "prog:aspect:sun:trine:moon",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "moon",
+   "aspect": "trine"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_moon:trine"
+  ],
+  "text": "Some seasons bring a rare inward quiet, as if your head and your gut finally signed the same contract. With your progressed Sun trine your natal Moon, growing purpose and emotional instinct pull together without a fight. Decisions feel cleaner right now because constant second-guessing drops away. You spot quickly what feeds your stamina and what leaks it. At home, family ties and daily routines settle into an easier groove, offering a steady harbor instead of background noise. At work, calm emotional balance helps you read rooms well, lead without bluster, and build plans that honor both drive and plain human limits. Friends often find you warmer and simpler to trust during these seasons, because you are not burning half your energy fighting yourself. Progressions advance the Sun about one degree a year in one smooth line, keeping this supportive climate alive over two to three years. Because nothing hurts or forces your hand, smooth weather like this can slide by while you stay parked in old habits. Ease works far better as working capital than as a nap. Deepen a commitment you care about, patch a quiet family rift, or put steady bones under a personal aim while trust sits comfortably in your chest. Even small steps taken without inner tug-of-war travel farther than usual right now. Daily habits around cooking, sleep, and creative hours also mesh with far less strain, giving your whole week a steadier beat. Share that calm openly with family or coworkers who rely on your steadiness. Acting while inner resistance stays low builds sturdy reserves that carry you cleanly through steeper hills later."
+ },
+ {
+  "id": "prog:aspect:sun:opposition:moon",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "moon",
+   "aspect": "opposition"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_moon:opposition"
+  ],
+  "text": "Like a slow inner Full Moon, this progression lights up the gap between your outer aims and your private roots. As your progressed Sun stands directly across from your natal Moon, conscious direction and emotional safety look each other straight in the eye. You see clearly where work and home, independence and belonging, or personal drive and family loyalty have drifted out of line. Often that mirror arrives through people close to you. A partner, a parent, or a living setup reflects a plain need you tried to outrun. Feelings sit closer to the skin than usual, yet they carry sharp truth instead of mere static. Chapters you began years earlier reach visible fullness now, showing cleanly what grew strong and what stayed thin. Advancing roughly one degree per year without ever turning back, the progressed Sun keeps this illuminating span open for well over two years, rising slowly to a peak before fading out. The main snag is swinging hard between both poles, pouring every hour into career one month and hiding under a blanket the next. Oppositions ask for honest balance, not crowning one side winner. Give your outer work focused hours, and guard domestic warmth and real sleep with equal care. Notice how much clearer family conversations become once you stop expecting one role to carry the whole weight of your happiness. Real maturity shows up in small daily pacing choices. Listening to both sides in plain daylight drains the heat out of old inner tug-of-wars. Holding purpose and tenderness in the same pair of hands leaves you clearer, fuller, and steadier in your own skin."
+ },
+ {
+  "id": "prog:aspect:sun:conjunction:venus",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "venus",
+   "aspect": "conjunction"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_venus:conjunction"
+  ],
+  "text": "Pleasure steps out of the waiting room and walks straight into the middle of your week. As your progressed Sun meets your natal Venus, your evolving identity warms directly onto love, taste, art, and honest delight. What you cherish gets much harder to brush aside. Close bonds gain richer color, whether through deepening an existing partnership, welcoming fresh affection, or admitting plainly what kind of company suits you now. Your eye for beauty, craft, music, clothing, and home comfort sharpens too. Small upgrades to your daily surroundings lift your spirits far more than expected. At work, diplomacy, creative making, client ties, and roles built on quality or design often thrive, because your warmth feels real rather than stiffly rehearsed. Money habits also brighten once you get clearer about what truly earns its place in your budget. Since secondary progressions move your Sun forward at roughly a degree each year in one clean sweep, this warm chapter unfolds across two to three years without rush. It builds slowly, peaks in easy grace, and settles gently into your style. Watch only for letting smooth days talk you out of needed honest talks, or spending freely just to keep a pleasant mood running. Real Venusian grace pairs warmth with firm self-respect. Let yourself savor good meals, creative hours, and loyal friends without excusing yourself for wanting a life that feels good as well as useful. Notice too how small kindnesses return quickly right now, warming rooms that used to feel purely transactional. Putting what you genuinely love near the center of your calendar reshapes far more than your weekends."
+ },
+ {
+  "id": "prog:aspect:sun:square:venus",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "venus",
+   "aspect": "square"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_venus:square"
+  ],
+  "text": "Tastes outgrow old containers, and right now you can feel the seam pulling tight. With your progressed Sun squaring your natal Venus, your maturing direction meets a ninety-degree check against older habits in love, money, and personal pleasure. In close relationships, polite people-pleasing wears thin fast. You see plainly where you traded honesty for easy smiles, or where mutual care quietly tilted one way. Creative work and personal style can feel briefly stuck until you stop copying an older draft of yourself and try bolder choices. Around money, habit spending or chasing an outdated image of comfort shows its real price tag clearly. Because the progressed Sun moves steadily forward at about one degree per year, this inner friction stays live across a couple of years or slightly longer. Nothing here asks for harsh verdicts or reckless breaks. Secondary progressions measure slow internal growth, meaning the rub arrives simply because your values matured past an earlier chapter. Use the friction constructively. Have the candid talk about fairness with a partner, cut expenses that no longer match who you are, and let creative work look rough around the edges while it finds a truer voice. Honest harmony survives real friction far better than surface politeness ever did. Taking time to name what truly delights you now saves years of half-hearted compromise. Pay attention to where money, affection, and creative energy actually flow across an ordinary week, because those small facts tell the truth faster than grand speeches. Updating your agreements to fit your actual values turns quiet dissatisfaction into cleaner, sturdier affection."
+ },
+ {
+  "id": "prog:aspect:sun:trine:venus",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "venus",
+   "aspect": "trine"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_venus:trine"
+  ],
+  "text": "Grace arrives without straining for it during this stretch. When your progressed Sun forms a trine to your natal Venus, who you are becoming falls neatly into step with what you love, make, and prize. You carry yourself with softer confidence, and people pick up on that ease right away. Close bonds tend to thaw and ripen, making honest affection, warm humor, and simple forgiveness easier than usual. New friendships or alliances started in these years often feel natural from day one, because you are not working overtime to polish a mask. Creative work, good design, hospitality, and shared projects flourish under cleaner taste and calmer timing. Spending habits also steady once you buy for lasting quality rather than quick distraction. Progressing at about a degree a year in one unbroken forward arc, your Sun keeps this gentle window open across roughly two to three years. The quiet catch of an easy aspect is letting pleasant months roll by untouched. Warm weather invites rest, yet it also cuts the friction of building things you hope to keep. Ask someone to dinner, finish the creative piece sitting in a desk drawer, price your craft fairly, or give deliberate hours to the ties you treasure most. Small generous gestures compound nicely while defensiveness stays low. Even ordinary errands, home decor, shared meals, or a friendly catch-up carry extra warmth right now, reminding you how much beauty sits within arm's reach when you slow down enough to notice. Treating ease as fuel rather than a hammock lets this unhurried chapter leave lasting sweetness behind long after the angle fades."
+ },
+ {
+  "id": "prog:aspect:sun:opposition:venus",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "venus",
+   "aspect": "opposition"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_venus:opposition"
+  ],
+  "text": "Relationships hold up a bright mirror when your progressed Sun stands straight across from your natal Venus. Oppositions speak through contrast and other people, so you often notice this inner shift first through a partner, close friend, business ally, or client. You see plainly where your drive to grow on your own pulls against your wish to stay liked and agreeable. Old habits of over-giving to keep peace, or holding back warmth to protect pride, walk right into daylight. Joint budgets, shared money, or how fairly credit gets divided at work may also call for fresh, honest terms. Advancing roughly one degree per year without turning back, your progressed Sun holds this clarifying mirror steady over two to three years. That slow pace gives you plenty of time to sort passing annoyance from real changes in what you value. None of this is a verdict against closeness; it is an invitation to make closeness truer. Letting someone meet your real tastes, limits, and shifting goals deepens bonds built on respect, while revealing deals that only ran smoothly while you stayed quiet. Keep both sides of the scale in view. Honor your own path without growing chilly, and take another person's needs seriously without erasing yours. Real fairness belongs right beside affection here, not behind it. Notice whether you feel genuinely seen in the rooms you spend the most time in, and bring small honest course corrections early before minor resentment builds. Warm company thrives when both people speak plainly. Meeting the mirror directly turns old relational tug-of-wars into cleaner, warmer company that fits the person you are now."
+ },
+ {
+  "id": "prog:aspect:sun:conjunction:mars",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "mars",
+   "aspect": "conjunction"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_mars:conjunction"
+  ],
+  "text": "Hesitation loses its grip once your progressed Sun walks right onto your natal Mars. Your conscious aim meets your chart's engine of drive, courage, and direct movement, sparking a clear rise in inner resolve. Choices you circled politely for a long stretch suddenly feel ready for plain action. You care far less about waiting for perfect approval and far more about testing your real strength in the open. At work, launching an independent project, stepping into leadership, negotiating firmly, or taking on demanding physical or technical craft feels natural. In daily ties, your boundaries sharpen right away. You say what you want and what you will not carry with fewer detours. Physical energy and appetite for active movement often climb as well, giving restless fuel a healthy track. Because the progressed Sun moves about a degree each year in one unbroken line, this energizing season builds across a year, runs hottest near exactness, and settles over another year. The classic trap is mistaking speed for aim, picking side fights, or pushing your body past honest rest just to prove momentum. Anger surfaces faster right now, yet it works best as crisp signal about what matters rather than ammunition against bystanders. Give this surge one or two worthy targets that truly earn your sweat. Steady courage beats loud drama every time. Notice how quickly stalled plans start rolling once you take the first blunt step instead of waiting for conditions to turn spotless. Even peers who once hesitated tend to make room when your aim looks clear. Channeling bold initiative into honest work leaves you with real results and deeper trust in your own nerve."
+ },
+ {
+  "id": "prog:aspect:sun:square:mars",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "mars",
+   "aspect": "square"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_mars:square"
+  ],
+  "text": "Patience runs shorter once your evolving will crosses swords with your own drive. A progressed Sun squaring your natal Mars opens a brisk, demanding chapter where inner urgency refuses to stay polite. You feel a sharp push to break out of sluggish habits, claim wider space, and stop swallowing small compromises that used to slide past. Friction often flares first around timing. Coworkers move too slowly, rules feel needlessly fussy, or your own cautious habits frustrate your hunger for faster motion. In close ties, stored-up irritations surface directly so they can no longer hide under calm smiles. That heat feels sharp, yet it carries real fuel when aimed with care. Moving forward steadily at about a degree a year, your progressed Sun keeps this square live across two to three years. Secondary progressions reflect internal ripening rather than outside ambush, so the rub points right at places where your courage is trying to catch up with your true goals. Watch for knee-jerk pushback, rushing sloppy steps, or turning small snags into contests of ego. Regular physical motion, clear daily focus, and pausing for one breath before sending a sharp message keep your fire useful instead of wasteful. Pick the one or two battles that actually shape your next decade and let minor slights roll past untouched. Give your restlessness concrete craft to chew on, such as hard training, honest repair work, or finishing a stalled project that demands grit. Clean effort cools raw edge faster than arguing ever will. Learning to hold strong heat with a steady hand turns raw impatience into crisp, durable force."
+ },
+ {
+  "id": "prog:aspect:sun:trine:mars",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "mars",
+   "aspect": "trine"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_mars:trine"
+  ],
+  "text": "Purpose and follow-through pull smoothly on the same rope right now. With your progressed Sun trine your natal Mars, your growing direction links cleanly with natural stamina, courage, and practical initiative. Tasks that used to stall at the starting line move ahead with far less inner argument. You speak plainly without sounding harsh, take smart risks without recklessness, and handle rivalry with easy good humor. At work, steady drive helps you master tough skills, lead teams cleanly, or wrap up ambitious jobs on time. Physical routines, athletics, travel, and hands-on building also thrive under this clear flow of energy. In personal ties, crisp honesty clears minor friction early so resentment never collects in quiet corners. Progressing at roughly one degree per year along a single forward path, your Sun keeps this productive stretch open across a couple of years or longer. Rarely does it announce itself with noise; you see it instead in how much ground you quietly cover. The only catch with an easy Mars trine is spending strong fuel on trivial errands simply because everything feels manageable. Good traction deserves a worthwhile hill. Choose a goal that honestly stretches your craft, whether professional, creative, or physical, and lean into it while your gears mesh without grinding. Friends and colleagues often appreciate your directness right now, because you cut past hesitation and get useful things done without stepping on toes. Even modest risks pay back cleanly when backed by real preparation. Acting decisively during an unhurried window builds lasting confidence that stays in your corner long after the trine widens."
+ },
+ {
+  "id": "prog:aspect:sun:opposition:mars",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "mars",
+   "aspect": "opposition"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_mars:opposition"
+  ],
+  "text": "Standing your ground without turning every room into a ring is the central craft of this season. When your progressed Sun moves opposite your natal Mars, conscious purpose faces straight across from your instinct for fight, pace, and bold action. Oppositions often show up through other people first. You may meet strong-willed peers, sharp rivals, or blunt partners who challenge your timing and press you to say plainly what you want. At the same time, you catch where your own restlessness or guarded pride stirs up pushback you never meant to invite. Work talks, shared roles, and close ties all ask for direct speech instead of quiet stalling or sudden flare-ups. Because your progressed Sun glides ahead at roughly a degree each year with no retrograde pause, this polar chapter unfolds steadily over two to three years. That unhurried pace gives you real room to test calmer habits under pressure. Notice both traps early. Backing down to dodge heat breeds sour resentment, while turning every small snag into a contest of strength burns good allies. Respecting someone else's firmness while holding your own line builds a far sturdier nerve than brute force ever grants. Spend spare adrenaline on honest physical effort and focused craft instead of pointless turf wars. Clear limits paired with fair manners carry real weight now. When someone challenges your pace or plan, listen for the one useful grain inside their pushback before answering, because sharp mirrors often spot blind spots friends stay too polite to mention. Meeting pushback with calm clarity leaves you stronger, fairer, and harder to knock off balance."
+ },
+ {
+  "id": "prog:aspect:sun:conjunction:saturn",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "saturn",
+   "aspect": "conjunction"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_saturn:conjunction"
+  ],
+  "text": "Life asks for weight, focus, and honest craft when your progressed Sun arrives at your natal Saturn. Your maturing purpose lands straight on the point in your chart that governs structure, limits, patience, and earned authority. Flashy side tracks lose their charm quickly. You care far more about building something durable, keeping your word, and standing on ground you truly own than collecting passing praise. At work, heavier duties, serious study, long-term care, or a clear step into senior standing often move to the front, rewarding steady skill over quick tricks. In private life, family duties, budgets, aging relatives, or plain daily discipline call for sober realism. Energy may feel a notch leaner than in breezy years, not because anything broke, but because your focus is trimming away wasted motion. Advancing about one degree a year in one continuous arc, your progressed Sun holds this defining chapter steady for two to three years. The main pitfall is harsh self-judgment, mistaking honest effort or plain human limits for proof that you fell behind. Respect your real stamina, scale promises to real hours, and let solid work speak quietly for itself. Secondary progressions mark inner ripening, and few chapters sharpen your judgment as cleanly as this one. Notice how much lighter your calendar feels once you drop hollow obligations and give full focus to the few crafts, people, and duties that genuinely matter. Quiet endurance earns lasting trust from everyone watching how you carry load. Cooperating with steady pruning builds an authority nobody can take away, because you shaped it yourself under real weight."
+ },
+ {
+  "id": "prog:aspect:sun:square:saturn",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "saturn",
+   "aspect": "square"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_saturn:square"
+  ],
+  "text": "What once kept your days orderly now feels a bit too tight across the shoulders. When your progressed Sun squares your natal Saturn, your growing direction pushes squarely against old rules, ingrained caution, and duties you accepted in an earlier chapter. Delays at work, stricter bars from managers or systems, or plain limits on hours and cash can show where a structure needs honest repair. Inside, an old harsh critic may speak up louder, warning against risk or whispering that you should already sit further ahead. Pause and tell useful discipline apart from stale fear. Some limits guard your craft and deserve patient care; others are merely borrowed rules that stopped fitting years ago. In close ties and family life, resetting uneven duties openly works far better than serving them silently until sourness cracks the wall. Because the progressed Sun moves ahead at roughly a degree each year, this steady test runs across two to three years, calling for calm edits rather than hasty rebellion. Skip both traps: freezing in gloom or kicking over sound bones just to feel free for a week. Edit your schedule like a careful builder, keeping load-bearing beams and dropping tired chores that drain your calendar. Leaning patiently into real resistance builds genuine backbone. Notice too where you still ask outside authorities to rubber-stamp choices you already know how to make yourself, and start trusting your own seasoned measure. Plain honesty about what you can carry beats heroic overpromising every time. Coming through this square leaves your ambition cleaner, your limits firmer, and your self-respect resting on solid proof."
+ },
+ {
+  "id": "prog:aspect:sun:trine:saturn",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "saturn",
+   "aspect": "trine"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_saturn:trine"
+  ],
+  "text": "Patience and purpose sit on the same side of the table right now. With your progressed Sun trine your natal Saturn, your evolving identity works in calm partnership with planning, stamina, and reliable follow-through. Work that calls for long focus, steady habits, and quiet craft comes much more naturally than usual. Mentors, senior peers, and institutions tend to trust your word without needing loud salesmanship. In personal life, promises made or deepened during these seasons hold up well because you weigh choices with cool, unhurried eyes instead of passing mood. Money plans, household upkeep, and daily health habits take nicely to plain, repeatable systems that stick. Moving forward about one degree a year along an unbroken sweep, your progressed Sun keeps this grounded window open over two to three years. Nothing loud announces a trine like this, which brings its one mild hazard: when life runs smoothly on dependable tracks, you can settle into safe upkeep and forget to build anything larger. Treat this calm stretch as prime building weather. Lay firm bones under a career aim, learn a serious trade properly, or formalize a tie you want standing ten years from now. Steady effort compounds quietly once inner doubt steps aside. Even modest habits started here, such as steady savings, regular craft hours, or clear family agreements, tend to age remarkably well because they fit your real rhythm. Quiet discipline feels natural when it serves what you actually care about. Using these grounded seasons on purpose leaves behind lasting work and the quiet self-trust of knowing you can carry what you build."
+ },
+ {
+  "id": "prog:aspect:sun:opposition:saturn",
+  "family": "progression",
+  "when": {
+   "kind": "progression",
+   "mode": "aspect",
+   "body": "sun",
+   "natal": "saturn",
+   "aspect": "opposition"
+  },
+  "atomIds": [
+   "progression:aspect:sun~natal_saturn:opposition"
+  ],
+  "text": "Reality checks arrive in plain clothes when your progressed Sun stands directly across from your natal Saturn. Oppositions often look external at first. A tough boss, a partner carrying heavy duties, a tight budget, or an official rulebook seems to stand right in front of what you want. Look closer and that outer wall mirrors an honest inner review too. Plans you set in motion years ago come up for plain weighing now, showing cleanly which efforts built real weight and which ones leaned on luck or wishful thinking. Advancing about one degree each year with no backward loop, your progressed Sun holds this sober mirror steady across two to three years. Energy can feel slightly cooler than usual, making it tempting to read every firm boundary as rejection or turn stiff to guard your pride. Neither fighting every rule nor shrinking away in defeat serves you well here. Treat blunt pushback as free structural review: tighten loose joints, honor your word to the letter, and decline chores you cannot truly carry. In close bonds, plain accountability rebuilds trust far quicker than polished excuses. Give yourself fair credit for what holds up under weight as well, instead of counting only the cracks. Steady realism is not pessimism; it is simply knowing the true load your bridge can carry before crossing. Honest limits protect your stamina and keep your most important promises intact. By the time the angle widens, you see clearly where your true authority ends and another person's begins. Holding your own shape under honest scrutiny leaves you steadier, fairer, and quietly unshakeable."
+ }
+]

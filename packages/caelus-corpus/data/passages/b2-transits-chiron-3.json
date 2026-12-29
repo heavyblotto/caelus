@@ -1,0 +1,212 @@
+[
+  {
+    "id": "transit:chiron:conjunction:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "saturn",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "transit:chiron~natal_saturn:conjunction"
+    ],
+    "text": "The rules you built to keep life steady are now rubbing against an older tenderness. When transiting Chiron meets your natal Saturn, your working armor and the bruise beneath it occupy the same spot. You may feel raw around competence, duty, or the weight you have carried for years without complaint. Standards that once made you feel safe start feeling stiff, narrow, or oddly tiring. This is not a failure of your discipline. Chiron orbits between Saturn and Uranus on an oval fifty-year track, and when it lands on your Saturn, it points straight at the places where strict control has been doing the work of self-defense. At your job, habits of over-preparing or taking on extra tasks to dodge blame grow harder to keep up. Bosses, mentors, or rigid workplace rules may hit a nerve that catches you off guard, stirring up old doubts about whether your work ever measures up. In family life, duties you took on without thinking now ask for a frank second look. You might notice your body asking for saner pacing too, because pushing past fatigue no longer hides the strain. While Chiron draws near the exact degree, a low ache of not doing enough often shows up before any clear event explains it. The exact meeting brings the theme into daylight: a snag that sheer grit will not fix, a limit you cannot outwork, or a plain moment where acting tough stops working. As Chiron pulls past, the sting fades and practical rebuilding begins. Because Chiron pauses and turns retrograde each year, this meeting often crosses your Saturn three times across twelve to eighteen months, staying longer in slow parts of its orbit and shorter in fast ones. The first pass shows the sore seam in your structure. The backward sweep lets you drop harsh rules you never truly chose. The last pass lets you test a kinder, sturdier set of standards. Skip the urge to read a limit as a personal flaw or double down on rigid control. Real authority looks cleaner on the far side of this stretch. You keep the craft and steadiness Saturn gave you, while setting down the tense belief that you must never show a crack. People around you often trust your voice more after this, because it rests on lived truth instead of stiff polish."
+  },
+  {
+    "id": "transit:chiron:sextile:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "saturn",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_saturn:sextile"
+    ],
+    "text": "For once, your limits and your sore spots are not fighting each other. Transiting Chiron in sextile to your natal Saturn brings a calm, workable stretch for mending old cracks in how you handle duty, ambition, and self-respect. Nothing loud forces your hand here. Instead, you get a steady opening to look at a place where you have felt clumsy, late, or overly guarded, and to make quiet fixes that stick. At work, you spot practical ways to turn past stumbles into sound craft. A skill you fought to learn years ago now fits your hands, or you notice that your hard-won patience makes you a calm guide for someone newer who is hitting the exact wall you once hit. Talks with elders, bosses, or strict relatives go better when you state plainly what you can and cannot carry. Your daily routine gains from this weather too, since it is easier to tell helpful order apart from needless self-punishment. Even money and long-term plans respond well to modest, clear-eyed upkeep right now. While the sextile closes in, small doors open without fuss: a warm tip from a seasoned peer, a way to trim a heavy chore, or a cleaner plan for a long project. Right near exactness, your eye for sensible tweaks is sharpest. That makes it a fine time to set firmer, kinder limits or commit to steady daily practice. As Chiron separates, whatever habits you set in place keep paying quiet returns. Chiron turns retrograde once each year along its oval fifty-year path, so this sixty-degree link often swings past your natal Saturn two or three times across a year or more. If life is too crowded to use the first window, the return sweep brings back the same calm bench to work from. Sextiles wait on your effort, so the only real catch is letting busy days drown out how cooperative this season is. Use the room you have to tighten what is loose and soften what is too tight. Small, chosen repairs made in quiet months tend to outlast big shake-ups, leaving you on firmer ground long after the aspect fades."
+  },
+  {
+    "id": "transit:chiron:square:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "saturn",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "transit:chiron~natal_saturn:square"
+    ],
+    "text": "Something you have held together through sheer grit starts showing stress marks. Transiting Chiron square your natal Saturn brings sharp friction between the order you demand from yourself and an old soreness that will not stay boxed up. Tasks that felt fine last season can suddenly seem heavy, thankless, or stacked against you. You may bump into rigid rules, slow sign-offs, or stern people who poke right at your oldest doubts about being good enough. Your inner judge grows louder too. It tempts you either to work twice as hard to prove your worth or to pull back before anyone can grade you. Neither move eases the pinch. What this ninety-degree angle exposes is any rule in your life that turned into a cage instead of a support. At work, a role built on hiding your limits starts to chafe. It asks you to redesign the setup instead of just muscling through another quarter. At home, promises made out of guilt or fear of blame feel starkly wrong, and family habits around who keeps the peace come under real strain. Timing matters here because Chiron follows a long, stretched fifty-year track and turns retrograde once a year. While the square tightens, weight gathers in the background and small delays sting far more than they should. Around the exact pass, a clear pinch brings the mismatch into plain view and forces a choice about what you still want to defend. As Chiron pulls away, the heat drops and the real weak beam stands out clearly. Retrograde motion commonly delivers three exact hits across several seasons, so do not expect one brisk talk to settle the whole matter. The first contact shows where the frame bends. The backward turn catches you if you snap back into stiff defense. The last pass tests whether your new, fairer limits can hold real weight. Let the rub strip away brittle toughness. Discipline that leaves room for human limits turns out to be far stronger than rigid perfection, and you walk out knowing which duties are truly yours."
+  },
+  {
+    "id": "transit:chiron:trine:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "saturn",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "transit:chiron~natal_saturn:trine"
+    ],
+    "text": "Years of learning the hard way suddenly fit together like clean joinery. With transiting Chiron trine your natal Saturn, old letdowns stop feeling like marks against you and start working like seasoned judgment. You can look back at slow starts, missed turns, or places where you felt awkward without flinching and without dressing up the story. That plain-spoken steadiness changes how you move through ordinary days. Peers and friends sense that you are neither rattled by limits nor eager to fake cheer, so they turn to you when a tough job needs a cool head. Work that calls for patience, careful repair, or honest mentoring suits you well now. If you have kept a tense distance from a parent, elder, or boss, this trine makes room for calm respect without forcing fake warmth. You know your own weight and reach better, which quiets the urge to over-explain yourself or pick up chores that belong to someone else. Even your long-range goals look clearer when you judge them by craft rather than by speed. While Chiron moves into the trine, an unhurried sureness builds week by week. The exact touch marks a high, steady point where big choices feel sane and grounded, whether you are teaching a craft, reshaping a schedule, or stepping into a more solid role. Once Chiron separates, the ease tapers off gently and leaves behind whatever sound habits you built while the ground held firm. Because Chiron goes retrograde once a year on its oval fifty-year orbit, this flow often sweeps past your Saturn up to three times over a year to eighteen months. Early passes clarify what is ready to ripen; later passes let you polish the work and lock it in. A trine asks very little of you, which is its main snag: smooth water can tempt you to coast and leave your earned skill unused. Pick one concrete spot where you once felt unsure and give it lasting form. By the time Chiron moves on, the quiet steadiness you lend to others becomes one of the most solid assets you own."
+  },
+  {
+    "id": "transit:chiron:opposition:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "saturn",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "transit:chiron~natal_saturn:opposition"
+    ],
+    "text": "An outside standard stands directly across from your private doubts. Transiting Chiron opposite your natal Saturn puts the old tug-of-war between strict structure and raw vulnerability right out in the open. It usually shows up through another person, a demanding rulebook, or a stark limit outside your control. You might feel judged by a boss, boxed in by an office system, or stuck in a standoff with a partner where one of you plays the stern realist and the other holds the hurt. Watch how fast you want to pick one side of that line. When you play the tough one, someone nearby starts acting fragile or careless; when you feel bruised and blocked, the person across from you seems cold and unbending. Both halves belong to the same scene. At work, reviews, tight deadlines, or senior gatekeepers can wake an old fear that you are somehow not ready, even when your track record proves otherwise. In close ties, quiet bargains about who bears the heavy load and who gets to ask for help come up for frank review. The pace of this transit runs across months rather than days, shaped by Chiron's uneven fifty-year circuit and yearly retrograde loops. Tension climbs while Chiron closes in across the chart, often felt as rising friction with rules you used to shrug off. Near the exact pass, a crisp outside event or blunt talk puts the split on the table where neither side can dodge it. As the aspect separates, tempers cool and fair terms grow easier to spot. Expect two or three exact passes over a year or more as backward motion carries Chiron over the same degree again. Each return pass gives you a fresh shot at trading stiff roles for clear agreements. Do not read every firm limit as spite, and do not hide behind stoic pride when a real need goes unmet. Standing upright in full view, with both your strength and your edges plain to see, leaves you far harder to shake when later tests arrive."
+  },
+  {
+    "id": "transit:chiron:conjunction:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "uranus",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "transit:chiron~natal_uranus:conjunction"
+    ],
+    "text": "The part of you that will not fit the mold feels unusually raw right now. When transiting Chiron meets your natal Uranus, your drive for freedom runs straight into an old ache around belonging and being known. For years you may have used cool distance, quick wit, or abrupt exits to keep people from getting close enough to let you down. During this season, those nimble shields lose some of their power. You feel your own oddness more sharply, yet hiding it just to blend in feels unbearable too. Uranus moves slowly across decades, so your age group shares its broad backdrop, while this transit makes the theme personal in the exact spots where you guard your space. With friends and groups, you may suddenly tire of playing the lone wolf or feel stung when a circle expects you to toe the line. At work, stale routines grate on your nerves and bold, half-formed ideas push to come out before they feel neat. In love, you might surprise yourself with how much you want honest closeness rather than polite admiration from afar. Chiron's stretched fifty-year orbit bridges Saturn and Uranus, and its pace across your natal Uranus depends on whether that degree sits in Chiron's swift signs or its slow ones. Yearly retrograde stations often bring three exact touches, spanning from under a year in swift signs to nearly two in slow ones. A bright, edgy buzz usually hums while Chiron approaches. Around the exact touch, a clear jolt shows you where reflex rebellion has turned into its own cage. As Chiron pulls away and circles back on repeat passes, you get real time to build a freer life that does not need scorched bridges to stay open. Let yourself be offbeat without turning strangeness into a wall. Once you stop saying sorry for how your mind runs, and stop using shock to keep warmth at bay, your fresh streak turns from a lonely shield into a real gift others can meet."
+  },
+  {
+    "id": "transit:chiron:sextile:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "uranus",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_uranus:sextile"
+    ],
+    "text": "An unexpected side door opens beside a problem you thought had only heavy answers. Transiting Chiron sextile your natal Uranus gives you a brisk, nimble stretch for shaking loose an old sore spot without blowing up your daily life. Where you usually run the same careful drill around a tender subject, fresh angles suddenly pop into view. The mood feels alert and curious rather than stormy. You may run across an offbeat teacher, a clever tool, or a blunt friend outside your normal crowd whose plain words untangle months of stuck thought. At work, testing a new method, schedule, or format clears friction that stubborn effort never moved. You might pick up an inventive habit from a younger colleague or streamline a chore that has annoyed you for years. Social ties breathe easier too. You feel less pressure to play one fixed role and more interest in folks whose minds work differently from yours. Even old habits of guarding your space relax, because small tweaks give you air before resentment piles up. Watch how lightly the timing moves across the months. While Chiron closes in on the sixty-degree mark, quick sparks of interest nudge you toward small shifts you kept putting off. Near exactness, one clean trial or frank chat can reset a stale pattern surprisingly fast. As Chiron separates, the fresh approach blends into ordinary weeks, though annual retrograde loops along Chiron's fifty-year oval track often bring this sextile back a second and third time over a year or more. That long span lets you test a modest change on the first opening, refine it when Chiron swings back, and keep what works by the last pass. Sextiles never push you through the door, so clinging to safe habits lets the chance drift past unused. Try one bright, sensible experiment while the air is clear. Seeing that you can shift an old rut lightly, without waiting for a crisis to force your hand, stays handy for years to come."
+  },
+  {
+    "id": "transit:chiron:square:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "uranus",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "transit:chiron~natal_uranus:square"
+    ],
+    "text": "Restlessness hits a bruise you usually outrun. Transiting Chiron square your natal Uranus stirs up sudden heat wherever your life feels tight, dull, or fake, while poking a sore nerve about standing alone. One day you want to drop every duty and head for open air. The next day a small slight or quick change leaves you feeling oddly rattled and unmoored. Watch the itch to bolt before you know what you are truly leaving. Under this ninety-degree rub, the urge to shock, quit, or snap ties can hide a simpler hurt: feeling boxed in or unseen inside a role you outgrew. Group life and friendships often carry the spark. A team may push back on your best hunch, a friend may flip plans with no warning, or you may see that you stayed in a cramped circle just to dodge feeling odd. At work, abrupt shifts in tools, staff, or rules test your nerves and show where tight grip makes things worse. Even small disruptions to your daily schedule can feel louder than they are when your patience is already stretched thin. Because Chiron sweeps slowly along its uneven fifty-year track and turns retrograde once each year, this live-wire stretch rarely ends in one sharp jolt. Static builds while the square applies, making sleep lighter and fuses shorter. Near exactness, a sudden hitch, blunt clash, or flat refusal to keep acting fine forces the issue out of hiding. When Chiron pulls away, your pulse drops and you can tell real need apart from raw reflex. Repeat passes over twelve to eighteen months are common: the first hit rattles the bars, the retrograde turn catches any rash leap that missed the root cause, and the closing sweep asks for steady, chosen change. You do not have to pick between staying stuck and wrecking everything you care for. Real freedom grows when you face the sore spot with a cool head and change what truly pinches, leaving behind the old habit of mixing up chaos with strength."
+  },
+  {
+    "id": "transit:chiron:trine:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "uranus",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "transit:chiron~natal_uranus:trine"
+    ],
+    "text": "Being slightly out of step with the crowd stops feeling like a flaw. Transiting Chiron trine your natal Uranus brings an easy, open stretch in which your fresh streak and your lived wisdom back each other up. Traits that once made you feel odd, too blunt, or hard to pin down now read like plain strengths. You spot clever routes around stubborn snags, above all when standard advice leaves everyone else spinning their wheels. At work, you pair calm care with a ready knack for dropping tired rules that slow the whole team down. Friendships and group efforts run smoothly once you stop trimming your real views just to keep things polite. People who feel like outsiders themselves often seek you out now, since you offer warmth without asking them to shrink or blend in. Sudden changes in plans or daily life shake you far less than usual. Instead of bracing against a curveball, you pivot fast and find the useful space inside it. Even old tension around your need for room in close ties eases, because you can ask for space without sounding cold. On the calendar, Chiron's stretched fifty-year orbit and yearly retrograde loops give this trine plenty of time to work, often brushing your natal Uranus three times across several seasons. Flow builds smoothly as the angle applies, bringing bright hunches and looser shoulders. Around exact passes, clean leaps, frank talks, and timely shifts click into place with very little drag. As Chiron separates, the lively breeze settles down and leaves behind whatever freer habits you actually put to use. The sole trap of a trine is letting good ideas stay half-built in your head because nothing forces your hand. Give one bold insight a real shape: drop a stale routine, share honest work, or back a plan that fits how you truly think. Staying plainly yourself without turning sharp or cold makes quiet room for others to set their masks down too."
+  },
+  {
+    "id": "transit:chiron:opposition:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "uranus",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "transit:chiron~natal_uranus:opposition"
+    ],
+    "text": "Other people's sudden moves keep brushing right against your own tender nerves. Transiting Chiron opposite your natal Uranus puts abrupt shifts, independence, and bold choices right across from you, turning close ties and outer events into a bright mirror. A partner may ask for more space out of the blue. A teammate may walk away from an old pact, or fast changes in your field may force you to adapt quicker than feels safe. Watch what makes your chest tighten first. Often the very wild streak that bugs you in someone else points right at a part of yourself you keep on a short leash to stay safe. In love and close bonds, the balance between warmth and room needs fresh air. Clinging tight makes the other person pull harder, while acting cool and detached hides how much the tie still counts. Work and group circles can jolt you too, with quick shake-ups or loud newcomers who question habits nobody dared touch before. Because Chiron takes about fifty years to circle the sky and turns retrograde once a year, this standoff across the chart usually plays out in chapters stretching well past a year. Its uneven path means it lingers far longer in some signs than in others. While the opposition builds, you may feel growing buzz between your wish for steady ground and a restless tug toward change. The exact contact often lines up with a crisp surprise or plain truth from outside that cracks an old habit wide open. As Chiron separates, the shock fades and you can see which shifts were overdue. Retrograde passes bring the theme back around so you can meet it with calm footing instead of firing back on impulse. Skip both traps: do not lock up against every turn, and do not scatter good ties just to prove nobody owns you. Staying open and upright while the wind shifts builds a steady freedom no outside jolt can easily knock flat."
+  },
+  {
+    "id": "transit:chiron:conjunction:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "neptune",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "transit:chiron~natal_neptune:conjunction"
+    ],
+    "text": "A mist you have lived inside for years begins to thin, showing both the grace and the cracks underneath. Transiting Chiron conjunct your natal Neptune brings a deeply open stretch where ideals, quiet hopes, and old habits of tuning out meet plain truth. You may feel extra porous to the mood of a room or a friend, picking up silent grief or subtle charm long before anyone speaks. At the same time, sweet illusions wear thin. A dream you never tested, a habit of excusing bad acts to keep peace, or a quiet wish for someone to rescue you from hard choices loses its hold. That clearing can sting at first, bringing brief waves of letdown or tired eyes, yet real relief waits just underneath it. In art, music, writing, or quiet study, this is a rich time for making something true rather than slick. Even ordinary work benefits when you stop chasing perfection and let honest craft speak for itself. In love and close ties, blurred edges show their cost fast. Giving until you run dry, or hoping someone will guess your unspoken needs, leaves you worn thin and sore. Chiron's oval fifty-year orbit moves at uneven speed, staying from about a year and a half up to eight years in a sign, and its yearly retrograde pauses mean this conjunction often touches your natal Neptune three times across twelve to eighteen months. While applying, a mild haze or odd longing often drifts in with no clear cause. Near exactness, the fog parts enough to show one dear hope as it truly stands. Through separating weeks and return visits, tender feeling slowly turns solid as you build clean limits around rest, time, and care. Skip grand escapes and do not scold yourself for trusting softer stories before. Kindness does not vanish when fantasy fades. It simply grows sturdy enough to sit beside real human flaws without melting or turning away."
+  },
+  {
+    "id": "transit:chiron:sextile:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "neptune",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "transit:chiron~natal_neptune:sextile"
+    ],
+    "text": "Your mind's eye grows steady when you stop asking it to hide what hurts. Transiting Chiron sextile your natal Neptune opens a gentle, useful span where deep feeling and plain sense walk side by side. Subtle moods that normally feel foggy or hard to hold become easier to name, shape, and put to work. Painters, writers, players, and anyone drawn to quiet craft often feel fresh truth enter their work now. You care less about looking grand and more about hitting one clean, real note. In close ties, your listening grows deeper without costing you your own footing. You can sit with a friend's ache or doubt without rushing to fix it and without soaking it up as your own load. Daily life also gains from simple pauses: quiet walks, unhurried mornings, and real sleep restore far more than usual when you guard space for them. At work, a calm hunch can show you a kinder way through a knot that pure force kept tightening. Notice how modest the pace feels across the months. As Chiron closes in on the sixty-degree link, a quiet softening enters your mood, making stiff grudges harder to keep warm. Around exactness, gut sense and plain action line up cleanly, opening gentle doors for craft, forgiveness, or kinder limits. Once Chiron pulls away, the soft lift fades gently and leaves behind whatever calmer habits you kept up. Because Chiron turns retrograde once each year along its oval fifty-year track, this smooth angle often revisits your natal Neptune two or three times over a year or more. Early passes sketch the tone; later passes help you turn it into steady routine. Sextiles never shout over a packed calendar, so rushing nonstop is the surest way to miss this gift. Guard small pockets of quiet and watch what rises when the noise drops. Fine instinct becomes genuinely useful once you give it simple, solid form in daily life."
+  },
+  {
+    "id": "transit:chiron:square:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "neptune",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "transit:chiron~natal_neptune:square"
+    ],
+    "text": "Where you hoped something would stay clean or spotless, hard ground pushes back. Transiting Chiron square your natal Neptune sets up a sharp clash between fond ideals and an old sore spot that hates being let down. Disappointment lands harder than usual now, above all with people, causes, or dreams you placed up high. You may learn that a fuzzy promise at work has no real backing, that a friend cannot fill the role you quietly gave them, or that smoothing over friction has left a dull ache untended. Fog can creep in too, making it tempting to zone out, stall, or chase easy escapes whenever clear facts sting. Read the unease as sharp contrast rather than defeat. What this ninety-degree angle tests is where soft, leaky edges leave you exposed. In creative or spiritual work, the gap between a big vision and clumsy drafts can feel bleak until you let the work stay human and real. In love and family ties, trying to save folks who never asked, or waiting in silence for someone to save you, leads straight to quiet anger. Money or shared plans can also turn murky if anyone leaves key terms implied rather than stated plainly. Timing stretches this lesson across months because Chiron's stretched fifty-year path includes a yearly retrograde turn. Mist and mild doubt tend to thicken as the square applies. Near the exact pass, one blunt detail cuts right through the haze and forces an honest look at facts you wished to skip. As Chiron separates, the sting cools and plain next steps come into focus. Across a full turn of the seasons and beyond, retrograde sweeps commonly make three exact contacts: first the jolt of seeing clearly, then a second round to catch old evasions sneaking back, and last a firmer hold on honest boundaries. Put deals in plain words, check hazy claims twice, and let people show you who they really are. An open heart lasts far longer when it rests behind clear eyes and firm, readable edges."
+  },
+  {
+    "id": "transit:chiron:trine:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "neptune",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "transit:chiron~natal_neptune:trine"
+    ],
+    "text": "You can feel the undercurrent in a room right now without losing your own ground. Transiting Chiron trine your natal Neptune brings a smooth, humane stretch where deep empathy, creative sense, and plain realism move together easily. Old griefs or lingering regrets soften on their own, not because you talked yourself out of them, but because a wider view quietly settles in. You spot the mixed motives behind human mistakes and forgive small stumbles quicker, your own included. In creative work, fresh shapes arrive with less strain. Writing, music, design, or hands-on craft flows best now when you trust simple truth over heavy polish. In daily bonds, friends and coworkers find your company unusually steady, since you listen without judgment and without faking bright answers when life hurts. Even work choices gain quiet grace when you pause long enough to check whether a plan feels right in your gut instead of forcing a yes out of sheer pressure. Rest and quiet time feed your spirit more deeply during these months too. Across the calendar, this easy angle rarely hurries you. As Chiron approaches, tight knots around past letdowns gently loosen. Around exactness, quiet moments of meaning, fresh artistic flow, or warm peace with an old wound arrive with very little push. As Chiron moves off, the soft glow tapers smoothly while leaving your steadier mercy intact. Because Chiron reverses course once a year on its uneven fifty-year circuit, the trine often traces your natal Neptune up to three times across twelve to eighteen months, bringing repeat spans of calm weather. Its sole hitch is drifting: warm feeling can glide by as sweet daydreaming if you never give it hands and feet. Ground the tone in one real thing, whether a finished piece of craft, a plain act of care, or a kinder daily pace. Quiet grace counts most when it shows up in ordinary, steady deeds that outlast the season."
+  },
+  {
+    "id": "transit:chiron:opposition:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "chiron",
+      "natal": "neptune",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "transit:chiron~natal_neptune:opposition"
+    ],
+    "text": "It is easy right now to view someone across from you through a haze of longing or letdown. Transiting Chiron opposite your natal Neptune draws soft edges, unspoken hopes, and tender mirages straight into your ties with other people. Someone new may seem oddly shining or fragile, tempting you to pour big dreams into them before you know their real ways. On the flip side, a long-time partner, peer, or guide can suddenly look hard to read, vague, or smaller than the picture you quietly built around them. Pay close heed to mixed cues. Wherever terms stay unspoken, crossed wires pile up fast, and trying to guess what another person feels leaves both sides worn out. At work, fuzzy roles or rosy promises need plain talk before quiet bitterness collects in the corners. Checking shared facts early keeps a small slip from turning into a major breach of trust. In close bonds, watch the pull to act as savior or wait for silent rescue. Real care grows from honest limits, not guesswork. Because Chiron moves slowly along its oval fifty-year track and stops to turn retrograde each year, this opposition unfolds in waves rather than one brief night. Fog usually gathers while Chiron applies across the sky, making small doubts loom twice their real size. Near exactness, a frank talk or plain fact tends to clear a mist that hung between you and someone else. During the separating weeks, simpler ground returns and you can sort true warmth from wishful hope. Retrograde loops commonly carry Chiron back over the exact opposite point two or three times over many months. Each pass checks whether the plain sight from the first round actually held up in daily life. Ask direct questions instead of filling blank spots with daydreams, and let other people stay human rather than turning them into symbols. Once the mirage lifts, you gain something far sturdier than a spotless ideal: the quiet ease of meeting real people on solid ground."
+  }
+]

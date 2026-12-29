@@ -24,19 +24,55 @@ import b1Aspects19 from "../data/passages/b1-aspects-19.json" with { type: "json
 import b1Aspects20 from "../data/passages/b1-aspects-20.json" with { type: "json" };
 import b1Aspects21 from "../data/passages/b1-aspects-21.json" with { type: "json" };
 import b1Aspects22 from "../data/passages/b1-aspects-22.json" with { type: "json" };
+import b1AspectsBiquintile1 from "../data/passages/b1-aspects-biquintile-1.json" with { type: "json" };
+import b1AspectsBiquintile2 from "../data/passages/b1-aspects-biquintile-2.json" with { type: "json" };
+import b1AspectsBiquintile3 from "../data/passages/b1-aspects-biquintile-3.json" with { type: "json" };
+import b1AspectsCeres1 from "../data/passages/b1-aspects-ceres-1.json" with { type: "json" };
+import b1AspectsCeres2 from "../data/passages/b1-aspects-ceres-2.json" with { type: "json" };
+import b1AspectsJuno1 from "../data/passages/b1-aspects-juno-1.json" with { type: "json" };
+import b1AspectsJuno2 from "../data/passages/b1-aspects-juno-2.json" with { type: "json" };
+import b1AspectsLilith1 from "../data/passages/b1-aspects-lilith-1.json" with { type: "json" };
+import b1AspectsLilith2 from "../data/passages/b1-aspects-lilith-2.json" with { type: "json" };
+import b1AspectsPallas1 from "../data/passages/b1-aspects-pallas-1.json" with { type: "json" };
+import b1AspectsPallas2 from "../data/passages/b1-aspects-pallas-2.json" with { type: "json" };
+import b1AspectsQuintile1 from "../data/passages/b1-aspects-quintile-1.json" with { type: "json" };
+import b1AspectsQuintile2 from "../data/passages/b1-aspects-quintile-2.json" with { type: "json" };
+import b1AspectsQuintile3 from "../data/passages/b1-aspects-quintile-3.json" with { type: "json" };
+import b1AspectsSemisquare1 from "../data/passages/b1-aspects-semisquare-1.json" with { type: "json" };
+import b1AspectsSemisquare2 from "../data/passages/b1-aspects-semisquare-2.json" with { type: "json" };
+import b1AspectsSemisquare3 from "../data/passages/b1-aspects-semisquare-3.json" with { type: "json" };
+import b1AspectsSesquiquadrate1 from "../data/passages/b1-aspects-sesquiquadrate-1.json" with { type: "json" };
+import b1AspectsSesquiquadrate2 from "../data/passages/b1-aspects-sesquiquadrate-2.json" with { type: "json" };
+import b1AspectsSesquiquadrate3 from "../data/passages/b1-aspects-sesquiquadrate-3.json" with { type: "json" };
+import b1AspectsVesta1 from "../data/passages/b1-aspects-vesta-1.json" with { type: "json" };
+import b1AspectsVesta2 from "../data/passages/b1-aspects-vesta-2.json" with { type: "json" };
+import b1CeresHouses from "../data/passages/b1-ceres-houses.json" with { type: "json" };
+import b1CeresSigns from "../data/passages/b1-ceres-signs.json" with { type: "json" };
 import b1ChironHouses from "../data/passages/b1-chiron-houses.json" with { type: "json" };
 import b1ChironSigns from "../data/passages/b1-chiron-signs.json" with { type: "json" };
 import b1Dignities01 from "../data/passages/b1-dignities-01.json" with { type: "json" };
 import b1Dignities02 from "../data/passages/b1-dignities-02.json" with { type: "json" };
 import b1Dignities03 from "../data/passages/b1-dignities-03.json" with { type: "json" };
 import b1Dignities04 from "../data/passages/b1-dignities-04.json" with { type: "json" };
+import b1JunoHouses from "../data/passages/b1-juno-houses.json" with { type: "json" };
+import b1JunoSigns from "../data/passages/b1-juno-signs.json" with { type: "json" };
 import b1JupiterHouses from "../data/passages/b1-jupiter-houses.json" with { type: "json" };
 import b1JupiterSigns from "../data/passages/b1-jupiter-signs.json" with { type: "json" };
 import b1MarsHouses from "../data/passages/b1-mars-houses.json" with { type: "json" };
 import b1MarsSigns from "../data/passages/b1-mars-signs.json" with { type: "json" };
 import b1McSigns from "../data/passages/b1-mc-signs.json" with { type: "json" };
+import b1MeanLilithHouses from "../data/passages/b1-mean-lilith-houses.json" with { type: "json" };
+import b1MeanLilithSigns from "../data/passages/b1-mean-lilith-signs.json" with { type: "json" };
 import b1MercuryHouses from "../data/passages/b1-mercury-houses.json" with { type: "json" };
 import b1MercurySigns from "../data/passages/b1-mercury-signs.json" with { type: "json" };
+import b1MinorAspectsJupiter from "../data/passages/b1-minor-aspects-jupiter.json" with { type: "json" };
+import b1MinorAspectsMars from "../data/passages/b1-minor-aspects-mars.json" with { type: "json" };
+import b1MinorAspectsMercury from "../data/passages/b1-minor-aspects-mercury.json" with { type: "json" };
+import b1MinorAspectsMoon from "../data/passages/b1-minor-aspects-moon.json" with { type: "json" };
+import b1MinorAspectsOuter from "../data/passages/b1-minor-aspects-outer.json" with { type: "json" };
+import b1MinorAspectsSaturn from "../data/passages/b1-minor-aspects-saturn.json" with { type: "json" };
+import b1MinorAspectsSun from "../data/passages/b1-minor-aspects-sun.json" with { type: "json" };
+import b1MinorAspectsVenus from "../data/passages/b1-minor-aspects-venus.json" with { type: "json" };
 import b1MoonHouses from "../data/passages/b1-moon-houses.json" with { type: "json" };
 import b1MoonSigns from "../data/passages/b1-moon-signs.json" with { type: "json" };
 import b1NatalRetrogrades from "../data/passages/b1-natal-retrogrades.json" with { type: "json" };
@@ -47,6 +83,8 @@ import b1OnDsc from "../data/passages/b1-on-dsc.json" with { type: "json" };
 import b1OnIc from "../data/passages/b1-on-ic.json" with { type: "json" };
 import b1OnMc from "../data/passages/b1-on-mc.json" with { type: "json" };
 import b1OutOfBounds from "../data/passages/b1-out-of-bounds.json" with { type: "json" };
+import b1PallasHouses from "../data/passages/b1-pallas-houses.json" with { type: "json" };
+import b1PallasSigns from "../data/passages/b1-pallas-signs.json" with { type: "json" };
 import b1Patterns01 from "../data/passages/b1-patterns-01.json" with { type: "json" };
 import b1Patterns02 from "../data/passages/b1-patterns-02.json" with { type: "json" };
 import b1PlutoHouses from "../data/passages/b1-pluto-houses.json" with { type: "json" };
@@ -56,6 +94,8 @@ import b1SaturnHouses from "../data/passages/b1-saturn-houses.json" with { type:
 import b1SaturnSigns from "../data/passages/b1-saturn-signs.json" with { type: "json" };
 import b1Signature01 from "../data/passages/b1-signature-01.json" with { type: "json" };
 import b1Signature02 from "../data/passages/b1-signature-02.json" with { type: "json" };
+import b1SouthNodeHouses from "../data/passages/b1-south-node-houses.json" with { type: "json" };
+import b1SouthNodeSigns from "../data/passages/b1-south-node-signs.json" with { type: "json" };
 import b1SunHouses from "../data/passages/b1-sun-houses.json" with { type: "json" };
 import b1SunSigns from "../data/passages/b1-sun-signs.json" with { type: "json" };
 import b1TrueNodeHouses from "../data/passages/b1-true-node-houses.json" with { type: "json" };
@@ -64,6 +104,8 @@ import b1UranusHouses from "../data/passages/b1-uranus-houses.json" with { type:
 import b1UranusSigns from "../data/passages/b1-uranus-signs.json" with { type: "json" };
 import b1VenusHouses from "../data/passages/b1-venus-houses.json" with { type: "json" };
 import b1VenusSigns from "../data/passages/b1-venus-signs.json" with { type: "json" };
+import b1VestaHouses from "../data/passages/b1-vesta-houses.json" with { type: "json" };
+import b1VestaSigns from "../data/passages/b1-vesta-signs.json" with { type: "json" };
 import type { Passage, PassageSet } from "./types.js";
 
 const set = (id: string, family: PassageSet["family"], data: unknown): PassageSet => ({
@@ -96,19 +138,55 @@ export const passageSets: PassageSet[] = [
   set("b1-aspects-20", "aspect", b1Aspects20),
   set("b1-aspects-21", "aspect", b1Aspects21),
   set("b1-aspects-22", "aspect", b1Aspects22),
+  set("b1-aspects-biquintile-1", "aspect", b1AspectsBiquintile1),
+  set("b1-aspects-biquintile-2", "aspect", b1AspectsBiquintile2),
+  set("b1-aspects-biquintile-3", "aspect", b1AspectsBiquintile3),
+  set("b1-aspects-ceres-1", "aspect", b1AspectsCeres1),
+  set("b1-aspects-ceres-2", "aspect", b1AspectsCeres2),
+  set("b1-aspects-juno-1", "aspect", b1AspectsJuno1),
+  set("b1-aspects-juno-2", "aspect", b1AspectsJuno2),
+  set("b1-aspects-lilith-1", "aspect", b1AspectsLilith1),
+  set("b1-aspects-lilith-2", "aspect", b1AspectsLilith2),
+  set("b1-aspects-pallas-1", "aspect", b1AspectsPallas1),
+  set("b1-aspects-pallas-2", "aspect", b1AspectsPallas2),
+  set("b1-aspects-quintile-1", "aspect", b1AspectsQuintile1),
+  set("b1-aspects-quintile-2", "aspect", b1AspectsQuintile2),
+  set("b1-aspects-quintile-3", "aspect", b1AspectsQuintile3),
+  set("b1-aspects-semisquare-1", "aspect", b1AspectsSemisquare1),
+  set("b1-aspects-semisquare-2", "aspect", b1AspectsSemisquare2),
+  set("b1-aspects-semisquare-3", "aspect", b1AspectsSemisquare3),
+  set("b1-aspects-sesquiquadrate-1", "aspect", b1AspectsSesquiquadrate1),
+  set("b1-aspects-sesquiquadrate-2", "aspect", b1AspectsSesquiquadrate2),
+  set("b1-aspects-sesquiquadrate-3", "aspect", b1AspectsSesquiquadrate3),
+  set("b1-aspects-vesta-1", "aspect", b1AspectsVesta1),
+  set("b1-aspects-vesta-2", "aspect", b1AspectsVesta2),
+  set("b1-ceres-houses", "planet-in-house", b1CeresHouses),
+  set("b1-ceres-signs", "planet-in-sign", b1CeresSigns),
   set("b1-chiron-houses", "planet-in-house", b1ChironHouses),
   set("b1-chiron-signs", "planet-in-sign", b1ChironSigns),
   set("b1-dignities-01", "dignity", b1Dignities01),
   set("b1-dignities-02", "dignity", b1Dignities02),
   set("b1-dignities-03", "dignity", b1Dignities03),
   set("b1-dignities-04", "dignity", b1Dignities04),
+  set("b1-juno-houses", "planet-in-house", b1JunoHouses),
+  set("b1-juno-signs", "planet-in-sign", b1JunoSigns),
   set("b1-jupiter-houses", "planet-in-house", b1JupiterHouses),
   set("b1-jupiter-signs", "planet-in-sign", b1JupiterSigns),
   set("b1-mars-houses", "planet-in-house", b1MarsHouses),
   set("b1-mars-signs", "planet-in-sign", b1MarsSigns),
   set("b1-mc-signs", "mc-sign", b1McSigns),
+  set("b1-mean-lilith-houses", "planet-in-house", b1MeanLilithHouses),
+  set("b1-mean-lilith-signs", "planet-in-sign", b1MeanLilithSigns),
   set("b1-mercury-houses", "planet-in-house", b1MercuryHouses),
   set("b1-mercury-signs", "planet-in-sign", b1MercurySigns),
+  set("b1-minor-aspects-jupiter", "aspect", b1MinorAspectsJupiter),
+  set("b1-minor-aspects-mars", "aspect", b1MinorAspectsMars),
+  set("b1-minor-aspects-mercury", "aspect", b1MinorAspectsMercury),
+  set("b1-minor-aspects-moon", "aspect", b1MinorAspectsMoon),
+  set("b1-minor-aspects-outer", "aspect", b1MinorAspectsOuter),
+  set("b1-minor-aspects-saturn", "aspect", b1MinorAspectsSaturn),
+  set("b1-minor-aspects-sun", "aspect", b1MinorAspectsSun),
+  set("b1-minor-aspects-venus", "aspect", b1MinorAspectsVenus),
   set("b1-moon-houses", "planet-in-house", b1MoonHouses),
   set("b1-moon-signs", "planet-in-sign", b1MoonSigns),
   set("b1-natal-retrogrades", "natal-retrograde", b1NatalRetrogrades),
@@ -119,6 +197,8 @@ export const passageSets: PassageSet[] = [
   set("b1-on-ic", "angle-conjunction", b1OnIc),
   set("b1-on-mc", "angle-conjunction", b1OnMc),
   set("b1-out-of-bounds", "out-of-bounds", b1OutOfBounds),
+  set("b1-pallas-houses", "planet-in-house", b1PallasHouses),
+  set("b1-pallas-signs", "planet-in-sign", b1PallasSigns),
   set("b1-patterns-01", "pattern", b1Patterns01),
   set("b1-patterns-02", "pattern", b1Patterns02),
   set("b1-pluto-houses", "planet-in-house", b1PlutoHouses),
@@ -128,6 +208,8 @@ export const passageSets: PassageSet[] = [
   set("b1-saturn-signs", "planet-in-sign", b1SaturnSigns),
   set("b1-signature-01", "signature", b1Signature01),
   set("b1-signature-02", "signature", b1Signature02),
+  set("b1-south-node-houses", "planet-in-house", b1SouthNodeHouses),
+  set("b1-south-node-signs", "planet-in-sign", b1SouthNodeSigns),
   set("b1-sun-houses", "planet-in-house", b1SunHouses),
   set("b1-sun-signs", "planet-in-sign", b1SunSigns),
   set("b1-true-node-houses", "planet-in-house", b1TrueNodeHouses),
@@ -136,4 +218,6 @@ export const passageSets: PassageSet[] = [
   set("b1-uranus-signs", "planet-in-sign", b1UranusSigns),
   set("b1-venus-houses", "planet-in-house", b1VenusHouses),
   set("b1-venus-signs", "planet-in-sign", b1VenusSigns),
+  set("b1-vesta-houses", "planet-in-house", b1VestaHouses),
+  set("b1-vesta-signs", "planet-in-sign", b1VestaSigns),
 ];

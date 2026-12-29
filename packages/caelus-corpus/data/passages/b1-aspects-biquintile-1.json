@@ -1,0 +1,332 @@
+[
+  {
+    "id": "natal:aspect:sun:biquintile:moon",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "moon",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:sun~moon:biquintile",
+      "aspect:moon~sun:biquintile"
+    ],
+    "text": "Your outer goals and your private feelings work together through steady, hands-on craft. With your Sun and Moon linked by a 144-degree biquintile, ease between head and heart is never passive luck. You shape daily life on purpose so what you aim to build also feeds what you need inside. Gradually, you work out which habits keep your spirits level, which rooms help you think, and which kinds of work leave you hollow even when they look impressive on paper. You tend to test routines the way a good cook tests a recipe, adjusting hours, company, and quiet time until the whole week feels true to your skin. At home and in close ties, you build small customs that carry lasting weight. Shared dinners, dependable check-ins, and quiet ways of marking ordinary weeks make the people around you feel genuinely known. Friends and partners trust that your outer promises match your real mood, since you rarely say yes while silently resenting the cost. That very talent for orderly living hits a snag whenever you expect every mood to fit a neat design. Raw grief, sudden temper, or plain restlessness refuse to follow a tidy schedule, and you can grow sharp with yourself when an off day spoils your rhythm. Loved ones sometimes feel that pressure too, since honest emotion rarely looks as poised in someone else as it does in your own head. At work, that same personal rhythm stands out right away. You bring warmth and gut sense into structured tasks, and colleagues often notice that your choices come from a settled center rather than a hunger for applause. Creative roles suit you well, especially projects that reward patient care for tone, pacing, and human feeling. You enjoy making things that hold up in daily use, whether a clear plan, a well-run team, or a piece of art with real pulse. That deliberate poise works best when the life you design still leaves breathing room for surprise, so unplanned emotion has a real place inside your steady habits."
+  },
+  {
+    "id": "natal:aspect:sun:biquintile:mercury",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "mercury",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:sun~mercury:biquintile",
+      "aspect:mercury~sun:biquintile"
+    ],
+    "text": "In a standard Earth-centered sky, Mercury never pulls more than about twenty-eight degrees away from the Sun, so a 144-degree biquintile between them belongs to heliocentric, harmonic, or other non-geocentric chart work. Symbolically, it brings your core will and your speaking mind together through deliberate skill. You do not merely hold opinions or collect facts. You work on how an idea is built, tuned, and voiced until it carries your unmistakable stamp. Turning a tangled subject into direct English gives you real satisfaction, and people often look to you when a noisy room needs three clear points everyone can grasp. Even your private notebooks and side projects tend to show an eye for clean structure. In work and study, your mind gravitates toward roles where sharp thought and personal voice carry equal weight. Writing, teaching, editing, design, research, and strategy all give you room to revise a draft, test an idea from fresh angles, and sharpen a model until the logic clicks shut. Borrowed slogans rarely hold your interest; you prefer to take a concept apart and put it back together in your own words. Pride still gets tangled up with intellect from time to time. Because your arguments feel tightly bound to your identity, blunt critique of an idea can sting like a slight against who you are. Under pressure, you catch yourself polishing a clever defense before listening to what you missed, or rehearsing hard conversations in advance until the warmth drains out of them. In friendships and close bonds, good talk remains one of your truest ways of showing care. You listen closely to how people word their worries, then hand them back a cleaner picture of what they actually mean. A thoughtful note or a well-timed question from you can linger in someone's head for weeks. Your quick mind does its finest work when clarity serves live exchange, leaving room for rough drafts, candid mistakes, and unscripted back-and-forth."
+  },
+  {
+    "id": "natal:aspect:sun:biquintile:venus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "venus",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:sun~venus:biquintile",
+      "aspect:venus~sun:biquintile"
+    ],
+    "text": "Because Venus reaches at most about forty-eight degrees from the Sun as viewed from Earth, their biquintile belongs to heliocentric, harmonic, or non-geocentric charts rather than a regular geocentric sky. As a symbolic link, it weaves your personal drive with a trained eye for grace, proportion, and sensory pleasure. You notice how spaces look, how sentences sound, and how small gestures land on other people. Beauty is never mere icing for you. The right lighting, tone, or layout changes how a whole room feels, and you know how to arrange those details without making a show of it. Your sense of style owes little to brief fads and much to patient judgment. In your working life, you tend to shine in design, hosting, art, curation, mediation, or any role where good taste and calm authority back each other up. Even in ordinary office or technical settings, you find ways to make tools cleaner, smoother, and kinder to use. People notice that your finished work has poise, and they often ask for your eye before a project goes public. In love and social life, you bring warmth, good timing, and close attention to detail. You spot what delights the people you care about and show affection through well-chosen gifts, welcoming rooms, or a meal made with real care. Friends relax around you because you make ordinary evenings feel considered without turning stiff. Good taste only works against you when it becomes a shield. You can smooth over real friction just to keep the room pleasant, or silently measure your worth by whether others admire your poise. At times, fussing over small details keeps you tweaking a project long past the day it was ready to be shared. Everything deepens once candor outranks polish: when rough edges, honest disagreement, and unguarded warmth share the room, your eye for beauty carries real substance."
+  },
+  {
+    "id": "natal:aspect:sun:biquintile:mars",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "mars",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:sun~mars:biquintile",
+      "aspect:mars~sun:biquintile"
+    ],
+    "text": "Personal will and physical drive work together in you like a well-trained hand. A natal biquintile linking your Sun and Mars gives your ambition a crisp, practical edge. Rather than throwing energy around at random, you aim your effort at a concrete target where form, timing, and skill count. Whether you are training your body, building a trade, learning an instrument, or fixing a stubborn machine, you enjoy meeting real resistance and tuning your method until hard moves look spare and effortless. You take honest pleasure in getting better through repetition, noticing how small shifts in grip, timing, or posture unlock twice the result with half the strain. At work, you stand out when a task asks for both nerve and steady follow-through. People see quickly that you do not sit around waiting for ideal weather. You sketch a sensible approach, test it in motion, and refine it on the fly. Contests and tight deadlines can bring out your finest focus, especially when the game rewards strategy over loud bravado. Even when plans stall, you prefer taking one useful swing over circling the same worry in a meeting. In close ties and friendships, you tend to show love through doing rather than long speeches. Tackling a tough project side by side, helping a friend move house, or standing up cleanly for someone you care about feels natural to your pulse. Everyday life gets edgy mainly when you start treating ordinary moments like a skill contest. You can grow short with people who move at a slower pace or decide by mood instead of a plan. Sometimes you push right past real tiredness because slowing down feels like losing your edge, and small snags at home or work can set off a needless clash over whose method is sharper. Real mastery needs no constant proof; once you can set the tools down and enjoy an evening without a scoreboard, your drive stays steady and generous."
+  },
+  {
+    "id": "natal:aspect:sun:biquintile:jupiter",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "jupiter",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:sun~jupiter:biquintile",
+      "aspect:jupiter~sun:biquintile"
+    ],
+    "text": "Big ideas rarely stay floating in midair when your hands get hold of them. With the Sun and Jupiter joined by a natal biquintile, your sense of purpose pairs with a structured feel for growth and meaning. Instead of leaning on vague hope or easy luck, you look for the clear pattern that turns a broad hunch into something others can actually use. You gather lessons from travel, reading, mentors, and unfamiliar customs, then weave what you learn into an outlook that feels unmistakably yours. What sets your curiosity apart is follow-through: you love asking how a large idea works on Tuesday morning, not just in a late-night debate. In friendships and partnerships, you prize humor, open minds, and room to keep learning. Hosting lively dinners, trading books, planning shared trips, and introducing friends from separate circles who click at once all feed your spirit. Small, rigid rooms where nobody is allowed to ask why drain you fast. Yet that gift for big patterns carries its own blind side. You can grow too fond of your own tidy map of how life works, talking over quieter voices or rushing to turn raw pain into a neat moral lesson before anyone is ready. Strong faith in a smart design tempts you to stack too much onto one week, convinced that clever planning will stretch twenty-four hours further than they actually go. In work, this pairing suits teaching, publishing, leadership, enterprise, law, or any path where a wide view must turn into real plans and practical reach. People warm to your encouragement because it rests on real thought rather than empty pep talks. Groups often lean on you when they need both fresh courage and a sensible route forward. Your outlook grows genuinely wise whenever your broad frame stays open to setbacks, unmapped detours, and other people's slower timing."
+  },
+  {
+    "id": "natal:aspect:sun:biquintile:saturn",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "saturn",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:sun~saturn:biquintile",
+      "aspect:saturn~sun:biquintile"
+    ],
+    "text": "Long-horizon craft comes naturally when the Sun stands in a natal biquintile to Saturn. You sense early that lasting work needs limits, patience, and honest weight, yet those limits feel less like a prison wall and more like the wood frame that lets a house stand square. Slow practice and careful groundwork rarely bore you. You take steady pride in mastering the real mechanics of a trade, an art, or a role until the skill sits firmly in your bones. Where faster peers chase quick applause and move on, you stay with a craft through the dry middle stretch and come out the other side with work that speaks for itself. In your working life, trust builds around you gradually rather than through flash. You prefer designing sound systems, honing hard skills, and turning out work that still holds its shape long after the first buzz fades. When a group faces a messy plan, people look to you for sturdy scaffolding, because you see both the aim and the exact load each piece can carry. Your reputation usually rests on real proof: things you build tend to stay standing. At home and in close bonds, your care speaks through dependable action. You keep your word when schedules get tight, remember small duties without being asked, and stand beside loved ones during lean stretches. Friends know that if they call you in a real jam, you will show up with calm hands instead of empty noise. Dry strictness is what you have to watch for. Because order serves you so well, play, naps, or aimless afternoons can look like wasted hours, and you grade yourself harshly whenever output dips. Shouldering heavy tasks alone for too long is a related habit, fed by the unspoken belief that doing a thing right means holding every piece yourself. Discipline lands with far more warmth once you can joke, share the load, and enjoy an afternoon with zero measurable results."
+  },
+  {
+    "id": "natal:aspect:sun:biquintile:uranus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "uranus",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:sun~uranus:biquintile",
+      "aspect:uranus~sun:biquintile"
+    ],
+    "text": "Fresh thinking works best for you when it builds something real. With the Sun biquintile Uranus in your birth chart, your independent streak does not settle for loud rebellion or shock value. You want your odd angle to solve a stubborn puzzle, fix a clumsy habit, or create a body of work nobody else could have made. You spot hidden ruts in routines everyone else accepts on sight, and you have the focus to redesign them so the new version actually runs smoothly in practice. Even your hobbies and daily habits often carry an inventive twist, as if you enjoy seeing how much lighter life gets when you drop one needless convention. At work, you come alive where invention meets real execution. Tech, experimental art, independent consulting, reform, or carving out a one-of-a-kind role all give your mind traction. People often notice that your ideas land ahead of the crowd yet remain direct enough to explain clearly to skeptics. You do not just tear down old walls; you sketch better doors and test the hinges yourself. Teams rely on you when standard playbooks stop working and someone needs a calm head with a fresh angle. Cool distance can still pose as freedom when a job or relationship asks for steady repetition. Part of you grows edgy and steps back into detached analysis, or invents clever twists just to avoid feeling boxed in. Writing off older methods too fast is a sister habit, costing you simple usefulness merely because it looks ordinary. In friendships and love, you look for candor, wit, and mutual respect for breathing room. You click with people who hold their own minds and do not ask you to shrink into stale social roles. Shared curiosity and honest talk matter far more to you than rigid ritual. Your originality rings truest when you stay present through unglamorous weeks beside the people you care about, proving that your freedom is sturdy and warm."
+  },
+  {
+    "id": "natal:aspect:sun:biquintile:neptune",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "neptune",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:sun~neptune:biquintile",
+      "aspect:neptune~sun:biquintile"
+    ],
+    "text": "Your imagination wants a real tool in its hands. A natal biquintile between the Sun and Neptune links personal identity with subtle vision, giving you a gift for turning mood, music, image, or deep empathy into something concrete. Unlike loose daydreams that melt away by noon, your intuition sharpens once you sit down with an instrument, a sketchbook, a notebook, a camera, or a human puzzle that calls for gentle tact. You sense the unspoken mood of a room and catch soft nuances others walk right past, yet you can also shape those impressions so other people feel them clearly. Giving form to elusive feelings brings you deep satisfaction, as if invisible threads finally have a sturdy loom to rest on. Work that blends art, story, sound, design, contemplation, or attentive care often brings out your best hours. Even in practical jobs, you carry a rare feel for timing, kindness, and vivid metaphor that takes the frost off rigid rooms. People often confide in you without planning to, drawn by a presence that feels steady, observant, and unhurried. In love and close friendships, you bring gentle imagination and a real wish to see the best in someone. Long walks, shared songs, calm evenings, and unhurried presence say far more to you than loud displays. You notice small gestures of grace and remember them long after others move on. Subtle drift is what trips you up most often. When blunt facts clash with a fond picture of a person or a plan, blurring the rough lines and putting off direct choices lets confusion pile up. Tuning yourself too closely to another person's hopes or moods can also pull your own goals out of focus. Vision holds its sharpest edge when ordinary structure sits beside it: clear agreements, simple schedules, and frank talk about what is on the table keep your creative eye rooted in real life."
+  },
+  {
+    "id": "natal:aspect:sun:biquintile:pluto",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "pluto",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:sun~pluto:biquintile",
+      "aspect:pluto~sun:biquintile"
+    ],
+    "text": "Going deep is not just a brief mood for you; it is a skill you hone on purpose. When your Sun connects to Pluto by a natal biquintile, personal will and sharp insight work together with focused, exact force. Surface fixes and polite fluff rarely hold your interest. Whether you are digging into a knotty subject, fixing a broken team, shaping an intense work of art, or sorting out human motives, you strip away clutter until only the real, load-bearing core stays standing. You tend to notice the hidden flaw in a plan long before it fails, and you have the stomach to address it directly instead of painting over the crack. At work, this gives you unusual calm when the stakes climb. While other people scatter in a storm or dodge an awkward fact, you lock onto the root cause and rebuild from the ground up. Investigation, strategy, finance, repair, medicine, research, and demanding creative work all suit your taste for honest weight. Others sense that you do not play small games for applause; you care about what actually holds when pressure hits. In private life, your loyalty runs deep and total. You favor a handful of real, tested ties over a crowd of light chats, and you spot at once when someone is sincere versus putting on a show. Friends trust you with hard truths because you neither gossip nor panic. Depth turns costly only when it hardens into tight control. Reading subtext so fluently makes it tempting to hunt for hidden motives inside ordinary mistakes, or to keep parts of yourself locked behind closed doors long after someone has proved trustworthy. Nonstop personal overhauls carry a similar strain, as though simple ease meant going soft. You carry real weight without tactics: when minor bumps stay minor and trusted people can meet you unguarded, your gift for renewal becomes warm, durable strength."
+  },
+  {
+    "id": "natal:aspect:sun:biquintile:chiron",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "chiron",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:sun~chiron:biquintile",
+      "aspect:chiron~sun:biquintile"
+    ],
+    "text": "Hard-won experience turns into real craft when the Sun forms a biquintile with Chiron in your chart. Most people carry tender spots where things once felt awkward, exposed, or slightly out of step, yet you have a rare knack for studying those sore places closely and shaping what you learn into a useful, personal gift. Rather than hiding behind slick poise or pretending nothing ever stung, you build calm authority out of honest knowledge of how things crack and how they mend. People feel a steady candor around you. You do not talk down to learners, and you rarely flinch when someone admits they feel lost or behind. That direct respect puts nervous rooms at ease faster than polish ever could. In friendships and love, you draw people who are tired of acting polished all the time. Your humor is often dry, warm, and sharp about human folly without ever turning mean, and loved ones feel safe dropping their guard beside you. Still, tying your whole worth to being the mender or the wise outsider narrows your life. Brushing off honest praise with a quick joke, or stepping into helper shoes before anyone gets a chance to care for you in return, keeps closeness slightly one-sided. Lingering doubt about belonging sometimes drives you to over-prepare just to feel allowed to take up room. In work, this angle brings real heart to teaching, mentoring, hands-on repair, practical care, writing, or any calling where patient skill and human tact count more than flash. You tend to spot the exact small tweak that helps someone get moving again, because you have spent time testing real workarounds on your own road. Even outside helping roles, you notice what gets overlooked and how to fit tools and spaces to real human limits. You do not need a broken problem in front of you to count; carrying your earned tact lightly lets both work and closeness breathe."
+  },
+  {
+    "id": "natal:aspect:sun:biquintile:true_node",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "true_node",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:sun~true_node:biquintile",
+      "aspect:true_node~sun:biquintile"
+    ],
+    "text": "Stepping into unfamiliar ground feels like active studio work when your Sun connects to the North Node by a biquintile. You carry a steady hunch about where your life wants to stretch next. Rather than sitting back and hoping chance drags you forward, you practice the voice, poise, and habits that fresh chapter calls for. Familiar routines and well-worn roles can feel cozy enough on the surface, yet your real spark wakes up whenever you walk into a room that asks for a braver, newer version of you. You sense the difference between comfortable repetition and true growth, and you enjoy the honest work of turning an awkward new skill into second nature. In work and public life, you build sturdy bridges between abilities you already own and wider fields that at first feel slightly out of reach. You watch people who embody the traits you want to develop, borrow useful methods without copying their style, and take on projects that pull your confidence forward. Roles that once looked daunting soon start fitting like a coat tailored to your frame. Allies, mentors, and friends matter deeply here too. You tend to spot people whose outlook widens your map, and you show up to shared ventures with real focus and preparation. Good company often speeds your stretch without forcing it. Trouble creeps in if personal growth turns into a strict syllabus. Wanting to perform your next stage smoothly can make you impatient with the clumsy, half-baked middle where real learning actually happens. When every small decision gets treated like a grand test of your direction, ordinary days grow heavier than they need to be. Curiosity keeps that forward pull light on its feet: a new chapter always looks rough around the edges before it feels fluent, and your willpower meets fresh ground best with humor and nerve."
+  },
+  {
+    "id": "natal:aspect:moon:biquintile:mercury",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "mercury",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:moon~mercury:biquintile",
+      "aspect:mercury~moon:biquintile"
+    ],
+    "text": "Feelings and language find a crisp, human fit when the Moon stands in a natal biquintile to Mercury. You catch tiny shifts in voice, posture, and household mood right away, and you carry a refined knack for turning those subtle cues into clear, warm words. Friends often call you when they cannot quite explain what is eating at them, because you hear the feeling beneath their sentences and help put direct language around it without turning the talk melodramatic. Memory works closely with speech for you as well; old stories, family jokes, and small turns of phrase stay vivid in your mind and give your voice real texture. In family ties and romance, honest conversation keeps closeness alive. A short note left on the table, a detail remembered from months back, or a calm talk over tea holds real emotional weight for you. You want partners and kin who talk things through rather than leaving silence to fester. Neat phrasing has one sneaky drawback, though: it can stand in for actually feeling what hurts. Under strain, your mind races ahead to sort, label, or rehearse a tender talk so tidily that unvarnished feeling never gets room to breathe. Over-explaining your moods so nobody misreads you turns a simple moment of hurt into a full report. At work, this pairing serves writing, reporting, teaching, mediation, editing, client care, or any role where sharp reading of people meets clear speech. You notice what an audience is really worried about even when nobody asks the question out loud, and you adjust your tone on the spot. You also bring handy order to everyday life, tuning lists, home plans, and daily habits until errands run with less drag. Your verbal gift hits its deepest note when quiet presence sits right beside it, giving an emotion time to land unedited before your mind shapes it into sentences."
+  },
+  {
+    "id": "natal:aspect:moon:biquintile:venus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "venus",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:moon~venus:biquintile",
+      "aspect:venus~moon:biquintile"
+    ],
+    "text": "Atmosphere is an art you shape with real skill. With your Moon linked to Venus by a natal biquintile, gut feeling and aesthetic taste back each other up in tangible, repeatable ways. You notice at once how light, texture, sound, and pacing change the mood of a room, and you have a talent for turning ordinary spaces into places where guests drop their shoulders and exhale. Comfort for you is rarely lazy luxury. It is an active practice expressed through cooking, music, fabrics, gardening, design, or the small thoughtful touches that make daily life feel cared for. Even on a tight budget or a busy week, you know how one warm lamp, a tidy table, or a well-made meal shifts the whole tone of an evening. In love and family life, you are tender, attentive to the senses, and generous with warmth. You notice how someone takes their morning coffee or which tune lifts their spirits after a rough week, and you weave those small facts into everyday care. Loved ones tend to remember how safe and seen they feel in your company. Keeping things pleasant can still turn into your default way of feeling secure. When tension rises, you rush to smooth feathers, pour tea, or change the subject instead of naming an honest hurt that needs daylight. Pouring too much energy into everyone else's ease leaves you faintly resentful later when nobody notices how tired you are. In your working life, this sensitivity shines in hosting, design, food, caregiving, art, curation, or team settings where steady goodwill keeps hard jobs moving. Coworkers feel calmer around you because you sense human needs before small snags turn into sore feelings, and your finished work carries a welcoming touch. Grace holds twice as much warmth when candor sits beside it, because real love easily survives an awkward talk."
+  },
+  {
+    "id": "natal:aspect:moon:biquintile:mars",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "mars",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:moon~mars:biquintile",
+      "aspect:mars~moon:biquintile"
+    ],
+    "text": "Gut instinct turns swiftly into useful motion with the Moon biquintile Mars in your chart. Instead of letting strong feelings sit stuck in your chest or burst out as sloppy temper, you steer emotional heat into practiced physical work, quick problem-solving, and fierce care. When something touches your heart, your hands want a job to do: cooking a warm pot of soup, fixing a loose hinge, going for a hard run, organizing help, or stepping up directly for someone who needs backup. Movement often clears your head faster than sitting still ever will, and your instincts sharpen once you get into motion. In work, you bring brisk drive paired with sharp instinct for people. You read a team's morale fast and sense when to push forward, when to clear a jam, and how to spark momentum without wasting breath. Hands-on trades, sports, active operations, kitchen work, and lively independent ventures all give this link room to shine. People respect that you back up strong feelings with real sweat rather than loud talk. At home and in close ties, your affection has pulse, candor, and directness. You would rather have an honest disagreement and clear the air than sit through a week of stiff politeness, and you show devotion through real effort as much as kind words. Friends know you are quick on your feet when someone they love is in trouble. Swift action only gets in the way when it crowds out slower feelings. If a friend or partner feels sad or unsure, your first urge is to fix the problem on the spot, missing that they wanted steady company before a plan. On your own side, staying busy and capable doubles as a tidy disguise for softer aches, burying tender feelings under a stack of finished chores. Courage carries an easier grace when stillness has a seat at the table, so a quiet mood gets to settle before you put it to work."
+  },
+  {
+    "id": "natal:aspect:moon:biquintile:jupiter",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "jupiter",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:moon~jupiter:biquintile",
+      "aspect:jupiter~moon:biquintile"
+    ],
+    "text": "Your sense of home widens easily to include more of the world when the Moon forms a natal biquintile with Jupiter. Emotional memory and a hunger for meaning work together in an open, structured way. You collect stories, family recipes, books, customs, and local quirks, then arrange them into a warm circle where different kinds of people feel welcome. Where light cheerfulness can stay thin, your hospitality carries range and depth. It grows out of real curiosity about how other people live and what sustains them. You often feel most settled when your private life stays connected to larger ideas, wider places, and a steady stream of learning. In family and close friendships, you prize laughter, big tables, and room to grow. Shared trips, old holidays adapted to fit your real life today, and long evenings of storytelling keep your heart full. Newcomers rarely stay strangers for long around you because you draw them into the talk with genuine interest. That wide heart runs into trouble mainly when it outpaces your actual stamina. Enjoying the role of generous host or upbeat voice makes it easy to absorb too many people's worries. You can also wave away your own smaller aches with bright talk until tiredness catches up. Fondness for a rosy picture of family or community makes ordinary friction harder to name out loud. In work and community life, this angle favors teaching, hosting, publishing, cultural exchange, or local leadership. During flat or anxious stretches, you lift a group's spirits without brushing off how people feel. You pair warm encouragement with real follow-through. Even a routine gathering or brief workshop feels richer under your care because you remember both the big point and the small human comfort. Generosity holds its truest weight when it respects honest limits. Giving your own need for rest and small-scale truth real care keeps your warmth steady."
+  },
+  {
+    "id": "natal:aspect:moon:biquintile:saturn",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "saturn",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:moon~saturn:biquintile",
+      "aspect:saturn~moon:biquintile"
+    ],
+    "text": "Calm emotional structure is the distinctive mark of your Moon biquintile Saturn. Feelings do not scatter or swamp you easily, not because you feel less than others, but because you have a practiced knack for giving inner life solid form. Through simple daily rituals, steady work, thoughtful care of your space, and loyal memory, you build an emotional base that holds firm in rough weather. People sense an unhurried steadiness when you enter a stressed room. When a household or a workplace loses its footing, you are often the one who lowers the noise, checks the facts, and spots the next sensible move. That calm self-command rarely needs to raise its voice to hold weight. In career and practical life, you shine where durable follow-through, long-range care, and sound judgment count. Keeping an archive, tending a garden, managing family affairs, organizing complex logistics, or mentoring steadily over the long haul all fit your tempo. Others trust you with delicate tasks because your mood does not swing wildly with every headline or minor snag. In love and kinship, your devotion proves itself over the long run rather than in brief bursts. You handle practical chores without fanfare, guard secrets faithfully, and stay beside your people long after fair-weather friends drift off. A reliable presence in hard months says more for you than grand promises ever could. Reserve is where that steadiness tightens too far. Because self-control feels dignified, you often show love mostly through duty while leaving warm words unsaid, leaving loved ones unsure how deeply they move you. Unstructured emotional moments where no clear task tells you how to help make you oddly fidgety, as if plain comfort were harder to offer than a fixed roof. Composure turns from armor into shelter the moment tenderness shows up without a chore attached and trusted people get to see your softer needs."
+  },
+  {
+    "id": "natal:aspect:moon:biquintile:uranus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "uranus",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:moon~uranus:biquintile",
+      "aspect:uranus~moon:biquintile"
+    ],
+    "text": "Your private life runs on a fresh, inventive beat of its own. With the Moon and Uranus linked by a natal biquintile, gut feeling and an independent spark pair smoothly once you leave room to build personal habits outside standard molds. You read emotional patterns fast, almost like spotting the wiring behind plaster, and you often invent smart, humane workarounds for domestic or family ruts that leave other people stuck. Home for you may look eclectic, flexible, or set around unusual hours and projects, yet it holds together well because you shaped it around your real nature instead of inherited rules. When a habit goes stale, you rarely wait long to complain; you tweak the layout, change the rhythm, and watch the whole week lighten up. In love and friendships, you prize honesty, dry humor, and bonds that survive stretches of space without turning cold. You rarely cling, and you guard a partner's elbow room as firmly as your own. Odd conversations, late-night ideas, and friends from varied walks of life keep your heart awake. Clever detachment is the one reflex that gets in the way. If a tie feels heavy or overly routine, you step back into cool commentary, reshuffle your daily schedule overnight, or assume nobody else could keep up with your pace anyway. Loved ones who rely on steadier cues misread your hunger for air as sudden coolness unless you say what you need out loud. At work, this pairing gives you quick intuition and calm footing whenever plans pivot midstream. Creative labs, independent research, group organizing, or lively teams that welcome new methods let you join human warmth with crisp originality. People enjoy how easily you see past stiff habits to find an approach that feels both humane and fresh. When you name your private rhythms openly for the people who count, your originality keeps relationships awake without leaving anyone guessing where they stand."
+  },
+  {
+    "id": "natal:aspect:moon:biquintile:neptune",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "neptune",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:moon~neptune:biquintile",
+      "aspect:neptune~moon:biquintile"
+    ],
+    "text": "Subtle perception turns into a fine working sense when your Moon sits in a biquintile to Neptune. Music, light, dream images, and unspoken moods reach you with rare clarity. You also carry a practiced ability to shape those soft impressions into art, refuge, or gentle care. Rather than getting swamped by ambient feeling, you find a craft or daily habit that holds it steadily. Songwriting, photo work, fiction, thoughtful design, or tender care all give your fine eye a real home. Even small choices like the music playing in your kitchen or the colors on your walls carry real weight for your inner peace. People often feel oddly understood in your presence, as though you listen past stiff surface talk to the kinder truth underneath. In your working life, rooms that leave space for nuance, imagination, and human warmth draw out your best focus. Harsh, purely rushed settings wear you down fast. You catch subtle shifts in tone or timing that strict checklists miss, making you a valued presence in creative and people-centered fields. In romance and family ties, you offer poetic care, deep patience, and a gift for carving out peaceful hours during noisy weeks. Shared films, walks near water, and unhurried companionship feed you more deeply than crowded parties ever do. Quiet loyalty means more to you than loud promises. Open feeling still needs a clear frame around it. Left unchecked, you soak up a household's unspoken worry and mistake it for your own dark mood. When bills, errands, or blunt talks stack up, private daydreaming can pull you off course. In close love, a fondness for seeing someone's brightest promise tempts you to look past concrete actions right in front of you. Rich imagination serves daily life best beside simple anchors: regular meals, dedicated creative hours, and spoken agreements keep your sensitivity clear."
+  },
+  {
+    "id": "natal:aspect:moon:biquintile:pluto",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "pluto",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:moon~pluto:biquintile",
+      "aspect:pluto~moon:biquintile"
+    ],
+    "text": "Emotional sight goes straight to the roots in your chart without losing calm. A natal biquintile between the Moon and Pluto pairs deep gut awareness with a trained hand for handling heavy feelings, private shifts, and unspoken dynamics. Polite surface noise rarely fools you for long. Within minutes of meeting someone, you sense what they truly protect, fear, or want, yet you hold that insight with tact instead of stirring up drama. When old habits or chapters outlive their use, you clear them out deliberately, turning upheaval into cleaner ground rather than clinging to what has gone hollow. Even in ordinary weeks, you notice how small private choices reshape your home atmosphere and inner strength. At work, this steady clarity makes you a strong fit for research, crisis work, restoration, careful advising, or creative arts that face hard emotional truth and renewal. You stay level when others flinch at tough material, sorting out what can be mended and what needs to end. People sense an unspoken steadiness in you that invites honest talk. In family ties and close bonds, your care runs private and fierce. You guard the trust of the people you love without wavering, and friends often call you first during major losses or life turns. Small talk rarely holds you for long; you would rather share one candid hour at the kitchen table than ten light chats. Composure itself can become a hiding place. Because you read others so sharply, you keep your own tender needs locked behind calm competence, testing loyalty from a distance before letting anyone close. Old slights sometimes simmer under a smooth exterior, or concern slips into subtly steering a loved one's choices under the cover of protection. When trusted people get to see you before every piece is neatly sorted, watchfulness softens into real closeness and lasting renewal."
+  },
+  {
+    "id": "natal:aspect:moon:biquintile:chiron",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "chiron",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:moon~chiron:biquintile",
+      "aspect:chiron~moon:biquintile"
+    ],
+    "text": "Real-life tact marks your Moon biquintile Chiron. Old memories around home, belonging, or tender feelings may have shown you right where the sore spots sit, yet you carry an uncommon knack for shaping that awareness into steady, useful kindness. Rather than turning old hurts into drama or locking your heart behind thick walls, you read unspoken distress in others and meet it with calm, direct care. People who feel slightly out of place in a room often drift toward you, sensing that your welcome is genuine and free of smug advice. You know what it feels like to stand at the edge of a group, so you naturally pull up an extra chair before anyone has to ask. In close ties, you offer unhurried listening and a rare willingness to let loved ones be messy and human. Friends trust that they can show up tired or unsure at your door without getting lectured or judged. Helper mode can still snap on so fast that your own needs slide to the back of the shelf. You track tiny dips in everyone else's mood while brushing off your own tiredness, and asking straight out for comfort feels awkward because handling things alone seems safer. Over time, carrying everyone else's rough day in silence leaves you depleted even in loving company. In work and local circles, this angle lends a distinct human touch to mentoring, hosting, caregiving, teaching, honest writing, or hands-on work built around repair and continuity. You spot the small oversight that leaves someone feeling left out, and you mend a strained room without pulling focus onto yourself. Even in brisk jobs, your calm human sense keeps minor hurts from turning into lasting rifts. Your hard-earned tenderness stays warm and sturdy once care flows in both directions and you accept the same simple kindness from loved ones that you offer so easily."
+  },
+  {
+    "id": "natal:aspect:moon:biquintile:true_node",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "true_node",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:moon~true_node:biquintile",
+      "aspect:true_node~moon:biquintile"
+    ],
+    "text": "Daily habit and forward stretch learn to pull on the same rope when the Moon connects to the North Node by a natal biquintile. For plenty of people, emotional comfort tugs hard toward the familiar past while ambition aims somewhere new. You have a practical talent for adjusting home rhythms, routines, and social circles so they actually back up where you are headed. You notice when an old family script or cozy habit has gone flat, and you reshape it piece by piece rather than waiting for a crisis to force change. Little shifts in how you start your morning, furnish your room, or spend your weekends add up to real momentum. You rarely treat comfort and growth as enemies, preferring to test what helps you stay centered while reaching further. In work and public life, this lets you step into fresh rooms without losing your emotional footing. You tend to build workspaces, small rituals, and steady friendships that keep your center calm while you grow into bigger duties or unfamiliar fields. Because your private base evolves alongside your goals, big leaps rarely leave you feeling unmoored for long. In close ties, you warm to people who feel both steady and forward-looking, companions who cheer on who you are becoming instead of pinning you to an older role. Shared meals and honest talks with people walking their own fresh paths feed your courage. Impatience with ordinary human need is the main kink in the rope. On tired days, you judge yourself for wanting familiar warmth, mistaking rest for sliding backward, or manage your feelings so neatly that raw emotion feels out of place. Loyalty to old family expectations tugs softly against your newer path from time to time as well. Comfort and stretch work best as allies here: honoring what truly restores you keeps your private routine turning into steady fuel for what comes next."
+  },
+  {
+    "id": "natal:aspect:mercury:biquintile:venus",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "mercury",
+      "b": "venus",
+      "aspect": "biquintile"
+    },
+    "atomIds": [
+      "aspect:mercury~venus:biquintile",
+      "aspect:venus~mercury:biquintile"
+    ],
+    "text": "Mercury and Venus never separate beyond roughly seventy-six degrees in an Earth-centered sky, which places their 144-degree biquintile in heliocentric, harmonic, or non-geocentric chart frameworks rather than ordinary geocentric geometry. Interpreted symbolically, this fifth-harmonic angle pairs a nimble mind with fine aesthetic judgment through deliberate craft. You pay close attention to rhythm, word choice, visual balance, and social grace, tuning how an idea is presented until shape and meaning reinforce each other. Whether you are writing a tough note, shaping a tune, laying out a page, or guiding a tense talk, you search for phrasing that lands clearly without needless sting. Ugly clutter or sloppy wording catches your eye right away, and you take real pleasure in sanding down rough corners until a message flows naturally. Even an everyday email or casual story gets a light polish once it passes through your hands. In love and friendship, playful talk, thoughtful letters, shared books or music, and close listening keep warmth lively. You show care through well-chosen words and small aesthetic touches that prove you truly paid attention. Smooth phrasing only turns against you when it crowds out blunt truth. In a tense clash, picking the prettier line over the harder fact tempts you to soften a problem that actually needs direct speech. Over-editing your own remarks in real time strips live conversation of its honest punch. In work, this link shines in writing, lyrics, design, editing, teaching, diplomacy, and client roles where winning trust depends on both sharp sense and real charm. People often recall your wit, since you spot fine ironies and share subtle views with a light touch backed by patient care. Even complex or dry topics grow warmer and easier to follow once you put your voice on them. Elegance earns real trust when direct truth sits right inside it, giving your speech both grace and unmistakable weight."
+  }
+]

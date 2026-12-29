@@ -1,0 +1,338 @@
+[
+  {
+    "id": "transit:sun:semisextile:sun",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "sun",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:sun~natal_sun:semisextile"
+    ],
+    "text": "Roughly a month before or after your birthday season, your usual style of moving through the day sits just one notch beside the mood of the week. Nothing breaks down or stalls. Still, your normal way of asserting yourself needs slight tuning to match the pace around you. You feel awake and steady, only slightly out of step with the room, like walking beside a friend whose stride is half an inch shorter than yours.\n\nIn daily work, this light thirty-degree angle shows up through small timing tweaks rather than big turning points. A routine you rely on feels a shade too brisk or too slow for the tasks sitting on your desk. Talks with coworkers run smoothly once you match their tempo instead of waiting for them to match yours. Even your physical energy asks for minor tweaks, such as eating lunch earlier or changing the order of your afternoon errands.\n\nWith family, friends, or a partner, mild differences in pace pop up around ordinary plans. One person wants to head out early while the other prefers a slow morning, or a casual evening plan shifts at the last minute. None of it calls for a serious talk. Small, practical trade-offs clear the air right away and keep good humor intact.\n\nThe Sun moves forward cleanly every day without pausing or turning back, so this mild spell lasts only a few days and returns on a steady yearly clock. A day or two before the angle tightens, you often pick up a faint restlessness, a quiet hint that your schedule needs one small trim. Around the peak day, the tiny mismatch stands out clearly enough that you spot what feels slightly off in your habits, posture, or aims. Within a day or two after exactness, the light friction dissolves and leaves your routine running cleaner than before.\n\nBecause the nudge is gentle, it is easy to miss unless you watch small physical and mental cues. You handle these days best when you treat minor delays or odd timing as useful feedback about your bandwidth. Over the years, these quiet side-steps teach you how to tune your energy early, long before tiredness or conflict forces a bigger reset."
+  },
+  {
+    "id": "transit:sun:quincunx:sun",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "sun",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:sun~natal_sun:quincunx"
+    ],
+    "text": "Your core vitality meets a few days of awkward sideways pressure. What the week asks of you feels foreign to your natural temperament, yet there is no open rival to fight. Instead, your regular habits and the immediate demands on your time seem written in two different manuals. Forcing your standard playbook straight ahead tends to burn more fuel than it gives back.\n\nTwice a year, the Sun sweeps cleanly through this angle in a handful of days, moving straight ahead at a steady clip without looping back. On the approach, an unfocused annoyance often creeps in as small duties pile up at odd angles. Around the peak, the mismatch grows clear enough that you see which habit or expectation no longer fits your real stamina. Once the Sun moves past exactness, the off-balance tension eases fast and leaves a useful practical fix behind.\n\nAt work, tasks may arrive with formats, rules, or pacing that rub against how you prefer to lead. You can feel mildly overlooked in a meeting, not because anyone opposes you, but because your strengths are being judged by a strange yardstick. Pride makes these moments harder than they need to be. When you adjust your approach to fit the actual room, results come with far less strain.\n\nYour body also sends clear signals during this stretch. Pushing past low steam just to prove you can keep up usually backfires, leaving you irritable by evening. Better sleep, steadier meals, and a trimmed to-do list keep your footing solid. In personal life, someone close may ask for something fair that simply catches you on the wrong foot. A brief internal tug arises between guarding your independence and bending to meet the hour.\n\nYou get the best out of this short, off-angle stretch when you drop the urge to win every hour on sheer willpower. Small course corrections restore your confidence much faster than waiting for the week to match your preferred rhythm, and they remind you how adaptable you really are."
+  },
+  {
+    "id": "transit:sun:semisextile:moon",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "moon",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:sun~natal_moon:semisextile"
+    ],
+    "text": "Small everyday nudges point out the quiet gap between your daytime agenda and your private emotional comfort. Your plans are clear, yet your mood, appetite, and need for ease hum on a slightly neighboring frequency. Neither side crowds out the other. There is no real storm here, only a mild reminder that your inner state and your outer checklist work better after a brief check-in.\n\nAround home and family, this light contact plays out through modest daily details. You want to finish a useful chore while also craving a quiet hour on the couch. You might spot a small household habit that no longer fits how everyone actually lives. In chats with relatives or housemates, brief moments of cross-talk clear up fast once you state what you need in plain words instead of hoping others guess your mood.\n\nAt work, you remain steady and reliable, though you tend to favor familiar tools and calm company over noisy socializing. You may catch yourself feeling slightly tender about small schedule changes, then realize a quick stretch or warm meal resets your whole outlook. Paying attention to basic comfort keeps minor fretfulness from coloring your decisions.\n\nBecause the Sun sweeps forward cleanly without stalling, each of its two yearly passes lasts only a few days. As the angle begins to form, a light emotional fidgetiness can surface, hinting that your mind has run slightly ahead of your feelings. On the peak day, the contrast between what you mean to do and how you actually feel stands out plainly, making small fixes obvious. As the transit pulls clear over the next day or two, that faint tug fades and your mood falls comfortably back in line with your tasks.\n\nPeople often rush past quiet days like these without seeing how much smoother life feels when small comforts get their due. When rest, good food, and an unhurried pace get modest room alongside your duties, low-grade irritation stays away and you feel settled in your own skin."
+  },
+  {
+    "id": "transit:sun:quincunx:moon",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "moon",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:sun~natal_moon:quincunx"
+    ],
+    "text": "Outer goals and inward emotional safety pull along mismatched tracks for a few days. An uneasy background static settles in, hard to blame on any single event. You feel called to show up, produce, or stay upbeat while a quieter side of you longs for shelter, privacy, or a totally different rhythm. Both pulls are real, and neither cancels the other out, so trying to jam them into one mood feels forced.\n\nHome life and outside duties form the main arena for this pinch. A family matter can cut across a focused work block, or a public task asks you to skip a personal ritual that normally keeps you steady. Feelings sit closer to the surface than usual. Casual remarks from coworkers, friends, or kin can land slightly sideways even when no offense was meant. You also spot quickly when you are stretching yourself thin to keep everyone else happy while ignoring your own fatigue. Honest limits around your time work far better than silent grumbling.\n\nPersonal habits around rest, eating, and downtime matter more than usual during this stretch. When you ignore a tired body to chase an arbitrary deadline, your mood frays fast. Giving yourself an uncluttered evening or a simple quiet hour repairs more than hours of brooding.\n\nMoving straight ahead twice each year, the Sun carries each awkward pass through in just a few days without turning back. Leading into exactness, you may notice odd touchiness or vague restlessness before you even know what stirred it. At the height of the pass, the split between outward duty and inner comfort becomes obvious, nudging you to reshuffle your hours rather than push through on empty. After the peak clears, the background noise drops fast and your steadiness returns.\n\nYou fare well here when you stop forcing your feelings to obey your calendar or letting a brief mood hijack your whole week. Each need works better in its own pocket of the day, turning an off-kilter spell into plain proof of how much steadier you run when private life has real room."
+  },
+  {
+    "id": "transit:sun:semisextile:mercury",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "mercury",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:sun~natal_mercury:semisextile"
+    ],
+    "text": "A fresh slant of daylight catches your usual thinking habits, prompting small edits in how you speak, read, and sort details. Your mind stays crisp, yet incoming facts do not drop neatly into your favorite folders without a touch of translation. That mild mismatch turns out to be useful, because it wakes up your curiosity without overloading your schedule.\n\nIn work and daily errands, small wrinkles pop into view before they become headaches. A draft note reads much cleaner once you swap two lines. A messy calendar runs smoothly when you move one call by thirty minutes. A familiar problem gives way to a neighboring method you had never tried before. Chats with peers, siblings, or neighbors may hit one tiny beat of confusion where you realize you are using different words for the same idea. Bridging that small gap leaves the exchange brisk and clear.\n\nThis light solar visit moves swiftly forward and finishes in a few days, returning on its steady annual round with no stalling or reverse drift. On the way in, a mild hum of stray thoughts and minor scheduling quirks draws your eye. Right around the exact contact, one concrete detail, wording choice, or practical question snaps into focus, showing where a small tweak lifts the whole plan. As the Sun pulls away over the next couple of days, your thoughts fall back into a smooth track while keeping the sharper phrasing or tidier habit you just found.\n\nOutside of work, light reading, short trips, and casual talks carry a pleasant sense of discovery. You pick up small tips by listening closely to people whose daily routines look slightly different from yours. Even a brief pause before sending a reply helps you catch an overlooked tone or missing fact.\n\nReal value comes out of this quiet transit when you stay open to small fixes instead of treating your first draft as set in stone. That steady habit of fine-tuning your words and plans keeps paying off long after these brief days roll past."
+  },
+  {
+    "id": "transit:sun:quincunx:mercury",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "mercury",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:sun~natal_mercury:quincunx"
+    ],
+    "text": "Your immediate goals and your everyday thinking style talk past each other for a short stretch. Simple explanations feel oddly slippery, as if the facts you gather and the story you want to tell sit at a crooked angle. Nothing is wrong with your mind. Your usual shortcuts simply do not translate straight across to the problem sitting on your desk, so a routine choice takes a small detour before things click.\n\nMisread messages, overlapping errands, and messy notes are common marks of this off-beat window. At work, you might finish a brief talk and realize you answered the question you expected instead of the one actually asked. Forms, travel times, and step-by-step details benefit from a second look because rushing invites silly mix-ups. Mental buzz also climbs if you juggle five small puzzles at once instead of clearing them one by one.\n\nIn personal life, your tone can carry a heavier edge than your words intend. A friend or partner may hear impatience where you only felt hurried, or a quick joke lands flat until you slow down and say what you mean in plain speech. Listening all the way to the end of someone else's sentence clears up half of the static on the spot.\n\nTwice a year, the Sun makes this awkward angle in a quick, unbroken stretch of a few days, never halting or doubling back. During the approach, minor crossed wires and scattered to-do items pile up along the edges of your day. Around exactness, one clear snag or mix-up points straight to the assumption that needs revising rather than defending. As the angle widens over the next day or two, mental clutter drops fast and your normal clarity comes right back.\n\nGetting through these days smoothly comes down to trading speed for plainness and checking small details before acting. When you let a talk or plan take a slight bend instead of forcing instant neatness, you walk away with sharper listening habits and fewer needless tangles."
+  },
+  {
+    "id": "transit:sun:semisextile:venus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "venus",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:sun~natal_venus:semisextile"
+    ],
+    "text": "Subtle shifts in taste, comfort, and social grace color a quiet handful of days. Your natural sense of what feels pleasant sits just slightly beside the immediate mood of the week. That light offset wakes up a gentle urge to tidy a room, refresh a social habit, or polish a creative project. Everything stays mild and easy to handle, much closer to a light touch-up than a shake-up.\n\nIn close bonds, small differences show up in how you and someone you care for want to spend free time or show warmth. Rather than growing into a sore spot, these modest contrasts invite small acts of courtesy that prove you are paying attention. A brief note, a shared meal, or an easy compromise over evening plans goes a long way.\n\nAround money and daily spending, you may look twice at a minor purchase and notice the line between true enjoyment and autopilot habit. Creative work also gains from quiet tinkering. Your eye picks up rough spots in color, rhythm, or phrasing that smooth out easily with five minutes of care. Even how you dress or set up your workspace can feel fresher after one small swap.\n\nMoving briskly forward twice each year, the Sun touches this gentle angle for only a few days per visit without turning back. As the contact nears, a mild itch around comfort, style, or social ease makes you notice what has grown slightly stale. Around the exact hit, a small choice about how you spend your time, warmth, or pocket money shows what genuinely pleases you versus what you repeat out of habit. Once the Sun moves past over the next couple of days, the slight edge melts and leaves a lighter mood behind.\n\nModest polish carries more charm here than big romantic or artistic gestures. Curiosity about what truly delights you, paired with the same gentle interest in the tastes of the people beside you, strengthens goodwill and self-respect without forcing a thing."
+  },
+  {
+    "id": "transit:sun:quincunx:venus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "venus",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:sun~natal_venus:quincunx"
+    ],
+    "text": "What brings you warmth, beauty, or ease sits at an odd slant to what the current week demands of your time. You feel pulled between wanting life to stay pleasant and facing dry duties that care little about charm. Neither wish is wrong. Still, trying to force neat harmony onto a lopsided hour tends to leave you tired and slightly insincere.\n\nClose ties often reveal this tilt in plain, everyday ways. You may catch yourself bending further than you want just to keep a friend, partner, or peer smiling. At other times, two people you care about ask for totally different chunks of your evening, leaving you awkward in the middle. Saying yes out of politeness creates quiet drag, whereas a warm, honest no clears the air faster than expected.\n\nMoney and personal values can also feel a brief pinch. You notice where a spending habit or shared arrangement has drifted out of step with what you really prize. A small bill, a split check, or a choice between comfort and savings quietly asks what matters most right now. In creative work, your taste and your hard limits refuse to blend cleanly, pushing you toward a clever workaround instead of your first sketch. That awkward constraint often produces a sharper result than pure ease would have.\n\nThis twice-yearly solar contact sweeps through cleanly in a few days each time, never slowing down or repeating in reverse. As the Sun draws close, a vague flatness or sense of being slightly off-key in social chats tends to surface. At the peak, a plain trade-off around fairness, affection, or spending makes polite dodging stop working. Once the angle separates over the next day or two, social stiffness drops away and your real boundaries stand out clearly.\n\nYou handle this brief, off-angle stretch best by dropping the urge to smooth over every small bump at your own cost. Letting a moment stay slightly imperfect while you name your true wishes builds far sturdier warmth than forced politeness ever could."
+  },
+  {
+    "id": "transit:sun:semisextile:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "mars",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:sun~natal_mars:semisextile"
+    ],
+    "text": "A light gear-shift runs through your drive and physical initiative. Your energy holds steady, yet the tasks sitting in front of you respond best to a slightly different tempo than your usual push. Rather than sparking a battle of wills, this modest thirty-degree nudge brings a small itch to refine your method, tighten your timing, or find a better outlet for spare steam.\n\nAt work, quiet solo repairs go much better than dramatic pushes. You may feel mildly impatient when a routine step drags, and that spark helps you clear a stale chore as long as you aim it at the task instead of a slow coworker. Breaking a dull job into crisp, short sprints keeps your momentum high without wearing you out.\n\nPhysical movement also responds well to small tweaks during these days. Switching the route of a walk, changing the pace of a workout, or stretching stiff muscles between meetings keeps restless energy flowing cleanly. Even rearranging your desk or tackling one manual errand around the house gives spare physical charge a useful home. In personal life, brief flashes of bluntness pass fast when you voice small preferences early, long before they stack up into petty annoyance.\n\nCrossing the sky at its steady daily clip with no backward turn, the Sun visits this angle twice a year for just a few days at a time. Ahead of the exact mark, a light fidgetiness or subtle wish to get moving taps at the edge of your focus. Right at the peak, you can feel clearly where one minor shift in pacing or effort unlocks a project that had been sitting still. As the Sun moves clear afterward, that sharper edge eases back into even, steady drive.\n\nSmall bursts of initiative shine here when they stay aimed at real, bite-sized goals. Early attention to minor restlessness helps you adjust your pace quickly, turning low-volume friction into clean everyday progress that leaves you energized instead of drained."
+  },
+  {
+    "id": "transit:sun:quincunx:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "mars",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:sun~natal_mars:quincunx"
+    ],
+    "text": "Your instinct to charge ahead and the rhythm the week rewards run on clashing clocks. The result is awkward starts, small snags, and effort that feels slightly misspent. You want clean traction, yet straight-line force keeps glancing off the problem at a side angle. Frustration runs real here, though it comes less from open rivals than from trying to drive a straight nail into a slanted joint.\n\nBecause the Sun moves ahead briskly without ever stalling or turning back, each twice-yearly stretch finishes within a few days. On approach, low-grade impatience and small timing glitches begin to gather in the background. Around the exact pass, a stubborn snag or sharp spike of annoyance shows that brute force is wasting steam and an indirect route works better. Once the aspect opens up and separates, your stamina levels out and the friction clears almost as quickly as it arrived.\n\nIn daily work, small interruptions or changing notes can spark outsized heat when you are already in motion. You may push twice as hard on a routine step, then spot a different sequence that finishes the same job in half the time. Physical energy also swings unevenly. You can feel wired at an odd hour and suddenly flat right when you hoped to power through. Pacing yourself with brief breaks and steady water keeps your fuel from burning out mid-afternoon.\n\nAround coworkers, relatives, or a partner, defensiveness flares quickly if someone questions your timing. Noticing tight shoulders, a clenched jaw, or clipped replies early keeps a tiny hitch from growing into a pointless clash. Humor and a short walk defuse heat far better than arguing over minor turf.\n\nYou get through this off-angle spell smoothly when you treat resistance as a hint to change tactics rather than double down on grit. Nimble problem-solving puts that restless drive to sharp use and spares both your body and your close ties needless wear."
+  },
+  {
+    "id": "transit:sun:semisextile:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "jupiter",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:sun~natal_jupiter:semisextile"
+    ],
+    "text": "A quiet opening invites you to stretch an ordinary routine just one notch wider than usual. Your broader optimism and hunger to learn sit right beside the week's regular chores, close enough to lift your outlook without sweeping you off your feet. This is not a loud stroke of luck or a wild leap. It is a mild, neighborly hint that a useful fresh angle sits within easy reach.\n\nIn work and study, you often bump into a helpful article, a smart remark from a peer, or a modest opening that adds range to something you already handle. Small acts of generosity come easily, such as sharing credit, offering a tip, or doing a light favor for someone nearby. Even casual chats with people from different backgrounds can drop one bright idea into your lap. At home, a light change in scenery or a fresh topic over dinner wakes up stale conversation without demanding major planning.\n\nThe only mild catch is a slight gap between bright hopes and real hours on the clock. A fun idea can tempt you to tack one extra item onto an already packed afternoon. Scaling your promises to the actual daylight you have keeps your mood upbeat and your follow-through clean.\n\nTwice each year, the Sun moves cleanly through this light angle in a handful of days, keeping its steady forward track with no pause or reverse loop. As the transit draws toward exactness, gentle curiosity or a hopeful hunch nudges you to peek just outside your usual lane. Around the peak day, a small invitation, insight, or shift in outlook stands out clearly and points to a doable way to widen your scope. Over the next day or two as the Sun separates, that quiet lift settles into steady, usable confidence.\n\nGrowth rarely depends on huge gambles alone. These brief days show how much a modest change in viewpoint can refresh tired habits, leaving you with wider choices while both feet stay firmly on the ground."
+  },
+  {
+    "id": "transit:sun:quincunx:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "jupiter",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:sun~natal_jupiter:quincunx"
+    ],
+    "text": "Questions of scale tilt awkwardly out of balance for a few days. The gap widens between your broad ambitions and the plain, unglamorous details sitting right on your table. You may chafe inside a small duty that suddenly feels cramped, or you catch yourself promising more time and cheer than your actual week can hold. Both your larger reach and your daily limits matter, yet they refuse to share the same hour without deliberate trimming.\n\nAt work, this off-angle nudge shows up most often as overbooking or rosy guesswork. A task looks breezy from a distance until real timelines, forms, or costs refuse to match your hopeful rough draft. Study goals, travel plans, or group talks can hit quirky snags that ask for calm editing instead of louder enthusiasm. Checking the fine print early spares you a scramble later.\n\nIn social life, you can feel briefly split between warm generosity and the quiet truth of your own bandwidth. Offering big favors out of goodwill feels great in the moment, then leaves you pinched when the week gets tight. You may also notice small clashes of outlook with friends or kin over what counts as reasonable risk or fair effort. Honest sizing of what you can give keeps both your friendships and your peace of mind intact.\n\nSince the Sun advances straight ahead without slowing or turning back, each of these two yearly spells runs its whole course inside several days. On the lead-in, confidence tends to swell a touch faster than the facts allow, or petty rules grow mildly grating. Around the exact pass, a clear gap between reach and capacity nudges you to pare back a stretched plan or put solid rails under a loose dream. As the aspect pulls clear, your sense of scale evens out and grounded hope returns.\n\nYou make strong use of this short window when you honor real limits without letting them shrink your wider horizon. Plain math paired with steady goodwill keeps big goals alive and saves you the quiet hassle of overpromising."
+  },
+  {
+    "id": "transit:sun:semisextile:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "saturn",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:sun~natal_saturn:semisextile"
+    ],
+    "text": "Ordinary duties tap lightly on your shoulder, asking for small, practical upkeep rather than heavy sacrifice. Your daily energy sits right next to your deeper sense of structure and long-range commitment. Checking the bolts matters more right now than pushing the engine faster. There is no harsh test in the air, only a sober, low-key nudge to keep your affairs neat.\n\nWork and routine upkeep respond smoothly to this quiet tone. You tend to spot a minor deadline creeping closer, a personal rule that has gone slightly slack, or a small chore you put off that takes twenty minutes once you start. Talks with supervisors, older peers, or anyone in a formal role stay calm and useful when you stick to plain facts and honest timelines. Nothing flashy is required, and steady follow-through speaks for itself.\n\nAt home, tending to small repairs, tidy calendars, or basic budgets brings real quiet relief, even if none of the tasks feel exciting. Crossing off two dull errands frees up more mental space than you expect. You also notice how a few quiet minutes spent sorting tomorrow's priorities calm low-level worry. In close bonds, keeping small promises on time builds quiet trust without needing big speeches.\n\nMoving steadily forward on its yearly round, the Sun crosses this subtle angle in just a few days without halting or circling back. Ahead of the exact contact, a mild awareness of unfinished jobs or tight hours floats near the edge of your thoughts. Right around the peak, one concrete duty or small weak spot in your system stands out plainly and yields to simple repair. As the Sun draws away over the next couple of days, that light weight lifts and leaves a clean sense of order behind.\n\nQuiet habits of steadiness carry more real weight than sudden bursts of strictness. When you meet ordinary duties early, they stay surprisingly light and keep your larger goals resting on solid ground."
+  },
+  {
+    "id": "transit:sun:quincunx:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "saturn",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:sun~natal_saturn:quincunx"
+    ],
+    "text": "Your wish to move freely bumps sideways into duties, rules, or old promises that will not bend on command. You are not facing a brick wall so much as an awkward stack of standards that no longer fits how you want to spend your week. The friction can feel quietly draining, mostly if you assume your only choices are grim endurance or walking away from everything.\n\nIn career and daily routine, red tape, strict rules, or your own harsh standards can slow down work you expected to finish fast. Talks with bosses, elders, or formal offices may feel stiff and slightly cool, stirring a subtle urge to pull back or blame yourself for moving slowly. Self-judgment creeps in fast under this weather. Treating a clogged calendar as proof of personal failure adds heavy dead weight to a snag that mostly needs practical sorting.\n\nPersonal life echoes the same pinch when old commitments eat into hours you hoped to keep for yourself. Saying clearly what you can finish this week, and what has to wait, works far better than carrying silent resentment. Family members or close friends usually respect plain limits far more than stiff compliance. Your body may also feel stiff or heavy if you sit hunched over duties without breaks.\n\nTwice a year, the Sun travels briskly through this angle in a clean pass of several days, never reversing or stretching the weight out for weeks. As the aspect tightens on approach, duty fatigue and quiet annoyance at rigid limits tend to gather. At exactness, one clear snag shows which stale rule, packed promise, or harsh inner voice needs revising instead of blind obedience. Once the Sun separates over the following couple of days, breathing room opens up and the heaviness thins out fast.\n\nThis awkward spell works best when you treat limits as clay you can reshape rather than a verdict on your worth. One honest trim to your load or boundaries brings back both self-respect and steady stamina."
+  },
+  {
+    "id": "transit:sun:semisextile:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "uranus",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:sun~natal_uranus:semisextile"
+    ],
+    "text": "A crisp breeze stirs the corners of your regular routine, offering small, clever updates without flipping your week upside down. Your love of fresh air and independent thinking sits just one step beside your daily list, so stale habits look suddenly easy to tweak. You feel no need to tear down what already works. You simply spot one or two worn grooves ready for a light upgrade.\n\nIn practical life, this quiet angle brings neat shortcuts, small tech fixes, and lively chats with original friends or coworkers. A dull meeting or regular commute can spark a side observation that cuts through boredom and shows a smarter way to run your afternoon. If a tiny change hits your calendar, you adjust with easy grace once you let go of the idea that the old order was sacred.\n\nIn close relationships, granting yourself and others a little extra slack keeps the mood bright. A small break from the usual evening script, like trying a new spot or trading chores, refreshes everyone without fuss. You also feel more tolerant of quirks, both your own and those of the people around you. Even in private downtime, tinkering with a hobby or picking up an unusual topic feeds a quiet sense of freedom.\n\nAdvancing cleanly at its daily pace, the Sun moves past this light contact in just a few days and revisits it on its steady yearly loop without turning back. As the angle begins to form, a faint prickle of curiosity or mild boredom with set habits nudges your eye. Right around the exact pass, a quick bright hunch or tiny detour proves that one small test beats pure repetition. As the Sun clears the angle afterward, the restless buzz settles down while the useful tweak stays put.\n\nFreshness rarely needs grand upheaval to take hold. Welcoming small, low-risk variations into plain days keeps your mind nimble and lets your independent streak breathe inside a steady life."
+  },
+  {
+    "id": "transit:sun:quincunx:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "uranus",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:sun~natal_uranus:quincunx"
+    ],
+    "text": "Restless sparks and odd side-swipes catch your tidy schedule from an unexpected angle, making stiff plans feel fragile. Part of you wants steady ground so real work gets finished, while an independent streak chafes against set scripts and small rules. Neither tight grip nor sudden rebellion eases the itch cleanly, because the week asks for nimble side-stepping instead of a loud break.\n\nBecause the Sun sweeps straight ahead twice each year, each jumpy visit wraps up within a few days and never loops back for repeat jolts. On approach, low-level fidgetiness and scattered focus hum just beneath the surface. Around the exact peak, a surprise schedule kink, odd idea, or flash of impatience pushes you to tweak how you run the day on the fly. Once the Sun moves clear over the next couple of days, your nerves calm down and the useful insight stands out minus the static.\n\nAt work, device hiccups, shifting group priorities, or quirky requests from peers can cut across a tidy afternoon. Clamping down harder when plans wobble usually raises tension, whereas leaving small pockets of slack lets you turn a curveball into a smart detour. Even a dull problem can suddenly unlock when you step away from the screen for ten minutes. Your mind works in bright flashes during these days, so jotting down odd ideas before they vanish often yields one practical fix you can use later.\n\nIn friendships and close ties, you may crave sudden breathing room or bristle when routine expectations feel too tight, even from people you truly love. Naming a need for a short break plainly avoids abrupt coldness that leaves others guessing. Small changes of scene, like taking a solo walk or switching your usual spot, do wonders for your mood.\n\nInventive poise is the real gift hidden inside this bumpy weather. Clever side doors around rigid habits honor your hunger for freedom while keeping the sturdy parts of your life whole."
+  },
+  {
+    "id": "transit:sun:semisextile:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "neptune",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:sun~natal_neptune:semisextile"
+    ],
+    "text": "A soft mist of imagination and quiet empathy brushes lightly along the rim of your practical agenda. Your conscious focus stays sound, yet music, memory, daydreams, and subtle hunches sit right beside your daily list. Nothing washes out your judgment. Instead, the air invites a slightly gentler pace and a little more creative texture inside normal hours.\n\nIn daily work, tasks tied to design, writing, listening, or calm reflection move along with quiet grace. Dry numbers or tight mechanical chores still get done, though they ask for a touch more deliberate focus. You also read the unspoken mood of a room faster than usual, so small acts of tact or kindness feel natural rather than forced.\n\nAround friends and family, a softer voice bridges minor rough spots without heavy talk. You may feel drawn to check in on someone who has been quiet lately, or simply enjoy unhurried company where nobody needs to keep score. If your drive dips a little in the afternoon, treating that lull as a normal tide rather than sloth keeps your mind clear. Short breaks with music, art, or fresh air recharge you faster than forcing another cup of coffee. In quiet moments alone, vivid impressions or small daydreams show what your deeper spirit has been missing during busy weeks.\n\nThe Sun glides steadily forward through this mild contact twice a year for just a few days at a time, with no pause or backward drift to stretch out the haze. As the angle tightens beforehand, a subtle wistfulness or drift toward daydreaming tints the edges of your attention. Near the exact pass, a quiet creative image, vivid dream, or brief flash of warmth comes into clear view when you are not rushing straight past it. As the Sun separates afterward, crisp focus returns with ease while a gentler outlook stays behind.\n\nOrdinary weeks grow dry when every hour is measured strictly by output. Leaving small pockets of quiet, art, and unhurried noticing inside a busy schedule restores subtle fuel that pure speed never gives."
+  },
+  {
+    "id": "transit:sun:quincunx:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "neptune",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:sun~natal_neptune:quincunx"
+    ],
+    "text": "Sharp practical focus and drifting longing pull along mismatched lines for a few days. It gets harder to tell whether a strong hunch is clean insight or wishful fog. You want clear answers and brisk motion while your energy feels unusually open, easily tinted by other people's moods or vague boredom with plain chores. Because hard facts and soft dreams sit at an awkward slant, demanding total certainty feels strained.\n\nAt work, notes or goals can look slightly blurry around the corners. Checking written details twice keeps harmless mix-ups from turning into dull rework. Physical steam can also dip when you push straight through without pauses, because your nerves soak up background noise faster under this weather. Quiet solo stretches, decent sleep, and clear written lists keep your grounding steady. Creative sketches still go well when you let rough drafts stay loose and save tight editing for later.\n\nIn close ties, unspoken guesses are the main snag. You might either build a small gesture up into too much or read quiet letdown into a plain remark. Simple, gentle questions clear the mist far better than brooding in silence. Compassion stays high, yet keeping clear lines between your feelings and someone else's keeps you from soaking up stress that is not yours.\n\nMoving steadily forward without stalling or looping back, the Sun carries each twice-yearly hazy pass through in just a handful of days. Leading into the exact angle, scattered focus, mild fatigue, or nagging doubt creeps in without one obvious cause. Around the peak, a fuzzy exchange or sudden dip in steam shows where hopes have drifted away from plain facts. Once the transit separates over the next day or two, clear sight returns and your energy steadies.\n\nPatience with passing mist serves you well during these short days. Real rest paired with calm checks on concrete facts keeps fine sensitivity from sliding into needless confusion, and helps you carry the clearest impressions forward once the sky sharpens again."
+  },
+  {
+    "id": "transit:sun:semisextile:pluto",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "pluto",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:sun~natal_pluto:semisextile"
+    ],
+    "text": "Beneath ordinary daytime choices, a low-voiced current of honesty catches your eye. You move through regular errands and meetings, yet you spot the real motive behind a small habit, a polite excuse, or a quiet tug-of-war at work or home. There is no drama or crisis in this subtle thirty-degree angle. It acts like a clear side lamp that lights up one small corner you usually walk right past.\n\nIn practical life, this modest contact favors quiet pruning and clean repair. Clearing stale files, trimming a leaky habit with time or money, or cutting dead weight from a bloated plan feels deeply satisfying. You can tell at a glance what truly carries value and what is just clutter left over from last month. Quiet solo work tends to move with sharp focus, because small distractions lose their hold once you care about the core job.\n\nAround coworkers, friends, or kin, subtle power plays register quickly on your radar, yet they rarely call for a direct showdown. Holding calm boundaries and keeping your own aims transparent quietly shifts the tone without stirring up turf fights. Even a brief, candid check-in with yourself about why a minor annoyance matters so much clears stale tension fast.\n\nTraveling straight ahead on its annual round, the Sun finishes this quiet contact in just a few days and never turns back to reopen it. As the angle forms on approach, a mild seriousness or quiet urge to look one layer beneath small talk begins to rise. Around the exact pass, a crisp private insight about what you truly want, or what you are ready to drop, lands cleanly without fanfare. Over the next couple of days as the Sun moves clear, the quiet depth eases off and leaves your focus noticeably trimmer.\n\nDeep self-knowledge mostly grows through small, quiet recognitions rather than huge upheavals. Paying honest heed to faint undercurrents lets you clear minor tangles long before they harden into heavier knots."
+  },
+  {
+    "id": "transit:sun:quincunx:pluto",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "pluto",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:sun~natal_pluto:quincunx"
+    ],
+    "text": "Deep control habits angle awkwardly into plain daytime business, giving small choices an odd extra charge. You may catch yourself gripping a minor outcome far too tightly, or bristling when someone offers a casual tweak to your routine. Nothing asks for an all-or-nothing clash, yet intense undercurrents and everyday errands sit at a slant where subtle pressure builds fast.\n\nAt work, buried friction over credit, rules, or shared tools can flicker briefly into view. You might spot a real flaw in a system that nobody wants to name, or feel tempted to tear apart an entire workflow when only one gear needs oil. Stepping back from extreme fixes saves hours and keeps allies on your side. In private thought, you also see quickly where pride or old fear is driving a stubborn reaction to a minor change.\n\nIn close bonds, quiet power struggles show up sideways through silence, strict standards, or trying to manage another person's mood before they even speak. Letting go of tight grip over small things that do not truly threaten you drops the pressure in the room right away. Plain talk about what actually feels at stake beats silent scorekeeping every time.\n\nBecause the Sun keeps moving briskly forward without halting or reversing, this intense little calibration returns twice a year for only several days each time. As the contact tightens on approach, deep restlessness or a sudden itch to fix one flaw immediately starts to swell. Around the exact peak, a pointed snag or sharp private insight shows where an old habit of gripping too hard works against your own calm. Once the aspect opens up and separates, the heavy undercurrent recedes and normal scale returns fast.\n\nIntensity turns helpful here when it fuels honest self-editing instead of quiet pressure on yourself or others. One loosened defense frees up far more real strength than trying to force every detail into line, and leaves your closest relationships breathing easier."
+  },
+  {
+    "id": "transit:sun:semisextile:chiron",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "chiron",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:sun~natal_chiron:semisextile"
+    ],
+    "text": "A light, low-stakes brush against an old tender spot shows how much steadier your footing has grown. Everyday confidence sits right beside a familiar area of rawness, close enough to bring a brief flicker of self-doubt without opening an old scar. Rather than stalling your week, this quiet contact gives you a gentle chance to handle a lingering soft spot with calm, plain skill.\n\nIn work and social life, you might pause for half a beat before sharing an idea or using a craft you worked hard to learn. When you stay present through that brief twinge, your voice often lands with more quiet weight than you guessed. Peers or friends wrestling with a snag of their own may also feel safe opening up to you now, because your care sounds grounded rather than preachy.\n\nAt home, plain honesty about small limits feels far lighter than acting tough. Acknowledging that you feel a bit tired or unsure about one detail invites real warmth instead of awkward distance. Small acts of self-respect count more here than proving anything to the room. Even quiet inner reflection brings gentle relief as you notice an old habit of harsh self-talk losing its grip on your day.\n\nPassing straight through in a few days on its regular yearly round, the Sun never stalls or backtracks across this mild angle. Before the contact hits exactness, a faint memory of a past stumble or a quick pang of comparison may cross your mind. Around the peak day, you see clearly how much real competence you now bring to something that once felt raw or clumsy. As the transit moves past over the next couple of days, the mild tenderness fades and leaves calm self-trust in its wake.\n\nHealing seldom arrives with loud bells. Mostly it shows up in plain moments where an old sting loses half its bite, proving how much sturdy skill you have already built."
+  },
+  {
+    "id": "transit:sun:quincunx:chiron",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "chiron",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:sun~natal_chiron:quincunx"
+    ],
+    "text": "Current goals bump sideways into a long-standing sore point, bringing a brief, awkward flicker of feeling slightly out of place. An ordinary task or casual remark can unexpectedly touch a spot where you still feel unfinished, unpolished, or overly guarded. Because the angle comes from the side rather than straight on, you may feel sharp annoyance or try to overcompensate before realizing a tender nerve got brushed.\n\nIn work settings, this off-angle nudge often surfaces as quiet doubt about belonging or an urge to prove you have every answer without asking for help. A harmless note of feedback can sting a touch harder than the plain words warrant, hinting that an older story about adequacy just woke up. Pausing to separate today's minor edit from yesterday's wound keeps your confidence intact.\n\nIn personal life, you may feel split between wanting real closeness and snapping up neat armor the moment someone sees a flaw. Dropping the polish just enough to admit what feels clumsy usually melts the stiffness far faster than acting spotless. People respond with warmth when they see a real human instead of a tight shield. Quiet time to name what actually stung helps you sort real present-day needs from older habits of bracing for rejection.\n\nTwice each year, the Sun moves briskly past this point in an unbroken stretch of a few days, without turning back to replay the pinch. During the approach, prickly self-awareness and small moments of feeling slightly out of step with a group tend to build. At exactness, one awkward chat or private wince shines a light on an old defense that costs more energy than it saves. As the Sun separates afterward, the sting fades quickly and leaves you a shade easier with your honest imperfections.\n\nWorking around a sore spot goes much better than pretending it does not exist. Plain realism serves brief rawness far better than stiff armor, turning an awkward few days into quieter, sturdier self-trust."
+  },
+  {
+    "id": "transit:sun:semisextile:true_node",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "true_node",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:sun~natal_true_node:semisextile"
+    ],
+    "text": "Small, casual moments quietly steer your daily focus toward your longer-term growth edge. Your current routine and the fresher path that actually stretches you sit side by side for a couple of days, making tiny course edits feel unusually natural. Nothing shoves you into a dramatic leap. Instead, subtle hints along the rim of an ordinary week show where one small step beyond pure habit pays off.\n\nChats with acquaintances, peers, or folks slightly outside your usual circle often carry quiet value under this weather. A passing remark can hand you a helpful lead, a fresh skill worth testing, or a soft reminder of a goal you parked while handling routine chores. Paying attention to small detours keeps you open to useful timing. Even a brief brush with an unfamiliar topic or new neighborhood can spark quiet excitement about where your next season is pointing.\n\nIn daily work, you spot clearly which habits truly serve where you are headed and which ones simply repeat safe routines from last year. Choosing even one modest action that leans toward the newer version of your aims builds steady forward lift without shaking up the rest of your week. In personal ties, backing a friend's fresh step or sharing one emerging interest of your own keeps growth grounded in real company.\n\nMoving cleanly ahead on its steady yearly loop, the Sun crosses this subtle angle in a handful of days without stalling or circling back. On the way in, light curiosity and mild restlessness with old grooves start to stir. Right around the exact contact, one small meeting, invite, or quiet thought highlights a next step that feels slightly unfamiliar yet doable. As the Sun draws clear over the following days, the subtle nudge settles into daily life and leaves a helpful slight turn in place.\n\nLong-range direction takes shape mostly through quiet daily choices rather than rare dramatic crossroads. Small side doors keep your ordinary week linked to the future you are building."
+  },
+  {
+    "id": "transit:sun:quincunx:true_node",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "sun",
+      "natal": "true_node",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:sun~natal_true_node:quincunx"
+    ],
+    "text": "Your present priorities and your longer-term direction sit at an awkward slant, leaving a brief sense that your weekly calendar no longer quite fits the person you are becoming. Safe habits that served you well in the past feel tight across the shoulders, yet jumping straight into totally new ground feels clumsy in the middle of an ordinary week. The real work here is practical tuning rather than forcing a huge reinvention.\n\nIn work and social circles, you often notice duties, group roles, or standing favors that pull you back into familiar tracks you have already outgrown. Saying yes on autopilot leaves a nagging sense of drifting off course, while abruptly dropping tasks creates needless heat. Small, steady edits work far better: shifting how you spend one block of time, testing a newer method on a plain job, or bowing out of one minor duty that clearly belongs to an older chapter.\n\nFriends, peers, or mentors may also share an outside view that feels mildly inconvenient at first, yet points straight toward real growth. Listening past the initial bristle lets you keep the helpful grain without handing over your steering wheel.\n\nSweeping forward twice each year, the Sun activates each adjustment spell for only a few days without reversing or lingering. As the angle tightens on approach, a quiet sense of being slightly out of step with your own path begins to build. Around the exact peak, a small scheduling clash or moment of candor shows where an old fallback habit has hit its limit. Once the transit separates over the next day or two, the awkward pinch eases and your next plain steps look much clearer.\n\nCourse tuning rarely feels graceful while you are mid-turn, and brief clumsiness is just the cost of outgrowing an old lane. One real habit adjusted at a time brings your daily life steadily closer to where you truly want to go."
+  }
+]

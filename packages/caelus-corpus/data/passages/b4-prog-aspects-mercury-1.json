@@ -1,0 +1,377 @@
+[
+  {
+    "id": "prog:aspect:mercury:conjunction:sun",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "sun",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_sun:conjunction"
+    ],
+    "text": "Your thoughts catch up to who you are, and your voice starts sounding clearly like your own. When progressed Mercury meets your natal Sun, daily thinking and core will fuse into one bright line. Questions you once left half-formed turn sharp. You feel a lively pull to name what matters to you in plain words. Whether this meeting marks your early baseline or arrives later as Mercury sweeps forward or turns retrograde across your birth Sun, the shift rises from inside rather than from outside news. Most often it holds for a year or two. If Mercury slows and turns near that exact degree, the focus stretches across several years and brings the same theme back for a second look. At work and in study, you speak with steadier weight. Writing, teaching, pitching, and sorting out dense details feel closer to home because your ideas now carry your real stamp instead of borrowed lines. Peers start asking what you think because your answers cut straight to the heart of a snag. Friends and partners notice a warmer, more direct tone when you explain where you stand. You may also read more, keep sharper notes, or recheck old plans that used to seem foggy. Even quick errands, short trips, and casual talks over coffee can spark fresh self-knowledge. Still, such tight fusion can blind you to your own bias. When mind and ego sit on the exact same spot, an opinion can feel identical to who you are. Fair feedback on a plan can sting like a slight, and nonstop talk can crowd out quiet listening. Stepping back far enough to hear another side does not shrink your voice. It makes your point land harder. Over time, this chapter builds a clean bond between what you think and how you live, turning loose hunches into clear, durable self-respect."
+  },
+  {
+    "id": "prog:aspect:mercury:sextile:sun",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "sun",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_sun:sextile"
+    ],
+    "text": "A keen, practical curiosity opens between your seasoned mind and your core direction. Because progressed Mercury must pull sixty degrees ahead of your natal Sun to reach this sextile, it belongs to a steadier stretch of adulthood rather than raw youth. Your head feels quick without feeling rushed. Fresh ways to frame your main goals start clicking into place, yet nothing forces your hand. A sextile acts like a smooth latch that opens the moment you reach for it. It rewards active choice over passive waiting. When Mercury moves briskly forward, this window stays live for a year or two. If it slows and reverses near the mark, you may work the same craft or project across several passes. On the job, this season favors clear writing, smart outreach, teaching, or learning a handy tool that trims waste from your week. You spot helpful links between people and fields that once seemed worlds apart. A quick hallway chat can spark a smart partnership or point you toward a better role. Your timing improves too, helping you say the right thing before a door shuts. In close ties, talking through plans feels lighter and more honest. You find plain words for what you want without sounding stiff, which helps family and friends meet you halfway. Even hobbies, short trips, and side study bring welcome lift and keep your days bright. Yet mildness carries its own drag. Because nothing aches or demands a fast fix, sharp ideas can sit idle in a notebook while chores eat the calendar. Good chances fade quietly when nobody picks them up. Small, steady follow-through is what turns quiet mental poise into real gain. Acting on one or two clear hunches builds lasting skill and leaves you with sharper habits of speech long after this angle fades."
+  },
+  {
+    "id": "prog:aspect:mercury:square:sun",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "sun",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_sun:square"
+    ],
+    "text": "Old ways of thinking start rubbing hard against the person you have spent years becoming. Reaching ninety degrees past your birth Sun carries progressed Mercury into a mature chapter of life, and the grit it brings is real. Your daily routines, schedules, and ways of speaking can feel cramped or out of step with your deeper pride and aims. You may catch yourself doubting routines that worked smoothly for decades. Sometimes you feel oddly misread even when you pick every word with care. Because Mercury can glide quickly or stall and turn retrograde, this cross-purpose stretch may last a year or two in one pass, or hang on across several years while you chew over the same question from new sides. At work or in public duties, rows over method, paperwork, or timing flare faster than usual. Petty errands that pull focus away from worthy effort grate on your nerves, and you may snap when someone questions your call. Even helpful advice can sound bossy if you already feel stretched thin. At home, tension rises whenever pride turns a small mix-up into a contest of wills. A busy head can also run in circles late at night, replaying talks that already ended and inventing sharper comebacks hours too late. Your body often feels the mental strain as tight shoulders or shallow sleep when you refuse to switch off. Yet this square carries strong repair value. Friction shows straight away where your daily words and your true aims have drifted apart. Cutting busywork, dropping stale claims, and admitting when an old rule no longer fits tend to clear the noise fast. As the squeeze eases, you come away with a tougher, cleaner mind that backs your main path instead of fighting it at every turn."
+  },
+  {
+    "id": "prog:aspect:mercury:trine:sun",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "sun",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_sun:trine"
+    ],
+    "text": "Few single human lives run long enough for progressed Mercury to stand a full trine ahead of the birth Sun. Because Mercury stays close to the Sun, reaching one hundred twenty degrees takes extreme old age or the long arc of a century-old group, school, or founding chart. Wherever you meet it, the mark is calm mental grace in full step with core purpose. In very deep age, memory, plain speech, and quiet dignity settle into easy accord. You know what deserves words and what can rest unsaid. Your stories carry a clean truth that younger listeners gladly lean in to hear, offering perspective that books alone cannot teach. Family members often gather around that calm clarity to sort out old questions with far less heat. When you read this angle in the chart of a long-lived firm, town, or family house, it marks a multi-year span where public voice, written records, and guiding aims pull the same way. If Mercury slows or turns retrograde near that spot, this clear window can hold across several passes and deepen its reach. Calls tend to land with little fuss. Teaching, writing down a shared history, or handing hard-won skill to newer stewards moves along without strain. Even outside peers sense that the voice matches the mission, which builds quiet trust across the wider community. Easy accord can still invite slackness. When thought and identity agree so cleanly, people can coast on past fame, skip tough checks, or assume clear speech happens by itself. Putting earned wisdom into lasting form still asks for steady care even when the wind helps. Tended with honest focus, this rare trine turns decades of lived proof into lucid, plain guidance that holds its shape for everyone who follows."
+  },
+  {
+    "id": "prog:aspect:mercury:opposition:sun",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "sun",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_sun:opposition"
+    ],
+    "text": "Mercury never wanders far from the Sun, so reaching a full one hundred eighty degrees past a natal Sun takes well past a century and a half. You do not see this angle inside one human lifespan. Instead, you meet it when studying the deep chart of a city, nation, guild, college, or multi-generational estate. At that far point, today's voice sits straight across the table from the founding spirit. Public debate, updated charters, and rival readings of the first mission come into sharp light. Modern speech no longer matches the founding era word for word, and that gap makes old blind spots plain to see. People born generations after the start ask blunt questions about what still serves the living crowd and what belongs in a museum case. Depending on whether progressed Mercury moves briskly or loops through a retrograde turn near the exact mark, this reckoning can hold for a couple of years or return in waves over a longer span. Critics, allies, and rival groups often mirror the divide. Their pushback forces stewards to sort lasting principles from stiff old wording. In daily affairs, you see this tug play out in public records, board rooms, news desks, and classrooms, where sharp questions test whether the house still lives by what it claims. Younger leaders frequently press for plainer rules while older keepers guard the original tone. Polarization often splits the room in two. One camp grips old slogans without thinking while the other tosses out hard-won roots just to sound fresh. True balance shows up when candid talk lets the first vision answer modern needs in plain terms. Across this wide span of years, the opposition turns a rigid relic into a live exchange that can carry real meaning into a new era."
+  },
+  {
+    "id": "prog:aspect:mercury:conjunction:moon",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "moon",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_moon:conjunction"
+    ],
+    "text": "Feelings that usually hide beneath busy routines suddenly find exact, plain words. When progressed Mercury meets your natal Moon, your thinking head and your gut life land on the same spot. You begin noticing why certain rooms calm you, why old family habits still pull at you, and what helps you feel truly settled. Because this shift grows from inside over one to three years, or longer if Mercury slows and turns retrograde over your Moon's degree, your inner story softens and turns far more candid. At home, talks with kin, housemates, or a partner grow unusually open. You may sort through old letters, revisit early memories, or voice a quiet need you kept tucked away for years. Even small domestic plans carry extra meaning because your mood and your mind are reading the same page. Meals, daily walks, and kitchen-table chats often reveal more truth than formal meetings ever do. At work, warm insight sharpens your calls. You read unspoken tension in a room fast and pick phrasing that helps guarded people relax. Writing, teaching, care work, and any role built on human trust tend to thrive under this blend. People open up to you easily because they sense your curiosity comes with real kindness. Fusing thought and mood so tightly can cost you cool distance. A passing worry can pose as a proven fact, and minor home snags can keep your head spinning long past bedtime. Talking things out with a steady friend, or jotting tangled thoughts on paper, usually sorts true gut sense from plain fatigue. Once Mercury moves ahead, you keep a friendlier, truer bond with your own moods, able to hear what your heart says without letting every ripple run the show."
+  },
+  {
+    "id": "prog:aspect:mercury:sextile:moon",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "moon",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_moon:sextile"
+    ],
+    "text": "Clear thought and gut instinct start acting like good neighbors who lend tools over the back fence. Under progressed Mercury sextile your natal Moon, your mental pace and your emotional tide meet at an easy angle that smooths daily life when you choose to engage it. Small chances show up to clear old fog with family, fix clunky home routines, or speak plainly about what helps you rest. Unlike harder tests that push you into change, this soft link waits for your active step. If Mercury glides straight ahead, the door stays open for a year or two. If a slow turn or retrograde pass holds it near the mark, you get a longer, calm spell to build steadier habits at home and with loved ones. On the job, your tone carries quiet tact. Peers can tell that you listen before jumping in, and simple ideas to lift team spirit or ease daily strain land well. Clients and teammates trust you with delicate details because you stay practical without turning cold. Writing, cooking, storytelling, or tidying shared spaces feels deeply grounding because head and heart pull the same rope. Even quick check-ins with old friends or short family visits bring real warmth and fresh news. Quiet journals or voice notes often capture smart hunches you would miss during louder seasons. Polite ease can quietly stand in for real candor. With friction staying low, you might skirt around a lingering family issue instead of using calm days to talk it through cleanly. Taking those small, willing steps toward honest speech deepens trust without fuss. You come out of this chapter with richer words for your feelings and home rhythms that fit the life you actually live."
+  },
+  {
+    "id": "prog:aspect:mercury:square:moon",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "moon",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_moon:square"
+    ],
+    "text": "What makes neat sense on paper and what feels safe in your gut stop agreeing for a spell. Progressed Mercury squaring your natal Moon sets up a brisk tug-of-war between your thinking habits and your private emotional needs. You might wave off a sore feeling with cool logic, only to feel edgy an hour later. Other days, a sharp remark slips out before you check why a small comment stung so much. Home schedules, kin duties, and daily chores tend to bring this rub into plain sight. Depending on Mercury's pace and whether it stalls to turn retrograde near the square, this choppy weather can last a year or two or resurface across several seasons until the root mismatch gets real care. At work, balancing personal duties alongside crisp deadlines can wear your patience thin. You may over-explain simple choices or read harsh blame into a flat note when you are mostly tired. Small errands pile up fast when your mind keeps jumping between job lists and family worries. Close partners and relatives can feel caught off guard when your words sound cool while your mood runs hot. Even quiet nights can feel noisy if your mind keeps dissecting old family slights or rehashing a tense dinner talk. Your stomach or sleep often hints first that your head has been overriding basic rest. Yet this square earns its keep by ending polite denial. Each awkward bump points straight to a setup at home or in your week that no longer supports real peace. Pausing to name a plain feeling without turning it into a trial usually breaks the jam fast. Moving through these snags leaves you more candid with yourself, able to respect both solid facts and true inner rest."
+  },
+  {
+    "id": "prog:aspect:mercury:trine:moon",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "moon",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_moon:trine"
+    ],
+    "text": "Plain words come easily for the quiet things that usually stay hard to name. With progressed Mercury trine your natal Moon, an unhurried ease connects daily reasoning to deep emotional memory. Talks with loved ones feel less guarded, and you often find the exact phrasing that calms a tense room without faking good cheer. Moving at Mercury's shifting pace, this soft current runs one to three years, or stretches longer when a station or retrograde turn keeps it close to the trine. Inside your own head, hunch and common sense stop cutting each other off. You recall helpful details, trust subtle reads on people, and sort household plans with far less fuss. Old family patterns make clearer sense too, letting you keep what feeds you and step past what weighs you down without big drama. Jobs built on writing, teaching, client care, design, or keeping a group close thrive on your warm, clear touch. Ordinary acts like sorting family boxes, planning a shared trip, or answering long-overdue letters carry a calm sense of rightness. Children, elders, and tired friends often seek your ear because listening comes naturally right now. Your home itself tends to run smoother when chores and schedules match your actual energy. Drifting onto cruise control happens easily here. When mood and mind agree so smoothly, it is easy to stay inside cozy habits, repeat familiar lines, and skip fresh questions that call for sharper curiosity. Calm weather works best for fixing leaks before storms return. Putting this gentle poise to work on a real craft or an honest heart-to-heart builds sturdy trust at home and within yourself, leaving a cleaner balance between sharp thought and steady care."
+  },
+  {
+    "id": "prog:aspect:mercury:opposition:moon",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "moon",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_moon:opposition"
+    ],
+    "text": "Someone sitting across from you often speaks out loud the exact feeling your head tried to file away. Progressed Mercury opposite your natal Moon draws a clear line between cool reason and deep emotional pull, turning close bonds into mirrors for an inner split. One week you feel brisk and cool, treating home snags like math puzzles. The next week a tide of longing or touchiness sweeps past every neat list. Because Mercury can cross this point cleanly over a couple of years or linger through a retrograde bend, the same talk about home, privacy, and honest speech may return in several acts. Partners, relatives, or close teammates often pick up the opposite end of the rope. When you lean hard on facts and timing, someone close may reply with raw feeling. When you lead with mood, they may answer with dry logic. Both sides feel misunderstood until someone slows down and names what is really at stake. Job demands and home life tug against each other too, testing whether your calendar leaves real space for sleep, meals, and warm company. Even a simple choice about where to live or how to spend a weekend can highlight the pull between practical sense and quiet belonging. Head and heart easily fall into acting like rival teams where one must win and the other must hush. Neither side holds the whole story. Hearing what a counterpart reflects back usually uncovers the half of your own truth you left off the page. Across this stretch, you grow steadier at holding sharp judgment and tender care in the same hand, opening the way for candid talks that knit close ties together instead of pulling them apart."
+  },
+  {
+    "id": "prog:aspect:mercury:conjunction:mercury",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "mercury",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_mercury:conjunction"
+    ],
+    "text": "This meeting shows up in two clear ways across a life. Every birth chart opens with progressed Mercury resting right on natal Mercury, setting the first baseline for how your curiosity, talk, and early learning take shape as a child. Later on, if progressed Mercury turns retrograde and sweeps back across its birth degree, or turns direct after a natal retrograde and crosses that same mark again, you hit a rare return to square one. In that later return, old questions, studies, or side crafts from youth come back with deeper weight. Because Mercury moves slowly near a turn, a retrograde sweep can hold your focus for several years. It asks for patient review rather than fast verdicts. You might pick up an old skill, rewrite a dusty draft, hear from childhood friends, or notice that an early habit of mind now deserves a cleaner adult form. Talks with siblings or old schoolmates can unexpectedly jog memories that explain why you think the way you do today. In daily work, this conjunction tunes your eye to how you gather facts and share them. Your own pet phrases, shortcuts, and blind spots stand out in sharp relief. Even small notes, ledgers, and emails show you how your mind has grown since you first learned to speak your piece. Sitting right on your native groove can turn thought into an echo chamber. Familiar views can pass for full truth just because they sound cozy inside your head, and over-checking tiny details can slow good work down. Welcoming fresh outside views keeps deep review from looping in circles. Whether marking your start or a mature retrograde return, this stretch clarifies how your mind truly works, helping you keep its sharpest gifts while setting stale habits aside."
+  },
+  {
+    "id": "prog:aspect:mercury:sextile:mercury",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "mercury",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_mercury:sextile"
+    ],
+    "text": "Decades after birth, your maturing mind reaches sixty degrees past its start, opening a lively chat between early curiosity and seasoned adult sense. Progressed Mercury sextile your natal Mercury brings crisp mental range without asking you to toss away earned skill. With real years behind you, you feel drawn to test fresh tools, learn from newer peers, or turn accumulated trade craft into clearer teaching and plain writing. Ideas that used to sit in separate drawers start linking up in handy new ways. Because a sextile works through willing step rather than crisis, this helpful breeze shows up most clearly when you actively feed your interest. Moving straight ahead, Mercury keeps this opening bright for one to three years. If a retrograde loop catches it near the degree, you get a longer season to polish a craft across several drafts. At work or in local circles, this is a nimble stretch for mentoring, editing, speaking, or linking two groups that rarely swap ideas. People value your blend of seasoned calm and fresh curiosity because you neither lecture nor cling to stale rules. Talks with siblings, neighbors, and longtime friends often wake up as you find fresher ways to swap stories instead of looping old lines. Even short trips, new books, or fresh daily puzzles bring real spark and keep your days lively. Scatter and soft drift can sneak in when everything feels effortless. With plenty of bright threads nearby and zero urgent push, strong plans can stay parked in casual chat instead of becoming finished work. Picking one real subject to learn or put on paper gives this angle firm ground. By the time it clears, your mind feels both seasoned and freshly aired out, proving that keen learning belongs to every stage of life."
+  },
+  {
+    "id": "prog:aspect:mercury:square:mercury",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "mercury",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_mercury:square"
+    ],
+    "text": "Advancing ninety degrees from its birth spot brings progressed Mercury into mid-to-late adulthood, or even past the eighth decade depending on how fast Mercury ran after birth. At this sharp corner, today's thinking rubs straight against lifelong mental tracks. Ways of speaking, sorting records, and judging facts that worked fine for decades start showing wear. They call for honest pruning instead of stiff defense. In personal life, this square often marks a plain-spoken sorting of what still deserves focus and what clutter can finally go. Patience for empty chatter drops fast. You may feel sharper in your views, eager to settle household or family records cleanly, and unwilling to pretend an old habit still makes sense. Talks with younger kin or newer peers can turn brisk as you weigh fresh tools against tested experience and decide what truly matters to keep. In the chart of an enduring house or business, it points to a demanding spell where legacy terms and clunky systems clash with modern life, pushing leaders to rewrite how the group talks and plans. Whether Mercury sweeps straight past or pauses to retrograde near the exact square, this rework can span a couple of years or unfold across several tough rounds. Everyday snags over schedules, files, or mixed signals expose every loose bolt in the system. Friction flares whenever pride guards an old method just because it feels familiar. Yet honest grit keeps a mind awake and agile. Sorting lasting sense from worn-out phrasing brings real vigor, clearing static from both daily talk and long-term care. Once the overhaul settles, you hold leaner, clearer judgment that respects the past without letting old ruts write every next line."
+  },
+  {
+    "id": "prog:aspect:mercury:trine:mercury",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "mercury",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_mercury:trine"
+    ],
+    "text": "Covering a full one hundred twenty degrees from its birth spot arrives only in late life when Mercury ran briskly ahead from birth, or more often across century-scale arcs beyond a single lifespan: towns, colleges, guilds, family lines, and long-lived houses built to outlast their founders. In deep later years, memory and everyday speech settle into rare fluency, letting you link early passions with seasoned judgment without strain. When you look at a founding chart at this point, you see a clean match between early ideals and modern voice. The language of the group has grown across generations without snapping the thread of its first aim. Over one to three years, or longer if Mercury slows and loops near that degree, speech and record-keeping flow with quiet weight. Archives, public books, teaching programs, and daily outreach click into place smoothly. Stewards can tell a clear story that makes sense to both longtime elders and brand-new members. Younger voices feel welcome to add fresh phrasing because the core message is sturdy enough to hold it. Ties with allied groups move ahead easily because the house speaks in a steady, trusted voice. Even dense history turns readable and useful in everyday work, turning dusty records into living guides rather than forgotten shelves. Shared crafts, trade skills, and local lore pass from hand to hand with rare grace. Smug comfort can still dull a trine this smooth. When old roots and new speech agree so nicely, groups can drift into praising their past and miss fresh questions rising outside their doors. Clear coherence stays alive only when today's stewards keep testing old lessons against real facts rather than locking heritage behind glass. Whether met in late life or across a century-scale founding chart, this angle marks a rich stretch for turning deep memory into sturdy craft that holds its shape for the years ahead."
+  },
+  {
+    "id": "prog:aspect:mercury:opposition:mercury",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "mercury",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_mercury:opposition"
+    ],
+    "text": "Standing a full one hundred eighty degrees across from its starting spot takes progressed Mercury a century and a half or more, well beyond any single human life. You meet this angle only when reading the deep timeline of a nation, civic charter, long-lived firm, or multi-generational line. At that far point, today's mindset faces straight back across history at the founding mind. Every gap between old first rules and modern speech stands in bright light. Public debates over law, learning, records, or core aims grow sharp as thinkers weigh what founders wrote against what current life needs. Words that sounded plain generations ago can now spark fierce disagreement over intent and scope. If Mercury sweeps cleanly past the degree, this blunt standoff runs a couple of years. If a station and retrograde turn hold it near the mark, the same debate can echo across several seasons before settling down. Rival groups, outside critics, and age gaps act as clear mirrors. They show blind spots baked into early texts right beside durable strengths still worth keeping. Schools, courts, boards, and local papers often become the stage where those two eras hash out a workable truce. You see how fast public talk can split into two deaf camps: strict keepers quoting old lines word for word while loud reformers toss every lesson out as dead weight. Neither side holds the whole picture alone. Smart care during this multi-century polarity comes from putting lasting truth into clean modern words without cutting its roots. When both sides stay in honest dialogue, the opposition wakes up an aging house's mind, turning a sharp historical split into broader, sturdier sense."
+  },
+  {
+    "id": "prog:aspect:mercury:conjunction:venus",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "venus",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_venus:conjunction"
+    ],
+    "text": "Your thoughts soften at the edges, and what you love starts shaping how you talk and reason. When progressed Mercury meets your natal Venus, clear mind and warm taste braid into one smooth current. Talks grow gentler, wit lands lightly, and you feel a real pull toward art, music, clean design, and kind company. Moving at Mercury's natural clip, this close blend usually colors one to three years. If Mercury slows and turns retrograde over your Venus degree, the theme stretches out and invites a second look at love, craft, or money. In close ties and friendships, putting fondness into plain words comes much more easily. You spot small things you prize in people near you and say them aloud, which melts stiff air or invites fresh closeness. Letters, shared playlists, and unhurried dinners carry a warmth that sticks in memory. At work, tact turns into a quiet edge. Writing, sales, teaching, art direction, and fair bargaining all shine because you can make a firm point without bruising pride. Clients and coworkers lean in when your style blends real skill with natural grace. Even daily calls about budgets, room design, or shared chores lean toward better harmony and simpler quality. Merging analysis with charm makes it easy to gloss over real friction just to keep the peace. You might nod too fast, flatter instead of speaking plainly, or talk yourself into a pricey treat because it looks lovely today. Tough talks get pushed off until small doubts turn heavy. Candid kindness wears far better than polite dodge. As this conjunction matures, you gain a truer eye for what genuinely pleases you and a steadier grace in voicing both warmth and clear personal taste."
+  },
+  {
+    "id": "prog:aspect:mercury:sextile:venus",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "venus",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_venus:sextile"
+    ],
+    "text": "Pleasant doors open across your social and creative life, waiting quietly for you to walk right in. Progressed Mercury sextile your natal Venus links an active mind with your sense of beauty, worth, and warmth. Teamwork and warm talk come easily the moment you show up for them. You may feel nudged to take a class in a craft you admire, brighten your desk, call an old friend, or pitch a joint project to someone whose taste you trust. Because Mercury moves at a shifting pace, this helpful angle holds for a year or two when direct. If a retrograde loop brings it back across the degree, you get another round to build on the same creative or social chance. On the job, kind notes, fair talks, and clean style carry real pull. Peers enjoy trading thoughts with you because your tone stays curious instead of sharp, opening useful ties without pushy sales talk. Small creative touches in your work get noticed and open side doors you did not expect. In romance and friendship, light banter and small thoughtful acts keep fondness lively. Meeting new people feels relaxed, since you hear what others enjoy and answer with genuine warmth. Even sorting finances or shopping for tools feels calmer and more balanced, helping you spend on things that truly last. Still, a sextile waits on your own initiative. Without steady follow-through, months can slip by in nice chats, half-drawn sketches, and invites you meant to answer next week. Saying yes to even one modest creative spark or warm plan turns smooth charm into real fruit. Over time, this gentle cycle sharpens how you pair clear thought with true grace, leaving richer ties and a cleaner feel for what earns your care."
+  },
+  {
+    "id": "prog:aspect:mercury:square:venus",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "venus",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_venus:square"
+    ],
+    "text": "What your head adds up and what your heart enjoys slip out of tune, creating a useful itch in love and daily choices. Progressed Mercury squaring your natal Venus sets crisp logic right against personal taste, fondness, and ease. You might overthink a warm bond until easy feeling cools off, or let a blunt line fly when a partner simply hoped for kindness. Money calls and art projects can feel split down the middle too, pulled between dry thrift and a strong wish for beauty or comfort. Depending on Mercury's clip and whether it pauses to retrograde across the square, this cross-current can hold a couple of years or return in waves while you sort out the knot. At work, bumps over fair pay, design taste, or team tone flare up because sheer speed and smooth grace rarely match on their own. You may push for neat numbers while a partner cares more about how a project looks and feels. At parties or dinners, stiff small talk feels tiring, yet raw candor leaves awkward gaps. Even inner self-talk can turn picky, nitpicking your own creative work before it has room to breathe. Comparing your life to polished pictures online or second-guessing a friend's tone can drain easy joy fast. The strain here has a clean job. It shows where polite habit has papered over real gaps in values, or where cool doubt has kept simple joy at bay. Fixing how you talk about love, taste, and shared costs usually takes real give-and-take rather than slick rules. Letting plain truth sit right beside warm care turns the rub productive, reshaping close bonds and creative work around standards that suit both your head and your heart."
+  },
+  {
+    "id": "prog:aspect:mercury:trine:venus",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "venus",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_venus:trine"
+    ],
+    "text": "An easy poise settles into your speech, your eye for craft, and the way you meet close friends. With progressed Mercury trine your natal Venus, clear thought and warm feeling stop fighting for the floor. Words land with natural rhythm, making writing, music, design, teaching, and quiet talks with loved ones feel deeply good. Over the one to three years this current runs, or longer when Mercury slows and turns near the exact trine, you spot what truly counts and let small snags pass without turning them into rows. Partners and friends prize your calm charm and fair ear. New people warm to you fast because your curiosity feels real rather than put on. Shared meals, art shows, short trips, and easy banter bring deep lift without costing a fortune. At work, smooth tact and good taste open clean paths for deals, client talks, public speech, or art projects built on polish and human warmth. Your ideas look good on the page and sound good out loud, helping quiet talent win fair notice. Spending habits and home rooms often grow simpler and calmer too, shaped by steady sense instead of impulse. Even thorny talks go better because your voice stays kind while staying clear. Such easy rapport can slowly slide into soft coasting. When everyone likes your tone and days hum nicely, it is easy to dodge tough talks, leave bright art half-done, or rest on pleasant charm instead of deeper craft. Giving real hours to the work, art, or ties you cherish makes full use of this calm stretch. Long after the trine fades, the steady taste and kind candor you hone now remain part of your daily voice."
+  },
+  {
+    "id": "prog:aspect:mercury:opposition:venus",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "venus",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_venus:opposition"
+    ],
+    "text": "Because Mercury and Venus both travel near the Sun, progressed Mercury almost never reaches a full opposition to natal Venus within one human life. Only in rare extreme age, or across the century-scale span of an arts house, school, or family line, does the mind move a full one hundred eighty degrees across from its birth values. Wherever you meet this long-arc face-off, cool logic looks straight across at prized taste and deep loyalty. In rare deep old age, you may look back over a century of ties with calm clarity. You weigh longtime fondness against plain truth and see where polite hush once replaced honest talk. Family stories about love, craft, and shared goods often come up for calm review as younger kin listen closely. When you read this angle in an enduring firm or cultural house, it marks a multi-year span where modern speech and blunt critics test the founding style, money rules, or public trust. If Mercury slows and turns retrograde near the exact mark, the same debate over taste, fairness, and plain dealing comes back over several rounds. Allies, patrons, and vocal outsiders mirror the split. Their feedback tests whether beauty and hard facts still fit in one room. Boards and audiences alike ask what is worth funding and what merely coasts on old prestige. Imbalance shows up when one side crowds out the other: guarding dusty polish while ignoring real costs, or stripping away warmth and craft in the name of cold math. True poise grows when clear words serve lasting value instead of mocking it. Held in honest balance, this wide polarity renews both faithful care and public grace for decades still ahead."
+  },
+  {
+    "id": "prog:aspect:mercury:conjunction:mars",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "mars",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_mars:conjunction"
+    ],
+    "text": "Your mind picks up speed and bite, and patience for slow hedging drops close to zero. When progressed Mercury lands straight on your natal Mars, sharp thought and raw drive weld into fast, pointed action. Ideas show up hot, speech turns punchier, and you want to test plans out in the world instead of talking them to death in long meetings. Most often this lively blend lasts one to three years. If Mercury slows and turns retrograde near your Mars degree, the charge stretches across several years and brings key fights or projects back for a clean second round. On the job, you slice through red tape fast. Debates, hands-on fixes, bold pitches, hard reporting, and new launches thrive on your brisk nerve. You defend your ground quicker and stop tiptoeing around snags everyone else tries to hide. People know where they stand with you within five minutes, which saves weeks of polite drift. In close ties, plain candor clears out stale politeness that has sat in the corners too long. Even sports, crafts, or quick learning feel livelier because hand and head move together cleanly. A fast pace suits your days when you have a worthy goal out front. Mental heat can easily outrun steady aim under this pressure. Snapping at slow peers, turning warm chats into contests, or leaping into half-baked rows burns good fuel and leaves needless marks. Pushing through fatigue can also make your tone sharper than you ever meant. Regular movement and clear goals for competitive drive tend to keep restless intellect from chewing on petty snags. Aimed at real hurdles rather than nearby people, this stretch builds clean nerve, brisk calls, and a voice that backs every claim with steady deeds."
+  },
+  {
+    "id": "prog:aspect:mercury:sextile:mars",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "mars",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_mars:sextile"
+    ],
+    "text": "Sharp ideas catch firm ground the moment you choose to move on them. Progressed Mercury sextile your natal Mars sets up a crisp, helpful spark between quick thought and steady willpower. You think fast on your feet, spot smart shortcuts, and feel ready to handle chores you kept pushing off until next month. Because a sextile gives leverage rather than shove, the real payoff shows up only when you step forward and use it. Moving cleanly ahead, Mercury keeps this opening bright for a year or two. If a slow turn or retrograde sweep holds it near the mark, you get extra room to hone a bold plan and run it through several real tests. At work, punchy pitches, hands-on skill building, agile fixes, and firm deals stand out. You can push back on a weak plan without turning the room into a war zone, which wins trust from busy teammates. Deadlines feel less like weights and more like clean markers that keep your stride brisk. In personal life, frank talk clears small bumps before they sour, and active hobbies or brisk trips with sharp company lift your mood fast. Writing, coding, building, or learning a new physical skill feels cleanly matched to your tempo. Even home repairs or side ventures get wrapped up faster once you map out the first three steps. Lively spark can still scatter into busy errands or sharp banter that never lands a finished piece. Picking one or two clear aims turns brisk thought into visible proof. As this stretch plays out, you build quiet faith in your own timing, seeing how well clear sense and bold action back each other when both stay awake."
+  },
+  {
+    "id": "prog:aspect:mercury:square:mars",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "mars",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_mars:square"
+    ],
+    "text": "Sparks fly fast between what you think and how soon you want things done. Progressed Mercury squaring your natal Mars builds brisk inner friction. Your mind races ahead of your hands, tiny holdups feel twice as grating, and blunt lines jump off your tongue before cooler sense checks the room. Across one to three years, or longer if Mercury pauses to retrograde across the square, daily talk tests your temper and demands cleaner control over mental heat. Work feels the static through tight clocks, sharp fights over plans, or short patience with slow tools and hesitant peers. You may tear into weak claims harder than needed, or pack your days so tight that minor snags set off sudden anger. Rushing paperwork or skipping small steps often creates double work that annoys you even more. At home and in close ties, touchy replies can blow tiny mix-ups into loud standoffs unless someone drops the pace. Restless tension can also keep sleep light or leave your head replaying old rows long after the room went quiet. Even driving, emails, and errands ask for steadier brakes so haste does not turn a simple afternoon sour. Still, this square packs strong, honest fuel once aimed at real work. Friction burns away timid stalls and points straight to habits that need firmer order, cleaner priorities, or braver speech. Difficult talks that you kept putting off finally get handled once your nerve rises to meet them. Taking one calm beat before hitting send, and giving hot drive a physical outlet or a tough build, usually turns raw edge into real skill. Coming out the other side, you hold tighter focus, cooler nerve under strain, and far less taste for hollow fights."
+  },
+  {
+    "id": "prog:aspect:mercury:trine:mars",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "mars",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_mars:trine"
+    ],
+    "text": "Clear plans and firm follow-through move in clean step. Under progressed Mercury trine your natal Mars, sharp intellect and steady drive back each other up without grinding gears. Calls arrive briskly yet stay grounded, and you lay out bold steps in plain, sturdy terms that rally people instead of putting them on guard. Spanning roughly one to three years, or holding longer when a retrograde loop keeps Mercury close to the trine, this smooth link favors real action over endless talk. At work, you shine in spots that ask for crisp judgment on the fly: leading teams, writing direct pitches, mastering tough hands-on skills, or guiding tricky deals cleanly to a close. Peers appreciate that you bring fixes rather than long complaints, and your steady pace pulls slow projects out of the mud. Friends and partners notice an upbeat frankness in your tone, honest enough to trust and warm enough to keep doors wide. Active sports, building things, or brisk travel feel extra good because mind and body pull together cleanly. Even tough talks move faster since you cut straight to practical fixes instead of nursing blame or dragging up old scores. Your stamina for study and craft stays unusually even too. Natural speed can tempt you to breeze past small checks without noticing. When answers come quick and resistance stays light, it is easy to miss a fine detail or settle for easy wins instead of stretching toward bigger craft. Steady care keeps brisk momentum from turning thin. Backed by steady attention, this trine leaves you with lasting poise: the lived proof that your ideas hold up in real deeds without needing noise or force."
+  },
+  {
+    "id": "prog:aspect:mercury:opposition:mars",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "mercury",
+      "natal": "mars",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "progression:aspect:mercury~natal_mars:opposition"
+    ],
+    "text": "Blunt peers, lively debates, and sudden pushback act like a sharpening stone for your own nerve. Progressed Mercury opposite your natal Mars draws a bright line between cool thought and bold drive, often bringing that split into view through partners, rivals, or frank critics. When you lean hard on dry logic, someone across the desk may push back with raw haste. When you rush in on sheer impulse, another voice steps up to test your facts. Depending on Mercury's speed and whether a retrograde turn holds it across from your Mars, this charged back-and-forth can run a year or two or resurface across several seasons until both sides find solid footing. On the job, tough talks, open debates, and high-stakes team projects test whether you can hold firm ground without turning every clash into a brawl. You find out fast which points carry real steel and which ones lean on bluster. Strong partners or outspoken clients often push you to sharpen a loose plan until it can stand up to real scrutiny. In close ties, candid friction replaces cold silence. Airing real splits openly often clears stale air once both sides stop keeping score. Even competitive sports, bustling travel, or lively crowds mirror your own edge back at you. It is easy to pin all the heat on someone else while swearing your own voice is pure reason, or to dig in just to prove nobody can push you around. Treating firm pushback as handy data rather than a slight changes the whole exchange. By the end of this cycle, you stand surer in your stance, able to pair fearless honesty with cool sense even when the room gets loud."
+  }
+]

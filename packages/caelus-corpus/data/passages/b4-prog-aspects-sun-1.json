@@ -1,0 +1,197 @@
+[
+  {
+    "id": "prog:aspect:sun:conjunction:sun",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "sun",
+      "natal": "sun",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "progression:aspect:sun~natal_sun:conjunction"
+    ],
+    "text": "Every long life begins at zero distance from itself. When your progressed Sun sits right on your natal Sun, you are looking at the exact starting point of the chart. The progressed Sun moves forward and never turns back. That means this tight match holds only during the opening year or two after birth. Once forward travel opens a gap, there is no repeat pass in a single human lifetime. In personal terms, this conjunction marks the raw base of your spark before school, jobs, or public roles start editing how you act. Core mood, bodily vigor, and basic aim sit together at one spot. Even many decades later, you still carry this first stamp under every fresh phase of life. When you read a newborn chart or the opening year of a brand-new group under this tie, plain unity stands out first. Outer aims have not yet drifted away from basic nature. Instincts run clean and open, soaking up the tone of home, family care, and early rooms with little guard or doubt. Simple warmth, steady food, and honest company shape this early ground far more than grand plans ever could. You also see how easily an unguarded start absorbs the habits of the people standing closest. A quiet snag appears only when people think adult life has to stay frozen at that first mark, or worry that change betrays who they were at birth. Moving away from the start is simply how a person ripens across the years. Still, looking back at your zero-point conjunction shows you the uncut grain beneath later habits. It helps you tell the difference between roles you picked up to please a room and the plain, steady fire that was already yours on day one. Carrying quiet respect for that first spark keeps later growth honest, grounded, and recognizably yours."
+  },
+  {
+    "id": "prog:aspect:sun:sextile:sun",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "sun",
+      "natal": "sun",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:sun~natal_sun:sextile"
+    ],
+    "text": "Around sixty years into a life, who you have grown into forms a friendly sixty-degree bridge back to who you started as. Your progressed Sun sextile your natal Sun opens a calm, helpful chapter in later adulthood. The progressed Sun glides ahead in one steady path and never turns around. Because of that pace, this angle stays active for roughly two and a half years, rising gently and easing off without fuss. Nothing outside forces a sudden leap. Instead, you often feel fresh interest in skills, books, crafts, or friends that sit just beside your usual track. Old goals no longer demand breathless proof. That relief frees up room to ask what truly pleases you now, rather than what impressed people twenty years ago. At work or in town life, seasoned judgment teams up smoothly with the first spark you brought into the world. Teaching younger hands, taking up part-time craft, or shaping a fresh second act feels right in your hands. Close ties tend to warm up as well. You bring lighter humor and plain curiosity to family and friends instead of repeating stiff roles from middle age. Even people from very different eras of your life may fit well around the same table. Open doors at a sextile never push anyone across the sill on their own. When daily life runs smoothly enough, it is easy to stay inside safe ruts and assume your lively seasons already passed. You get far more out of these years through small, willing choices. Signing up for a class, pulling out an old toolset, or calling a sharp friend puts wind in your sails. Because your seasoned self and your original grain pull as teammates, modest effort pays back warmly. By this chapter, you have earned enough steady ground to take up something fresh for the plain pleasure of it."
+  },
+  {
+    "id": "prog:aspect:sun:square:sun",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "sun",
+      "natal": "sun",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "progression:aspect:sun~natal_sun:square"
+    ],
+    "text": "Ninety degrees of solar progression comes only in deep old age, around ninety years after birth, or at the ninety-year mark of a long-running group. When your progressed Sun forms a square to your natal Sun, the person shaped by nearly a century stands at a crisp right angle to the starting line. Moving steadily forward with no backward turn, the progressed Sun holds this right angle close for roughly two to three years. It brings a steady inner check rather than a loud shock. At this stage of a long life, proud habits of going it alone often bump into plain facts of body, strength, and time. You may feel sharp friction when daily chores call for help you once turned down. Family talks can also sting if younger kin step in to steer choices you still care about deeply. Old pride from an earlier era rubs hard against what actually keeps your days calm and safe now. The same cross-purpose pull touches what you hope to hand on. Stories, heirlooms, craft, or family ways ask for clear sorting instead of endless delay. A square never signals defeat; it clears away polite fog so honest edits can happen. Two extremes make these years far heavier than they need to be. Fighting every change burns up dear strength, while pulling back into silence leaves you feeling unseen in your own home. Plain trimming works much better. Picking the few people, daily joys, and honest words that still earn your care clears away clutter that no longer fits. Sharing tiring chores with trusted hands saves your energy for the talks and company that truly matter. Plain candor at a ninety-year turn protects both your pride and your peace, leaving room for what still matters most inside simpler days."
+  },
+  {
+    "id": "prog:aspect:sun:trine:sun",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "sun",
+      "natal": "sun",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "progression:aspect:sun~natal_sun:trine"
+    ],
+    "text": "A progressed Sun trine a natal Sun takes a full hundred and twenty degrees of forward travel. That span reaches past a single human life. In real chart work, you meet this milestone when you track a town, school, firm, estate, or body of work more than a hundred and twenty years after its start. Because the progressed Sun never goes backward, this clean angle stays in tight focus for about two or three years and then moves on. Its mood is calm accord between a founding spark and its living shape today. When you help guide, care for, or study a century-old group during this window, hard choices tend to click with less fight. The founding aim no longer feels like dry ink on an old wall. It shows up clearly inside daily work, shared habits, and public trust. Neighbors, readers, donors, or peers sense that steady thread right away. That goodwill eases big plans, group funding, and long-range craft. Family lines and artistic estates often enjoy a warm stretch here as well, where old skills blend smoothly with modern tools and newer audiences find the work without being pushed. Still, smooth weather invites sleepy habits. When doors stay open without much strain, boards and families can lean back on a famous name. They assume past praise will carry future decades all by itself. Quiet upkeep stops easy seasons from turning stale. When you use calm years to train fresh hands, sort old files, and tune up core standards before hard times hit, a living work stays sharp instead of turning into a dusty showpiece. A century-old mission breathes easily into its next era when old roots and new minds share the same table."
+  },
+  {
+    "id": "prog:aspect:sun:opposition:sun",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "sun",
+      "natal": "sun",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "progression:aspect:sun~natal_sun:opposition"
+    ],
+    "text": "Reaching the exact spot across from a natal Sun takes roughly a hundred and eighty years of forward travel. That distance lies far past any single human lifespan. You meet this long-arc angle when you study, lead, or share in a chart that spans many generations: a nation, college, town charter, historic firm, or family trust near its second century. Because the progressed Sun never reverses, this full-turn test runs for a few steady years in one forward sweep and leaves a lasting mark. Its core theme is plain contrast. The living group now stands at the opposite pole from the world, rules, and hopes of its founding day. When you carry a role inside that story, the pull rarely stays quiet on paper. Critics, students, partners, or the wider public act like a bright mirror. They point right at places where old founding habits clash with modern life. One side of the room wants to guard every early rule untouched. The other side argues that the old charter belongs in a locked box. Neither camp holds the whole truth. Stiff loyalty to yesterday turns a living legacy brittle and out of touch. Yet tossing out every root leaves a group hollow, thin, and quick to drift apart. Real progress comes through open, fair talks that keep both eras in clear view. Asking what early founders truly meant to guard, and how those same duties look in today's world, turns clash into adult stewardship. Shared work grows stronger when outside pushback gets heard cleanly instead of waved off as noise. An aging venture stops fighting its own past once its stewards look straight into that two-century mirror and build honestly for the hands coming next."
+  },
+  {
+    "id": "prog:aspect:sun:sextile:moon",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "sun",
+      "natal": "moon",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:sun~natal_moon:sextile"
+    ],
+    "text": "Outer aim and private instinct strike up an easy working partnership when your progressed Sun forms a sextile to your natal Moon. Because the Sun and Moon can sit at any distance at birth, this gentle chapter can land in any era of your life. The progressed Sun moves only ahead, so this helpful tie lasts roughly two to three years in one clean stretch. Nothing loud shoves you forward. Instead, small doors open where your daily goals and your private needs reinforce one another. Around the house, practical edits click into place with less fuss. You may clear out a cramped room, settle into steadier meals and sleep, or shape a home base that truly rests you after a long day. With family and close friends, daily talks run smoother and feel less prickly. You find plainer words for what you need without getting stiff, and loved ones warm up when your schedule stops starving home life. At work or in creative hours, calm gut sense sharpens practical choices. You read the mood of a room well and pick teammates who value steady care over noisy show. Even small errands or weekly chores tend to feel lighter when your outer aims match your inner beat. Passive drift is the only thing that dims a helpful stretch like this. Because nothing aches or breaks, easy months can slip by while old routines quietly eat the calendar. Real gains show up once you meet the opening halfway through simple, concrete steps. Calling a close friend, fixing a lingering snag at home, or giving regular hours to a craft that feeds your heart makes the goodwill stick. Domestic warmth deepens noticeably once you back quiet inner ease with a few concrete changes at home."
+  },
+  {
+    "id": "prog:aspect:sun:conjunction:mercury",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "sun",
+      "natal": "mercury",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "progression:aspect:sun~natal_mercury:conjunction"
+    ],
+    "text": "Your sense of self moves directly into the workshop of your own mind. When your progressed Sun meets your natal Mercury, growing purpose blends right into how you think, talk, learn, and sort facts. Because Mercury stays close to the Sun at birth, this match often lands in youth or early adulthood when natal Mercury sits ahead of your birth Sun. Moving steadily forward without backing up, the Sun builds and fades across this point over roughly two and a half years. Mind and pride run close together now. Instead of echoing lines you picked up from family, teachers, or peers, you feel a strong pull to name life in your own plain voice. Writing, study, trade, coding, teaching, or learning a hands-on craft often move to the center of your week. Talks feel sharper because your words carry real weight, and people listen closely when you lay out a plan. Siblings, classmates, neighbors, or close coworkers often serve as lively sounding boards while your ideas take shape. Short trips, busy notes, fresh books, and quick side projects can also brighten your days and widen your circle. Standing so close to your own thoughts does carry one snag: perspective gets tight. When a viewpoint feels glued to your ego, fair feedback stings like a personal slight. A fast mind can also talk straight past quiet facts or fill every spare hour with mental buzz. Pairing quick speech with calm listening keeps bright thinking from turning into noise. Testing bold ideas against plain daily results grounds mental speed in real craft. By the time the progressed Sun steps past this spot, you usually own a clearer voice, firmer judgment, and deeper trust in how your head works under real load."
+  },
+  {
+    "id": "prog:aspect:sun:sextile:mercury",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "sun",
+      "natal": "mercury",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:sun~natal_mercury:sextile"
+    ],
+    "text": "Fresh mental spark wakes up beside lived skill when your progressed Sun makes a sextile to your natal Mercury. Since Mercury stays within twenty-eight degrees of the Sun at birth, this sixty-degree span lands anywhere from early midlife into later decades. The progressed Sun travels straight ahead and never loops back, keeping its window open across two or three years. The mood feels alert, light-footed, and useful. Your evolving aim links cleanly with your native way of reasoning, talking, and spotting plain facts. Ideas that once felt half-baked now find clean wording and practical shape. At work, writing, teaching, sales, planning, or picking up a new tool goes down with less strain. Your head stays cool while sorting knotty puzzles, which makes people trust your counsel. Social life often brightens through lively talk. You seek out books, classes, clubs, or friends who enjoy trading sharp views without turning every meal into a score-keeping match. Even sticky family or budget chats tend to clear up faster once plain words replace vague guesses. You spot small links between hobbies, contacts, and side skills that used to sit in separate boxes. Still, a friendly mental angle favors action over idle daydreaming. Clever thoughts fade fast when they stay locked in your head instead of meeting paper or air. Small active habits carry strong return right now. Drafting a short piece, taking an evening class, keeping a tidy notebook, or writing to someone whose craft you admire turns quiet interest into real skill. Even teaching a neighbor one useful trick sharpens what you know. When you put fresh curiosity into motion, quick thinking stops idling in the background and turns into a lively, steady tool you can count on for years."
+  },
+  {
+    "id": "prog:aspect:sun:square:mercury",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "sun",
+      "natal": "mercury",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "progression:aspect:sun~natal_mercury:square"
+    ],
+    "text": "Old mental habits start pinching once your progressed Sun reaches a ninety-degree square to your natal Mercury. Mercury's tight tether to the birth Sun places this sharp angle in later adulthood or deep old age, and past a full century on some founding charts. Moving steadily forward without doubling back, the progressed Sun holds this tension live across two to three years. Your ripened sense of who you are presses squarely against long-held ways of thinking, planning, and naming things. Stock answers that worked cleanly for decades can suddenly ring hollow in your own ears. You may feel short patience with long small talk, messy forms, or peers who cling to neat scripts that ignore plain facts. In work, town roles, or family talks, little mix-ups flare faster because you are far less eager to nod along just to keep rooms smooth. Inside your own head, restless doubts can shake up cozy habits and leave you mentally tired when you rush to fix every loose thread before supper. Friction here does not mean your mind is slowing down. It shows that your thinking needs honest editing to fit the person you are today. Two traps drain your energy fast: snapping at loved ones over small words, or spinning on a plain choice until you stall out. Cleaner schedules, slower talks, and putting tangled ideas on paper cut through most of the fog. Listening all the way through before answering also saves hours of needless repair. Once you can drop an outdated view without treating revision as a blow to pride, sharp restlessness settles into crisp, unhurried judgment."
+  },
+  {
+    "id": "prog:aspect:sun:trine:mercury",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "sun",
+      "natal": "mercury",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "progression:aspect:sun~natal_mercury:trine"
+    ],
+    "text": "Mercury never wanders more than twenty-eight degrees from the Sun at birth. Because of that tight limit, a progressed Sun trine natal Mercury arrives only in very deep old age, in the nineties or beyond, or on long-lived charts of schools, towns, papers, and family trusts past a century. The progressed Sun moves ahead once with no return pass, so this smooth tie stays live for a few calm years. Its gift is unhurried ease between long-seasoned aim and the chart's original voice. In deep old age, the trine often shows up as clear storytelling, dry wit, and a quiet knack for boiling down a long life into plain, true lines. Younger kin and neighbors lean in when you speak because vanity and rush have dropped away. Letters, family notes, and honest kitchen-table talks carry lasting warmth and help bridge wide gaps between generations. When you instead study or care for a century-old group or family archive at this turn, old papers and modern readers meet with rare grace. Founding letters, core lessons, or shared histories translate cleanly into speech that still makes sense today. Printing records, sorting boxes, or guiding new writers moves along with little friction. Smooth speech does bring one subtle hazard: easy fluency can turn sleepy. When words come effortlessly and every room nods along, it is tempting to replay favorite safe tales while leaving subtler, harder lessons unsaid. Putting calm clarity to active use keeps thought fresh and grounded. Recording plain memories, writing clear notes, or opening an archive to curious younger minds passes along real wisdom instead of polished echoes. Your lived voice carries farthest when you set down what you actually learned rather than repeating safe favorites."
+  },
+  {
+    "id": "prog:aspect:sun:opposition:mercury",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "sun",
+      "natal": "mercury",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "progression:aspect:sun~natal_mercury:opposition"
+    ],
+    "text": "Standing a full half-turn across from natal Mercury takes more than a century and a half of forward solar travel. Because Mercury always stays within twenty-eight degrees of the birth Sun, this aspect falls well beyond a single human life. You meet it when working with long-arc charts of towns, schools, courts, papers, firms, or family trusts past their hundred-and-fiftieth year. Because the progressed Sun moves strictly forward with no return loop, this revealing stretch holds steady across two to three years. Its focus lands straight on words, records, and meaning. Present leaders stand face to face with the founding speech, rules, and core ideas laid down generations ago. When you guide, study, or take part in an older group during this season, public debate often centers on language and honest memory. Newer members, students, or outside critics question old mottoes, rulebooks, or official stories that no longer match daily life. The pull feels sharp because both sides guard something real. One camp protects long memory and worries that changing old text will erase core identity. The other camp asks for plain modern speech and sees dated phrasing as dead weight. Polarity locks into a stall only when both groups stop hearing each other and start arguing past the point. Candid talk across that hundred-and-eighty-degree gap lets you keep the living point of early thinkers while dropping lines that now muddy the water. Refreshing bylaws, opening old files to fresh eyes, and answering hard public questions without getting stiff clears the air fast. When you hold both early intent and today's plain speech in the same room, a clash over words turns into sturdier, fairer trust for the next era."
+  },
+  {
+    "id": "prog:aspect:sun:sextile:venus",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "sun",
+      "natal": "venus",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:sun~natal_venus:sextile"
+    ],
+    "text": "Warmth and good taste find a plain, handy channel when your progressed Sun forms a sextile to your natal Venus. Venus can sit up to forty-eight degrees ahead of or behind the birth Sun, so this sixty-degree tie arrives in youth for some charts and midlife or later years for others. Moving ahead in one smooth sweep, the progressed Sun keeps this window warm for roughly two to three years. Its gift is simple, steady pleasure. Who you are becoming and what you truly love work well together without needing loud drama. In romance and friendships, small kind acts carry real weight. Talks soften, minor snags clear up with less pride in the way, and social invites tend to bring people whose company leaves you rested. Creative work, cooking, music, yard work, or tuning up your rooms also gains a quiet lift as your eye for comfort and shape grows sharper. At work and around money, tact, client care, hosting, and craft built on real pride tend to thrive. People respond quickly because your warmth feels unforced and genuine. Spending habits often steady too once you spot the line between quick impulse buys and plain goods you actually use and enjoy each week. Even an ordinary afternoon feels brighter when you give small details real care. Goodwill like this only goes to waste when you sit back and wait for good company to knock on its own. Pleasant openings slip past quietly when every day stays packed with pure chores. Making small, willing room for art, love, and unhurried friends turns mild warmth into lasting richness. Small gestures like calling an old friend, finishing a stalled craft piece, or hosting a simple dinner turn passing warmth into bonds that stay."
+  },
+  {
+    "id": "prog:aspect:sun:sextile:mars",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "sun",
+      "natal": "mars",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:sun~natal_mars:sextile"
+    ],
+    "text": "Steady nerve and clear aim fall into step without picking needless fights when your progressed Sun makes a sextile to your natal Mars. Because Sun and Mars can sit anywhere apart at birth, this helpful angle can open in any chapter of life. The progressed Sun pushes ahead once with no repeat loop, holding this window steady for about two or three years. You feel a clean, usable lift in drive. Instead of the hot grind of a clash, grit works right beside your growing plans, making hard first steps easier to cross. At work, stepping up for a tougher job, pitching your own plan, learning hands-on trade skills, or asking for fair terms feels plain and natural. Your firmness comes out calm rather than loud, which helps peers and bosses take your lead seriously. Active routines, sports, home fixes, and brisk travel also click well under steady effort, favoring regular pace over wild bursts. In close ties, plain yes and no answers stop small gripes from piling up behind polite smiles. Both people breathe easier when lines stay clear and fair. Support without pressure has one simple catch: good fuel sits idle on the shelf whenever routine errands eat your whole week. Strong drive earns its keep only when aimed at real work. Aiming that drive at one real challenge, whether a tougher project, physical training, or a new trade skill, turns easy potential into visible results. Calculated moves tend to hold up well right now when paired with solid homework and regular effort. You come away with steadier nerve and proof you can rely on whenever harder stretches arrive."
+  }
+]

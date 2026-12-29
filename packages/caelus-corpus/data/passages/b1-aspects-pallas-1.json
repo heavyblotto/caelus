@@ -1,0 +1,377 @@
+[
+  {
+    "id": "natal:aspect:sun:conjunction:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "pallas",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:sun~pallas:conjunction",
+      "aspect:pallas~sun:conjunction"
+    ],
+    "text": "Making sense of how things fit together is not just a handy skill for you; it is how you recognize yourself. With the Sun conjunct Pallas, your core will and your eye for pattern run on one wire. You feel most alive when you can take in the whole board at once. A jammed schedule, a leaky budget, a room full of clashing egos, or a rough craft piece wakes up your full focus. Solving hard knots in fresh ways is how you leave your mark on the world. At work, people notice fast that you do not just check off tasks. You spot why the workflow broke in the first place and build a cleaner design so the mess stays gone. Roles that prize structural craft and fair rules fit you well. You shine when shaping software, leading a design shop, sorting civic disputes, planning public projects, or building a lasting body of art. You want your name on work that holds up in bright light under fair terms. In love and close friendships, a true meeting of minds counts for a lot. You warm up to people who trade frank ideas, respect your clear view, and build real plans beside you instead of handing out empty praise. The catch of tying who you are so closely to your strategic eye is that plain doubt can sting like a personal blow. When a smart plan stalls or a peer spots a flaw you missed, pride bruises harder than you show. You can also turn your own life into one long project, studying your moods from a height instead of just living through a tired night or an unscripted weekend. With loved ones, jumping straight into repair mode can leave a sore partner feeling sorted like a task rather than heard. Real ease grows as your sense of worth gets wider than your cleverness. Letting yourself be unsure, tired, or warmly human without fixing the room takes the stiff edge out of your stride. Your keen sight stays right where it belongs, yet it stops acting like a shield, letting your warm will and clean craft light up the spaces you shape."
+  },
+  {
+    "id": "natal:aspect:sun:sextile:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "pallas",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:sun~pallas:sextile",
+      "aspect:pallas~sun:sextile"
+    ],
+    "text": "A real puzzle wakes up your whole sense of purpose. Having the Sun sextile Pallas gives you a clean, cooperative link between personal drive and sharp pattern recognition. This gift works best once you reach out and put it to work. You rarely have to wrestle yourself to see how a craft, a team, or a daily plan can run smoother. The moment you lean into a clear ambition, smart openings appear fast. You find the right ally, the shortcut that still honors solid craft, or the one small tweak that frees up a whole week. In daily work, this shows up as calm, reliable ingenuity. Colleagues value how you turn big hopes into plain steps without making the room tense or stiff. Teaching, hands-on craft, civic boards, visual design, small-business planning, and fair mediation all answer well to your light touch. You know how to hold your own ground while giving every side an honest hearing, which makes you a trusted voice when negotiations grow touchy. Outside of work, hobbies with clear structure often recharge you, whether you are arranging a garden, sketching plans, or learning a new instrument. In romance and friendship, shared builds, crisp conversation, and lively curiosity keep bonds fresh. You feel closest to partners who enjoy mapping out a trip, a meal, or a bold new chapter side by side. Comfort can become a quiet drag here, since this easy angle never shoves you off the couch. You can fix everyday snags neatly enough to coast on half your real range. It is easy to put off a tough craft or a bigger public role simply because life already runs smoothly. Now and then, you also skate past raw feelings by offering a tidy compromise before anyone has spoken the full truth. Your talent gains real heft once you feed it harder problems. Picking one bold build and staying with its dull middle weeks turns quick wit into lasting mastery. Paired with steady grit, that agile eye moves well past clever luck, leaving behind clean work and fair alliances that clearly bear your stamp."
+  },
+  {
+    "id": "natal:aspect:sun:square:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "pallas",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:sun~pallas:square",
+      "aspect:pallas~sun:square"
+    ],
+    "text": "Part of you wants to step straight into the light and lead on gut nerve, while another part insists on checking the wiring first. With the Sun square Pallas, personal will and sharp tactical sight press against each other at a tight corner. That friction makes real heat and builds strong craft. Lazy answers and stale habits rarely sit well with you. Something inside keeps testing whether a plan is truly honest and whether your role in it carries real dignity. At work and in creative projects, this cross-pull often shows up as fierce grit mixed with stops and starts. You might launch a bold push on pure drive, then watch your own sharp eye pick apart the weak joints halfway in. Or you might hold back a fresh design because you already spot five political traps waiting down the hall. Bosses and stiff chains of command can spark sharp clashes too, most of all when rank speaks louder than good sense. Rigged rules grate on your nerves, and you struggle to stay politely quiet when a bad system wastes human effort. Yet that same restless scrutiny makes you formidable in craft, public advocacy, law, or leadership once you channel it cleanly. In close ties, the pull swings between big warmth and cool tactical guard. When a clash hits home, you may argue your side like a trial brief when two plain words from the heart would mend the rift in five minutes. You can also read a partner's mild doubt as a verdict on your whole character. Still, this square becomes a fine engine once its two sides stop shouting each other down. Your bold will keeps your plans from turning timid and bloodless. At the same time, your clear foresight keeps your pride from walking blind into avoidable traps. Letting rough drafts breathe in public breaks the old cycle of stalling or rushing. Once your heartfelt intent and your sharp sense of shape push each other toward a cleaner build, you forge durable poise that neither blind nerve nor cold calculation could ever reach on its own."
+  },
+  {
+    "id": "natal:aspect:sun:trine:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "pallas",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:sun~pallas:trine",
+      "aspect:pallas~sun:trine"
+    ],
+    "text": "Clear design sits right at home beside your basic sense of who you are. Under a Sun trine Pallas aspect, your willpower and your grasp of whole systems flow together without strain. You read how rooms, crafts, teams, and shared deals work with an ease that looks calm from the outside. Better still, you share that insight with real warmth instead of dry pride. People turn to you early for judgment because your poise feels natural and fair. When a group gets bogged down in side noise, you step back, name the real shape of the trouble, and point to a sensible path that keeps every face intact. That smooth link serves you well in art, building design, teaching, civic mediation, law, and any craft where good taste meets calm leadership. Even when you start a creative piece in pure play, clean proportion and smart timing show up on their own. Friends often marvel at how you arrange gatherings, budgets, or work handoffs with half the fuss everyone else spends. In love and friendship, you bring loyalty, open curiosity, and lively talk that keeps long ties bright and balanced. The quiet snag of such smooth flow is expecting it to do all the heavy lifting. Since clear answers arrive fast, slow grind work can bore you quickly. You may leave small rough corners unfinished or skip the plain drills that turn raw grace into rare craft. You can also expect other folks to read a room as easily as you do, feeling mildly baffled when someone stays stuck in hurt pride or muddy thinking. Resting inside easy jobs that flatter your quick mind is another subtle trap. Real depth starts when you ask more of your gift than easy wins. Taking on projects with real grit, staying patient through unglamorous upkeep, and hearing out minds that move along slower tracks sharpen your whole reach. That steady work turns natural grace into durable mastery that steadies everyone lucky enough to build beside you."
+  },
+  {
+    "id": "natal:aspect:sun:opposition:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "sun",
+      "b": "pallas",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:sun~pallas:opposition",
+      "aspect:pallas~sun:opposition"
+    ],
+    "text": "Other people often act as the workbench where your clearest plans take shape. With the Sun opposite Pallas, your core vitality and your strategic mind sit face to face across a wide table. Instead of blending silently inside, these two forces frequently meet you through contrast, mirrors, and lively pushback. You may swing from acting on pure personal conviction to stepping far back to weigh every angle in cool air. Just as often, life draws sharp partners, blunt editors, skilled rivals, or wise peers into your path. They spot the blind joint in your plan and pull your sharpest thinking out into daylight. At work, real back-and-forth wakes up your craft. Sitting alone in a quiet room can leave your ideas tilted to one side, whereas one frank peer who tests your frame helps you see the whole architecture cleanly. Law, civic planning, art direction, public debate, and paired creative ventures suit you well because they place personal drive right across from fair procedure. You learn quickly how to read an opponent's best case and fold that insight back into your own craft. In love and close bonds, this seesaw can feel tender. You might hand the clear planning to a partner while you carry the warm spark, or sit in the cool planner chair while quietly wishing someone else brought more easy play. Pride can sting fast if a partner's sharp note sounds like a slight on your heart instead of a note on the layout. Real balance grows as you claim both seats as yours. You do not have to choose between a warm, bold life and a clear, smart frame, nor wait for a critic across the hall to bring order. Welcoming plain pushback without shrinking, and owning your tactical eye without cooling your warmth, steadies the swing. That quiet shift turns old tension into real respect for your own judgment. What once felt like outer clash ripens into rare fairness: you stand strong in your own light while seeing the other person's side in crisp, generous focus."
+  },
+  {
+    "id": "natal:aspect:moon:conjunction:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "pallas",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:moon~pallas:conjunction",
+      "aspect:pallas~moon:conjunction"
+    ],
+    "text": "Feelings show up for you already carrying a floor plan. With the Moon conjunct Pallas, gut instinct and pattern sense share one chair inside your body. You do not just feel a shift in the air; you sense the family loop, unspoken rule, or room clutter sitting right behind it. When you walk into a friend's kitchen or a tense shop, your gut maps who feels left out, which old sore spot got bumped, and what small shift in seating or tone would calm the room. That close bond between heart and craft gives you a quiet gift for home design, cooking, care work, teaching, music, and steady counsel. Your body also tracks subtle rhythms in sleep, meals, and daily pacing, teaching you fast what steadies your mood and what wears it thin. When stress hits, you often soothe yourself by putting real things back in order. Clearing a desk, shaping a simple meal, checking the home budget, or naming the repeating habit that kept you awake brings your pulse right back down. Loved ones trust your ear because your care honors both tender moods and plain facts. The catch is that analysis can jump in a half second before you actually feel your own ache. Grief, anger, or bone-deep tiredness can get mapped, named, and filed on a shelf so neatly that you skip right past letting them move through your chest. Inside family and love, reading everyone's emotional map so accurately can also tempt you to steer other people's weather from the wings just to keep your own shore quiet. Deep comfort grows when raw feelings get a seat with no strategy pinned to them. Letting yourself cry, rest, or sit with a messy evening before you sort it out brings real warmth back into your bones. When your keen read of a room serves care instead of standing guard at the door, your home and close ties feel both thoughtfully built and truly soft to land in."
+  },
+  {
+    "id": "natal:aspect:moon:sextile:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "pallas",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:moon~pallas:sextile",
+      "aspect:pallas~moon:sextile"
+    ],
+    "text": "Gut instinct and practical foresight stay on warm speaking terms inside you. With the Moon sextile Pallas, your emotional sense and your eye for smart structure back each other up the moment you slow down to hear both. You catch quiet cues that louder minds walk right past. A slight pause in a friend's voice, a daily habit that slowly drains your health, or a clumsy room layout that keeps a crew on edge registers clearly in your gut. Because your mood and your craft sense cooperate cleanly, you turn soft hunches into useful fixes with little fuss. Tending a home, cooking for a crowd, shaping a garden, guiding a local group, editing tender work, or making tools built for real human ease all fit your calm pace. Even small errands reveal handy patterns; you notice which shops run fair, which neighbors need quiet backing, and which household shifts save hours of stress. Friends love bringing hard snags to your kitchen table. You neither shrug off their pain nor sink into panic beside them; you pour a warm cup and help them spot one clear step they can take by morning. In romance, small daily acts of care and close listening mean far more to you than grand theater. The quiet hurdle of a sextile is staying too cozy. Since home and daily life hum along nicely on habit, you can keep this keen blend of care and design tucked inside private walls and hold back from testing it on wider stages. Now and then, a sharp gut hunch drifts off untested, only for weeks to prove your first quiet read was dead right. Putting real structure behind those soft reads changes your whole reach. Jotting down what you notice, shaping big work schedules around your body's real tides, and lending your calm sense of fairness to wider groups give this link firm muscle. Daily care and smart craft soon braid together into a grounded way of living that quietly lifts everyone who shares your table."
+  },
+  {
+    "id": "natal:aspect:moon:square:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "pallas",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:moon~pallas:square",
+      "aspect:pallas~moon:square"
+    ],
+    "text": "Comfort pulls one way while your sharp eye for what truly works pulls another. Under a Moon square Pallas contact, your daily habits and gut loyalties rub against your tactical mind at a crisp corner. You feel this tug most around home, family rules, and what makes you feel safe. Part of you longs to keep an old family script, a cozy routine, or a warm bond untouched, even as your pattern eye clearly sees the leak in the floor or the unfair bargain right underneath. On other days, strict planning steps right over plain bodily need. You lay out a neat week on paper, then wonder why snappy moods or heavy fatigue crash straight through the plan by midweek. You may also feel out of step with relatives who prefer silent habit over honest talk about how the household really runs. In close bonds and kin ties, this friction sparks real knots. When someone you love is sore, you feel split between wrapping them in pure comfort and naming the exact habit that led them back to the same ditch. Turned inward, that same tension sounds like debating your own heart, scolding yourself for wanting warmth or rest when a tidy plan looks smarter on the page. Yet this rub builds deep emotional honesty and strong craft once neither side tries to muzzle the other. Your gut moods are not bugs inside a clean map; they are live signals naming real human needs that no smart design can skip. In turn, your clear pattern sight gives you the nerve to reshape tired family habits instead of repeating them out of guilt. Work in care systems, home craft, mediation, or practical guidance often draws straight from how hard you have worked to fit heart and order together. Slowly, the swing between tight control and raw spill settles down, leaving a daily life whose clean architecture truly honors how you feel inside your own skin."
+  },
+  {
+    "id": "natal:aspect:moon:trine:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "pallas",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:moon~pallas:trine",
+      "aspect:pallas~moon:trine"
+    ],
+    "text": "Emotional memory works like a quiet compass for your design sense. Having the Moon trine Pallas sets up a smooth, gentle flow between your inner tides and your grasp of whole systems. You rarely have to strain to make a room feel right, calm a frayed friend, or pace a craft piece so it stays warm and alive. Your instincts track human timing almost without effort. You sense when to speak up, when to set down a hot meal, and when to leave a tender knot alone until dawn. That easy touch shines in home arts, music, story craft, healing work, hosting, teaching, and quiet peacemaking behind the scenes. Old lessons stick with you in clean, usable shapes too, so you spot repeating moods early and steer clear of storms before they gather. Since your feelings do not wrestle your judgment, you bring a steady calm to both family tables and busy workrooms. People feel fast that you see their private loyalties without trying to use them, so warm trust grows around you quickly. In love, care shows up right inside daily craft: recalling the small comfort a partner loves, keeping home rhythms light, and sorting chores before quiet spite has a chance to sprout. Smooth instincts carry a soft downside when you trade full truth for easy peace. Your tact can smooth rough edges so fast that hard words stay unspoken and real hurts get swept beneath a clean rug. Leaning on safe gut habits can also keep you inside cozy lanes instead of testing your craft on rougher, less familiar terrain. Your gift grows deeper when plain friction gets room to breathe without an instant fix. Checking warm hunches against fresh facts and lending your calm skill to messier public or creative challenges wake up strength that comfort kept asleep. Plain honesty beside that natural touch keeps your closest ties alive and honest. Then your natural grace turns into more than ease; it becomes steady wisdom built to shelter real people through hard weather."
+  },
+  {
+    "id": "natal:aspect:moon:opposition:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "moon",
+      "b": "pallas",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:moon~pallas:opposition",
+      "aspect:pallas~moon:opposition"
+    ],
+    "text": "Swinging between tender instinct and cool strategy is one of the steady beats of your life. With the Moon opposite Pallas, your emotional world and your pattern-seeking mind sit at opposite ends of one long table, each guarding its ground so the other does not take over. Some days you move purely on gut care, fond memory, or raw mood, wanting nothing to do with neat plans or cool rules. On other days you lift straight up into crisp logic, viewing family knots or personal hurts from far above so nothing gets under your skin. Your intimate relationships often mirror that divide right back at you. You may pair up with a sharp, cool thinker while you hold the warm heart of the home, or slide into the calm planner role for a partner or relative whose feelings spill across the floor. Even your creative work can reflect the pull, swinging from deeply personal, raw pieces to clean, cool designs made at arm's length. Work and home can start to feel like two separate towns with different laws, making it tricky to carry both soft instinct and clear foresight into the same afternoon. Under stress, you can bristle at anyone who offers calm logic while you hurt, then lose patience with messy moods the second you put your planner hat back on. Real steadiness grows once you treat both ends of the line as allies rather than rival camps. Raw feeling names the true human stakes that make any plan worth building. At the same time, clear pattern sight builds sturdy walls around your care so you do not wear thin soaking up every mood in the room. Bringing warm gut truth into your public craft and plain structure into your private care quiets the seesaw. That balance lets loved ones meet your full heart without losing your clear mind. With practice, you become a rare peacemaker who holds both the ache in the room and the fair shape needed to mend it, without locking either half of yourself outside."
+  },
+  {
+    "id": "natal:aspect:mercury:conjunction:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "mercury",
+      "b": "pallas",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:mercury~pallas:conjunction",
+      "aspect:pallas~mercury:conjunction"
+    ],
+    "text": "Plain words and deep structure live in the same shop for you. When Mercury sits conjunct Pallas, quick talk and daily fact-gathering fuse right into whole-system strategy. Most people either get lost in tiny facts or drift high in vague maps. Your mind runs up and down that ladder in one clean breath. You spot the weak hinge inside a long contract, turn a dense trade into plain speech a newcomer can use, and coin crisp names for patterns a whole group felt but could not describe. Writing, law, code, editing, news work, teaching, research, and fair talks all reward this tight bond of voice and shape. Even an ordinary errand hands you useful links; one brief exchange at a counter or a chart on a wall can spark a clean redesign for a stubborn project back at your desk. Your wit often lands dry and quick because you catch the hidden frame inside a plain remark before the speaker hits the period. In friendship and love, sharp, open talk feels like fresh air. You feel truly seen when a partner trades bold ideas in good faith and enjoys mapping trips, books, or clever side builds across a late supper. The tax on such mental speed is a motor that rarely shuts off. Your mind can keep drawing plans, testing lines, and grading small word choices long past dark, leaving your nerves hot and your body worn down. Close up, winning a point with clean logic can quietly sting a loved one who only asked for a warm ear and slow presence. You can also talk circles around a sore feeling instead of letting plain quiet hold it. Real ease enters once your bright mind learns it does not have to stay on shift all night. Hands-on craft, screen-free walks, and slow chats where nothing needs solving clear the static fast. Resting your sharp gear keeps your voice kind rather than cutting, turning your rare blend of words and pattern sense into a clear lamp that helps everyone at the table think straight."
+  },
+  {
+    "id": "natal:aspect:mercury:sextile:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "mercury",
+      "b": "pallas",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:mercury~pallas:sextile",
+      "aspect:pallas~mercury:sextile"
+    ],
+    "text": "Everyday talk hands you raw bits that quickly snap into smart strategy. With Mercury sextile Pallas, your daily habit of asking sharp questions, reading widely, and trading notes links smoothly to your wider eye for how whole systems hold together. A short chat in a hallway, an odd line in a book, or a tiny snag at work often hands you the exact fix for a totally different job. You learn fastest when you can talk a knot aloud, sketch a quick box on scrap paper, or teach the trick back to a friend. That nimble craft suits editing, clear writing, classrooms, software, civic boards, research, and team talks. Peers like that your plans sound like plain human speech instead of stiff office talk, since you bridge street-level facts and wide design with ease. When you pick up a new craft or tool, you rarely bog down in dry drills; one clear overview lets the small steps fall right into line. In close love and friendship, crisp notes, shared books, and calm problem-solving talks keep the bond bright and fair. The main leak with this light, cooperative link is spreading your spark across too many half-built drafts. Smart links pop up so fast that you can stack notebooks full of bright outlines and wander off to the next trail before any single piece gets finished. You can also keep busy with witty chatter while letting a heavier truth sit untouched on the shelf. In tender moments, clever phrasing can keep you skating right over hard feelings with a neat line. Turning that easy flow into lasting craft calls for steady finish. Choosing fewer leads, pushing drafts past the neat outline, and checking bright plans against real people's daily lives give your voice real weight. Quiet follow-through turns your nimble bridge between facts and structure into far more than quick charm; it grows into clear, fair guidance that helps teams, crafts, and close ties run with far less noise."
+  },
+  {
+    "id": "natal:aspect:mercury:square:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "mercury",
+      "b": "pallas",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:mercury~pallas:square",
+      "aspect:pallas~mercury:square"
+    ],
+    "text": "Fast thoughts and big structural maps rarely run on the same clock in your head. With Mercury square Pallas, linear speech and small facts rub hard against wide pattern sight, making a sharp, restless mind that hates sloppy shortcuts. You can grasp a whole creative layout in one flash, then feel driven up the wall trying to squeeze it into plain sentences. On other days, a pile of tiny notes, chats, and daily errands fogs over the larger design you know sits right behind them. That inner scrape shows up fast in meetings, study, writing, and hands-on craft. You catch cracks in a speaker's logic right away and sometimes blurt out the fix before tact catches up. Or you rewrite one page eight times because the words still miss the crisp shape sitting in your mind's eye. Learning a new field can feel bumpy at first too, since rote drills bore you until the whole rulebook finally clicks into one clean picture. Talks with peers, kin, or coworkers can heat up fast when someone clings to step-by-step rules while you leap straight to the hidden frame, or the reverse. In love, mismatched talk styles create sharp static. You might pick apart a partner's exact phrasing while missing their plain plea for care, or assume they saw the whole map you never actually put into words. Yet this tough corner shapes an uncommon thinker once both gears get honest respect. Your eye for hard facts keeps grand designs real and testable, while your grasp of structure keeps daily talk from drifting into dry noise. Pausing to sketch a rough shape before you speak, or letting a messy first draft sit on the page before fixing the frame, breaks the jam. Friends and colleagues also follow you far more easily when you walk them through two middle links instead of jumping straight to the finish. Each time you work through that scrape between fine fact and big pattern instead of snapping in haste, your craft sharpens into crisp, tested clarity that cuts straight through fog others barely spot."
+  },
+  {
+    "id": "natal:aspect:mercury:trine:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "mercury",
+      "b": "pallas",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:mercury~pallas:trine",
+      "aspect:pallas~mercury:trine"
+    ],
+    "text": "Ideas slide cleanly from a wide map down to the exact line a room needs to hear. Having Mercury trine Pallas ties daily speech, reading, and quick learning to big-picture craft in one smooth loop. You pick up tough trades fast because you never try to cram loose facts by rote. Instead, you spot the core frame first and hang each new piece right where it fits. That makes you a natural bridge between deep experts and plain folks. Whether your work sits in writing, law, code, design, teaching, craft, or counsel, people count on you to untangle thick knots and lay them out with calm poise. Even casual side projects tend to come out crisp, because your notes, sketches, and spoken pitches line up without much fuss. In tense group talks, you often break a stall just by shifting the question so both camps see they want two halves of the same fair deal. Friends and partners enjoy how smoothly you carry a lively, wide talk without turning dinner into a quiz. Crisp fluency carries one stubborn catch: it makes dull checkwork easy to skip. When a neat summary rolls off your tongue so easily, you can sound dead sure before you verify the dry numbers. You can also leap across three middle steps in your head and wonder why a listener looks blank. Staying inside neat verbal rooms where smart phrasing wins nods is another soft habit, most of all when raw grief or love resists clean lines. Your mind gains true gravity when you slow your stride on purpose. Checking small facts by hand, walking peers calmly across the bridge you crossed in one step, and sitting still beside a friend whose ache has no tidy words deepen your whole craft. That unhurried focus keeps both your writing and your closest talks rooted in real ground. With that unhurried patience beside it, your clear voice moves past quick polish and builds lasting bridges of trust across work, art, and close life."
+  },
+  {
+    "id": "natal:aspect:mercury:opposition:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "mercury",
+      "b": "pallas",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:mercury~pallas:opposition",
+      "aspect:pallas~mercury:opposition"
+    ],
+    "text": "Daily chatter and long-range strategy pull at opposite ends of your focus. Under Mercury opposite Pallas, quick talk, street-level facts, and small tasks sit across the table from wide design and tactical foresight. You feel this push-pull live in the middle of an ordinary week. One morning you are buried in notes, texts, and line-by-line debates, losing sight of the whole build. By dusk you step back into a clean grand plan that skips messy local facts sitting right under your nose. Other people often step straight into the far chair. You meet sharp peers, editors, partners, or rivals who poke holes in your reasoning, or who throw blunt daily facts at your desk whenever your map climbs too high in the clouds. That back-and-forth can feel prickly when you only wanted an easy nod, yet it acts as your best workbench. Law, news work, debate, design reviews, fair talks, and co-writing thrive on this exact tug, since testing a plan against a strong foil spots weak joints early. Even planning a simple trip or home build with someone else teaches you how much richer a scheme gets when two distinct minds test every step. In love and friendship, clashes can turn into brisk volley matches over big intent versus exact wording. Each side feels heard on half the point and brushed off on the rest, leaving both people tired of explaining themselves. True skill settles in once both voices talk plainly inside your own head instead of leaving one half to critics. Checking big frames against plain daily notes, and pausing mid-fight to name what the whole clash is really about, calms the pull. Listening closely to a skeptical peer turns awkward pushback into sharper craft instead of a wounded ego. You come to see that crisp detail and wide structure are not rivals fighting for space. Together they turn you into a rare, fair speaker who can hold two sharp views side by side in bright daylight without dropping the thread."
+  },
+  {
+    "id": "natal:aspect:venus:conjunction:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "venus",
+      "b": "pallas",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:venus~pallas:conjunction",
+      "aspect:pallas~venus:conjunction"
+    ],
+    "text": "Good taste and smart structure belong to the same instinct in you. With Venus conjunct Pallas, charm, pleasure, and artistic craft fuse straight into clear design and a keen sense of fairness. You do not treat beauty as bright paint slapped onto a sloppy frame. To your eye, a room, a song, a jacket, or a shared deal feels truly lovely only when its bones are clean and even. That single eye serves you well in visual art, architecture, fashion, music, food, curation, peace talks, and fair trade. Even ordinary money choices reflect that same calm sense of value; you prefer one well-made coat or solid chair over ten loud bargains that fall apart by winter. People relax around you because your warmth carries real thought instead of stiff manners. You have a quiet knack for shaping rooms, teams, and contracts so every hand leaves feeling respected. In love, wit, poise, and shared taste spark your heart fast. Romance feels richest when warmth runs right beside lively ideas, shared art or travel builds, and open fairness with money and time. The shadow of fusing love so close to design is keeping your heart too neatly framed. When raw longing, envy, or plain hurt rises, you can smooth your face, stay polite, and tally the fair balance sheet of a bond instead of saying aloud that you ache or want more closeness. In creative craft, chasing spotless balance can also drain wild spark from a piece before it comes alive. Real warmth deepens the moment ordinary rough edges get a chair at your table. Risking blunt tenderness, letting a messy afternoon sit without fixing every scale, and keeping one raw human stroke inside your craft keep your grace breathing. Loving people as they are, quirks and all, adds rich warmth that spotless form can never fake. Once that raw warmth breathes freely, your eye for beauty and fair play loses its cool glass finish and becomes a living house where good art and true love feed each other."
+  },
+  {
+    "id": "natal:aspect:venus:sextile:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "venus",
+      "b": "pallas",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:venus~pallas:sextile",
+      "aspect:pallas~venus:sextile"
+    ],
+    "text": "Charm opens the door, and your eye for fair design knows right what to build once you step inside. Having Venus sextile Pallas sets up a light, willing tie between social warmth, artistic taste, and smart planning. When you put real intent behind it, you blend warm tact with clean structure in a way few people match. You can sort a touchy deal without chilling the room, shape a tight budget that still leaves room for grace, or bring two stiff allies to one table over good food. Crafts that mix beauty with clear use fit you well: graphic work, room design, music, event craft, hosting, arts planning, and client work. Money and daily comfort benefit too once you pay active mind to them, since you spot solid value and fair bargains faster than flashy trends. Friends come to you for both honest taste and calm advice on love, because you spot what truly feeds a bond rather than what only glitters for a week. In romance, crisp humor, kind manners, and steady daily care fit together cleanly when both sides meet in good faith. Without steady aim behind it, this willing link can idle inside light charm and overly polite compromises. It is tempting to keep a room pleasant by sanding down your own clear wants, or to leave strong craft skills parked as a weekend hobby while coasting at a dull job. Putting clear aim behind your taste opens much wider ground. Asking straight out for fair pay on creative work, naming what you want in love without soft hints, and stepping into design or peace-talk roles that stretch your hand wake up every gift here. Shared creative builds with trusted friends or partners often show you just how much range you actually hold. With steady use, easy grace grows into durable artistry and fair leadership that leaves both your craft and your close bonds richer for your touch."
+  },
+  {
+    "id": "natal:aspect:venus:square:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "venus",
+      "b": "pallas",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:venus~pallas:square",
+      "aspect:pallas~venus:square"
+    ],
+    "text": "Desire wants ease and warmth right now, yet your sharp mind keeps checking whether the terms are fair. With Venus square Pallas, affection, pleasure, and taste meet tactical scrutiny at a crisp right angle. That lively rub sharpens your eye while keeping your heart awake. In love and close friendship, you often feel pulled between melting into warmth and stepping back to read the hidden frame: who bends first, whether sweet words match daily deeds, and how a bond fits the real shape of your life. Some days you give too much just to keep peace, then bristle when your fairness gauge flashes red. Other days cool doubt chills a soft night before romance gets off the ground. Social events can carry a subtle edge too when smooth small talk hides lopsided power that everyone else politely ignores. Money and creative craft carry the same active spark. You may long for rich cloth, bold play, or loose ease while your inner designer insists on tighter order, cleaner costs, or sharper lines. Judging your own art too hard before a draft has room to grow is a common snag, right beside the tug between pleasing a room and holding your real standards. Yet this square builds strong craft and honest love once warmth and clear sight stop fighting for the wheel. Desire pours heat, color, and pulse into plans that might sit cold on paper. Meanwhile, sharp design guards your heart and purse from lopsided deals that slowly drain your joy. Naming your real terms early in a bond, before quiet scorekeeping sets in, clears half the static. Letting creative play run free before the stern editor walks in does the same for your art. Even small shifts in how you price your craft or protect your evenings bring immediate relief. Through patient practice, that scrape between beauty and strategy yields craft with real spine and ties rooted in plain, fair ground."
+  },
+  {
+    "id": "natal:aspect:venus:trine:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "venus",
+      "b": "pallas",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:venus~pallas:trine",
+      "aspect:pallas~venus:trine"
+    ],
+    "text": "Beauty carries a calm, plain logic whenever your hands shape a room, a craft, or a shared deal. With Venus trine Pallas, warmth, good taste, and structural sense move together without a single grind. You feel balance right in your fingertips. You know which tones soften a wall, where a tune should turn, what clean words heal a bruised talk, and how to pair pleasure with simple order. People trust your taste and your peacemaking on sight because nothing about them feels forced or loud. Art, room design, music, hosting, fair trade, curation, and calm counsel all let this easy gift shine. Even daily habits around money, dress, and shared rooms tend to settle into calm proportion, giving you a steady base that feels welcoming without clutter. In friendship and romance, you bring warmth, grace, and true fairness. You listen well, recall the small joys that light up the people you love, and keep shared habits light instead of stiff. Fights rarely stay bitter around you for long, since you see middle ground that guards every person's pride. The soft spot inside a trine hides right in its ease. When charm and neat answers flow so smoothly, you can duck hard talks, nodding yes to keep the room sweet when a plain no would serve everyone better. Creative gifts can also stay neat and modest rather than bold, simply because no sharp snag pushes you out of your favorite lane. Reaching past easy charm shows how much real range sits under the surface. Taking on rough artistic tests, holding a firm line even when it makes a room tense for ten minutes, and putting long hours into craft that truly stretches your hand turn light talent into mastery. Friends and coworkers respect you even more once they see real backbone standing behind your warm manners. When plain grit joins your smooth poise, the beauty you shape and the ties you keep gain real depth that outlasts passing style."
+  },
+  {
+    "id": "natal:aspect:venus:opposition:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "venus",
+      "b": "pallas",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:venus~pallas:opposition",
+      "aspect:pallas~venus:opposition"
+    ],
+    "text": "Love and clear math can feel like two separate rooms across the hall from each other. Under Venus opposite Pallas, your taste for warmth, ease, and closeness stands straight across from your drive for fairness, clean craft, and smart balance. You often feel this tug most clearly inside close bonds and shared creative work. Some seasons you lean into charm, beauty, or warm play while counting on a partner to watch the budget, the clock, or the fair rules. Other seasons you sit firmly in the planner chair, guarding proportion and fair split while wishing someone else brought softer warmth to the table. Social circles and art projects can pull the same way, leaving you split between what delights a crowd tonight and what still holds weight five years from now. In creative shops or civic boards, you often meet collaborators whose bold taste or crisp logic sparks sharp debate until both sides land on a finer build. When a close bond tilts uneven, you can flip fast from warm giving into cool, crisp review. That sharp shift often shocks people who thought all was smooth until the hour you laid out the full tally. Shared money and joint work also ask for plain words early, since quiet hopes around value quickly curdle into cold spite. Growth unfolds as those two separate rooms open into one shared floor. Warm love does not grow thin when paired with clear, fair terms, and smart design loses no edge when it leaves wide space for joy and kindness. Bringing partners and peers into frank talks about shared values stops the quiet seesaw before it tips hard. Creative ventures thrive too once warm taste and clean structure share the same desk from the opening sketch. Holding both sides evenly lets you claim your rich warmth alongside your keen eye for balance, building love and craft that feel just as kind to the heart as they look sound to the eye."
+  },
+  {
+    "id": "natal:aspect:mars:conjunction:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "mars",
+      "b": "pallas",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "aspect:mars~pallas:conjunction",
+      "aspect:pallas~mars:conjunction"
+    ],
+    "text": "Your nerve and your aim fire on the same beat. With Mars conjunct Pallas, raw drive, courage, and bold action fuse right into sharp timing and pattern sight. You do not just charge at a brick wall. You spot the weak hinge while you are still in motion and press right where effort counts most. That crisp match of hand and head shines in sports, woodworking, engineering, surgery, civic campaigns, code, crisis work, and bold art or music. When trouble hits and other people freeze or shout, your pulse drops into clean focus. You sort what comes first and move before the dust settles. Even daily chores and workshop builds move cleanly in your hands, because you set up your space smartly before lifting a heavy load. Fair play matters fiercely to you, and bullies, rigged rules, or endless talk that ducks real work wear your patience thin fast. In love and friendship, you show loyalty through active backing, lively shared adventures, and plain talk that clears stale air right away. The cost of tying action so tight to strategy is treating every quiet Tuesday like a live match. Small home clashes can turn into contests you feel wired to win, and your brisk speed can roll right over slower peers or loved ones who need calm air to think aloud. Because your mind jumps straight to sharp fixes, sitting still beside someone who simply needs warm comfort rather than a bold rescue plan can make your hands itch. Driving your body like a sharp blade with no true rest invites sudden burnout too. Real force deepens the day restraint earns a spot beside speed. Saving full power for fights that truly count, letting tiny flaws pass without a clash, and giving your body real off-hours sharpen your whole aim. That quiet margin keeps your energy crisp for the work and people that truly matter most. With calm timing guiding your heat, your rare blend of bravery and clean craft becomes a steady force that builds, guards, and mends without leaving needless bruises."
+  },
+  {
+    "id": "natal:aspect:mars:sextile:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "mars",
+      "b": "pallas",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "aspect:mars~pallas:sextile",
+      "aspect:pallas~mars:sextile"
+    ],
+    "text": "Quick action pairs cleanly with a sharp sense of timing whenever you choose to move. Having Mars sextile Pallas gives you a brisk, willing link between physical drive, plain nerve, and tactical craft. Once a real goal hooks you, you rarely burn hours spinning in place. You spot the clean door, line up your tools, and get a working draft on its feet while slower groups are still trading long notes. Hands-on trades, sports, small ventures, local organizing, home repairs, and creative shop work all reward this neat economy of motion. You stand up for yourself and for fair terms with calm force instead of loud heat, which earns fast respect in work rooms and public halls alike. Physical exercise, martial arts, dance, or brisk walks often clear your head twice as fast as sitting still and brooding over a puzzle. Friends call on you when something heavy needs lifting, fixing, or backing on short notice. In romance, you bring warm spark, playful drive, and practical deeds that prove your care without grand speeches. Ready skill without outer pressure carries one main snag: sharp energy can idle until someone else sets the mark. You can spend long months clearing small tasks and easy wins while putting off a bigger craft or public push that truly fires your blood. At times you also dodge touchy personal talks by staying busy with useful chores instead of naming a quiet hurt straight out. Reaching for bigger ground turns light agility into real clout. Picking bold builds that call for steady courage week after week, and speaking up early when a line gets crossed, wake up the full reach of this angle. Even a tough physical craft or civic drive rewards how fast you turn raw plans into working results on the ground. Put to steady work, your clean match of drive and smart sequence carries plans across finish lines that stall louder, less focused crews."
+  },
+  {
+    "id": "natal:aspect:mars:square:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "mars",
+      "b": "pallas",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "aspect:mars~pallas:square",
+      "aspect:pallas~mars:square"
+    ],
+    "text": "Impatience collides with calculation in the engine room of your chart. With Mars square Pallas, hot urgency and cool strategy grind hard against each other, giving you fierce drive and zero patience for clumsy systems. One part of you wants to kick the door open before noon. Another part insists on checking every lock and waiting for cleaner leverage. That cross-current can feel wild in real time. You might leap into a job or a fight on raw heat, then kick yourself later for brushing past the exact flaw you saw five minutes earlier. Or you sit in tight anger while mapping the perfect comeback until frustration bursts out sideways. Physical stress can bunch up in your jaw or shoulders whenever a bright plan stalls behind slow red tape. At work, sloppy leads, wasted motion, and rigged office games light your match fast. Tough trades, public advocacy, sports, and sharp design fields often draw you in because high stakes force your heat and your wits to lock gears. In close ties, fights can flare quick and sharp. You may push to win on smart points while sore pride hides underneath, or press a partner for instant fixes when slow patience is the only real cure. Yet this square builds rare grit once you put its tension to work instead of wrestling yourself. Raw heat keeps your plans bold and tied to real action, while clear sight keeps your nerve from burning up on petty fights. Taking one calm breath to aim before you swing, and moving before strict doubt turns cold, aims huge stores of drive at clean targets. Regular physical outlets and honest debriefs after tense days keep heat moving cleanly instead of pooling into resentment. Over the long run, that tough inner rub turns reactive sparks into unmistakable backbone: you become the rare hand who stays cool inside a hard fight and bends raw force into fair, lasting change."
+  },
+  {
+    "id": "natal:aspect:mars:trine:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "mars",
+      "b": "pallas",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "aspect:mars~pallas:trine",
+      "aspect:pallas~mars:trine"
+    ],
+    "text": "Effort flows straight to the right hinge without much wasted motion. Under a Mars trine Pallas aspect, your physical drive and your strategic eye move in smooth, athletic step. You judge speed, weight, and human leverage almost by touch, letting you handle hard jobs with a calm grace that makes tough craft look light. Whether you work with wood and steel, lead a team on tight dates, play competitive sport, shape clean tools, or back a civic cause, your timing rarely fights your strength. You know when to press forward and when to step cleanly around a block instead of slamming headfirst into stone. That smooth poise earns natural weight on the job; people back your lead because your moves make plain sense and spare everyone needless mess. When conflict enters a workshop or boardroom, you rarely lose your cool, choosing one clean push that resets the terms instead of a noisy feud. In love and friendship, you bring warm nerve, steady loyalty, and an active spark that turns loose talk into real trips and builds. Ease like this carries a quiet hazard: underrating hard tests that refuse a neat shortcut. Because clean moves usually win the day, long, dull grinds can test your patience fast. Now and then a stubborn rival who simply outworks the room through raw sweat catches you off guard. You can also dodge raw personal fights by stepping smoothly aside when staying put and clearing hot anger face to face would mend the tie for good. Real depth arrives when easy timing links up with plain endurance. Giving your clean energy to slow, worthy crafts and standing steady inside rough talks without ducking the heat stretch your whole range. Choosing one demanding goal that asks for stubborn daily sweat proves how much staying power sits behind your quick skill. That match of smooth aim and patient grit builds durable work and quiet bravery that hold steady in rough weather."
+  },
+  {
+    "id": "natal:aspect:mars:opposition:pallas",
+    "family": "aspect",
+    "when": {
+      "kind": "aspect",
+      "a": "mars",
+      "b": "pallas",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "aspect:mars~pallas:opposition",
+      "aspect:pallas~mars:opposition"
+    ],
+    "text": "Direct force and cool, chess-like restraint sit across the table from one another in your life. With Mars opposite Pallas, blunt action and sharp planning form a vivid seesaw that teaches you most through strong peers, contests, and open give-and-take. Inside yourself, you can flip fast from charging ahead on hot nerve to stepping far back to weigh every angle from safe ground. Out in the world, this angle often brings bold, headstrong folks across your path whenever you stay in the cool planner chair, or crisp tacticians who block your charge whenever you lead with raw heat. Work rooms, sports, civic fights, deal tables, and shared creative shops often turn into arenas where pure will meets clever framing. Team projects teach you quickly that a fast builder and a careful planner need each other's pushback to turn out sturdy work. When tempers climb, plain clashes can harden into prideful duels over who runs the floor, with each side sure the other is either rash or coldly slick. In close love, passion and fair play can tug the same way. A sharp rift leaves you split between voicing hot anger straight out and building a cool, airtight wall that locks warmth outside. You may also feel tested by partners who challenge your pace or question your plan right when you feel most eager to move. Real steadiness grows once nerve and foresight stop acting like rival teams. Bold rivals and frank allies often mirror back the half of your own strength you left parked on the bench. Claiming plain courage while keeping your sharp eye awake lets you meet strong people cleanly, without backing down in quiet spite or turning ordinary sparks into full war. Honest sparring in work or love turns from an exhausting grudge into lively, fair momentum. As both ends of the line balance inside you, tense rooms stop feeling like traps and start acting like whetstones, leaving you with frank bravery, fair strategy, and true respect for every peer who meets you eye to eye."
+  }
+]

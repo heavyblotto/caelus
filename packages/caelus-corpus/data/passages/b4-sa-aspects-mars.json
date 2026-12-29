@@ -1,0 +1,317 @@
+[
+  {
+    "id": "sa:aspect:mars:conjunction:sun",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "sun",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_sun:conjunction"
+    ],
+    "text": "Restless drive stops sitting at the edge of your plans and walks right into the core of who you are. When solar arc Mars joins your natal Sun, your active will fuses straight with your core aim, pride, and daily life force. Waiting for someone else to open the door starts to feel pointless. You want your own hands on the wheel. You want to start something under your own name and see what your grit can carry. At work, doubt drops away fast. Tasks you sketched out for months now ask for real sweat and clear proof. You often step up to lead long before anyone hands you a formal title. Bosses and peers hear more heat in your voice and see firmer lines in how you stand. Direct talk wins quick ground now, though sharp words can sting polite coworkers when your speed leaves them behind. Your body runs warmer during this stretch too. Hard workouts, outdoor labor, or hands-on craft burn off extra steam cleanly. When all that fuel stays trapped in a slow week, petty irritation builds and spills into small fights over who gets the last say. Love and friendship pick up the extra pulse right away. Partners and good friends value your bold warmth and fierce loyalty, yet sharing the lead takes real care when your own aims feel so pressing. Across roughly eighteen to twenty-four months, this contact builds to a clear peak and settles without circling back for a second pass. Money choices lean toward active earning and bold starts, where plain math keeps nerve from outrunning good sense. Home projects and side hobbies also pick up quick speed as idle hours turn into finished work. Quiet wishes give way to plain deeds, leaving your sense of self anchored in what you actually built."
+  },
+  {
+    "id": "sa:aspect:mars:square:sun",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "sun",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_sun:square"
+    ],
+    "text": "What happens when the urge to act fast rams straight into the life you built around your own name? Solar arc Mars squaring your natal Sun brings two strong wills together at right angles. Polite halves stop working. A plan that rolled along for years hits rough gravel, showing where your drive outgrew an old role or where pride keeps you guarding stale turf. At work, clashes over rank and control pop up fast. A stiff boss, a rival bid, or a slow rulebook can light your fuse in seconds. It is easy to pick a loud fight just to smash a jam. Pushing harder on a stuck door drains your strength and leaves real marks on bonds you still need. Turning that same heat toward cutting dead weight and fixing your week works much better. Your body sends early signs when strain runs too high. Late nights and nonstop rush wear you down fast, while good sleep and steady sport keep your temper clean. In love and family rooms, pride can turn tiny snags into contests over who bends first. Plain talk about what each person wants cools the room far faster than cold silence or rash threats. Close to two full years of steady pressure turn this corner in one clean bend, reshaping how you spend your nerve. Spending and money risks also call for a cool head when a proud streak nudges you to buy or bet just to prove a point. Friends who tell you blunt truth without flattery become real allies here. Creative and physical projects also thrive once you aim that spare grit at one demanding goal instead of scattering it across three small arguments. Tougher nerve and a sharper eye for which fights truly earn your time stay with you long past exactness."
+  },
+  {
+    "id": "sa:aspect:mars:opposition:sun",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "sun",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_sun:opposition"
+    ],
+    "text": "Other people start to look sharper, louder, and much quicker to push back on where you stand. Under solar arc Mars opposite your natal Sun, heat and drive show up across a clear table. You meet your own force through rivals, bold partners, tough clients, or frank peers. Instead of staying inside your chest, ambition stands face to face with you in human form. The test is plain: how to hold your line without turning every talk into a war. Work rooms grow brisk and open to rivalry. Someone may question your plan, push back on your lead, or claim credit for joint effort. That nudge forces you to state your terms out in the open. Shrinking back to keep fake peace breeds sour moods later. Firing back at top volume blows up small fights that cool talk could sort out. Close bonds step into the same bright light. A partner or dear friend may ask for quicker action, more heat, or plainer truth, cracking any habit of hiding real strain. Shared cash and joint deals do best with clear figures and fair splits rather than vague trust. Staying braced for a clash all week tires your body out fast. Hard exercise, long walks, and real rest keep your mood level when tempers run warm. Over a year and a half to two years, this single-pass mirror rises, hits peak brightness, and opens out without repeating the same standoff. Looking straight at the people who irk you most often shows bold aims you have kept tucked away yourself. Even a blunt debate with a rival can clarify your real standards faster than months of quiet reflection ever could. Standing beside strong equals without shrinking or taking over builds a firmer backbone than working solo ever could."
+  },
+  {
+    "id": "sa:aspect:mars:conjunction:moon",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "moon",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_moon:conjunction"
+    ],
+    "text": "Feelings that once sat quiet beneath your daily routine start asking for fast, clear action. When solar arc Mars meets your natal Moon in a conjunction, raw drive lands straight on your gut habits, home ground, and private needs. Polite smiles wear thin the moment a daily setup feels stale or unfair. You react in a flash, speak straight from the chest, and feel a brisk push to change how and where you live. Home becomes the liveliest workshop of this stretch. Moving to a new place, tearing out an old fixture, clearing crammed shelves, or resetting house chores can feel urgent. Physical change matches the inner heat in a way quiet talk never does. Family ties grow warmer and blunter at the same time. Old silent rules from parents or kin stop sliding past unchecked. You are much readier to say what feeds your peace and what drains your day. In close love, fierce care and quick snaps sit right next door. You guard the people you love with real heat, while small slights spark sharp words that fade almost as fast once spoken out loud. Sleep, food, and daily ease pick up every surge of mood now. Solid meals and brisk movement help keep spare heat from turning into restless nights. Moving forward in one steady sweep of close to twenty months, directed Mars clears out stale domestic air without dragging you back through old storms. At work, gut hunch backs bold practical steps, though checking facts keeps a quick mood from steering a long deal. Shared living costs and household budgets also ask for direct talk rather than silent guessing, since money friction flares fast when unspoken. Creative domestic craft, from cooking to carpentry, gives restless evenings a deeply satisfying outlet. Honest nerve reshapes your private ground into a daily life that truly fits how you feel."
+  },
+  {
+    "id": "sa:aspect:mars:square:moon",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "moon",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_moon:square"
+    ],
+    "text": "Your urge to charge ahead keeps bumping right into your need for quiet ground at home. Solar arc Mars squaring your natal Moon sets active drive at ninety degrees to comfort, habit, and private calm. Tiny snags around the house that you once brushed off suddenly hit a raw nerve. A loud room, a broken sink, or a messy plan sparks a sharper tone than you meant to use. Inside close family bonds or shared homes, clashing hours rub hard until people speak plainly about what they need. Job demands also tug hard against rest during this stretch. You can feel split between chasing a big goal and keeping warm, quiet nights with the folks who matter most. When tiredness stacks up, pride and sharp answers jump out faster than plain sense. A brisk walk, steady sleep, and an hour alone cool that friction far better than arguing while tempers stay hot. Real home choices often come due now too. Leases, repairs, moving plans, or household budgets ask for firm choices rather than putting things off another season. Roughly eighteen to twenty-four months of unbroken friction push cramped routines out of the way in one clean turn. Close friends and partners may notice a fiercer streak of self-rule right alongside deep warmth once the surface heat drops. Far from breaking your sense of home, the rub shows which daily comforts truly refill your tank and which ones just kept you stuck. Even kitchen schedules, shared errands, and quiet weekend hours work better once everyone puts plain expectations on the table. Honest domestic upkeep clears away old tension faster than any speech. Your private base ends up on cleaner lines, backing your outward drive instead of fighting it."
+  },
+  {
+    "id": "sa:aspect:mars:opposition:moon",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "moon",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_moon:opposition"
+    ],
+    "text": "A quiet pull between chasing outer goals and guarding your private peace grows too loud to brush aside. Solar arc Mars opposing your natal Moon places active force directly across from your emotional roots and home life. Often this tug walks right through the front door via a partner, relative, or roommate who acts unusually blunt, hurried, or fierce. Someone close may push for swift change while you want steady ground. At other times, you feel restless and impatient with a loved one's slow pace. Either end of that seesaw points to the same real work: staying loyal to the people you love without letting fear of upset mute your own truth. House tasks, family care, and shared bills step into plain light now. Silent deals where one person quietly carries extra work start to crack, calling for fairer splits and direct speech. Outside the home, work stress bleeds fast into evening moods when there is no clean line between job hours and rest. Swallowing anger just to keep dinner smooth shows up quickly in tense sleep, tight shoulders, or a restless gut. Almost two years separate the first domestic rub from calmer footing, giving this single-pass polarity time to rebalance both sides. Calm talks held after the heat dies down turn repeat clashes into real trust. You see clearly who can meet blunt care without shutting down or hitting back. Even small changes to how you spend quiet weekends can lower household tension fast. At work, noticing when a domestic argument follows you into a meeting keeps personal heat from spilling onto innocent coworkers. Making space for both active ambition and unhurried home meals lets neither side starve the other. Outer push and inner shelter settle into a steadier balance, leaving you far less apt to erase your own needs or bowl over those closest to you."
+  },
+  {
+    "id": "sa:aspect:mars:conjunction:mercury",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "mercury",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_mercury:conjunction"
+    ],
+    "text": "Your thoughts start landing with a crisp edge, hungry for real action rather than one more round of talk. When solar arc Mars joins your natal Mercury, bold drive fuses right into your mind, voice, and hands. Ideas that sat in notebooks for years now ask for real drafts, sharp pitches, or hands-on tests. Writing, coding, teaching, deals, and skilled craft all pick up swift pace during this stretch. In meetings, you slice straight through fog, spot weak logic fast, and name the real snag in half the usual time. That keen speed comes with a plain flip side. Sharp lines can fly out of your mouth before tact catches up, most of all when someone stalls or dodges a simple point. Coworkers, friends, and siblings hear a bolder tone from you. Lively debates feel like clean fuel so long as real curiosity stays ahead of the itch to win every round. Picking up new tools, tackling hard study, or launching a talk-heavy project thrives right now, because your mind locks on hard once a topic grabs you. Daily drives, errands, and tight lists move faster too. Racing through fine print or rushing in traffic breeds small snags you could easily skip with ten extra seconds. Solar arc Mars moves ahead in one unbroken sweep with no retrograde turns, so this contact lasts roughly a year and a half to two years from start to finish. Reading an email once more before hitting send keeps your sharp wit working on your side. Money talks and work terms gain real clarity when you write plain points down. Even casual talks with neighbors or old friends feel livelier now, because your mind connects dots quickly and speaks without hiding behind vague polite phrases. Short creative bursts often yield stronger pages than long, dutiful hours at a desk. A braver, cleaner voice stays with you, wasting far less breath on hedging and turning sharp ideas into solid work."
+  },
+  {
+    "id": "sa:aspect:mars:square:mercury",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "mercury",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_mercury:square"
+    ],
+    "text": "Small mix-ups spark faster than usual, and holding back a sharp comeback takes real work. Solar arc Mars squaring your natal Mercury puts quick drive at right angles to your everyday thinking, speech, and plans. Your mind runs hot and fast, eager to cut straight to the answer. Slow replies, fuzzy rules, or sloppy work from others rub your patience thin in minutes. At work, blunt clashes over plans, drafts, or methods can flare out of plain check-ins. Speaking before all the facts hit the table brings messy cleanup later. Pausing just long enough to check the details turns that same edge into crisp problem-solving. Talks with siblings, neighbors, or close peers also show where polite silence hid real annoyance for months. Frank words clear heavy air fast when they aim at the real snag instead of tearing at the other person. Daily speed counts for more now too. Skimming fine print, racing from spot to spot, or juggling three screens at once invites silly slips and tired nerves that follow you into bed. Short walks, quiet single-task hours, and rough drafts saved before you send them give a hot mind space to cool without losing its bite. Nearly two calendar years of steady forward motion keep this sharp mental corner active long enough to rewire how you argue and plan. Writing, deep study, and hard talks actually build real muscle from the rub once you stop treating every clash like a five-alarm fire. Shared schedules and travel plans run smoother when you pad tight times with a little extra margin. Contracts, bills, and technical forms reward a slow second pass, because irritation makes small typos easy to miss. Speaking plainly about what annoys you before pressure piles up stops tiny hiccups from turning into loud weekend disputes. By the end of this square, your mind feels tougher, clearer, and far less easy to rattle when noise and tight deadlines hit at once."
+  },
+  {
+    "id": "sa:aspect:mars:opposition:mercury",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "mercury",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_mercury:opposition"
+    ],
+    "text": "Daily talks stop gliding on polite habit and turn into real tests of candor and listening. Under solar arc Mars opposite your natal Mercury, your active drive stands straight across from your birth-chart style of thought and speech. Most often the spark comes from another voice across the room. A sharp critic, a frank partner, a strict editor, or a blunt coworker questions your claims point by point. At first that push can feel rough, as if nobody lets a plain remark pass without a challenge. Yet fighting back purely out of pride turns good debate into loud static. When you hear the other side out before speaking, strong pushback shows right where your plan has thin spots and where your real grasp holds firm. Deals, joint writing, client talks, and family plans all do better with plain words and written notes so no two people walk off remembering different terms. Texts and quick notes move fast now, and a clipped line typed in haste can read far colder on someone else's phone than you meant. Reading key messages out loud before they leave your desk saves long repairs later. Across roughly eighteen to twenty-four months, this single-pass exchange plays out cleanly instead of turning into a looping feud. Restless legs and a busy mind often arrive together here, making brisk daily exercise a quiet friend to clear thought. Siblings, peers, and close allies who push you to sharpen your case often help more than soft fans do. Public speaking, teaching, or writing for a live audience also gains crisp punch once you pair blunt honesty with real warmth. Checking dates and figures alongside a partner keeps fast plans grounded in shared fact. Steadier poise settles into your voice: hard questions get straight answers, fair critique lands without making you bristle, and your words stand up in bright daylight."
+  },
+  {
+    "id": "sa:aspect:mars:conjunction:venus",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "venus",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_venus:conjunction"
+    ],
+    "text": "Desire and charm step onto the same line, giving your love life, taste, and art real warmth. When solar arc Mars meets your natal Venus in a conjunction, active pursuit fuses straight with what you prize, enjoy, and find lovely. Sitting back to wait for an invite stops making sense. In romance and close friendship, you show up with direct spark, plain warmth, and fresh nerve to make the first move or wake up a bond that grew too routine. People feel that lively pull right away, drawn to the blend of candor and grace you bring into social rooms. Creative work blooms under the same bright heat. Music, design, visual craft, cooking, or any skill shaped by eye and hand gains bold color and clean finish, stepping off the scratch pad into real form. Cash and material joys turn livelier too. Your push to earn climbs right beside a strong taste for fine goods, travel, or warm treats. Budgets stay happiest when eager spending walks hand in hand with plain figures. Because hunger runs high, impatience can flash up now and then if a loved one moves at a slower pace or pauses over shared plans. Mixing bold chase with real listening keeps passion warm instead of pushy. Across roughly eighteen to twenty-four months of steady forward motion, this unrepeated arc opens one vivid season to act on what draws your heart. Even simple social nights and quiet dates feel richer when you bring honest energy to the table. Collaborations with musicians, designers, or business peers also spark easily now, especially when both sides share a clear standard for craft and fair pay. Small touches that make daily rooms brighter lift your mood right away. What stays is a clearer grasp of what truly pleases you and firmer nerve to pursue love, craft, and good work on honest terms."
+  },
+  {
+    "id": "sa:aspect:mars:square:venus",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "venus",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_venus:square"
+    ],
+    "text": "Polite trade-offs that used to keep the peace start feeling flat, tight, or slightly fake. Solar arc Mars squaring your natal Venus brings active want into right-angle friction with ease, grace, and shared taste. Inside close bonds, gaps in timing, heat, or daily wants rise fast to the top. You may crave braver truth and livelier spark while someone near you prefers calm habit. Small clashes over how to spend free nights or shared cash can turn sharp out of nowhere. Smiling past real annoyance just to stay sweet stops working here. Swallowed heat simply leaks out sideways as dry barbs or sudden chill. Frank, kind talk clears the room much faster, even when the first five minutes feel stiff. Creative work feeds well on this restless edge too. Mild boredom with safe tricks often pushes makers, writers, and designers into bolder shapes, richer tones, and truer craft. In money life, quick buys or mixed aims over joint funds can spark needless stress, rewarding plain limits and open talk before big costs land on the desk. Your social mix can shift a bit as well, trimming dull invites so spare hours go to friends with real warmth and pulse. Roughly twenty months carry this square from its first restless tug through peak friction to steadier ground in a single pass. Active fun, dance, sport, or hands-on making gives stirred desire a happy track when words feel knotted. Partners who welcome plain speech over polite masks grow closer through the rub. In work shaped by style, hospitality, or client care, stating fair rates and clear hours keeps resentment out of friendly deals. Home decor and personal style often shift toward cleaner, sharper choices too as sweet clutter loses its charm. Love and creative work land on livelier, truer ground, guided less by polite habit and far more by real shared appetite."
+  },
+  {
+    "id": "sa:aspect:mars:opposition:venus",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "venus",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_venus:opposition"
+    ],
+    "text": "Attraction and debate start wearing the exact same coat during this chapter. Solar arc Mars opposing your natal Venus draws a bright line across the wheel between active chase and warm reception, turning one-to-one ties into a clear mirror. In romance, spark can run brisk and vivid right beside frank clashes over pace, space, and fairness. Someone across from you may bring bold heat that wakes up sleepy habits, or push straight against your usual way of keeping life smooth. Rather than reading heat as a sign that a bond is failing, many people find that honest push and pull deepens both desire and respect. Work partners and creative teams feel the same lively split. Different tastes, price instincts, or work speeds sit in plain view, asking for real give-and-take instead of quiet scorekeeping. Cash shared with a partner, client, or kin does far better with plain talk and clear notes so warm giving never sours into silent anger. Outside love and work, your own eye tilts toward sharper contrast. Art, clothes, and rooms that feel bold and alive pull you much harder than safe, bland choices. Close to two years of uninterrupted forward arc hold this face-off steady from first spark through peak clarity. Swinging between total yielding and stiff pride misses the real worth of this axis. Staying warm while speaking straight lets both ends stand in the same room. Social life feels livelier too as bold new faces step into your orbit and test your usual charm. Even long-standing friendships wake up when you drop tired small talk and share what truly excites or bothers you. Keeping an honest eye on joint budgets protects warmth whenever tastes pull in opposite directions. Clearer eyes replace polite guesswork, drawing you toward bonds where real warmth and frank contrast thrive side by side."
+  },
+  {
+    "id": "sa:aspect:mars:square:mars",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "mars",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_mars:square"
+    ],
+    "text": "When solar arc Mars turns ninety degrees from its birth spot, you have reached a rare ninety-to-ninety-three-year mark. That timing belongs either to deep elder years in your early nineties or to the ninth decade of a long-lived group or city founding chart. In a human life reaching ninety, this chapter sets fierce self-rule right beside the plain physical limits of advanced age. The grit that carried you across nine decades does not simply fade away. Yet pushing your body at the old speed brings quick friction and real fatigue. Choices about daily freedom, where you live, how you get around, and how much help you welcome from kin or aides stand front and center. Proud grit can spark clipped words when well-meaning relatives step in to steer your day, while calm, firm speech keeps your dignity intact without burning up spare strength. Spending energy on the few people, routines, and joys that truly count brings deep peace, whereas fighting every small limit wears you thin. When you read this same ninety-year arc on the founding chart of an old firm, town, or civic group, original drive meets nine decades of fixed habit at right angles. Stiff rules built long ago show their cracks clearly, asking leaders for bold updates so the founding aim keeps real life. Advancing forward at about a degree each year, directed Mars brings this test through once over roughly eighteen to twenty-four months. In daily elder life, small wins like keeping a clear voice in family plans, tending a cherished hobby, or setting firm rest hours preserve deep self-respect. On an institutional chart, frank audits and fresh leadership restore traction that decades of routine quietly eroded. Whether lived in your early nineties or tracked on a mature founding chart, this rare corner strips away wasted fights and shows cleanly where true courage and steady will still belong."
+  },
+  {
+    "id": "sa:aspect:mars:opposition:mars",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "mars",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_mars:opposition"
+    ],
+    "text": "When you track solar arc Mars to its exact opposite point from natal Mars, you step well past one human lifespan. It takes roughly 179 to 186 years of solar arc for a planet to cross half the wheel. In your chart work, that span belongs to century-scale founding charts: cities, nations, colleges, old firms, or family lines that endure across many generations. When you read this milestone on such a long-lived chart, the founding spark that built the venture stands face to face with what that same force became nearly two centuries later. Open mirror replaces quiet inner rub. Rival groups, reform pushes, competing trades, or sharp public critics often reflect the charter's own fiercest habits straight back at it. Big questions about aim versus raw power step into bright daylight. You see where early nerve stiffened into narrow turf wars, or where outside push forces a long-delayed reset. Contests over leadership, borders, rules, or bold new plans peak during this span, asking stewards to tell lasting goals apart from tired old fights. Moving steadily forward in a single pass, this two-century hinge holds active for roughly eighteen to twenty-four months around exactness rather than cycling through repeat shocks. In your study of a city, school, or estate hitting this mark, the chart's response to plain pushback reveals its true health. Stiff pride invites sharp splits and loud standoffs, while frank talks and fresh focus turn outside pressure into new grit. In civic or family-estate archives, this exact span often coincides with charter revisions, public reckonings over old promises, or rival branches demanding equal voice at the table. Watching where energy drains into old grudges versus where it builds practical reform tells the whole story. Tested in full view, the founding drive enters its next era stripped of stale myth and far clearer about what still merits bold defense."
+  },
+  {
+    "id": "sa:aspect:mars:conjunction:jupiter",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "jupiter",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_jupiter:conjunction"
+    ],
+    "text": "Ambition stretches its legs, and big plans you filed under someday suddenly look ready for a real start. Solar arc Mars meeting your natal Jupiter in a conjunction joins bold action directly with your hunger for growth, travel, faith, and wide ground. Trust in your own reach runs warm and practical at the same time. Rather than dreaming about bigger skies, you feel ready to book the trip, pitch the large job, start deep study, publish your work, or carry a craft to a wider crowd. Career speed often climbs fast now as smart risk draws bright allies, helpful mentors, and fresh offers into your path. Teaching, sport, law, writing, and self-run ventures all catch strong wind under this blend. Physical drive tends to feel buoyant too, thriving on big aims, open air, and honest sweat that rewards steady stamina. The one snag hides inside all that sunny nerve. Saying yes to three large plans at once or betting the week will stretch on its own can leave you rushed and short on sleep. Pairing big guts with plain budgets and honest clocks lets each win stack cleanly instead of scattering. Friends and loved ones enjoy warm cheer from you now, and you lean toward company that thinks big rather than picking at tiny flaws. Close to two years of steady forward motion give big aims clean runway in one unbroken sweep. Even personal values feel sharper here, because acting on a belief tests its real worth far better than debating it over coffee. Close partners often catch that bright spirit too when you invite them into the adventure instead of sprinting three miles ahead alone. Your world stands wider in plain view, backed by solid proof of how much ground brave optimism covers when steady follow-through walks right beside it."
+  },
+  {
+    "id": "sa:aspect:mars:square:jupiter",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "jupiter",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_jupiter:square"
+    ],
+    "text": "Your hunger for bold steps easily outruns the clock, the budget, or the calm of everyone standing near you. Solar arc Mars squaring your natal Jupiter locks active drive and big vision at a sharp right angle, bringing high heat and loud urgency. Large plans want swift traction, while slow groups, tight rules, or small gains feel painfully cramped. At work, you may feel a strong itch to bet on a huge leap, pile your desk twice as high, or clash hard with leaders over fair play and scope. That burst of nerve can crack stuck logjams wide open when it hits a real target. Yet blowing past plain math or promising more hours than a week holds brings messy strain fast. Clashes over faith, ethics, politics, or turf pop up quicker now too, most of all when strong views slide into smugness. Checking your own blind spots keeps brave truth-telling from turning into noisy rivalry. With money, risky bets and proud spending benefit from a cool night's sleep so quick heat does not pinch long-term ease. Physical drive runs hot as well. Pushing straight through fatigue or skipping rest invites needless aches, while steady pacing keeps your engine strong all year. Because solar arc Mars advances cleanly without any retrograde return, this square spans one firm pass of roughly eighteen to twenty-four months, acting like a real stress test on how you scale your dreams. Trimming giant plans down to clear, doable steps turns tense heat into solid gain. In close ties and team rooms, listening to a cautious voice before making a huge promise saves everyone from messy backtracking a month later. Travel and higher study reward good prep and realistic pacing rather than crammed routes. Sharper judgment settles right beside your big reach, matching bold goals to the true weight you can lift."
+  },
+  {
+    "id": "sa:aspect:mars:opposition:jupiter",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "jupiter",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_jupiter:opposition"
+    ],
+    "text": "Big claims and bold drives line up across the table, testing how much weight your plans can truly hold. Under solar arc Mars opposite your natal Jupiter, your active will stands face to face with your birth chart's seat of growth, belief, and wide vision. Often this bright pull arrives through large figures across from you: eager partners, loud mentors, bold backers, or driven rivals whose plans press straight against your own limits and timing. In work and public life, talks over fair share, scope, and growth take center stage. Someone else's grand sales pitch can tempt you to stretch your hours or wallet too thin. At other times, your own brisk drive bumps hard against a partner's sweeping ideals. Putting plain dates and real costs on paper turns loud cheer into deals that actually work. Debates over values, faith, or public issues run warmer among friends and family too, showing quickly where honest curiosity stops and showing off begins. Travel, study, and bold new roads stay tempting, though stuffing twice as much into one trip as any person can savor drains half the joy right out of it. Nearly two calendar years of steady forward arc keep this bright axis open in one clean window. Seeing both excess and real chance in bright light helps you sort hype from solid worth. When daring action walks beside calm judgment, outer pushback sharpens your aims rather than knocking them off course. In love and close alliances, respecting each person's appetite for risk keeps shared plans exciting without turning reckless. A frank talk about who carries what load stops sunny promises from leaving one partner stuck with all the daily work. Your larger goals come to stand on fairer ties and a truer grasp of what real growth actually costs."
+  },
+  {
+    "id": "sa:aspect:mars:opposition:saturn",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "saturn",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_saturn:opposition"
+    ],
+    "text": "Every push for quick wins seems to hit a brick wall, a strict rulebook, or someone who will not budge an inch. Solar arc Mars opposing your natal Saturn sets active drive straight across from your birth chart's anchor of duty, form, and hard limits. Because an opposition plays out in open daylight, the block often wears a human face. A strict boss, a slow office, a cautious partner, or a heavy stack of duties refuses to bend to rush. Trying to smash through delays by sheer force drains your tank fast and locks both sides tighter. Yet folding up in silent gloom leaves worthy goals gathering dust on the shelf. This stretch rewards steady craft, clean records, and patient grit instead. At work, mastering tough standards, resetting unfair loads, or building real skill pays off far more than loud clashes. Close ties test how well two people face plain limits together, asking for frank talk about time, bills, and shared chores rather than cold silence. Your body respects calm pacing during this chapter too. Steady strength work, good sleep, and unhurried rest serve you far better than reckless late pushes that leave joints and nerves sore. From early drag to clear exit, this single-pass polarity holds steady across roughly eighteen to twenty-four months. Looking closely at what slows you down often shows where a plan truly needed stronger walls before it could handle real storms. Financial budgets, long contracts, and home repairs all reward plain discipline here, turning dry duties into sturdy protection for later years. Friends and mentors with deep patience become steadying company when your own temper wears thin. Once the opposition clears, frustration gives way to quiet, earned weight and calm trust that you can outlast stiff blocks without losing your grip."
+  },
+  {
+    "id": "sa:aspect:mars:opposition:uranus",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "uranus",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_uranus:opposition"
+    ],
+    "text": "Fixed schedules snap out of line faster than planned, often set off by a sudden move from someone across from you. Solar arc Mars opposing your natal Uranus pits active force straight against your birth chart's live wire of shock, freedom, and fresh change. High charge enters most often through outside twists. A sudden shift in work rules, a restless partner asking for more space, a bold peer with wild ideas, or a sharp revolt against stiff oversight can flip a quiet week on its head. Your own fuse runs shorter the moment anyone tries to police your hours or force stale methods. Storming out in hot anger can feel sweet for ten minutes while leaving a big mess behind. Treating sudden rub as plain news that an old setup needs an update turns loose sparks into real progress. Work life often swings toward sharper tools, freer hours, or fresh teams once you stop clinging to stiff routines that already went stale. In love and close friendship, frank talk about breathing room matters more than ever. Bonds built on honest space grow brighter and keener, while tight, fearful ties show their strain right away. High physical buzz calls for calm focus around sharp tools, fast drives, and quick choices, alongside brisk sport that burns extra static cleanly. One continuous stretch of nearly two years carries this bright face-off from sudden jolt to freer daily rhythm. Friends who enjoy blunt honesty and quick thinking feel like fresh air now. Money choices do best with a modest cash cushion kept aside, so sudden shifts in work or tech never catch you flat-footed. Testing bold new methods in small trials lets clever ideas prove their worth without blowing up sound foundations. Brittle setups open cleanly, leaving you lighter on your feet, truer to your own beat, and far less thrown when life shifts tracks without notice."
+  },
+  {
+    "id": "sa:aspect:mars:opposition:neptune",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "neptune",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_neptune:opposition"
+    ],
+    "text": "Plain effort runs into strange cross-tides, where clear goals blur at the edges and other people's aims feel hard to read. Solar arc Mars opposing your natal Neptune sets direct drive across a bright axis from your chart's deep well of dream, mercy, and quiet longing. Pushing straight ahead by sheer force can feel like swinging at mist. Peers give fuzzy replies, a loved one drifts into silent hopes, or a shiny offer turns out to rest on soft math. Heat rises fast when you want crisp yes-or-no answers from plans that have not yet taken solid shape. Swinging blind at shadows drains your nerve, while giving up your own terms out of guilt leaves sour doubt behind. Calm watching serves you far better. At work and in cash deals, plain written terms, checked facts, and patient questions shield your time and trust from foggy muddle. Close love asks for the same soft clarity, telling warm kindness apart from quiet rescuing that leaves you tired and sore later. Body strength rises and dips more than usual here. Forced late-night sprints wear you thin fast, while deep sleep, walks near water, and quiet breaks restore real fuel. Music, film, paint, writing, and care work thrive under this axis, because subtle feeling and active hands finally meet across the bench. Friends who tell you quiet, unvarnished truth help ground your footing whenever someone else's charm outstrips their follow-through. Giving tricky plans a week of clear daylight reveals right away which promises carry real weight. Roughly twenty months of steady forward motion give the haze time to thin out in one clean chapter instead of circling back. Empty chases drop away with no hard feelings, tying your drive to aims that hold both warm heart and firm ground."
+  },
+  {
+    "id": "sa:aspect:mars:opposition:pluto",
+    "family": "solar-arc",
+    "when": {
+      "kind": "solarArc",
+      "mode": "aspect",
+      "body": "mars",
+      "natal": "pluto",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "solarArc:aspect:mars~natal_pluto:opposition"
+    ],
+    "text": "Small clashes start carrying heavy weight, as if each push tests who truly owns the floor. Solar arc Mars opposing your natal Pluto lines your active drive straight across from your birth chart's bedrock of deep force, grit, and high stakes. Because this contact works across a visible axis, you often meet fierce will in the people facing you. A tough rival, a rigid boss, an intense partner, or a group power fight puts real weight under polite words. Old habits of folding too fast or fighting until nothing is left stand exposed in full daylight. Locking horns over small turf burns huge fuel for tiny gain, whereas picking your ground with care shows deep grit and steady nerve. At work and in public rooms, office politics and high-stakes talks reward calm prep, clean facts, and staying cool when someone tries to bait you into a rash snap. Close love turns blunt and deep as silent contests over trust, jealousy, or control rise into plain speech. Bonds built on fair footing grow tougher and closer, while sneaky power games lose their dark cover. Physical drive runs strong and deep during this stretch. Hard strength training, heavy yard work, or demanding craft gives that force a clean track instead of letting tension simmer indoors. Solar arc Mars moves ahead smoothly without ever turning retrograde, holding this face-off steady across one unbroken stretch of roughly eighteen to twenty-four months. Stepping back from small pride wars frees huge drive for work that truly counts. Shared money, estates, debts, and joint business terms also ask for spotless transparency now, because hidden clauses breed fierce fights once uncovered. Trusting slow, deliberate strategy over raw impulse keeps you firmly in charge of your own next move. Firmer self-rule, sharper respect for real power, and quiet certainty about what merits your full strength mark the ground you keep."
+  }
+]

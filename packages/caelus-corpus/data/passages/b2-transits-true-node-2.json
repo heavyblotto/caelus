@@ -1,0 +1,394 @@
+[
+  {
+    "id": "transit:true_node:conjunction:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "mars",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "transit:true_node~natal_mars:conjunction"
+    ],
+    "text": "Fresh nerve runs straight into your appetite for action right now. When the transiting North Node meets your natal Mars, a raw hunger to move first wakes up. Familiar tactics that once got results feel oddly stale. Your old way of chasing goals no longer burns hot enough to keep you engaged. Bold starts, physical tests, and people who act fast pull your eye far more than careful talk. At work, a steeper role, an untried pitch, or a fierce field grabs your interest even when you lack every stamp on paper. Watching from the bench grows hard to stomach. You tend to volunteer early and pick up the rules in motion. Even routine errands pick up a sharper edge when you feel hungry to get past small talk and make real headway. In close ties and romance, desire runs warmer and blunter. Polite hints lose their shine next to plain honesty. Impatience can still spark sharp flare-ups when a friend or partner moves at half your pace. Your body carries extra charge too. Brisk walks, heavy chores, or hands-on craft give that heat a clean outlet before restlessness turns into a short fuse. Nearly nineteen years separate one direct meeting from the next, since the Moon's North Node creeps in reverse around the whole chart. Rather than gliding smoothly past in a single sweep, the true node jigs forward and back along its own track every few weeks. That uneven stutter holds it near your Mars for a couple of months and lets it tag the exact spot more than once. Early on, a low itch to step past old caution builds under your normal week. Peak contact puts your nerve on the line through a sudden opening or a live rivalry. Return brushes test whether your boldness holds steady once the first rush cools. As the aspect widens, the urgent edge softens and leaves real grit in your hands. Reckless haste still leaves scrapes, yet hiding behind polite delay drains your spirit far worse. You come away with a sturdier kind of nerve when you claim honest want without picking needless fights."
+  },
+  {
+    "id": "transit:true_node:sextile:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "mars",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "transit:true_node~natal_mars:sextile"
+    ],
+    "text": "Doors open for your drive without anyone kicking them down for you. Under a transiting North Node sextile to your natal Mars, fresh ambition and your natural push sit at a friendly angle. Nothing forces a crisis here. If you keep your head down in old habits, these weeks can glide right past with little trace. When you do lean in, though, effort lands cleanly. Small risks pay off faster than usual, and the people you meet share your urge to build something real. On the job, this favors a practical pitch, a sharper team, or a hands-on skill that widens what you can offer. Rivals feel less like foes and more like brisk peers who keep your timing sharp. Side projects that sat half-finished for months look far less daunting once you give them one clean afternoon. In friendships and dating, plain warmth opens talks that used to stall in shy guesswork. You state what you want without sounding stiff or pushy, and others welcome that straight talk. Body stamina runs cleaner too. Regular workouts, outdoor projects, or repairs you kept pushing off feel lighter to start and easier to finish. The lunar nodes travel backward around the full wheel over about eighteen and a half years, handing you this sixty-degree window twice per round. You do not get just one fleeting day of contact either. Every few weeks the true node hops slightly forward before resuming its reverse drift, which keeps the opening active for weeks and often brings a second brush with exactness. During the buildup, mild curiosity about a new skill or ally nudges your daily pace. At peak alignment, timing clicks so one phone call, note, or frank talk moves a stuck plan ahead. A repeat graze weeks later gives you a clean shot to follow through on an early lead instead of letting it cool on the shelf. Once the angle pulls apart, the soft tailwind drops off. Whatever start you made keeps rolling on your own steam. Quiet grit does more work here than loud showmanship. Modest tests taken while the road stays clear make your daily drive calmer, crisper, and better aimed."
+  },
+  {
+    "id": "transit:true_node:square:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "mars",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "transit:true_node~natal_mars:square"
+    ],
+    "text": "Impatience hits a wall right where your old way of pushing stops fitting where life wants you to grow. With the transiting North Node square your natal Mars, the way you fight, strive, and claim space rubs hard against an untried path. Every gut reflex says to force an answer fast. Yet charging straight ahead tends to tangle the exact plan you want to win. Friction flares fast at work when a boss, client, or tight clock blocks your usual shortcut and calls for a brand-new method. Rules can look dull and peers can seem painfully slow to pick a lane. Even simple errands can spark a snap of heat when traffic, red tape, or mixed signals slow your stride. At home and in love, small snags can heat up fast if bruised pride dresses itself up as righteous anger. Someone close to you may push back just to protect their own peace, turning a minor chore dispute into a louder test of wills. Even your strength runs choppy. Bursts of fierce output swing into flat fatigue when half your energy goes into shoving locked doors. Still, that heat carries a useful signal. It marks the exact spot where knee-jerk fight or stubborn solo effort has hit its ceiling. Every full backward loop of the nodal axis runs close to nineteen years, bringing two ninety-degree crossroads across your Mars. This stretch plays out in waves rather than one clean afternoon. Short pauses and little reversals happen inside the true node's track every few weeks, so the same degree can get struck twice across a month or two. Tension gathers during the approach as minor delays grate on your nerves. Exact contact sharpens the pinch, leaving a clear choice between refighting an old battle and learning a smarter way to stand your ground. Any return sweep weeks later checks whether your cooler tactic holds up under real heat. Once the aspect separates, the tight knot loosens and the point of the detour stands in plain sight. Real strength here does not mean folding or swallowing every gripe. Your will grows cleaner and steadier once that fire aims at a genuinely fresh target."
+  },
+  {
+    "id": "transit:true_node:trine:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "mars",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "transit:true_node~natal_mars:trine"
+    ],
+    "text": "Momentum runs straight toward what stretches you, with far less drag than you usually fight through. When the transiting North Node forms a trine to your natal Mars, your natural grit, timing, and hunger to act line up with fresh growth. Choices that might normally stall in worry feel plain and doable. You sense where to put your weight without wasting breath on side fights, and other people tend to clear the lane instead of throwing up walls. Work and side projects gain brisk follow-through. A bold pitch lands in open hands, a tough physical job wraps up early, or a partner brings the exact skill your plan lacked. Tasks you kept circling for weeks suddenly turn simple once you pick up the first tool and start. In close ties, candor and heat come across as warm life rather than sharp edge. Friends and lovers like how clearly you name what you want, and shared outings bring back a bright spark. Physical pace feels well-timed too. You push hard when a task counts and rest afterward without guilt. One quiet snag hides inside any trine: ease makes it tempting to coast. Nothing pinches or shouts at you, so you can enjoy the smooth days, clear dull errands, and let a rare stretch of open road go unused. This supportive geometry visits your Mars two times over the eighteen-and-a-half-year reverse cycle of the lunar nodes. Because the true node shudders slightly forward and backward instead of cruising at one fixed speed, the green light holds across several weeks and may pass over exactness twice. Early in the approach, quiet nerve rises and points you toward bolder targets. Peak alignment brings crisp days when action and timing click on the first try. A brief revisit gives you room to stretch a strong start instead of stopping at one small win. When the angle fades, normal drag returns, yet the ground you gained stays firmly under your feet. Deliberate effort while the road runs downhill gives you lasting proof of what your drive can build."
+  },
+  {
+    "id": "transit:true_node:opposition:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "mars",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "transit:true_node~natal_mars:opposition"
+    ],
+    "text": "Other people seem to hold the match right now, sparking fights, bold bids, or blunt tests that put your usual drive under bright light. With the North Node standing directly across from your natal Mars, the transiting South Node lands right on your Mars at the very same time. That pulls the whole charge into the space between you and everyone else. Your familiar style of charging ahead, guarding turf, or doing heavy work solo starts feeling worn thin or strangely off-key. Across the room, a partner, rival, peer, or teammate pushes from the opposite side. They ask for shared pace, clear trade-offs, or a brand-new plan. At work, turf fights flare quickly when you try to muscle through alone instead of splitting control. Yet this same weather often brings bold allies whose style shows you how to compete without burning yourself down. Even casual teamwork shows where your pride wants the last word before you finish hearing the whole case. In love and close friendships, heat and annoyance sit side by side. Old habits of snapping fast or going cold get mirrored straight back at you, making plain how much fire you carry into a room. Tight muscles and short sleep can build too if unspoken gripes pile up instead of getting aired in plain speech. Close to nineteen years pass between one of these standoffs and the next as the lunar nodes work their way backward around the wheel. The mirror does not flash for one evening and vanish. Short zigzags inside the true node's path keep it camped across your Mars for several weeks to a couple of months, often grazing the exact degree twice or three times. Restless tension around rivals and close partners builds as the line tightens. Exact contact brings a candid clash or a tough joint job that shows where lone push falls short. Later brushes across the next month let both sides test fairer terms once the first spark cools. As the aspect opens wide, the sharp standoff eases. Dropping the reflex to win each round by sheer force leaves room for real allies. What stays afterward is a steadier feel for when to hold firm and when to meet someone halfway."
+  },
+  {
+    "id": "transit:true_node:semisextile:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "mars",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:true_node~natal_mars:semisextile"
+    ],
+    "text": "A small, slightly offbeat nudge brushes against your daily drive without kicking up any big storm. With the transiting North Node semisextile your natal Mars, the pull toward fresh growth sits just a step beside your usual way of acting. The two urges share no easy groove, yet they do not fight either. Instead, you spot minor slips in pace and focus across plain weekdays. You may feel an urge to try a quicker workflow, speak in a slightly firmer voice, or take on a small chore outside your normal lane, only to feel your old schedule tugging you back. At work, quiet openings call for modest tweaks in how you spend your nerve. A peer's odd habit looks clumsy at first, then proves smart once you borrow one small part of it. Even household fixes or daily lists show tiny ways to cut wasted steps once you stop rushing through them on habit. In friendships and home life, brief waves of fidgety heat pass fast when you name them lightly instead of letting them stew. Body habits show the same mild ripple. You tweak a warm-up, leave five extra minutes between errands, or spot where tiny bursts of rush drain your strength for no payoff. Over the roughly nineteen-year backward trek of the lunar nodes, this quiet thirty-degree neighbor angle appears twice. The true node does not coast steadily like a clock hand. Small forward-and-back hops every few weeks keep this subtle brush active for several weeks, often grazing the exact spot twice before moving clear. As the aspect closes in, mild impatience flickers around habits that feel half a step too snug. Near peak contact, one plain daily choice shows how a small tweak frees up fresh steam. A light second pass weeks later backs up that shift, and separation lets the tiny static blend into normal life. Loud vows feel out of place under such calm skies. Modest, steady upgrades in how you aim your daily push leave your motor running cleaner with barely any fuss."
+  },
+  {
+    "id": "transit:true_node:quincunx:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "mars",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:true_node~natal_mars:quincunx"
+    ],
+    "text": "Timing and effort keep missing each other by half a beat, like leaning on a door that swings out. A quincunx from the transiting North Node to your natal Mars puts your raw drive at an awkward tilt against the unfamiliar stretch calling your name. Neither side wants to yield, yet the two impulses speak separate tongues and refuse to blend into one clean charge. At work, hunger for a fresh role or bold reach bumps into daily tasks that yank your focus sideways into odd fixes, detours, and messy handoffs. Pushing twice as hard rarely clears the jam. It mostly leaves you sore and irritable by late afternoon. Projects that looked simple on Monday turn into strange puzzles by Thursday when an extra step or new rule cuts across your lane. In close ties and romance, your wants can land at a bad hour for the people near you, or someone else's rush cuts straight across your private plans. Your body flags this off-beat pace fast through tight jaws, light sleep, or restless pacing whenever you skip real rest. Rather than a straight clash, this angle asks for strange little trade-offs. You trim one habit here, move a deadline there, and test odd ways to spend your grit until the gears stop catching. You meet this tilted angle twice across the nearly nineteen-year reverse sweep of the nodal axis. Because the true lunar node wobbles in short pulses rather than sliding cleanly by, the tuning period stretches over six to eight weeks and can hit exactness more than once. Early buildup brings pesky schedule knots and low annoyance. At peak alignment, the mismatch between your usual push and what this new stretch asks stands in plain view, making a course shift hard to put off. When the node loops back over the exact degree later, a follow-up snag shows which tweaks truly helped and which ones were quick patches. Separation clears the awkward hum at last. Your drive gains far wider range once you treat a detour as useful data rather than defeat."
+  },
+  {
+    "id": "transit:true_node:conjunction:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "jupiter",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "transit:true_node~natal_jupiter:conjunction"
+    ],
+    "text": "Horizons open wide right now, pulling your mind toward bigger rooms, larger questions, and aims you once left to other people. The transiting North Node conjunct your natal Jupiter joins your thirst for growth straight onto a fresh learning edge. Old ideas that once felt roomy start looking tight. New study, distant places, writing, teaching, or bold plans carry sudden pull. You say yes with brighter trust than usual, and people who open doors, share craft, or think big cross your path more often. On the job, a wider patch, a guiding role, or a fresh branch catches your eye even if you must draw the map while walking. Projects with real reach spark genuine cheer in you, making cramped routine tasks feel noticeably duller by contrast. In social circles, warm talks with people from very different walks of life widen your view and sharpen what counts to you. Friends look to your humor and big-picture sense when their own outlook grows narrow. Generosity runs high too. Still, bright hope can outrun your week or your wallet when every shiny bid looks urgent at once. Saying yes to three big favors in one afternoon feels great on Monday and heavy ten days later. A full retrograde circle of the lunar nodes takes about eighteen and a half years, making this direct conjunction a once-in-nearly-two-decades event. Since the true node tilts briefly forward and back every few weeks along its path, it hovers around your Jupiter across a couple of months and can cross the exact spot several times. Eagerness climbs on approach as larger aims crowd out stale chores. At peak contact, a live offer, trip, class, or bold choice puts real reach in your hands. Repeat sweeps from that rhythmic sway help you sort sturdy openings from loud fluff before the transit fades out. Honest reach works best here when paired with plain math and real follow-through. When bigger sights stay anchored to solid ground, you finish this stretch with a truer feel for what you can build."
+  },
+  {
+    "id": "transit:true_node:sextile:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "jupiter",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "transit:true_node~natal_jupiter:sextile"
+    ],
+    "text": "Good leads drift into plain reach, waiting to see if you actually pick them up. When the transiting North Node forms a sextile to your natal Jupiter, your sense of scope works smoothly beside a fresh track of growth. The air feels light and hopeful rather than loud. Nobody pushes you across the line, yet small steps toward study, travel, teaching, or wider work tend to meet warm replies on the first try. On the job, a key contact writes back, a useful class fits your week better than you guessed, or a side pitch draws a keen small crowd. Writing, presenting, or sharing plain lessons from your own past lands with easy warmth. Talks with peers and mentors run on fair give-and-take, turning up real leads instead of empty praise. In private life, your outlook brightens without turning blind. Fresh books, new faces, or a short trip clear out stale doubt and lift your daily mood. Time and cash choices stay clean too when upbeat plans keep plain limits beside them, since a sextile backs steady effort over wild bets. Friends and neighbors respond warmly when you share what you are learning, sparking handy links you would never have spotted alone. You get two of these crisp sixty-degree windows during each roughly nineteen-year backward loop of the Moon's nodes. Rather than crossing exactness once and moving on, the true node slips briefly forward and back along its retrograde route, keeping the opening alive for weeks and often touching exactness more than once. During early buildup, stray hints, invites, or books point toward a broader field worth checking out. Around exactness, timing lines up so one plain note, pitch, or sign-up moves a stalled aim forward. A second light pass weeks later hands you another shot at a door you paused beside the first time, until widening space gently closes the easy gap. Sitting still lets the whole season pass like pleasant chatter. One live lead followed while the lane stays clear adds real breadth to your craft, your circle, and your self-trust."
+  },
+  {
+    "id": "transit:true_node:square:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "jupiter",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "transit:true_node~natal_jupiter:square"
+    ],
+    "text": "Big promises bump hard against what actually stretches you forward. Under a transiting North Node square to your natal Jupiter, your urge to grow fast, preach, or trust that luck will sort things out runs crosswise to a plain real-world test. Excess shows up fast now. Packed calendars, bold claims, or quick leaps of faith hit stubborn walls that make you check your facts. At work and in public life, a grand plan can stall because dull steps got skipped, or a values clash with a boss, group, or partner makes you spell out what you truly stand for. Budgets and deadlines punish fuzzy math right away, forcing you to trim vague hopes down to real numbers. Even warm favors can misfire when you hand out tips nobody asked for or pledge hours you do not own yet. At home and among friends, boredom with plain limits can tempt you to chase bright side quests instead of facing the real skill sitting right in front of you. Heated debates over beliefs or fairness can flare too when pride gets hooked on sounding wise rather than listening closely. Even your own energy dips when you spread thin across four bold ventures that each want full attention. Still, this ninety-degree rub earns its keep. It trims lazy hope so solid growth has room to stand. Every eighteen and a half years, the backward-moving nodal axis hits this tense quarter-turn against your Jupiter twice. Unlike a planet making one long retrograde loop, the true lunar node jitters back and forth every few weeks, holding this square close across a month or two and often bringing more than one exact pass. Restlessness climbs on approach as easy assumptions start cracking. Peak contact brings a frank check where swollen plans or shaky views ask for real trimming. Any follow-up sweep tests whether your leaner goals hold up under daily weight, before separation eases the pinch. Scaling back grand talk does not shrink your path. Once puffery gives way to tested sense, your faith carries far more real weight."
+  },
+  {
+    "id": "transit:true_node:trine:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "jupiter",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "transit:true_node~natal_jupiter:trine"
+    ],
+    "text": "Doors swing wide toward larger rooms, and your own trust meets them halfway with barely any strain. A transiting North Node trine to your natal Jupiter brings a bright, open stretch where your outlook, curiosity, and warmth line up with where you are growing next. People listen closely when you share what you see, and solid help turns up with very little push. Work tied to study, writing, travel, mentoring, or wide plans rolls ahead at a lively clip. You catch useful links faster than usual and draw allies who respect straight talk rather than trying to shrink your aims. Even dull projects gain fresh wind when you zoom out and spot why the effort matters in the first place. Among friends and peers, lively debates leave you feeling wider and steadier without losing common sense. Shared meals, classes, or group outings feel warmer than usual, widening your circle with very little effort. Travel, study, or creative writing flow with an easy lift that makes big topics feel plain and fun. Private spirits climb too. Old gloom loosens its grip so you can picture bigger chapters without bracing for bad luck at every turn. One soft hazard hides in smooth skies: sheer comfort asks nothing urgent of you. It is easy to enjoy the warm mood, drift through pleasant weeks, and wake up later seeing you never sent the draft, booked the seat, or launched the work. Around the zodiac in reverse, the lunar nodes take nearly nineteen years for one full circuit, offering this generous trine twice. Short pauses and slight backward-and-forward nods in the true node extend the window over several weeks, often tagging exact alignment twice. Early days bring a quiet lift in morale and lucky breaks. Around peak contact, timely invites or crisp insights drop neatly into your lap. A return brush lets you stack a second gain atop your first win before normal drag slowly returns. Whatever real pledges you make stay solid after the easy wind fades. This generous stretch pays off longest when warm luck gets poured into plain, steady craft."
+  },
+  {
+    "id": "transit:true_node:opposition:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "jupiter",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "transit:true_node~natal_jupiter:opposition"
+    ],
+    "text": "Views you have leaned on for years meet a live mirror in the people standing across from you. While the transiting North Node opposes your natal Jupiter, the South Node sits right on your Jupiter at the exact same hour, pulling old ideas about growth, truth, and success out into open air. What once felt like settled sense can sound narrow or smug when a partner, guide, rival, or crowd pushes back with a completely different story. At work and in public life, a big goal may hinge on winning over someone whose aims look strange to you, asking you to listen more than you lecture. You may also feel drawn to bold thinkers, travelers, or sunny allies who live out a wider style you have never tried yourself. Putting them up on a high shelf quickly tilts the deal, though. Even routine meetings turn livelier when a colleague challenges a habit you stopped questioning years ago. In close ties and shared budgets, split views on spending, favors, or long plans come out cleanly so neither side can fake agreement. Big talk made just to look generous backfires fast now, because others hold you to the exact words you spoke. In private moments, you may notice how quickly old pride jumps in to defend a pet opinion before you check if it still holds water. Once in roughly eighteen and a half years, the retrograde lunar nodes form this direct opposition across your Jupiter. Rather than landing in a single clean day, the true node rocks back and forth every few weeks, stretching this exchange over a couple of months with repeat grazes of the exact spot. Mild friction over old opinions gathers as the line closes in. Peak contact brings a blunt exchange, joint choice, or clear contrast that shows where safe beliefs stopped stretching you. Return touches give you space to trade stiff pride for real give-and-take before the tension cools. When you hold your ideas lightly enough to learn from an unfamiliar view, your judgment turns sharper, warmer, and far more useful."
+  },
+  {
+    "id": "transit:true_node:semisextile:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "jupiter",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:true_node~natal_jupiter:semisextile"
+    ],
+    "text": "Quiet curiosity taps the edge of your usual outlook, hinting at small upgrades rather than a big makeover. Under a transiting North Node semisextile to your natal Jupiter, fresh growth sits right next door to your natural sense of reach. The two urges stay slightly out of step yet completely calm. You seldom feel sharp heat during these weeks. Instead, stray ideas, side books, or casual lines from friends point out where your current aims could stretch one notch wider. At work, a small bump in scope, a short class, or a slightly bolder note opens handy ground without tipping over your week. Plain tasks feel a shade friendlier when you link them to a skill you actually want to sharpen. Generosity and planning get a mild tune-up too. You spot small gaps where bright hope skipped past a dull step, or where playing slightly too safe kept a sharp idea sitting in a drawer. In social life, brief chats with people outside your normal circle add fresh color to your thoughts without calling for a giant leap. Short trips, light study, and side hobbies feel gently refreshed when you hand them small pockets of real time. Family talks and friendly favors run warmer as well, as long as you keep small promises easy to honor. This subtle thirty-degree contact visits your Jupiter twice inside the eighteen-and-a-half-year reverse cycle of the Moon's nodes. Instead of touching exactness once and moving clear, the true node wiggles slightly forward and back across several weeks, often grazing the exact mark twice. During approach, a faint sense that your current lane feels half a size snug starts to stir. Near peak contact, one plain daily opening shows which modest stretch truly fits your real week. A soft second brush weeks later helps that small habit stick before the angle fades back into quiet air. Steady small upgrades carry more real weight here than grand vows. Your aim widens by one honest step, keeping your trust grounded and ready for larger seasons ahead."
+  },
+  {
+    "id": "transit:true_node:quincunx:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "jupiter",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:true_node~natal_jupiter:quincunx"
+    ],
+    "text": "What lights up your big picture and what actually stretches your real life sit at an odd tilt right now. A quincunx from the transiting North Node to your natal Jupiter links your hunger for meaning and reach to an unfamiliar growth edge across an angle with no smooth bridge. Offers that look bright on paper often turn up in a clunky shape. They ask for weird schedule shifts, humble side skills, or a lower starting rung than your pride likes. At work, the grand aim sits clear in your mind while daily rules keep throwing odd detours, extra forms, or unfamiliar steps in your way. Saying yes too fast out of sheer warmth stacks clashing promises onto one week, leaving you chasing your tail just to keep peace. Projects with big upside still need plain legwork that feels slightly dull next to the bright pitch in your head. Among friends, peers, and study groups, split outlooks or mismatched habits around time and cash show up in quirky, nagging ways rather than one clean fight. Even your own mood can swing from bold faith at breakfast to sharp doubt by supper when small snags pile up. Travel plans, classes, or side ventures tend to run better when you build spare margin around every step instead of banking on seamless luck. This awkward angle shows up twice during the Moon's nodes' retrograde cycle of roughly nineteen years. Because the true node hovers with short back-and-forth pulses over several weeks, the tuning stretches across a month or two instead of wrapping up in one brief crossing. Early buildup brings minor schedule knots and restless overreach. Around peak contact, one blunt snag lays bare the gap between sweeping ideals and the plain shift needed right now. Later grazes give you a second look to trim extra promises and keep the pieces that truly work, until widening distance clears the hum. A big dream feels clumsy at first when it bends to fit odd real-world terms, yet that plain grit makes your growth far sturdier than wishful reach ever could."
+  },
+  {
+    "id": "transit:true_node:conjunction:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "saturn",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "transit:true_node~natal_saturn:conjunction"
+    ],
+    "text": "Weight lands on your shoulders right now in a way that feels serious rather than harsh. The transiting North Node joining your natal Saturn pulls fresh growth straight into duty, craft, limits, and long-term structure. Quick tricks lose their appeal fast during this stretch. Anything worth building asks for real hours, steady habits, and the grit to stay with slow work past the first spark. In career and public life, larger duties can cross your desk, or an older peer, boss, or group asks you to step into steadier lead. Old worries about not being ready yet rise right beside that call, showing how often caution has kept you tucked small. Daily craft matters more than shiny talk, and people take quiet notice when you finish tough jobs without fuss. At home and in close ties, showing up on time counts far more than smooth charm. Plain promises you keep build deep trust, while loose vows feel twice as heavy as usual. Even how you view the clock changes. Wasted days feel strangely hollow, while honest routines calm your nerves and steady your ground. Your body also speaks up when late nights or skipped meals erode your stamina, reminding you that real staying power starts with basic upkeep. A meeting like this comes around once every eighteen to nineteen years while the lunar nodes creep in reverse through the sky. The true node's odd habit of stepping forward and backing up again every few weeks keeps it parked near your Saturn for a couple of months, tapping exact alignment more than once. Early buildup brings a sober sense that certain old ways have run out of road. At exact alignment, a clear duty, deal, or firm line lays out the real terms with zero fog. Return brushes test your staying power once novelty wears thin, until widening space leaves a firmer frame standing under your feet. Growth here seldom looks flashy from across the street. Meeting honest limits with calm grit turns slow labor into earned pride that nobody can take away."
+  },
+  {
+    "id": "transit:true_node:sextile:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "saturn",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "transit:true_node~natal_saturn:sextile"
+    ],
+    "text": "Solid planks click into place beneath a fresh goal you have been quietly sizing up. A sextile from the transiting North Node to your natal Saturn pairs your patience and plain grit with an untried stretch of growth at a calm, helpful angle. Nothing shoves you off the porch here. Instead, plain weekdays hand you clean openings to turn a vague hope into a real schedule, a handy skill, or a steady bond. On the job, seniors, clients, and institutions trust your calm pace. A modest course, a tighter budget, or a sane project plan takes hold far more smoothly than it would in louder skies. Even tedious chores like filing papers, cleaning up old tools, or setting clear rates pay off faster than you expect once you sit down and tackle them. In friendships and family life, clear lines feel kind rather than cold. They let you help the people you love without hauling loads that belong to them. Older friends or seasoned mentors may share practical advice that saves you months of guesswork. Quiet self-doubt eases too when you measure progress by real bricks laid instead of big dreams. Because a sextile works softly, leaning back on safe habits lets the stretch drift past with little to show for it. Over the roughly nineteen-year reverse journey of the lunar nodes, this sixty-degree window opens twice. The true node never cruises past at one flat pace. Its brief forward-and-back hops every few weeks hold this useful link open for several weeks and often bring a second graze of exactness. In the weeks leading in, plain ways to organize a new aim start looking far simpler than you thought. Around peak contact, one crisp talk, draft, or deal locks useful structure in place. A follow-up brush lets you tighten loose bolts and check that your plan holds up on an ordinary Tuesday, before the angle opens and leaves the new habit running on its own. Calm follow-through beats bursts of heat right now. Plain, sturdy routines laid down while conditions help put a firmer floor under everything you build next."
+  },
+  {
+    "id": "transit:true_node:square:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "saturn",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "transit:true_node~natal_saturn:square"
+    ],
+    "text": "Old rules start feeling like a low roof right when you need room to stand up straight. When the transiting North Node squares your natal Saturn, long habits of caution, control, and duty rub hard against a new path that refuses to fit the old book. Delays, tight funds, skeptical bosses, or rigid clocks can grate on your nerves, most of all when you already sense you have outgrown the slot you are guarding. At work, a safe method hits a wall, pushing you to drop a stale step or face the fear of making plain mistakes in front of peers. Paperwork, red tape, or slow approvals can feel personal even when they are just dry roadblocks asking for a smarter design. In close ties, stiff walls built to stay safe keep fresh warmth outside the door, while quiet spite builds if you haul every chore alone out of grim habit. Friends and loved ones may point out where your strict tone makes simple talks feel like court hearings. Heavy moods and tired bones can creep in when you judge each move by worst-case fears instead of real facts. Yet this ninety-degree pinch does honest work. It sorts the structures that truly hold your life up from the ones that merely fence you in. The nodal axis takes about eighteen and a half years to complete its retrograde lap, hitting this square across your Saturn twice. You feel the squeeze in waves over a month or two, since the true node's short rhythmic hiccups can carry it across the exact spot more than once. Strain climbs on approach as small duties start feeling twice as heavy. Near peak contact, a blunt cap or stalled pact forces a clear choice over what earns your loyalty and what needs a fresh frame. Later passes check whether your updated lines hold firm in real weather, until separation loosens the grip. Hard calls made without self-pity pay off deeply here. You walk out of this pinch stronger, freer, and far more honest about what you can carry once stiff fear yields to supple grit."
+  },
+  {
+    "id": "transit:true_node:trine:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "saturn",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "transit:true_node~natal_saturn:trine"
+    ],
+    "text": "Discipline stops feeling like a grind and starts acting like a friend. Under a transiting North Node trine to your natal Saturn, your grit, plain sense, and craft line up smoothly with where you are stretching next. Long jobs that might usually drag on for months move ahead with calm, steady pull. People in charge trust your word without asking for endless proof, and real help turns up right when a dense task needs an extra pair of hands. In work and budgets, long-range plans feel clear rather than tense. You see which duties earn your prime hours and turn down weak detours without guilt. Skills you built quietly over past years suddenly look right on time for a fresh role or a deeper project. At home and in close ties, steady care deepens bonds with elders, partners, and old friends who prize follow-through over shiny talk. Shared chores and household plans settle into a smoother beat when everyone knows what belongs to whom. Plain pacing also keeps your body steady, since regular meals and sleep pay off right away. Your inner judge softens too, shifting from harsh nitpicking into useful common sense. Still, easy skies hide one quiet trap. Because nothing pinches or nags, you can coast along on safe routines and let a rare stretch of smooth traction pass without starting the real work you care about. Every eighteen and a half years, the backward-drifting lunar nodes form this steady trine across your Saturn twice. A short back-and-forth shiver in the true node holds the green light steady over several weeks, often letting it touch exact alignment twice before moving clear. Early weeks bring quiet relief around goals that once looked too steep. Around exact contact, timing favors signing solid terms, wrapping up long drafts, or stepping into earned lead. Any brief revisit helps firm up the base before the gentle push fades out. Real hours poured into a sturdy goal while the road stays smooth honor both your patience and your hunger to grow."
+  },
+  {
+    "id": "transit:true_node:opposition:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "saturn",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "transit:true_node~natal_saturn:opposition"
+    ],
+    "text": "Someone across the table seems to hold the rulebook, testing where your real grit ends and stale fear takes over. While the Moon's North Node stands opposite your natal Saturn, the transiting South Node presses directly onto your Saturn at the same instant. That puts your old habits of self-control, stoic silence, and duty under a bright outside lamp. Tasks you hauled out of sheer habit start feeling dry or overly grim. Across from you, other people pull toward a warmer, more shared way of carrying weight. On the job, a boss, partner, board, or client mirrors your own stiffness back at you, sparking tense talks over rules, credit, or load. Trying to prop up the whole roof by yourself only deepens the standoff. Dumping the whole load onto someone else breeds quiet blame later. Even plain joint plans expose where you guard control simply because trusting someone else feels risky. In close ties and family life, cool distance dressed up as plain sense grows harder to hide. People who love you notice when you duck behind chores instead of meeting them straight in the room. Quiet tiredness can also surface, flagging where carrying everyone's worries has drained your warmth. Honest talks about who handles which chores, bills, or calls clear more air than silent duty ever could. Once per eighteen-and-a-half-year retrograde circuit of the lunar nodes, this direct face-off crosses your Saturn. Rather than wrapping up in one tense talk, the true node rocks briefly forward and back every few weeks, drawing the tug across a month or two with repeat touches of exactness. Quiet fatigue with old duties gathers as the angle tightens. Exact alignment often brings a frank test with a partner or boss over what is truly fair. Later grazes give both sides room to practice cleaner lines once the first frost melts, until separation lifts the extra press. Once outdated loads drop off your back, your true strength stays intact beside a much healthier feel for shared ground."
+  },
+  {
+    "id": "transit:true_node:semisextile:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "saturn",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:true_node~natal_saturn:semisextile"
+    ],
+    "text": "A light tap on the shoulder points to one small spot where your daily frame has grown a bit stiff. With the transiting North Node semisextile your natal Saturn, fresh learning sits just thirty degrees beside your love of order. The gap stays close enough to feel yet far too mild to spark drama. You notice a soft rub between keeping things neat and trying one small new move. On plain workdays, that can look like trimming a checklist, trying a simpler tool, or dropping one fussy step that burns twenty minutes for zero gain. Peers and elders drop casual hints that sound slightly odd at first, then turn out to save real work once you test them on a tiny scale. Even tiny money or calendar tweaks, like shifting a weekly chore or cutting one stale errand, free up surprising calm. In private life, small habits around time, bills, or home chores invite a mild bend rather than a full tear-down. You spot where tight caution trims plain joy, and where five minutes of prep keeps an untried outing calm. Loved ones notice a slightly softer tone when you let minor plans breathe instead of locking every minute down. Nothing twists your arm under this weather, so quiet notice does all the work. This neighborly thirty-degree angle drifts past your Saturn two times during the nearly nineteen-year backward cycle of the nodal axis. Because the true lunar node pauses and nudges back and forth over spans of weeks, the mild nudge hangs around for a while and can lightly graze exactness more than once. On approach, small fidgets stir inside well-worn schedules. Around peak contact, a tiny weekday hitch makes plain which single rule can flex without weakening your floor. A soft return brush weeks later lets that small shift settle cleanly before the transit fades out. Calm, modest tweaks fit this sky far better than grand vows. Your core stays solid, and loosening one stiff joint makes your daily craft noticeably lighter."
+  },
+  {
+    "id": "transit:true_node:quincunx:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "saturn",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:true_node~natal_saturn:quincunx"
+    ],
+    "text": "Caution and curiosity keep tugging on mismatched levers at once, leaving your week feeling oddly tilted. A quincunx from the transiting North Node to your natal Saturn joins your need for sound rules to an untried stretch of growth across an awkward angle that resists neat deals. A fresh path calls for trial, error, and open hands. Yet your gut keeps asking for proof, neat lists, and guarantees before you take step one. At work, new tasks land right beside tight clocks or strict checks, forcing clunky juggles between staying safe and learning fast. Trying to pin down every loose thread brings stiff necks, late hours, and dry weariness. Even a promising project can feel strangely heavy when an unfamiliar method clashes with the tight quality bar you set for yourself. Among friends and family, old duties sit strangely next to fresh ties or new hobbies, sparking tiny guilt pangs each time you shift your week. Loved ones may wonder why you look braced for trouble during a stretch that is supposed to open doors. Even your own head bounces oddly between wanting to loosen up and fearing that one small slip will crack all you built. Small pauses to check what truly matters keep that inner tug from wearing you down by Friday. Over nearly nineteen years of retrograde travel around the zodiac, the Moon's nodes hit this off-angle stretch twice. Since the true node does not move in one smooth line, its short forward-and-back wobble spreads the fine-tuning across six to eight weeks and can tap the exact degree twice. Early buildup brings pesky calendar snags and low drag around chores that refuse to shrink. Near exact contact, one blunt practical knot lays bare how stiff habits and fresh goals run on mismatched clocks. When the node loops back over the same spot weeks later, a second hitch tests whether your tweaks truly hold up in ordinary weather, before widening space cools the hum. Letting rules flex in small, conscious ways without dropping your craft turns an awkward stretch into lasting practical sense."
+  },
+  {
+    "id": "transit:true_node:conjunction:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "uranus",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "transit:true_node~natal_uranus:conjunction"
+    ],
+    "text": "A live wire runs through habits you thought were locked down for good. The transiting North Node joining your natal Uranus links your thirst for freedom, fresh insight, and oddball craft straight onto an untried growth edge. Ways of living that felt fine last season turn abruptly airless. A sharp urge rises to crack stale molds, test strange tools, and seek out fresher company. Bright ideas drop out of clear sky, often in the middle of a dull chore or a brisk chat with someone from a totally different crowd. At work, dusty steps grate on your nerves while clever gear, bold tweaks, or solo projects exert strong pull. You spot faster paths around clunky rules and grow impatient with anyone clinging to a broken routine out of sheer habit. Groups, networks, and lively circles play a bigger part too, bringing quirky allies who stretch what looks doable. In love and close ties, you prize open air and honest quirks far more than neat scripts. Friends who once knew your predictable side may blink at how fast your tastes or weekend habits shift. Sudden urges to flip the whole table just to feel free still leave needless mess when pure itch dresses up as wisdom. Your nerves also run brighter than usual, so quiet walks and screen breaks help keep bright ideas from turning into wired exhaustion. Nearly nineteen years separate these direct meetings as the lunar nodes trace their reverse path around the sky. Frequent small backtracks in the true node's motion keep this electric link hovering over your Uranus for several weeks to two months, striking the exact spot multiple times. Buzz and restless wonder gather during the approach. Around peak contact, a surprise opening, sudden flash, or lively jolt shakes you out of autopilot. Return brushes let you test which bold moves truly fit your real life once the first jolt fades, until separation grounds the spark. Pairing bright nerve with real follow-through turns raw voltage into honest freedom that stays."
+  },
+  {
+    "id": "transit:true_node:sextile:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "uranus",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "transit:true_node~natal_uranus:sextile"
+    ],
+    "text": "Smart shortcuts and lively allies show up right as an old routine starts looking gray. Under a transiting North Node sextile to your natal Uranus, fresh wit and untried growth sit at an easy sixty-degree angle that pays off when you move. No lightning bolt forces your hand here. Instead, small tests land cleanly whenever you take the trouble to run them. On the job, a clever step, a fresh app, or a brisk talk with peers outside your usual room unlocks a knot that had stuck for months. You find neat ways to trim dull busywork without breaking what already runs well. In friendships and group circles, casual hellos bring quick, free-minded people into your week, lifting your view without shaking up your steady ties. Group projects and shared causes feel livelier too, because your offbeat angles spark good answers instead of static. Personal habits welcome light tweaks as well. Shifting your desk, trying new hours, or picking up a quirky hobby wakes up tired focus fast. Even a brief change of scene over a weekend drops useful ideas right into your notebook. Friendly talks with people who live or work differently from you spark fresh angles without pulling you off your core priorities. Sticking strictly to autopilot lets this nimble stretch slip right by, because a sextile opens doors without pushing anyone across the sill. Every eighteen and a half years, the reverse-moving lunar nodes offer this bright opening twice. Rather than making one single pass and moving on, the true node's short little reversals keep the link alive across several weeks and often bring two clean brushes with exactness. On approach, stray sparks of wonder nudge you toward fresh books and unfamiliar groups. At peak alignment, timing backs an original pitch, a new circle, or a freer daily pace. A second light brush weeks later gives you space to tune an early test before widening space gently closes the easy spark. A single small experiment while the air feels crisp adds real spring to how you work and connect."
+  },
+  {
+    "id": "transit:true_node:square:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "uranus",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "transit:true_node~natal_uranus:square"
+    ],
+    "text": "Restless heat slams straight into the plans you are trying to hold together. When the transiting North Node squares your natal Uranus, your reflex to bolt, push back, or guard total freedom collides head-on with a fresh path that calls for steady skin in the game. Sudden itch makes plain chores feel like cages, tempting you to quit in a flash or blow up a workable setup just to prove nobody owns you. At work, surprise shifts in bosses, tools, or timelines scramble tidy charts. At the same time, insisting on doing things strictly your own way sparks sharp rubs with teams or clients. Projects stall when you rip up the draft twice in one week just to avoid feeling boxed in. In love and close friendships, patchy check-ins or cool distance puzzle the people who care about you, most of all when blunt withdrawal poses as honest autonomy. Someone close may ask for one plain promise right when you feel most eager to keep every door unlocked. Even your nerves run hot and jumpy, making calm focus hard to hold when ten shiny tabs tug at your eyes at once. Sleep gets choppy fast if late-night ideas keep your brain spinning past midnight. Yet this sharp ninety-degree crosswind tells an honest truth. It shows where knee-jerk revolt has turned into just another rigid rut. This tense crossroad arrives twice during the Moon's nodes' retrograde cycle of close to nineteen years. Because the true node wobbles in brief pulses instead of passing cleanly once, the jolt hangs around for several weeks and can cross exactness more than once. Static and odd snags climb on approach. Around exact contact, a sudden turn or candid clash forces you to sort real craft from bare defiance. Any follow-up sweep checks whether your freer path still respects the bonds and aims that truly count, before separation calms the buzz. Raw friction turns into sturdy self-rule once that sharp voltage goes toward deliberate craft instead of rash exits."
+  },
+  {
+    "id": "transit:true_node:trine:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "uranus",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "transit:true_node~natal_uranus:trine"
+    ],
+    "text": "Fresh ideas hit an open road right now, landing with smooth grace instead of setting off alarms. A trine from the transiting North Node to your natal Uranus blends your inventive streak and love of open air cleanly with the new direction pulling you ahead. Shifts that would normally rattle the room slide into place with ease. You spot smarter fixes in half the usual time, and people near you tend to cheer your fresh angle rather than guarding stale turf. In work and creative life, this backs a modern tweak, lively peers who think ahead, or independent flair brought inside a classic room without sparking turf wars. Tech tools, unusual schedules, and bold experiments cooperate with surprisingly few bugs. Social circles widen lightly too, drawing bright friends, clever guides, or quirky groups whose wonder matches yours. Casual meetups or stray messages can open doors that stiff planning never budged. Inside your own mind, tired worries lose their hold, leaving space for playful tests and cleaner truth. Your daily energy feels light and nimble, making change feel like fresh air instead of stress. Friends and coworkers notice how easily you bridge fresh ideas and plain common sense right now. One quiet hitch sits inside any smooth trine: easy flow feels so nice that you can take it for granted. Because nothing rattles your chair or screams for speed, sharp insights can stay sweet daydreams if you never turn them into real steps. Over a nearly nineteen-year backward sweep around the zodiac, the nodal axis builds this easy trine twice. Slight forward-and-back drift inside the true node stretches the smooth window over several weeks, often letting it touch the exact mark twice. Early days bring light relief and clean mental air. Around peak alignment, lucky breaks and brisk chats push unusual aims ahead with little drag. A second graze offers a crisp chance to build on your first win before the easy wind fades. Your best offbeat ideas turn into lasting change when you back them with real hours while lanes stand wide."
+  },
+  {
+    "id": "transit:true_node:opposition:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "uranus",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "transit:true_node~natal_uranus:opposition"
+    ],
+    "text": "Surprises walk straight in through other people right now, shaking loose habits you never noticed had grown stiff. As the Moon's North Node stands across from your natal Uranus, the transiting South Node touches your Uranus directly, turning your familiar style of cool distance, lone-wolf pride, or quick revolt into a live contrast with the people across from you. Going solo on autopilot starts feeling strangely lonely or out of step with what the room needs. Meanwhile, partners, peers, friends, or teams act in ways you did not predict, testing whether you can stay present instead of slipping out the side door. On the job, a bold peer or sudden team shift breaks up a solo groove you liked, asking you to weave your fresh mind into real shared work. Old pride about never needing backup gets gently poked when someone else's oddball view solves a problem faster than yours. In romance and close ties, mixed notes around space and warmth surface cleanly. Someone else claims sudden room right when you want calm ground, or leans in closer right when you reach for air. Either way, the mirror shows plainly how your own hunger for freedom shapes the bonds you keep. Even group outings or shared plans bring sudden detours that test whether you can bend without shutting down. Listening closely to an unexpected point of view often hands you the exact shake-up your own habits needed. Once in every eighteen-and-a-half-year backward circuit of the lunar nodes, this exact polarity lines up across your Uranus. The true node's periodic forward-and-back wobble draws the exchange over several weeks to a couple of months instead of one loud evening. Unsettled air around close ties builds as the angle closes in. Exact contact brings a blunt talk, sudden bid, or crisp contrast that shows where solo habits ran dry. Repeat brushes across the next month let you test a freer, warmer mix with others before separation cools the static. Staying in the room without losing your own mind builds ties that honor both freedom and real warmth."
+  },
+  {
+    "id": "transit:true_node:semisextile:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "uranus",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:true_node~natal_uranus:semisextile"
+    ],
+    "text": "Small sparks of wonder ripple along the edge of a plain week without rocking the boat. With the transiting North Node semisextile your natal Uranus, your thirst for fresh air and oddball wit sits thirty degrees beside the learning edge ahead. That gap stays close enough to prompt light tweaks yet far too gentle for big shakes. Everyday routines catch tiny upgrades now. You swap out a slow tool at work, shift one shelf on your desk, try a new lane home, or bring a lighter tone into group notes just to watch what moves. Small changes in how you sort mail, start your morning, or handle errands bring quiet relief without forcing a big debate. In social circles, stray lines from quirky peers drop quiet seeds that take weeks to sprout. A brief chat with a neighbor or an odd article shared by a friend nudges your thinking one step sideways. You spot little corners where eccentric habits grew oddly fixed, and tiny experiments feel bright without shaking the parts of life that need calm ground. Mild nervous hum can still flicker if your week stays stuffed wall-to-wall with identical chores, though a short walk or small change clears the air fast. Trying one modest new tool or fresh route keeps boredom at bay while your bigger plans stay right on track. Two times inside the lunar nodes' roughly nineteen-year retrograde lap, this mild neighbor angle slides past your Uranus. Because the true lunar node hovers with brief forward-and-back pulses over several weeks, the faint buzz lingers and can lightly touch exactness more than once. Early buildup brings quiet fidgets around dull little details. Near peak contact, one modest tweak or stray chat shows how little push it takes to wake up a flat corner. A soft return graze weeks later helps that tiny shift stick before the transit fades out cleanly. Light, curious tweaks fit this weather far better than loud overhauls, keeping your free streak limber with barely any static."
+  },
+  {
+    "id": "transit:true_node:quincunx:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "true_node",
+      "natal": "uranus",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:true_node~natal_uranus:quincunx"
+    ],
+    "text": "A sudden itch to shake things up keeps landing at the exact wrong hour for the life you are trying to build. The transiting North Node quincunx your natal Uranus links your free streak to a fresh growth edge across a tilted angle that fights neat alignment. Bright, offbeat urges drop in sideways, breaking up careful lists or asking for strange clock swaps nobody saw coming. At work, fresh gear or sudden shifts bump awkwardly against steady aims, leaving you hopping between bold tinkering and plain follow-through. Cramming total freedom and steady output into one afternoon mostly leaves your nerves humming and half your list undone. Even fun side ideas start getting in the way of bread-and-butter duties until you carve out separate hours for each. In close ties and friendships, quirky needs for air land out of step with group plans, sparking small mix-ups that clear far faster through straight talk than through abrupt vanishing acts. Friends rarely mind giving you elbow room once you name the pace plainly instead of going dark without a note. Sleep, focus, and daily pace also run jumpy when too many open tabs fight for your eyes at once. Short pauses between tasks help your mind switch gears cleanly instead of scattering half your afternoon across loose ends. This odd off-angle returns twice during the nearly nineteen-year backward tour of the Moon's nodes. Instead of wrapping up in a single pass, the true node's short rhythmic sway spreads the fine-tuning across six to eight weeks and often taps exactness more than once. Early approach brings odd glitches and stray waves of itch. At peak contact, a blunt gap between how you guard your space and what your next chapter asks stands out clearly, prompting plain shifts in timing and clear lines. Repeat grazes check whether your tweaks calm the rub before widening distance clears the buzz. Awkward sparks turn into workable craft once wild ideas get their own slot without wrecking steady vows."
+  }
+]

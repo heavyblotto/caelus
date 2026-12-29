@@ -1,0 +1,338 @@
+[
+  {
+    "id": "transit:pluto:semisextile:sun",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "sun",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:pluto~natal_sun:semisextile"
+    ],
+    "text": "Something quiet shifts in how you carry your own authority. Over a year or two, transiting Pluto edges past a mild 30-degree angle to your natal Sun. It places a gentle, steady weight behind your daily choices. Unlike a harsh clash that triggers a sudden crisis, this neighborly contact works at the edges of your routine. You notice small spots where pride gets in the way of real results. You also spot projects or roles that borrow your name and time without feeding what truly matters to you. At work, subtle power habits around credit, leadership, or control catch your eye faster than usual. Instead of picking a loud fight, you make modest edits to how you state your terms and protect your focus. In close ties, partners and friends meet a calmer, less flashy side of your confidence. They may not point to one dramatic day, yet they sense you have less need to win petty arguments. Creative work benefits from the same quiet pruning, since you trim showy extras and keep what has real spine. Even small choices about how you dress, spend your evenings, or lend advice begin reflecting a steadier personal core rather than habit. Because Pluto crawls forward and reverses each year, this subtle transit unfolds in slow waves. During its early approach, it often feels like a faint itch to cut dead weight from your week. When the angle lands exact, usually across three passes linked by retrograde loops, clear choices about your work or public voice take shape. Each backward pass lets you refine an earlier tweak rather than start from zero. Once Pluto pulls clear, the low hum fades and leaves cleaner habits of self-direction behind. Paying heed to tiny energy leaks works far better here than making grand speeches. Quiet steadiness over many months changes far more than one loud gesture ever could. Your sense of who you are ends up denser and steadier, shaped by a dozen small honest revisions rather than one dramatic overhaul."
+  },
+  {
+    "id": "transit:pluto:quincunx:sun",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "sun",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:pluto~natal_sun:quincunx"
+    ],
+    "text": "Deep compulsions and everyday self-expression pull at an odd angle now. Transiting Pluto forms a rare quincunx to your natal Sun, opening a stretch of a year or two that calls for steady course shifts rather than bold heroics. Your core will wants a straight road ahead. Yet hidden currents keep tilting the floor under your plans. At work, your usual style of leading or claiming credit may stop landing cleanly with people who hold quiet sway behind closed doors. You are not facing an open rival so much as a sideways clash between your public goals and deeper facts about loyalty, power, or stamina. In private life, your pride can flare when someone close brushes against an old sore spot you thought was long settled. Pushing harder rarely solves this kind of snag. The two urges follow different rulebooks and resist any neat merger. Even your daily pacing feels the tug, since forcing high output when your reserves are thin wears you down fast. Small creative blocks or bouts of stubborn self-doubt often point straight to an unstated compromise you have been carrying too long. During the early lead-in, a vague sense of being out of step with your own aims often comes first. It may show up as dull fatigue or second-guessing a choice you once felt sure about. Around the exact peaks, which return as Pluto turns retrograde and crosses the same spot three or more times, real tweaks become hard to put off. You may trim a bloated role, reset an unspoken deal, or face a private fear that has been steering your choices. The backward pass tends to reveal what an early fix left undone. The last forward contact then settles the fresh plan into daily life. Once Pluto widens its distance, the odd strain eases and those sideways detours start making clear sense. Honest pacing and plain self-checks serve you far better here than stiff pride. Vitality holds up best when you let deeper reform run alongside ordinary goals instead of expecting one to swallow the other."
+  },
+  {
+    "id": "transit:pluto:semisextile:moon",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "moon",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:pluto~natal_moon:semisextile"
+    ],
+    "text": "Quiet undercurrents start nudging your daily comforts and household rhythms. As transiting Pluto slides into a 30-degree contact with your natal Moon, small mood habits that once ran on cruise control begin asking for light upkeep. This is not a storm in your home life or a flood of heavy grief. Rather, it acts like a steady background edit lasting one to two years. Your notice turns toward the little ways you soothe stress, guard your space, or keep the peace at home. You may see that certain family check-ins leave you subtly worn out. An old evening habit might stop calming you the way it once did. Around people you trust, small bits of plain truth carry real warmth and clear out tiny grudges before they turn into cold walls. Your taste for rest, quiet rooms, and familiar meals shifts by small degrees as well. Simpler routines that truly restore you start beating cluttered ones. Even at work, steadier private habits help you keep a cool head when minor drama rolls through the room. Family memories may also resurface gently, helping you spot old habits you picked up early that no longer fit your current roof. In the opening phase while Pluto draws closer, the signal stays soft. You may catch a vivid dream, a brief wave of old memory, or a quiet wish to clear a messy corner of your home. When the angle tightens to exactness, those small nudges point toward clear upgrades in house rules, privacy, or daily care. Because Pluto stalls and retraces its track across back-to-back seasons, the same emotional theme tends to visit three times, and sometimes up to five. The first pass softens an old reflex. A retrograde return checks whether the new habit holds under stress, and a closing sweep locks it in. As separation sets in, you carry less private clutter and a sharper gut sense for what truly calms you. Gentle, unhurried shifts work smoothly here, since feelings answer better to plain honesty than harsh rules. Home life and gut instincts settle into a calmer, more honest groove that asks less emotional armor than before."
+  },
+  {
+    "id": "transit:pluto:quincunx:moon",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "moon",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:pluto~natal_moon:quincunx"
+    ],
+    "text": "Your need for emotional shelter rubs awkwardly against a deeper hunger for honesty. Transiting Pluto angles at 150 degrees to your natal Moon, opening a slow season of subtle inner friction that can span a year or more. Your usual ways of staying safe, cozy, and loyal to family ties do not quite match the deep shifts stirring below the surface. Your mood can dip over a tiny spark, only for you to trace it back to an unfair house rule or an old bond that feels tight. Relatives and partners may seem harder to read for a while. Polite surface habits bump up against raw feelings that neither side knows how to place on the table cleanly. Work focus also feels the drag whenever private tension follows you into the day or trims your sleep. Forcing yourself to feel calm rarely helps. Tearing down every safe habit out of frustration backfires just as fast. What actually eases the rub is giving deep feelings a clear time and place so they stop ambushing quiet nights. Paying closer attention to meals, rest, and who gets access to your private space brings surprisingly steady relief. Early in the approach, this transit shows up as mild restlessness at home. Your safe spots feel slightly off, yet no neat blueprint appears right away. At the height of the exact contacts, the mismatch grows sharp. A candid talk, firmer private limits, or a fresh living routine can no longer wait. Because Pluto moves slowly and turns retrograde each year, the same knot returns for several rounds. A first pass exposes the sore spot. The backward revisit digs into the older root behind it, and the final pass lets you build a workable truce. When the aspect begins to separate, the rough edge smooths out and your inner weather steadies. Honest check-ins with yourself keep hidden resentment from souring small daily joys. Comfort becomes real again once your private habits leave room for feelings that used to get swept under the rug."
+  },
+  {
+    "id": "transit:pluto:semisextile:mercury",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "mercury",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:pluto~natal_mercury:semisextile"
+    ],
+    "text": "Small changes creep into how you sort facts and choose your words. Over a slow stretch of one to two years, transiting Pluto makes a 30-degree nudge to your natal Mercury. It adds quiet depth to daily thought without pushing your mind into dark loops. You grow a shade pickier about what you read, who hears your plans, and which talks deserve real energy. Idle small talk starts tasting a bit thin. Focused study, crisp writing, careful editing, and close listening feel far more rewarding instead. At work, you catch small gaps in a pitch, a budget sheet, or a peer's logic that others skim right past. Rather than staging a big debate, you ask one sharp question and let plain evidence do the lifting. In private talks, friends and family may notice you keep a bit more to yourself, yet speak more directly when a topic truly counts. Everyday chores like sorting files, checking fine print, or learning a complex tool also gain a calmer focus. You grow less eager to fill awkward silence with chatter, letting pauses reveal what people actually mean. Even brief trips or errands run smoother once you trim half-hearted commitments from your week. While Pluto is still closing the gap toward exactness, your mind begins drifting toward deeper subjects or hidden mechanics you once ignored. During the exact weeks, your concentration sharpens enough to help you drop sloppy habits, tighten a skill, or hold a tricky talk with poise. Pluto's yearly retrograde loop carries you over this mental mark three times or more before it clears. An idea you test lightly on the first pass comes back months later for sharper revision. The closing sweep then turns a good hunch into a steady habit. Once Pluto drifts clear, the extra edge relaxes and leaves cleaner judgment in its wake. Quiet note-taking and calm fact-checking serve you well here, since sloppy guesses show their cracks fast. Plain speech carries more weight afterward, because you waste fewer words on half-truths and polite filler."
+  },
+  {
+    "id": "transit:pluto:quincunx:mercury",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "mercury",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:pluto~natal_mercury:quincunx"
+    ],
+    "text": "Mental habits and deep instincts struggle to share the same track during this long stretch. Transiting Pluto forms an off-angle quincunx to your natal Mercury, bringing a year or two of subtle mental rub that rewards calm pacing. Your everyday mind likes neat lists, quick replies, and clear labels. Pluto tugs your gaze toward murky motives, hidden stakes, and things left unsaid. That mismatch shows up in small daily talks where you hear a sharp jab no one meant. A routine work note can stir a sudden wave of distrust out of proportion to the page. At the same time, you may spot real cracks in a group plan that others prefer to dodge, leaving you unsure how bluntly to speak. Brushing off gut unease with dry logic fails. Yet treating every dark hunch as solid proof strains ties with peers, siblings, or close friends. Even daily learning or travel plans can hit odd snags when too many small details collide with heavy private thoughts. Writing thoughts down on paper often clears the fog faster than replaying a conversation inside your head for the fifth time. As the contact first builds, mental noise tends to rise. Focus scatters, thoughts circle late at night, and shallow answers irritate you faster than usual. When Pluto lands on the exact spot, specific talks or tricky puzzles call for real revision. You see where your usual tone or workflow has grown too stiff. Because Pluto slows and loops back over a year or more, you meet this mental tune-up across several distinct passes. The opening pass flags the blind spot. A retrograde sweep brings second looks and careful fact-checks, and the final direct contact folds sharper judgment into everyday speech. As the transit separates, the nagging mental pull loosens and your voice feels steady again. Checking dark guesses against plain facts keeps your mind keen without souring your tone. Thinking grows sharper and less brittle when curiosity stays open without turning every loose detail into a mystery to solve."
+  },
+  {
+    "id": "transit:pluto:semisextile:venus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "venus",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:pluto~natal_venus:semisextile"
+    ],
+    "text": "Taste, affection, and spending habits go through a series of modest edits. With transiting Pluto sitting 30 degrees from your natal Venus for a year or two, what truly pleases you starts parting ways with what only looks nice on the surface. This quiet contact rarely breaks a close bond overnight or sparks high drama. Instead, it nudges you to spot tiny habits of people-pleasing, polite buying, or lukewarm social dates that slowly drain your joy. In romance or close friendships, you lean toward fewer, truer moments rather than keeping up a busy social front. Plain honesty starts feeling more attractive than slick charm. Creative tastes often shift a shade darker, simpler, or richer, pulling you toward work and objects that last instead of quick trends. Around money and shared bills, small smart trims add up over time. You notice quiet costs kept alive only to dodge an awkward talk, and you clear them out bit by bit. Even your own style or home decor favors clean quality over clutter. Friends and partners often appreciate how steadily you show up when you stop spreading your charm too thin across casual acquaintances. Quiet self-respect replaces the urge to bargain for warmth with favors you secretly resent. During the slow buildup before the first exact hit, mild boredom with usual treats often appears first, hinting that old favorites have lost a touch of spark. At the exact peaks, small yet telling choices about fairness, loyalty, or taste bring sharper values into focus. Since Pluto turns retrograde and walks back across the same ground, these subtle edits happen in stages across three passes or more. You tweak a relational habit on the first pass, catch old urges trying to sneak back during the return sweep, and settle onto firmer ground at the close. As Pluto drifts away, you keep a truer compass for love and pleasure without losing warmth. Small acts of candor about what you truly enjoy beat forced smiles every time. Affection feels cleaner and less transactional once those quiet compromises stop draining your goodwill."
+  },
+  {
+    "id": "transit:pluto:quincunx:venus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "venus",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:pluto~natal_venus:quincunx"
+    ],
+    "text": "What you enjoy and what demands serious change refuse to line up neatly. Transiting Pluto forms an awkward 150-degree angle to your natal Venus, opening a rare one-to-two-year span where love, beauty, and money habits need creative tuning. Your natural style of seeking grace and pleasure moves lightly. Pluto brings heavy themes of trust, envy, control, or hidden debt from a sideways corner. In close ties, a warm bond can hit odd patches of tension over unspoken deals, uneven effort, or different hungers for closeness. Group events may feel weirdly tiring when you keep smiling past a real limit. Around cash and daily comforts, you may sense a split between wanting ease right now and facing a deeper pull to cut ties with strings attached. Neither pure indulgence nor strict self-denial solves that rub cleanly. Creative projects can feel the same awkward pull, asking how to blend plain charm with raw truth without ruining either. Honest talks about budgets, shared time, or unspoken debts may feel clumsy at first, yet they prevent quiet resentment from hardening behind polite smiles. While Pluto creeps toward exactness, minor annoyances in love, taste, or shared costs feel slightly too sharp. That sting tips you off that a deeper theme is humming underneath. When the aspect peaks, awkward facts come into plain sight and call for calm course shifts in how you give, receive, and share resources. Pluto's slow retrograde loop brings this angle back across your chart three or more times, giving each fix room to breathe. What feels jarring on the opening pass grows clearer on the backward revisit. By the last direct contact, you know which deals deserve real care and which ones cannot hold both ease and depth. As Pluto widens its distance, the tight undertone lifts and social warmth returns on firmer ground. Letting heavy talks and simple fun sit in separate hours keeps neither from spoiling the other. Pleasure and devotion coexist more easily when neither one has to apologize for how differently they operate."
+  },
+  {
+    "id": "transit:pluto:semisextile:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "mars",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:pluto~natal_mars:semisextile"
+    ],
+    "text": "Your usual way of pushing forward picks up a quieter, sharper edge. As transiting Pluto touches a 30-degree angle to your natal Mars over a year or two, raw drive slowly picks up a few tricks from patience and timing. You are unlikely to hit explosive fights from this mild contact alone. Still, small upgrades in how you handle goals, anger, and physical pace add up fast. At work, you spot where charging into a job wastes force. A short pause before you act brings cleaner leverage than brute sweat ever could. Small sparks of anger still flare when someone stalls or plays petty games, yet you find it easier to pour that heat into steady, methodical output instead of snapping back. In physical routines, pacing takes quiet center stage. You notice little habits that build deep stamina alongside others that drain you for no gain. Friends and partners feel a calmer steel in how you hold a line, with less noise and more follow-through. Even desire and ambition turn slightly more focused, favoring goals worth lasting effort over quick wins. Competitive streaks grow quieter too, since beating a rival matters less to you than mastering the craft itself and keeping your own stamina intact. Early on as Pluto edges into range, a low itch of impatience with slow payoffs nudges you to inspect how you spend your drive. When the angle lands exact, practical tweaks in timing, method, or plain assertion click into place. Because Pluto reverses each year and walks back over the same degrees, these shifts arrive in waves rather than one flash. An early change gets tested on the retrograde pass, showing what still holds when you are tired. A last direct contact then turns the smarter habit into second nature. Once Pluto drifts past the angle, the quiet buzz fades while your better stamina stays put. Smart pacing in small daily steps beats wild sprints throughout this season. Effort goes further afterward, because less of your energy leaks into stubborn habits that never moved the needle."
+  },
+  {
+    "id": "transit:pluto:quincunx:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "mars",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:pluto~natal_mars:quincunx"
+    ],
+    "text": "Direct action keeps running into a sideways undertow that slows clean momentum. Over one to two years, transiting Pluto forms a quincunx to your natal Mars, creating an awkward gap between how you naturally chase goals and deeper forces shifting around you. When you push straight ahead on pure will, you meet quiet drag, changing rules, or hidden motives that sheer force cannot flatten. At work, that rub shows up as stalled plans, tangled chains of command, or jobs that need deft timing more than raw speed. In close relationships, bottled anger can spill out at odd times over small snags when the real gripe sits much deeper. Physically, your drive may swing between intense bursts and sudden slumps if you brush past clear signs of wear. Forcing a loud showdown rarely wins what you want here. Backing down completely leaves sour heat simmering under the skin. Creative or athletic efforts feel the same weird drag until you change angle rather than add muscle. Choosing one clear priority at a time keeps your temper from boiling over on trivial delays that do not deserve your best fire. During the long applying stretch, the transit feels like hauling a heavy cart on slightly crooked wheels, paying double effort for modest ground. Around the exact contacts, the jam grows plain and asks for clever rerouting. You shift tactics, narrow your aim, or drop a contest that drains more than it pays. With Pluto turning retrograde and crossing the point several times, you get more than one shot at the snag. The opening pass reveals where brute force sticks. The retrograde return lets you study the hidden drag with a cool head, and the final pass rewards a sharper, better-timed move. As Pluto pulls clear, forward drive frees up and stops catching on unseen snags. Stepping sideways to read the ground works far better than ramming the same locked gate twice. Courage matures into smarter timing, where forceful action lands where it counts instead of wearing down the wrong wall."
+  },
+  {
+    "id": "transit:pluto:semisextile:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "jupiter",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:pluto~natal_jupiter:semisextile"
+    ],
+    "text": "Long-held convictions and broad plans undergo quiet stress testing at the margins. Transiting Pluto moves through a 30-degree angle to your natal Jupiter across a year or two, gently trimming loose optimism so real aims can carry more weight. Rather than shaking your whole worldview, this mild contact works like a sharp editor marking small leaps of faith in the margins of your plans. In career or study, you start asking plainer questions about what a big offer truly costs in time, focus, and freedom before you sign on. Generosity still comes naturally to you. Yet you grow a bit wiser about where your warmth lands well versus where it gets taken for granted. Talks about beliefs, law, politics, or ethics pick up an earthier tone that prizes lived proof over slick slogans. Travel, teaching, or writing plans also gain from quiet pruning that trades flash for real meat. Even personal habits around overpromising soften once you see how much calmer life runs with honest margins. Quiet study or mentoring others brings real satisfaction too, since you pass along lessons tested by real experience rather than lofty guesswork. Friends notice a steadier wisdom in your advice. As Pluto first closes in on the aspect, a faint impatience with easy answers or crowded calendars begins to show. When the contact hits exact, clear moments point out which big goals have real roots and which ones were just pleasant talk. Because Pluto stalls and loops back during its yearly retrograde swing, you revisit these themes across three passes. A broad plan trimmed on the first sweep faces real-world checks on the return pass. The closing contact then leaves you with a leaner, far more solid vision. Once separation arrives, your natural breadth of spirit bounces back, only now it stands on firmer ground. Plain realism paired with honest curiosity serves this long stretch well, turning quiet judgment into steady growth. Confidence turns sturdier and less theatrical, grounded in promises you actually have the stamina to keep."
+  },
+  {
+    "id": "transit:pluto:quincunx:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "jupiter",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:pluto~natal_jupiter:quincunx"
+    ],
+    "text": "Big-picture optimism meets an awkward insistence on hard facts and hidden costs. When transiting Pluto stands 150 degrees from your natal Jupiter, a rare stretch of one to two years asks you to adjust how hope, faith, and growth plans handle stark limits. Your natal Jupiter wants wide skies, trust, and room to say yes. Pluto points from an odd corner toward power games, scarce backing, or blunt truths tucked under a bright pitch. At work or in long-range ventures, a promising leap may stall until you mend a hidden weak link or settle terms with someone holding quiet veto power. In your inner life, upbeat maxims you leaned on for years can ring slightly hollow next to tougher facts. That rub nudges you toward deeper honesty without forcing you into sour doubt. Mentors, teachers, or close friends may poke holes in a favorite belief in ways that sting at first, then help once pride cools. Spending or time budgets also tighten wherever breezy faith used to paper over real math. Travel, study, or publishing aims still hold real promise, yet they ask for sharper prep and clearer agreements before you dive in. In the buildup phase while the angle closes in, saying yes too fast backfires sooner than usual, signaling that your room for sloppy bets has shrunk. At the exact peaks, plain trade-offs step forward. You scale back one sprawling goal so another can thrive, or update a creed that no longer fits lived proof. Pluto's retrograde track spreads this recalibration over several slow passes across many months. The first pass shows the gap between dream and ground. The retrograde stretch invites a frank audit of motives and vows, and the last pass sets a wiser, sturdier scale for growth. As the aspect separates, your sense of open sky returns without the old blind spots. Pairing wide vision with honest math keeps ambition healthy instead of rash. Hope survives in a tougher, more useful form when it learns to work alongside limits rather than talking past them."
+  },
+  {
+    "id": "transit:pluto:semisextile:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "saturn",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:pluto~natal_saturn:semisextile"
+    ],
+    "text": "Old structures and daily duties receive steady, low-volume pressure to modernize. Transiting Pluto forms a 30-degree angle to your natal Saturn across a year or two, quietly checking which parts of your discipline still guard you and which parts have merely gone stiff. There is little drama in this slow neighborly pass. It works like steady upkeep on a sturdy house long before any beam cracks. In your career and public work, you notice small clogs, stale rules, or rigid vows that quietly eat your best hours. Tuning them by small degrees brings real relief and builds quiet trust with people who count on your word. In family life or long ties, subtle shifts in who carries which chore become easier to talk through calmly once you stop defending habits purely out of routine. Inside, your sense of duty loses a touch of anxious grit as you separate real craft from needless self-policing. Even money habits and long-term plans grow cleaner when you trim dead rules that no longer fit your week. Older mentors or seasoned peers may offer a quiet tip that saves you months of wasted motion, simply because you are ready to hear practical feedback without taking offense. During the slow approach, a faint drag around daily chores or stiff customs acts as an early cue that small edits are due. When Pluto reaches exactness, clear choices about workload, firm limits, or lasting skill come into sharper focus. Because Pluto halts and drifts backward each year, this quiet tune-up plays out over three slow passes. A small fix made on the first sweep gets stress-tested on the retrograde return. You tighten any loose bolts before the final pass locks the upgrade into place. As Pluto slowly separates, the low pressure lifts and your daily frame runs with less drag. Patient, plain upkeep pays strong returns across this long season, since tiny gains stack quietly over months. Responsibility feels less like dead weight once you strip away the brittle rules that outlived their usefulness."
+  },
+  {
+    "id": "transit:pluto:quincunx:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "saturn",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:pluto~natal_saturn:quincunx"
+    ],
+    "text": "Duty and deep change run on mismatched clocks throughout this long season. With transiting Pluto making a 150-degree angle to your natal Saturn for a year or two, fixed vows and inner rules rub awkwardly against deep urges for renewal that refuse to wait for a neat gap. You may feel pinched between guarding a solid name and answering a quieter pull to reshape how you work, spend time, or deal with bosses. At the office, old policies, senior figures, or long duties can feel strangely out of tune with where your real drive is heading. Clean breaks rarely fit the bill, so clever side-doors and patient tweaks matter far more. At home, stiff routines snag on shifting needs, showing that sheer grit alone cannot hide a flawed setup. Clinging hard to every old rule breeds bone-deep fatigue. Yet tossing out your standards in disgust creates needless mess that you still have to clean up later. In quiet hours, old fears of falling short may tug against a sharper wish to live by truer terms. Small acts of simplifying your weekly load free up room for deeper shifts without shaking the pillars that truly hold your life upright. Early in the applying stretch, strain shows up as grinding drag in your schedule. Your usual discipline starts taking twice the sweat for half the ease. When the contact peaks at exactness, specific frame edits grow hard to dodge. You hand off a task you guarded too tightly, reset a lopsided chore, or retire a worn-out rule. Pluto's slow retrograde path brings the point back into view three times or more over back-to-back seasons. The first pass marks the strain. The backward loop reveals which private fears keep a stale habit alive, and the closing sweep helps you settle into a more supple spine. As Pluto separates, the chronic pinch eases and your days regain a steadier beat. Careful redesign bit by bit works far better here than grim endurance or rash walkouts. Endurance stops feeling like a trap when structure bends enough to house the person you are becoming."
+  },
+  {
+    "id": "transit:pluto:semisextile:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "uranus",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:pluto~natal_uranus:semisextile"
+    ],
+    "text": "A faint hum of restlessness nudges your personal brand of freedom toward deeper roots. Because both Pluto and Uranus move slowly, this 30-degree transit colors a whole peer group across a year or two. Still, it turns personal wherever you guard your autonomy, try fresh tools, or push back on stale norms. You do not meet a sudden bolt of chaos from this subtle angle. Instead, quiet boredom with flashy novelty guides you toward changes that actually hold up over time. At work or in creative craft, a smart workaround or fresh method catches your eye less for shock value and more for lasting punch. In friendships and clubs, you drift gently toward people who pair original thought with real follow-through, and a step away from crowds that only talk loud about change. Even your nervous pace and daily schedule gain from minor tweaks that cut dull friction without boxing you in. Personal tastes and side projects also sharpen as you drop quirky habits that no longer feel honest. Quietly upgrading one skill or habit at a time satisfies your craving for fresh air without tossing steady parts of your life into chaos. During the slow lead-in as Pluto draws closer, mild itchiness with stale routines surfaces first. Small sparks of curiosity pull you toward deeper skills or cleaner tools. Around the exact contacts, modest shifts in how you claim breathing room or update your craft start to gel. Pluto's annual retrograde loop carries the transit across the same spot three times, giving each shift a calm trial run. A fresh habit tried lightly on the first sweep gets refined during the retrograde pause, then anchored on the final forward pass. Once Pluto pulls clear, the low buzz settles into calmer faith in your own odd streak. Giving fresh ideas room to prove themselves in small trials works much better than chasing jolts for thrills. Freedom looks less like rebellion for its own sake and more like a durable way of living on your own terms."
+  },
+  {
+    "id": "transit:pluto:quincunx:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "uranus",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:pluto~natal_uranus:quincunx"
+    ],
+    "text": "Sudden urges for breathing room keep snagging on deeper currents of control and duty. Transiting Pluto angles at 150 degrees to your natal Uranus, a rare outer-planet pass lasting one to two years. Many peers feel the wider hum in the background, while it lands personally wherever your freedom meets heavy stakes. Your restless, inventive side wants quick exits and fresh air. Pluto brings slow, weighty questions about trust, leverage, or shared vows that will not vanish on a whim. At work or in group life, an abrupt push to shake up the room can bump awkwardly into quiet politics or old loyalties. You learn quickly that smart timing counts as much as bold ideas. In close ties, a sudden bolt toward space may hide deeper unease with closeness or control, leaving partners baffled by mixed clues. Walking out in haste rarely clears the air, yet swallowing your need for open space breeds jittery strain. Creative work feels the same split until you stop treating discipline and surprise as mortal foes. Even daily stress levels drop noticeably once you allow honest breaks instead of waiting until pressure makes you snap at minor rules. While Pluto creeps toward the angle, low-grade nervous tension and irritation with petty rules often arrive before any clear cause. When the aspect peaks at exactness, odd turning points show where your hunger for autonomy and your need for real depth keep tripping each other up. Clever tweaks to schedules, group roles, or working methods start resolving the jam. Because Pluto slows, backs up, and retraces its path across back-to-back seasons, this puzzle plays out in three or more rounds. The opening contact sparks sharp notice. The retrograde revisit reveals where knee-jerk defiance or tight grip made things worse, and the final pass anchors a steadier truce. As Pluto pulls away, the edgy standoff softens and your inventive streak gains clean traction. Carving small, reliable pockets of autonomy inside serious ties keeps steam from building up. Independence becomes sustainable when fresh experiments leave space for slow roots to catch up."
+  },
+  {
+    "id": "transit:pluto:semisextile:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "neptune",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:pluto~natal_neptune:semisextile"
+    ],
+    "text": "Private ideals and creative daydreams slowly pick up firmer edges. Over one to two years, transiting Pluto edges through a 30-degree angle to your natal Neptune. This slow peer-group backdrop registers most clearly in your inner life, art habits, and quiet acts of care. Nothing loud or flashy announces such a subtle transit. Instead, small patches of mist start lifting wherever wishful thinking, vague guilt, or passive drift used to blur your days. Old escape habits often stop soothing you the way they once did. Grounded studio work, music, quiet walks, or honest service begins feeling far richer by contrast. In close ties, calm realism helps you tell true kindness apart from absorbing someone else's mess. At work, a quiet hunch about a mood in the room or a coming shift often rings true once you check it against plain facts. Even sleep and private reflection grow clearer when you keep small evening rituals that settle a busy mind. Creative projects or quiet spiritual habits gain traction once you swap grand moods for steady, humble practice that shows up even on ordinary days. Plain honesty with yourself turns vague longing into tangible craft. During the long applying stretch, the shift feels almost like changing weather: sharper dreams, mild boredom with hype, or a soft pull toward simpler quiet practices. At the exact passes, small flashes of clarity turn into workable limits or steady creative habits that give loose inspiration a solid frame. Since Pluto turns retrograde each year and steps back across the same ground, these calm refinements arrive in three gentle waves. What softens a rosy myth on the first sweep gets tested against plain life on the return pass. The last sweep then weaves steadier judgment into daily routine. When Pluto finally moves past the angle, the quiet update wraps up with no fanfare. Pairing wide vision with small daily anchors keeps deep feeling from washing you out. Sensitivity stays intact while losing much of its helplessness, giving your imagination a clearer spine."
+  },
+  {
+    "id": "transit:pluto:quincunx:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "neptune",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:pluto~natal_neptune:quincunx"
+    ],
+    "text": "Soft longings and stark realism pull from corners that barely speak the same tongue. Transiting Pluto forms an awkward 150-degree angle to your natal Neptune across a year or two. While it shades the wider cultural mood, you feel it directly wherever your dreams, empathy, or loose limits run into blunt truth. Your natal Neptune leans toward mercy, flow, and blurring hard lines. Pluto asks for raw candor about power, motive, and what truly lasts. In love or shared work, that odd rub shows up when a hazy deal, a quiet rescue habit, or a glowing image of someone hits hard facts. You may also notice old ways of zoning out, whether through daydreaming, overgiving, or dodging conflict, leaving you strangely restless instead of refreshed. Turning cold and suspicious misses the mark just as badly as drifting back into fog. Creative life feels this tension too, pushing hazy visions toward sharper, more honest craft. Quiet time spent checking facts, writing clearly, or naming what you actually need keeps generous impulses from turning into quiet exhaustion or silent blame. During the slow approach, a subtle letdown or foggy tiredness often hints that something you preferred to blur now wants clear light. When Pluto hits exactness, plain moments nudge you to sort real care from wishful hope and firm up porous limits without growing harsh. Pluto's yearly retrograde loop brings this awkward test around three or more times over many months. The opening sweep pokes a hole in a cozy haze. The retrograde revisit gives you space to sit with letdown instead of rushing into a fresh myth. The final pass then helps you shape an honest creative or quiet rhythm that stands up in bright day. As separation widens, the uneasy split softens and your gut sense grows steady again. Tying kindness to plain actions guards both your open heart and your peace of mind. Compassion grows wiser once it stops asking you to ignore what your eyes and instincts already register."
+  },
+  {
+    "id": "transit:pluto:semisextile:pluto",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "pluto",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:pluto~natal_pluto:semisextile"
+    ],
+    "text": "The deep survival instincts you have carried since birth adjust by a quiet notch. When transiting Pluto arrives at a 30-degree angle to your natal Pluto, you enter a slow, rare transit lasting one to two years. It subtly updates how you handle power, trust, and personal grip. Peers born near you share the broad background hum, yet you feel it up close in the private reflexes that guard your safety and steer your loyalty. Rather than smashing your walls, this mild angle points out tiny spots where old vigilance has grown slightly stale. At work, you notice you no longer have to clutch every detail so tightly to stay secure. A calmer style of sway starts beating braced resistance. In close ties, small acts of trust feel a shade lighter once you see that an old fear belongs to an earlier chapter. Even ordinary endings and shifts lose a bit of their sting, letting you release outworn habits without bracing for disaster. Money or shared plans also run smoother when quiet candor replaces secretive caution. You also notice subtler cues in group settings, reading unspoken currents without feeling pulled to control every person in the room. Quiet self-command begins replacing tense readiness. While Pluto slowly closes the gap during the applying months, the shift registers as calm reflection on what you have already survived and which tense habits linger only out of routine. Around the exact contacts, modest choices about privacy, shared control, or deep loyalty mark a quiet rise in steadiness. Because Pluto stations and loops back on its yearly retrograde track, this gentle tuning repeats over three passes. Each revisit lets fresher instincts settle in without jolt or drama. Once Pluto drifts clear, you rarely point to one loud turning point, yet your baseline poise feels noticeably cleaner. Small choices to ease unneeded grip serve you far better than waiting for a crisis to pry your hand open. Strength feels calmer and less guarded when old defenses update themselves instead of fighting yesterday's battles."
+  },
+  {
+    "id": "transit:pluto:quincunx:pluto",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "pluto",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:pluto~natal_pluto:quincunx"
+    ],
+    "text": "An old way of holding power no longer lines up neatly with the demands of the present. Transiting Pluto reaches an awkward 150-degree angle to your natal Pluto, a rare outer-planet pass lasting a year or two that asks for patient rewiring of core survival habits. Though a broad peer group lives through the same wide weather, you meet it directly wherever fixed control tactics, fierce vows, or buried fears run sideways against new facts. Moves that kept you safe and sharp in earlier seasons can suddenly feel clunky, too heavy, or oddly out of touch with the people and systems around you. In career matters or shared finances, steering outcomes through tight secrecy or sheer grip tends to jam the gears. Flexible candor opens side doors that muscle cannot budge. In intimate bonds, old protective shells create strange friction with people who are truly on your side, inviting a closer look at where healthy walls belong. Even your inner mood can bristle when rapid shifts in the wider world ask you to adapt rather than dig in. Letting trusted people share the weight of tough choices feels unfamiliar at first, yet it frees up real energy for deeper renewal. During the long lead-in while the angle tightens, a quiet sense of being out of step with the current mood builds first, stirring stiff pride or dull weariness. When the transit reaches exactness, plain snags ask you to shift stance instead of doubling down on old reflexes. Pluto's slow retrograde turns carry you over this mark three or more times across back-to-back seasons. The first pass shows where rigid habits catch. The backward sweep deepens plain self-study around trust and control, and the closing pass lets a more agile style of strength take root. As Pluto slowly separates, the odd strain eases and your footing feels freshly tuned. Loosening an outdated grip by choice works far better than waiting until heavy armor wears you down. Resilience deepens when you trade rigid control for the flexibility to meet unfamiliar pressure without losing your center."
+  },
+  {
+    "id": "transit:pluto:semisextile:chiron",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "chiron",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:pluto~natal_chiron:semisextile"
+    ],
+    "text": "An old tender spot begins to shift under steady, unhurried pressure. Over a year or two, transiting Pluto glides past a 30-degree angle to your natal Chiron, lending quiet support to the slow repair of a familiar sore place without tearing open every bruise at once. Where you have long felt slightly raw, awkward, or quick to doubt yourself, plain moments of daily life now bring modest healing. You find yourself speaking more calmly about an old limit without hiding it or turning it into your whole name. In work, teaching, or mentoring, hard-won insight from your own rough stretches proves quietly useful to peers. People trust that steady candor without asking you to play the savior. In close bonds, tiny steps toward honesty take much of the sting out of an old nerve. You see in real time that plain words draw warmer backing than tight silence ever did. Even your private inner critic softens a shade as you swap harsh verdicts for practical care. Small, repeatable habits around rest, honest talk, and realistic pacing slowly rebuild faith in areas where old setbacks once made you flinch. Quiet self-acceptance replaces the need to overprove your worth. During the slow approach before exactness, faint echoes of an older doubt may drift past. They show up less as a relapse and more as a calm tap showing what still wants patient care. When the aspect lands exact, modest wins in self-trust, daily craft, or clean limits surface in quiet, concrete ways. Because Pluto pauses and retraces its track across yearly retrograde loops, this gentle repair unfolds over three passes. A small move toward openness on the first pass gets tested softly on the return sweep, then turns into steady poise on the last contact. As separation widens, the light pressure fades and leaves truer balance around your tender edges. Plain, steady honesty serves this long stretch well, since small repairs hold far longer than dramatic vows. What once felt like a permanent weak link quietly becomes a steadier source of candor and usefulness."
+  },
+  {
+    "id": "transit:pluto:quincunx:chiron",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "chiron",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:pluto~natal_chiron:quincunx"
+    ],
+    "text": "Unresolved soreness and a fierce push for renewal meet at an uncomfortable angle. Transiting Pluto stands 150 degrees from your natal Chiron for a year or two, setting up an awkward season where grit alone cannot plow straight past an old vulnerability. A familiar raw nerve tends to flare right when you want to look tough, poised, or fully rebuilt. That sideways rub often plays out through overdoing it. You may work twice as hard to quiet a private doubt, or rush to mend other people's troubles so you never have to sit with your own sore spot. In personal ties, a stray remark can graze an old bruise and raise a thicker wall than the moment calls for, leaving caring people puzzled. Pretending the tender spot does not exist fails fast. Folding into helplessness brings no real relief either. What helps is noticing the sore place calmly and adjusting your pace before strain piles up. Sharing one plain truth with a trusted friend or peer often takes half the heat out of an old sting that thrived in private silence. Early in the applying stretch, small stings and spikes of self-blame tend to arrive off-beat, hinting that powering through pain has stopped working. Around the exact contacts, the mismatch grows plain and prompts frank edits to your workload, limits, or how you ask for support without shame. Because Pluto slows down and retrogrades over the same degree several times across many months, you work through this tender tuning in clear stages. The first pass spots the raw nerve hiding under a fierce habit. The retrograde return helps you separate today's facts from old echoes, and the last pass weaves sensible care into real strength. As Pluto pulls clear, the awkward touchiness cools and stops catching you off guard. Honoring your actual limits works far better than testing how much strain you can swallow in silence. Real repair arrives through patient tinkering, where honest limits earn the same respect as sheer grit."
+  },
+  {
+    "id": "transit:pluto:semisextile:true_node",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "true_node",
+      "aspect": "semisextile"
+    },
+    "atomIds": [
+      "transit:pluto~natal_true_node:semisextile"
+    ],
+    "text": "Quiet nudges pull your daily choices closer to the unfamiliar road you are growing into. Transiting Pluto forms a subtle 30-degree contact with your natal North Node over one to two years, adding steady staying power to the skills, habits, and circles that stretch you forward. Unlike loud turning points that arrive with fanfare, this low-key influence works through minor shifts at the edges of your week. Cozy habits from the past start tasting slightly flat. Unfamiliar tasks, fresh peers, or new roles carry a quiet pull that keeps drawing you back. At work, taking on a modest stretch job or picking up a sharper skill opens doors step by step, without asking you to wreck everything familiar. In friendships and local groups, you lean gently toward people who prize growth and depth over safe small talk. Even home routines shift by inches as you drop stale comforts that only slowed your stride. Quiet curiosity pulls you toward mentors, books, or hands-on projects that match the person you are growing into rather than the roles others still expect. Small risks feel steadier than they once did. During the slow applying stretch, mild boredom with well-worn tracks appears first, hinting that small trials outside your usual lane are overdue. When the angle tightens to exactness, quiet commitments to a newer craft or circle take shape in plain, workable moves. Because Pluto stalls and loops backward through its yearly retrograde swing, these subtle course shifts play out over three or more passes rather than all at once. A fresh habit tried lightly on the first sweep faces old defaults during the backward return. The closing contact then helps the newer path feel natural and steady. Once Pluto separates from the angle, you look back and see how far a chain of small choices has moved you. Repeatable small steps into new ground work far better here than waiting for total certainty. Forward movement feels natural and earned once tiny daily shifts replace the inertia of old habits."
+  },
+  {
+    "id": "transit:pluto:quincunx:true_node",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "pluto",
+      "natal": "true_node",
+      "aspect": "quincunx"
+    },
+    "atomIds": [
+      "transit:pluto~natal_true_node:quincunx"
+    ],
+    "text": "Where you are trying to grow and where deep unfinished business sits refuse to share one simple path. Over a year or two, transiting Pluto angles at 150 degrees to your natal North Node, setting up an awkward, lasting rub between your forward stretch and heavy undercurrents that ask for care first. You feel ready to enter new circles, test unfamiliar work, or chase bolder aims. Yet an old tie, a tangled vow, or a deep routine tugs from an odd corner and slows your step. In career or group life, good new doors may ask you to drop a safe role or quiet control habit that still feels comfier than new ground. Among family and old friends, your emerging direction can sit uneasily beside past roles, calling for calm patience instead of sharp walkouts. Sprinting ahead while dodging deep cleanup brings quick snags. Stalling forever in old tracks leaves you cramped and restless. Daily plans reflect the same start-and-stop beat until you give both chores their own slot. Saying no to one outdated duty frees real focus for a fresh skill or alliance that keeps calling your name. During the slow buildup before the first exact hit, detours and small delays feel weirdly random, as if timing refuses to match your hunger for change. Around the exact contacts, the off-angle point grows clear. Real growth asks you to clear specific dead weight and tweak your plan so new aims can hold up. Because Pluto retrogrades each year and sweeps back across the same spot, this tuning repeats over three slow rounds. The first pass marks the awkward snag. The retrograde loop grants room to settle unfinished business with plain honesty, and the last pass clears a steadier lane into unfamiliar territory. As the aspect separates, the jerky tension eases and your newer path gains real pull. Treating odd pauses as useful sorting time keeps annoyance from derailing honest growth. Progress finds its footing once detours stop looking like failures and start serving as necessary weight training for the road ahead."
+  }
+]

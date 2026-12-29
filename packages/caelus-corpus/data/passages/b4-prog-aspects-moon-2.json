@@ -1,0 +1,377 @@
+[
+  {
+    "id": "prog:aspect:moon:conjunction:jupiter",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "jupiter",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_jupiter:conjunction"
+    ],
+    "text": "A fresh tide of optimism rises from inside you when your progressed Moon crosses natal Jupiter. Everyday mood meets your deeper hunger for meaning, widening what feels possible before anything outside even changes. You see this meeting only once every 27 or 28 years, so it plants a long emotional seed for how you seek growth, warmth, and trust. Small fears lose their grip. Rooms that felt tight last season suddenly look ready for guests, fresh paint, or a new plan. At home, your spirit turns lively and open. Shared meals run longer, family jokes land better, and you feel more willing to host or travel. Work pulls toward larger frames too. Teaching, writing, advising, or shaping a wide project feeds your mood far better than fussing over tiny clerical snags. Your progressed Moon moves roughly a degree a month and never turns back, so this warm peak holds tight for about two to three months in one clean sweep. Friends and kin pick up on your relaxed humor fast. Even tense talks go smoother when you lead with plain goodwill rather than defense. A lively pull toward study, travel, or new company often wakes up as well, stretching old habits that had grown dull. The catch is that appetite can outrun real stamina. Good cheer makes it easy to say yes to three favors at once, spend freely to mark a happy week, or promise results on a schedule nobody could meet. Glossing over plain numbers or talking past a quiet detail happens fast when spirits run high. Checking basic limits before making a big pledge keeps your generosity clean and fair to everyone involved. When the peak eases, you do not drop back to where you began. A wider sense of hope stays with you, grounded in the quiet knowledge that steady reach feeds your heart better than small, fearful guarding."
+  },
+  {
+    "id": "prog:aspect:moon:sextile:jupiter",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "jupiter",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_jupiter:sextile"
+    ],
+    "text": "Good cheer arrives with handy grips here. Rather than bringing a loud streak of luck, your progressed Moon sextile to natal Jupiter connects daily feelings with your natal appetite for learning and broad view. Nothing forces you to act. That mild quality is both its charm and its test, since modest choices now get far better traction than usual. Signing up for a short class, writing to a helpful peer, or floating a smart upgrade at work often meets warmer doors than you expect. People sense that you are asking out of genuine curiosity rather than pressure, which makes offers of help come easily. Home life benefits from the same gentle lift. Family talks around travel, household plans, or shared space run with less friction and more humor. Close friends enjoy your easy warmth, and conversations with thoughtful people tend to nudge you past stale worries. Your own mood bounces back faster after small daily snags, making ordinary chores feel lighter on your shoulders. This sixty-degree window opens twice over nearly three decades, once as the Moon climbs away from Jupiter and once as it circles back. Moving forward at about twelve to fifteen degrees a year in one direct sweep, each visit stays close for roughly eight to twelve weeks. Letting such an easy season slip past on routine autopilot is the real waste, since waiting for a grand push misses a stretch that rewards the first plain step. Scattering your bright mood across six half-baked hobbies can thin out the gains too. Pairing your hopeful temper with one clear, doable aim turns pleasant weeks into solid headway. Months down the road, you can point to the skills, ties, and quiet poise that grew here, knowing your confidence rests on steps you truly took."
+  },
+  {
+    "id": "prog:aspect:moon:square:jupiter",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "jupiter",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_jupiter:square"
+    ],
+    "text": "Everyday routines suddenly feel cramped and under-scaled. With your progressed Moon square natal Jupiter, daily emotional habits rub hard against a bolder hunger for room, honesty, and bigger scope. Impatience wakes up around anything that feels petty, cautious, or tightly fenced in. At work, slow red tape or narrow tasks can spark blunt pushback, while a grand new idea tempts you to walk away from steady upkeep before anything solid replaces it. Even small delays from coworkers can feel needlessly maddening when your mind is already two miles ahead. Household spending and schedules feel the stretch too. Restless feelings often hide inside shopping splurges, rash travel plans, or saying yes to extra duties that eat up your sleep. In close bonds, strong views spill out faster than tact. You may feel pulled in two ways at once: loyal to familiar care yet hungry for a freer horizon. This ninety-degree test shows up twice per 28-year lunar round. On the waxing pass, it pushes you to outgrow safe limits; on the waning pass, it asks which oversized promises need trimming back. Moving straight ahead in one brisk pass, the progressed Moon clears the tight span in roughly two to three months. The tension does not mean your hopes are wrong. It simply shows where a container grew too tight or where a habit grew too loose. Trimming one inflated goal while carving out real space to learn calms the static far better than reckless leaps. Honest pacing also keeps loved ones from feeling swept aside by your sudden urgency. Sharper judgment around scale is what stays behind, helping you tell real calling apart from restless noise so daily life grows roomier without breaking what already serves you well."
+  },
+  {
+    "id": "prog:aspect:moon:trine:jupiter",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "jupiter",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_jupiter:trine"
+    ],
+    "text": "Warm ease settles into your outlook when your progressed Moon trines natal Jupiter. Feelings and broad perspective stop pulling at cross-purposes, giving ordinary weeks a calmer, more generous swing. Social air tends to feel kinder now, mostly because your own relaxed temper puts other people at ease. Family dinners, visits with old friends, and simple errands flow with more laughter and less edge. Children, relatives, and neighbors often gravitate toward your easy humor without needing a grand occasion. At work, team projects, teaching, or client care run smoothly when your steady goodwill sets the tone. You spot fair middle ground quickly, and older peers or mentors often lend quiet backing without your having to push for it. Creative projects or study also flow well, because self-doubt stays low enough for fresh ideas to take shape. Inside, your mood gains helpful distance. Recent setbacks fit into a wider, calmer story instead of filling the whole windshield. The progressed Moon makes this graceful contact twice in its full 27-to-28-year loop, holding tight for about one short season each time in a single forward sweep. Smooth sailing still brings its own temptations. When days glide along without pain, coasting gets awfully easy: putting off dull maintenance, eating or spending too freely, or assuming good fortune will sort out a messy plan can gradually pile up debt for later. Good moods can also blur small warnings that still deserve calm attention. Channeling even a modest share of this open mood into real craft, a kind gesture, or a stalled project gives the ease real weight, leaving behind a sturdier sense of proportion that keeps ordinary bad days from shrinking the whole picture."
+  },
+  {
+    "id": "prog:aspect:moon:opposition:jupiter",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "jupiter",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_jupiter:opposition"
+    ],
+    "text": "Your progressed Moon opposing natal Jupiter pulls private roots and wide reach straight into the open. Sitting at the midpoint of a cycle that takes nearly twenty-eight years from start to finish, this peak often plays out through other people and outer offers. Someone across the table, perhaps a partner, a teacher, a lively friend, or a bold client, voices the bigger dream while you guard home calm. Just as often, the roles flip: you itch to expand while loved ones ask for steady ground. Career or study offers may tug you away from cozy routines, forcing an honest look at whether comfort has quietly narrowed your world. Travel, publishing, or public roles can beckon right when domestic needs feel loudest, leaving you testing how much stretch your week can truly hold. In love and friendship, stretched promises show their seams fast. You notice where cheerful talk was hiding an unspoken gap, or where leaning on another person to supply meaning left both of you tired. Money and shared time also ask for plain math, since big-hearted giving feels great right up until quiet bitterness creeps in over a lopsided split. Moving directly forward in one clean pass, this sharp face-off finishes its work within eight to twelve weeks. Seeing both sides at once turns a loud tug-of-war into useful clarity. Private roots and wide horizons do not have to cancel each other when both get honest weight in your week. Swinging between smug certainty and sudden doubt fades once real facts enter the talk. Plain goodwill paired with firm calendar limits keeps everyone on fair footing, leaving your hopes closer to solid ground with their warmth and breadth intact."
+  },
+  {
+    "id": "prog:aspect:moon:conjunction:saturn",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "saturn",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_saturn:conjunction"
+    ],
+    "text": "Extra noise drops away and plain duty steps to the front. As your progressed Moon crosses natal Saturn, your emotional tone turns sober, spare, and honest about what lasts and what only drains your strength. Light pastimes lose their charm while overdue tasks and real commitments ask for steady hands. At home, family duties, house upkeep, or caring for an older relative may call for calm hours and realistic budgets. You notice right away which household habits save effort and which loose ends keep steadily taxing your peace. On the job, flashy shortcuts look thin while slow, careful effort wins solid trust from people who matter. Long projects feel more worthwhile when you strip away empty busywork and focus on craft that will still stand five years from now. Your social appetite often narrows too. One loyal friend who speaks plainly beats a loud room full of small talk, and chosen solitude feels restoring rather than bleak. Because the progressed Moon sweeps ahead roughly a degree a month without ever reversing, this tight meeting runs its course in about two to three months. It arrives only once every 27 or 28 years, planting a long cycle of emotional self-reliance that ripens across the decades ahead. Emotional chill is the harder edge here. Heavy chores can slide into gloom, making a passing snag look permanent or feeding the private belief that nobody will back you up. Carrying every burden in stiff silence turns real grit into lonely strain. Stating what you can carry and saying no to extra weight guards your peace far better than grim endurance. Simple physical care, like steady sleep and warm meals, also keeps serious weeks from feeling colder than they are. Flimsy habits drop away over this stretch, leaving firmer footing under your boots and quiet self-trust built on promises you actually keep."
+  },
+  {
+    "id": "prog:aspect:moon:sextile:saturn",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "saturn",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_saturn:sextile"
+    ],
+    "text": "Steady footing feels surprisingly natural during your progressed Moon sextile to natal Saturn. Everyday moods stop fighting practical limits, making adult upkeep feel calm rather than grim. Paying down a messy bill, fixing a worn latch at home, or putting your week on a sane schedule takes half the usual effort because your feelings cooperate with the work. Clutter in drawers, closets, or budgets yields easily to calm sorting without stirring dread. At your job, quiet reliability stands out. Peers and bosses notice steady follow-through, clear deadlines, and the patience to finish dull details without fuss. If you have been meaning to map out a long project or build a modest savings buffer, your temper now backs steady steps instead of chasing quick sparks. Close ties warm up in a plain, durable way too. Care shows through keeping small promises, arriving on time, and listening closely to older relatives or seasoned friends whose hard-won sense hits home. Even private moods settle down when basic anchors like regular sleep, warm meals, and clean work hours hold the week together. Over a full 28-year lunar orbit, you cross this cooperative sixty-degree spot twice, once while growing outward and once while refining later layers. Each visit wraps up in roughly two to three months in one direct forward sweep, never pausing to backtrack. The main catch is overlooking how useful an ordinary stretch like this really is. Because no crisis forces you into action, it feels easy to drift past a clean opening for durable habits or sensible repairs. Small, willing choices made while your emotions back them up save far heavier effort down the road. By the time the Moon glides past, the quiet structures you built keep holding your days up, leaving your home, work, and spirits calmer and less prone to avoidable strain."
+  },
+  {
+    "id": "prog:aspect:moon:square:saturn",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "saturn",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_saturn:square"
+    ],
+    "text": "Tiredness and duty run straight into each other. Your progressed Moon square natal Saturn sets your honest need for warmth, rest, and emotional shelter against Saturn's call for proof, patience, and firm limits. Weeks like these can feel dry or thankless. Work piles up right when your private tank runs low, or family chores press hard enough to crowd out simple joy. Small obstacles at home or on the calendar feel heavier than usual because you have less extra cushion to absorb them. In love and friendship, a cool gap opens if one person feels weighed down, overlooked, or judged for having basic human needs. Old doubts about falling short often surface now, insisting that comfort only belongs to people who work themselves raw. That harsh inner judge does the real damage here. Turning pressure inward as gloom, or stiffening into bitter silence while carrying everyone else's load, makes a real structural flaw feel twice as bleak. The Moon meets Saturn at this sharp corner twice across a 27-to-28-year span, testing early foundations on the way up and trimming worn burdens on the way back. Its direct forward pace keeps the pinch tight for only two to three months without doubling back. What hurts here usually points straight to a practical snag: an unfair split of chores, a work role that outgrew its pay, or a habit that drains more than it feeds. Stepping away from grim pride long enough to ask for fair help changes the temperature fast. Naming one concrete limit plainly and resetting realistic terms brings genuine relief, even if the first talk feels stiff. Firmer self-respect stays behind after this stern stretch, separating real loyalty from silent martyrdom and leaving daily life on sturdier ground."
+  },
+  {
+    "id": "prog:aspect:moon:trine:saturn",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "saturn",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_saturn:trine"
+    ],
+    "text": "Calm steadiness anchors your week when your progressed Moon trines natal Saturn. Moods stop bobbing with every small upset, and steady self-command feels gentle rather than stiff. Complex work that once stirred impatience yields easily to step-by-step craft now. Supervisors, clients, and seasoned peers notice your clear judgment and often hand you real trust without micromanaging your hours. Finishing long-haul efforts brings deep satisfaction because your pace matches the actual size of the job. Home life feels well tended too. Shared bills, long-delayed repairs, and family plans settle into sensible rhythms where everyone knows what to count on. Even simple daily routines, such as keeping a tidy kitchen or honoring unhurried weeknights, feel grounding rather than boring. In close relationships, devotion speaks through plain action: showing up when it counts, keeping private confidences, and staying patient through a loved one's rough patch. Older relatives or long-standing friends often feel especially easy to sit beside now. Private anxieties lose some teeth because you can tell real problems apart from tired moods and handle what sits right in front of you. You encounter this steady aspect twice over nearly twenty-eight years as the progressed Moon moves straight ahead in one smooth pass, keeping the calm stretch close for about two to three months each time. Caution can still harden into habit for its own sake when life runs this cleanly on familiar rails. You may pass on a worthy creative risk or keep tender feelings neatly boxed up simply to avoid rocking a peaceful boat. Letting simple warmth and honest play breathe beside good order keeps stability rich instead of gray, leaving a quiet poise in your bones that shows how well open feeling and solid discipline work together."
+  },
+  {
+    "id": "prog:aspect:moon:opposition:saturn",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "saturn",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_saturn:opposition"
+    ],
+    "text": "Your progressed Moon opposing natal Saturn draws a sharp line between personal comfort and outside duty. Reaching the halfway turn of a lunar round that spans roughly 27 to 28 years, this contact often arrives through another person's demands or reserve. A partner turns distant or guarded, a boss tightens the rules, or an aging relative needs hours you had counted on for rest. Sometimes the mirror flips the other way, leaving you as the serious adult holding firm ground while someone close leans hard on your patience. Either way, outer friction reflects an inward question about fairness, limits, and which duties truly belong to you. Career pressure and home care often pull in opposite directions now, exposing where you either ignored your own tiredness or dodged a plain grown-up choice. Money ties, housing plans, and long-term commitments show their real weight, leaving very little room for wishful thinking. Feeling blocked, cold, or left out in the rain happens easily here, especially when you treat outside limits as proof that nobody cares. Withdrawing behind a stiff wall only widens the chill between you and the people you actually love. Setting down pride long enough to inspect what is really being asked clears the air fast. Honest schedules, clear noes, and mutual respect carry far more weight than sulking or rigid control. Moving straight ahead without backing up, the progressed Moon holds this sharp mirror close for roughly ten weeks before softening. Plain accountability paired with honest care turns a cool standoff into adult trust, leaving you on more equal footing with the people around you while guarding your right to warmth and rest."
+  },
+  {
+    "id": "prog:aspect:moon:conjunction:uranus",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "uranus",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_uranus:conjunction"
+    ],
+    "text": "Stale habits suddenly feel impossible to sit inside when your progressed Moon crosses natal Uranus. A bright bolt of emotional honesty fuses with your deep need for freedom, waking up tastes and feelings you may have kept polite for years. Routines that worked fine last season can abruptly feel airless. You may feel an unmistakable pull to rework your living space, try an unusual work angle, or spend evenings with sharp outsiders who see the world nothing like your usual crowd. Even small details of daily life, like how you dress, eat, or spend Sundays, ask to look more like your real self and less like borrowed habit. In close ties, truth outranks polite custom overnight. Bonds that leave room for two real people often freshen up fast, while clinging or silent expectations meet quick pushback. Sudden moods and crisp flashes of insight arrive out of nowhere, nudging you toward an overdue shift you talked yourself out of for months. This electric meeting visits only once every 27 or 28 years, opening a brand-new long cycle in how you guard your breathing room. Moving directly ahead at roughly a degree each month in one clean sweep, the progressed Moon keeps the charge strong for about two to three months. Confusing disruption with true freedom is where this energy trips people up. Wrecking a loyal bond, walking out on a workable plan on a restless morning, or shocking loved ones just to feel awake leaves needless mess behind. Explaining your sudden itch plainly keeps trusted friends from reading your honesty as rejection. Pouring that lively spark into chosen upgrades, frank talks, and fresh creative habits gets all the clean air without the wreckage, leaving your emotional life straighter and freer on choices that truly fit."
+  },
+  {
+    "id": "prog:aspect:moon:sextile:uranus",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "uranus",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_uranus:sextile"
+    ],
+    "text": "Fresh air drifts through ordinary weeks here. Rather than shaking your floor, your progressed Moon sextile to natal Uranus links daily emotional life with quick, inventive sense. Modest tweaks pay off surprisingly well now. Testing a better tool at work, changing your route across town, clearing out a cluttered room, or picking up an offbeat skill wakes up stagnant mood without overturning your whole calendar. Even moving furniture around or trying a livelier routine in the morning can lift a flat week fast. Social life sparks in pleasant, unexpected ways too. Casual invites, lively chats with quirky peers, or group projects built on shared curiosity bring useful new angles. Inside close relationships, you find warmer ways to ask for elbow room while staying present, showing loved ones that novelty does not mean pulling away. Partners and kin often welcome the looser, lighter mood once they feel included in the shift. Hunches land cleanly and fast, offering crisp answers to household or work tangles that dragged on for months. Over a 27-to-28-year lunar orbit, this cooperative window opens twice, once on the waxing climb and once on the waning return. Each visit holds tight for one smooth stretch of eight to twelve weeks in direct forward motion. Shrugging off bright ideas and staying parked in old ruts simply because nothing forces a break wastes the opening. Waiting until you feel completely bored misses a nimble stretch where small upgrades stick easily. Following through on even one or two modest experiments gives these weeks lasting value, building clever updates into your days so you stay nimbler around surprises and quicker to freshen life before boredom goes sour."
+  },
+  {
+    "id": "prog:aspect:moon:square:uranus",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "uranus",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_uranus:square"
+    ],
+    "text": "Restless static crackles beneath daily life. With your progressed Moon squaring natal Uranus, one side of you wants safe ground and warm habit, while another side refuses to sit still inside rules that feel cramped or stale. Small annoyances can suddenly carry real voltage. A rigid schedule at work, an unspoken home duty, or a well-meaning relative checking in too closely may spark a quick flash of impatience. Sleep, meals, and daily focus can run uneven when your mind races ahead of your calendar. Even ordinary noise or minor delays can set your teeth on edge if your week leaves zero breathing room. In love and close friendship, you may feel a sudden urge to step back the second things feel scripted, catching partners off guard if you held your frustration inside until it boiled over. Treating a plain need for fresh space as an order to dump everything familiar scorches good bridges for no real gain. Over nearly 28 years, the progressed Moon reaches this tense ninety-degree crossroad twice, first on its outward climb and again years later on its return swing. Moving forward at roughly a degree a month in one steady sweep, it holds the high wire taut for about two to three months before slackening. What the friction actually calls for is honest updating, not blind rebellion. Speaking plainly about what feels tight, protecting unscheduled hours, and swapping out one stale routine drains far more tension than sudden exits ever do. Giving loved ones a calm heads-up before changing plans keeps honesty from looking like cold distance, and you walk away understanding your need for independence far better without folding yourself back into a small box."
+  },
+  {
+    "id": "prog:aspect:moon:trine:uranus",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "uranus",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_uranus:trine"
+    ],
+    "text": "Change lands with a light step when your progressed Moon trines natal Uranus. Everyday feelings work cleanly alongside your independent streak instead of fighting it, letting unexpected turns arrive without shaking your footing. Surprises that would usually jam up a busy week now spark quick wit and easy pivots. Home life breathes freer as housemates or family adjust easily to updated rhythms, or as you reshape daily habits to match who you actually are today. Rearranging a workspace, trying a livelier schedule, or welcoming spontaneous company feels fun rather than taxing. At work, modern tools, nimble methods, and candid teamwork click together with very little fuss. People take your candor well because warmth sits right beside your directness rather than sharp defiance. Friendships feel lively too, pulling you toward curious minds, creative groups, and talks that sweep away stale rules. Old pals may surprise you with hidden depth, while new faces bring welcome sparks without demanding constant upkeep. Private hunches run unusually sharp now, letting you trust a sudden shift in timing without tying yourself in second thoughts. Across each 27-to-28-year lunar round, this smooth trine visits twice and holds within close range for about two to three months in one direct forward glide. Breezy distance can still creep in when nothing hurts or presses, making it easy to skate past deeper talks or let a bright original plan stay a pleasant thought instead of putting hours behind it. Cool detachment can also leave close partners wondering how deeply you care when your mind is racing ahead. Giving steady backing to one fresh project turns easy inspiration into lasting freedom, weaving a lighter touch into your habits that proves steadiness and originality fit well under the same roof."
+  },
+  {
+    "id": "prog:aspect:moon:opposition:uranus",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "uranus",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_uranus:opposition"
+    ],
+    "text": "Your progressed Moon opposing natal Uranus sets belonging directly across the table from personal freedom. Other people often hold up the mirror for this split. A partner may abruptly ask for wider space, a peer might flip a shared plan without warning, or a close friend could push back against a home habit you never questioned. Just as often, the restless urge lives in you while people nearby hold tight to how things have always run. Either way, outer jolts expose where your sense of safety leaned too hard on keeping life predictable. Work ties and household routines built on silent habit now ask for candid revision. Living arrangements, shared calendars, or family roles that went unexamined for years suddenly ask whether both sides still agree to them. Swinging between extremes only deepens the split: gripping tighter the instant someone steps back, or bolting coldly the second someone asks for steady care. Arguing about small errands often masks the deeper tug between closeness and independence. Seeing your own hunger for open air right alongside your genuine love of closeness steadies the whole exchange. Plain talk that respects both people's room turns a startling snag into a real upgrade. This peak occurs once every 27 or 28 years at the halfway point of the Moon's long arc with Uranus. Because the progressed Moon keeps rolling ahead without ever reversing, the axis stays electric for roughly eight to twelve weeks and then lets go. Clear curiosity about what is changing replaces panic fast. Once that bright contrast softens, your closest ties stand on cleaner ground, resting on willing choice rather than fearful clinging or sudden escape so both warmth and personal space hold a true seat in your life."
+  },
+  {
+    "id": "prog:aspect:moon:conjunction:neptune",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "neptune",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_neptune:conjunction"
+    ],
+    "text": "Hard edges around everyday life grow noticeably softer. As your progressed Moon joins natal Neptune, daily feeling merges with imagination, tender sympathy, and unspoken yearning. Music, memory, dreams, and the hidden mood of a room register with unusual richness. Loud hurry and harsh competition feel heavier than usual now, while calm corners, water, art, prayer, or unhurried walks restore your spirits fast. Sleep often runs deeper and more vivid, bringing odd images that linger long after breakfast. Creative craft blooms when you let tone and soft hunches guide early sketches before forcing rigid rules. At work, roles calling for empathy, care, design, or visual storytelling feel far truer than blunt pushing. In love and family ties, deep kindness and ready forgiveness come easily, and you often sense what someone close is carrying before a word drops. Because the progressed Moon meets natal Neptune only once every 27 or 28 years, this contact starts a long new chapter in how you handle sensitivity and genuine faith. Moving forward in a single steady sweep, it stays close for roughly two to three months. Personal borders blur fast in such a wide-open state, leaving you soaked in other people's worries and unsure which mood belongs to you. Rosy wishes can also tint work deals, money choices, or fresh romances, dressing up plain flaws as charming quirks. Exhaustion creeps in quickly if you absorb every sad story in the room without taking quiet time to clear your head. Simple grounding habits make all the difference: reading fine print twice, guarding steady sleep, and checking big calls with a plainspoken friend keep tenderness from dissolving into fog, leaving richer perception that welcomes real wonder without losing solid ground."
+  },
+  {
+    "id": "prog:aspect:moon:sextile:neptune",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "neptune",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_neptune:sextile"
+    ],
+    "text": "Quiet insight and gentle grace come within easy reach during your progressed Moon sextile to natal Neptune. Nothing arrives with loud drama here. Instead, daily moods carry softer corners and a sharper ear for what sits under plain talk. Art, writing, music, design, or helping work gets a calm creative lift whenever you carve out unhurried hours to meet it. Even a small side craft, like cooking with care, tending plants, or sketching in a notebook, restores your mood far more than usual. At home, simple beauty, slow dinners, and understated care smooth over small snags that usually ruffle a busy week. Friendships and family bonds gain warmth through quiet sympathy; you hear the real feeling behind clumsy words instead of picking at phrasing. Old misunderstandings often soften without a tense courtroom debate when goodwill gets the first word. Subtle hunches often steer practical choices well too, especially when checked gently against plain facts before acting. You meet this sixty-degree link twice across a 27-to-28-year lunar orbit, once waxing and once waning. Moving cleanly ahead without any backward loop, the progressed Moon keeps the gentle current open for roughly eight to twelve weeks each visit. The main drawback of such a soft season is ordinary noise. Packed calendars, bright screens, and nonstop errands drown out a subtle signal that asks for a little quiet to be heard. It is also easy to slip past creative sparks because nothing demands your attention loudly. Making modest room for rest, daydreaming, or creative play turns pleasant months into genuine renewal. When the Moon glides on, a gentler pace stays in how you listen, leaving steady compassion woven into your days without pulling you away from real-world tasks."
+  },
+  {
+    "id": "prog:aspect:moon:square:neptune",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "neptune",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_neptune:square"
+    ],
+    "text": "Mist drifts into familiar corners here. Under your progressed Moon square to natal Neptune, deep longing, high hopes, and porous moods run straight into plain daily facts, showing where unspoken wishes stopped holding weight. Energy can feel oddly thin on regular mornings, as if static were pulling at your focus. Small tasks take longer when your heart feels wistful or pulled in unclear directions. In close ties, mix-ups sprout fast when unstated hopes go unmet or gentle hints miss their mark. Someone close may seem hard to read, or you might realize you have been filling in silent blanks with generous guesses. At work, fuzzy deals, soft deadlines, or plans built on rosy guesswork show their cracks quickly. A strong pull toward escape often rises now: endless scrolling, oversleeping, daydreaming, or rushing to rescue someone else so a private disappointment stays out of sight. Self-deception and silent martyrdom are the sharp traps of this angle. Blaming a loved one for failing to match an unstated picture, or saying yes to hazy favors out of guilt, only makes the fog thicker. Plain reality works like cool air in the best sense. Direct questions, written numbers, and honest rest clear confusion far faster than brooding ever will. You pass this ninety-degree fogbank twice over roughly 28 years, encountering it once on the waxing climb and once on the waning return. Keeping steadily forward, the progressed Moon clears the tight span in about two to three months. Steady routines and plainspoken friends help keep your footing while the haze thins. Whatever dissolves was never sturdy to start with, leaving cleaner eyes that keep honest kindness alive while setting down costly illusions."
+  },
+  {
+    "id": "prog:aspect:moon:trine:neptune",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "neptune",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_neptune:trine"
+    ],
+    "text": "Soft warmth and easy imagination move through your days when your progressed Moon trines natal Neptune. Emotional guards lower cleanly without leaving you raw, allowing mercy, wonder, and deep peace to surface on their own. Old hurts lose their sharp edges now, making genuine release or warm mending far easier than usual. You feel less urge to keep score over minor slights from last year, which lightens the air in shared rooms almost overnight. Creative craft finds a steady current. Whether you cook, write, paint, play music, or shape a welcoming room, your feel for mood and timing clicks together with little strain. At work, intuitive listening and subtle tact help soothe ruffled teams or spot graceful answers others overlooked. Close bonds grow tender and forgiving, carried by easy unspoken understanding and unforced generosity. Even tiring workweeks sting less when unhurried evenings, time outdoors, or deep sleep refill your well. Across its 27-to-28-year journey, the progressed Moon brings this soft trine twice, holding close for roughly one season of two to three months in a single forward glide. Drift can still creep through such pleasant weather. Sweet daydreams can easily crowd out plain upkeep, leaving dull forms, unpaid chores, or fuzzy plans sitting untouched because nothing feels urgent. Glossing over real limits or letting a nice stretch blur practical lines turns smooth grace into needless muddle. Generosity can also stretch too thin if you promise comfort without checking your own battery first. Pairing your open heart with a few simple daily anchors protects the gift of these weeks, rooting a calmer tenderness in your habits that keeps gentleness and clear living side by side."
+  },
+  {
+    "id": "prog:aspect:moon:opposition:neptune",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "neptune",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_neptune:opposition"
+    ],
+    "text": "Your progressed Moon opposing natal Neptune sets fond hopes squarely against plain reality through the mirror of other people. Unspoken expectations tend to surface in the people closest to you now. You may see that a loved one is far more human and mixed than the bright image you held of them, or realize someone nearby has been leaning on unspoken ideals about your kindness. Work offers, shared budgets, and joint plans ask for crisp checking, since unstated hopes easily breed hurt feelings or quiet confusion later. Even casual friendships can feel oddly foggy until both people say plainly what they can and cannot give. Inside, a subtle tug plays out between wanting clean domestic footing and wishing for effortless rescue or perfect grace. Cynicism is the sneaky rebound trap the moment a bright illusion pops; swinging from open trust straight into sour doubt misses the whole gift. Just as tricky is slipping into silent sacrifice to keep a fragile dream alive, or stepping in to fix a partner's mess instead of letting truth breathe. Plain, kind speech clears the air far faster than silent guessing. Seeing people as they truly stand, flaws right beside genuine goodness, swaps brittle glamour for sturdy care. Reaching the halfway mark of a lunar arc that takes 27 to 28 years, this opposition arrives once per cycle. One steady sweep carries your Moon across the axis in roughly ten weeks, with zero backward pass to drag out the haze. Writing down clear agreements and keeping quiet hours for yourself help your inner compass stay true, leaving your intuition cleaner and far more reliable on solid ground instead of wishful haze."
+  },
+  {
+    "id": "prog:aspect:moon:conjunction:pluto",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "pluto",
+      "aspect": "conjunction"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_pluto:conjunction"
+    ],
+    "text": "Polite surfaces lose their hold on you when your progressed Moon meets natal Pluto. Emotional life drops straight down to bedrock, joining daily feelings with a fierce appetite for truth, depth, and lasting renewal. Halfhearted habits, lukewarm social duties, and quiet compromises suddenly feel far too heavy to keep carrying. Home and family life often become places of frank cleanup, whether through clearing years of stored clutter, speaking an old unspoken truth, or putting shared money on honest footing. You may feel an unmistakable urge to simplify your living quarters until only what truly matters stays under your roof. On the job, busywork feels pointless while deep research, tough problem-solving, or serious long-haul craft holds your whole attention. Half-baked small talk with coworkers wears thin fast, whereas true collaboration built on candor wins your full loyalty. In close ties, devotion runs deep and masks slip off quickly; sturdy bonds grow stronger wherever both people can meet plain truth without flinching. Because your progressed Moon crosses natal Pluto only once every 27 or 28 years, this moment plants a long new cycle of emotional grit and honesty. Traveling straight forward roughly a degree a month in one direct sweep, the Moon holds this intense peak tight for about two to three months. Gripping too hard is where deep feeling turns against you, curdling into private suspicion, replaying old slights, or trying to steer a partner's choices just to feel safe from loss. Silence used as a weapon cuts deeper than open anger here. Genuine power grows from releasing what is already finished rather than clamping down tighter, leaving you leaner, more direct, and steadier from having looked straight at what is true."
+  },
+  {
+    "id": "prog:aspect:moon:sextile:pluto",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "pluto",
+      "aspect": "sextile"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_pluto:sextile"
+    ],
+    "text": "Steady nerve and sharp emotional sight come within reach here. Unlike harder Pluto contacts, your progressed Moon sextile to natal Pluto brings no sudden storm to force your hand; instead, grounded inner backing helps you mend what needs care before real pressure builds. Honest talks with a partner, relative, or old friend go surprisingly well when calm candor replaces blame. Both sides find it easier to look at an awkward truth without turning defensive or theatrical. At work, deep focus, smart pruning, and taking on thorny knots others avoid earn lasting respect and solid headway. Projects that demand patient digging, careful editing, or thorough overhaul feel genuinely satisfying now. Home life gains from deliberate clearing too: paying off a stubborn balance, sorting dusty files, repairing a leaky habit, or setting down a draining duty kept out of stale habit. You read motives and subtle undercurrents accurately now, making it easier to skip petty office games and place your trust where deeds match words. You meet this helpful sixty-degree doorway twice across a 28-year lunar cycle, first on the waxing climb and later on the waning swing. Your progressed Moon finishes each visit in one direct stretch of eight to twelve weeks. Staying polite and still when one brave talk could fortify a bond for years is how a sextile goes unused. Since daily life does not push you, old compromises simply keep sitting there if left untouched. Small, willing acts of honesty do far more work here than grand pledges ever could. Directing this calm resolve toward one real repair or honest release yields lasting worth, leaving your inner life deeper, simpler, and steadier."
+  },
+  {
+    "id": "prog:aspect:moon:square:pluto",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "pluto",
+      "aspect": "square"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_pluto:square"
+    ],
+    "text": "Buried strain presses upward for plain reckoning during your progressed Moon square to natal Pluto. Familiar emotional habits collide with Pluto's insistence on stripping out whatever has turned stale, lopsided, or false. Feelings carry extra heat across these weeks. Small domestic snags or workplace slights can kick up surprisingly fierce reactions when they brush older resentments kept neatly out of view. Even a minor schedule clash can feel huge if it touches a quiet fear of being ignored or controlled. Issues of trust, shared money, and quiet leverage step into sharp light inside marriage, family, or close partnerships, showing where fear of loss or unspoken control has been steering choices from the wings. At work, outgrown roles or hidden bottlenecks demand real overhaul instead of fresh paint over rust. The classic trap is fighting needed change by gripping even tighter. Testing a loved one's loyalty, keeping silent score, or issuing stiff ultimatums turns honest renewal into a bruising standoff. Trying to read hidden malice into every clumsy remark burns strength fast too. Facing the real root plainly, owning your share of a knot, and letting one dead habit go breaks the jam cleanly. Over nearly twenty-eight years, this ninety-degree corner comes around twice, once on the climb and once on the return. Because the Moon never turns retrograde, it cuts cleanly across the square in roughly two to three months without repeating the exact hit. Demanding though it feels, this brief stretch burns off dead weight fast. Honest pruning clears room for real trust to breathe again. When the square loosens, you stand on far more honest ground, less easily shaken by tough truths and much surer of your own quiet strength."
+  },
+  {
+    "id": "prog:aspect:moon:trine:pluto",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "pluto",
+      "aspect": "trine"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_pluto:trine"
+    ],
+    "text": "Your progressed Moon trine natal Pluto pairs deep composure with quiet emotional grit. Everyday moods stop fighting change and move alongside it with calm aim. Serious matters feel far less daunting now. Hard family talks, major home cleanouts, or demanding stretches at work go smoother because your inner footing holds steady under weight. When pressure hits a room, others often look toward your calm tone without quite knowing why. In love and close friendship, loyalty deepens through plain honesty; people feel safe bringing you real trouble without watching you panic or gossip. Shared finances, inheritances, or long-range household plans also move cleaner when steady candor guides the table. Stale habits that once took fierce willpower to drop often fall away naturally because you simply outgrow their pull. Long-term budgets, careful research, and patient creative craft thrive under your sharp, unhurried focus. Twice across every 27-to-28-year lunar orbit, the progressed Moon brings this smooth contact in one forward glide, holding close for roughly two to three months each time. Calm self-command can still tip into tidy complacency when life runs smoothly under the surface, making it tempting to leave an old routine untouched or keep tender feelings locked behind cool poise. People close to you can mistake polished calm for emotional distance if you rarely share what moves you underneath. Choosing small, honest updates while the ground holds firm lets you reshape key parts of life without waiting for a crisis, building lasting depth that steadies both your own choices and the people who lean on your word."
+  },
+  {
+    "id": "prog:aspect:moon:opposition:pluto",
+    "family": "progression",
+    "when": {
+      "kind": "progression",
+      "mode": "aspect",
+      "body": "moon",
+      "natal": "pluto",
+      "aspect": "opposition"
+    },
+    "atomIds": [
+      "progression:aspect:moon~natal_pluto:opposition"
+    ],
+    "text": "Questions of trust, leverage, and plain emotional honesty step straight across your path. Under a progressed Moon opposition to natal Pluto, intense undercurrents often surface through another person's actions. A partner, relative, boss, or shared money tie can bring firm pressure that pulls an unspoken dynamic into bright daylight. At times you feel backed into a corner by someone else's will; at other times you catch yourself gripping tightly to an outcome because easing up feels exposed. Domestic life and close bonds show their true build quality now. Strong partnerships grow closer when both sides drop subtle games and talk with plain courage, while lopsided ties make clear why old rules can no longer stand. Shared budgets, family loyalties, or workplace authority often become the arena where quiet power habits finally meet open air. All-or-nothing thinking does the most harm here: treating every clash as betrayal, or locking into a silent tug-of-war where winning outranks real peace. Pulling away into cold silence leaves everyone guessing and makes modest disagreements feel permanent. Stepping off the battlefield and stating clean, firm terms returns your footing without scorching the ground around you. Standing at the halfway peak of a cycle that runs 27 to 28 years, this opposition arrives once per lunar round. Your Moon never loops back to repeat an aspect, so this bright mirror stays tight for roughly eight to twelve weeks and then eases off. Facing what feels uncomfortable directly strips away half its power, leaving sharper judgment around trust and deeper respect for your own spine instead of trading honest closeness for brittle control."
+  }
+]
