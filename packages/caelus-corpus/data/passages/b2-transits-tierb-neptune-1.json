@@ -1,0 +1,338 @@
+[
+  {
+    "id": "transit:neptune:semisquare:sun",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "sun",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "transit:neptune~natal_sun:semisquare"
+    ],
+    "text": "A faint haze settles around your sense of purpose, nudging you to look twice at goals you normally chase without doubt. This 45-degree friction does not halt your life or create a loud crisis. Instead, it acts like light mist on a bright morning. You can still see the road, yet landmarks soften just enough to ask for closer care. Early on, while Neptune first inches toward your natal Sun, a quiet restlessness hums beneath familiar plans. Things that used to feel crisp and obvious can suddenly seem slightly flat, even when nothing concrete has gone wrong.\n\nDay to day, that mild rub shows up around stamina, pride, and how you present your aims to others. Your energy may dip at odd times, making heavy sprints harder to hold than steady pacing. Small mix-ups also appear when people expect a firm lead from you and you leave key points unsaid. In work or personal projects, you might realize you have been pouring effort into a polished image rather than a goal you actually care about. At the height of the contact, the gap between a flattering self-story and plain daily facts becomes hard to brush aside. You may spot where you inflated a hope in your head, or where you talked down solid progress simply because it looked ordinary.\n\nYou live with this subtle weather across several seasons and often more than a year, since a planet this far out rarely rushes past a natal point. Most people meet this particular alignment only rarely in a lifetime. When Neptune turns retrograde and backs across the same spot, an old blind spot or half-formed goal tends to knock again. That second look is genuinely useful. Checking concrete facts against private wishes keeps a minor blur from turning into a messy detour. Plain feedback from trusted peers also steadies your judgment when pride wants to guess.\n\nClear footing returns as Neptune pulls away from your natal Sun. The quiet edits you made under the mist leave a cleaner sense of what actually deserves your daylight effort. Everyday goals feel less tied to shiny fronts and far more anchored to the real work in your hands."
+  },
+  {
+    "id": "transit:neptune:quintile:sun",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "sun",
+      "aspect": "quintile"
+    },
+    "atomIds": [
+      "transit:neptune~natal_sun:quintile"
+    ],
+    "text": "Your sense of self catches a bright creative spark that turns quiet hunches into real craft. This 72-degree link does not hand out easy coasting or idle luck. It wakes up as soon as you step into a real puzzle, an art project, or a fresh way of sharing your voice. Rather than blurring who you are, Neptune lends grace, poise, and subtle color to how you show up in the world.\n\nAt first, while the angle is still building, loose impressions and curious daydreams gather around your normal routine. You feel pulled toward music, photography, stories, design, or small style choices that carry your own stamp. By the time the two points line up sharpest, scattered ideas tend to click into a clear creative beat. You can take a faint mood and shape it into finished work other people can see, hear, or use. Even ordinary tasks become more engaging when you allow a little playful craft into how you solve them.\n\nWork, hobbies, and social circles all benefit when you meet this stretch with hands-on effort. People warm up to a softer, more inventive side of your presence, especially when your flair sits on top of solid follow-through. A smart visual touch or an imaginative angle often cracks a stale problem faster than sheer grit ever could. In personal life, side projects and creative pursuits grow absorbing, giving you a welcome place to test fresh ways of expressing yourself without dropping daily duties.\n\nRoughly 165 years separate full loops of Neptune, which means this rare alignment unfolds slowly across seasons and often runs past a year. When Neptune slows, slips backward in retrograde motion, and sweeps past your Sun again, an early sketch gets a welcome second draft. Those return passes help you polish rough corners and turn a playful trial into a skill you can repeat on demand.\n\nWhen the contact finally fades, the sudden rush of imagery calms down, yet the craft stays yours. What remains is a livelier personal style and a steady knack for putting imagination to everyday use."
+  },
+  {
+    "id": "transit:neptune:semisquare:moon",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "moon",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "transit:neptune~natal_moon:semisquare"
+    ],
+    "text": "Home comforts and familiar habits feel slightly out of tune, as if your usual ways of winding down no longer land quite right. This small friction works softly rather than loudly, bringing a mild static into daily moods and private life. You pick up the unspoken air in a room fast, then sometimes struggle to tell which feelings belong to you and which drifted over from someone nearby. Little snags around sleep, meals, or household order drain more energy than usual when you run on autopilot.\n\nThis rare weather pattern runs anywhere from several months to nearly two years. While the aspect builds, moods grow porous and easy to sway. You may feel bouts of vague longing or catch yourself looking back at older chapters through a rosy lens that makes today look dull by comparison. When the contact reaches full strength, small evasions stand out cleanly. In close ties and family life, unspoken hopes create quiet friction whenever you expect someone to guess your needs without a plain word. Smoothing over a minor gripe just to keep the peace only leaves a faint ache later.\n\nPractical ground helps far more than guessing games or quiet sulking. Regular meals, steady rest, a tidy corner, and direct talk clear the fog much faster than chewing on mixed signals. You also notice how strongly physical surroundings affect your mood, whether it is noisy clutter, poor light, or a cramped schedule that leaves no quiet hour. Since Neptune spends part of each year moving retrograde, the same domestic or private habit often resurfaces across two or three passes. Each return visit highlights a tiny leak in your daily comfort, nudging small, real fixes instead of sweeping upheaval.\n\nSteadier ground returns as the angle eases apart, restoring your emotional compass to its clean read. Everyday life settles back into a familiar beat, backed by simple routines and a clearer ear for what truly brings you ease."
+  },
+  {
+    "id": "transit:neptune:quintile:moon",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "moon",
+      "aspect": "quintile"
+    },
+    "atomIds": [
+      "transit:neptune~natal_moon:quintile"
+    ],
+    "text": "Quiet gut instincts grow nimble now, helping you turn subtle moods into real changes in the spaces and ties you care about. While passive dreaming goes nowhere, this inventive contact fires up the moment you make something with your hands or shape the feel of a room. Early in the approach, small urges around color, light, sound, or cooking start tugging at your focus. Your private feelings and your creative eye begin speaking the same plain language.\n\nAt home and with loved ones, that lively touch shows up right away. You might shift furniture so a room breathes better, invent a warm new habit with family or friends, or find a small kind gesture that hits the mark without grand speech. Hospitality feels natural and unforced because you sense what puts guests at ease. Creative work draws straight from memory and mood too. Stories, photos, songs, or design pieces pick up rich texture when you lean on real sensory detail rather than stiff theory. Right in the middle of the transit, when the angle peaks, gut feel and skill line up neatly. You read the emotional climate of a group with rare tact and spot gentle ways to melt awkwardness before it sticks.\n\nThe timeline runs long, spanning roughly a year and often crossing into a second while Neptune glides forward and loops backward. Few people meet this alignment often, so its slow cadence is worth noticing. When Neptune turns retrograde and retraces its path past your natal Moon, an earlier creative thread swings back into view. Those slower return passes give you ample room to tweak a home project, deepen a craft, or build on an instinct you first tested casually. Nothing rushes you, and ideas ripen well across seasons.\n\nThe closing months bring an easy shift as Neptune drifts clear of the link. That extra imaginative spark folds smoothly into daily life instead of fading out. Private life keeps a warmer feel for atmosphere and a flexible way of turning feeling into lasting craft."
+  },
+  {
+    "id": "transit:neptune:semisquare:mercury",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "mercury",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "transit:neptune~natal_mercury:semisquare"
+    ],
+    "text": "Words, dates, and small facts slip past your usual mental net with annoying ease right now. This is not a severe breakdown in clear thought, yet it brings a crisp snag between hard details and drifting guesses. As Neptune first nears your natal Mercury, minor mix-ups start popping up around notes, schedules, or quick replies. You may skim a message and hear a sharp tone that was never meant, misplace a receipt you swore you saved, or lose your thread halfway through a dull errand.\n\nTalk, study, and daily plans carry most of this mild static. Friendly chats can end with loose ends if everyone nods politely without naming times, costs, or next steps in plain terms. In study or research, sweeping big ideas look tempting while the dry steps needed to test them feel oddly slippery. When the angle tightens to its sharpest point, sloppy shortcuts catch up fast. A missed line in a plan or a hazy promise shows plainly why clear wording matters. At the same time, that faint blur softens overly stiff habits of mind, reminding you that strict logic sometimes misses tone, mood, and subtext. Writing key facts down, checking figures twice, and asking plain questions keep tiny glitches from piling up.\n\nA full year or more can pass while this rare alignment lingers, since Neptune spends months of every year backing up across the same narrow band. Those yearly retrograde spells revisit an old talk, draft, or agreement that stayed slightly fuzzy on the first pass, giving you a clean shot at better edits. That slow pace gives you plenty of room to build steadier mental habits without rushing or feeling rattled.\n\nBy the time Neptune separates cleanly, your everyday checkups are sharper than before. The light static clears out, leaving a calmer balance between factual care and an alert ear for subtle tone."
+  },
+  {
+    "id": "transit:neptune:quintile:mercury",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "mercury",
+      "aspect": "quintile"
+    },
+    "atomIds": [
+      "transit:neptune~natal_mercury:quintile"
+    ],
+    "text": "Sideways hunches share the desk with straight logic, giving your speech and problem-solving a playful, lyrical edge. Early in the build, stray metaphors and odd curiosities begin filling margins and side chats, waking up whenever you actively play with words, diagrams, or tricky puzzles rather than drifting idly. You might explain a thorny idea with one crisp image that makes a whole room nod, or sketch a clever workaround while everyone else argues over rules. Your mind stays light on its feet and spots fresh bridges between topics you usually file in separate drawers.\n\nWriting, teaching, design, and tricky talks all shine under this mental agility. Delicate topics go down much easier when you frame them with tact, story, and quiet humor instead of dry repetition. Once the transit peaks, loose threads knit into clear form, helping you finish a strong essay, nail an original pitch, or put a subtle hunch into plain English. Listeners catch your drift faster because your phrasing blends concrete sense with a gentle touch of imagery. Even everyday notes and letters pick up extra warmth and clarity when you let a fresh image do the heavy lifting.\n\nOn technical or work puzzles, stepping a few inches off the usual track often reveals a clean shortcut that pure grinding missed. Picking up a new skill, learning visual craft, or honing how you shape an argument stays absorbing across a wide clock, since Neptune lingers here for a year or longer. Its yearly backward drift brings earlier drafts and rough sketches back to the desk for cleaner phrasing, turning casual sparks from earlier months into sharp, finished craft.\n\nGradually, the bright stream of odd links settles into an everyday tool as Neptune moves on. Everyday speech keeps a wider range of images and a nimbler feel for clear, lively phrasing."
+  },
+  {
+    "id": "transit:neptune:semisquare:venus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "venus",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "transit:neptune~natal_venus:semisquare"
+    ],
+    "text": "Small gaps open between what you wish a bond, purchase, or pleasant plan to be and what is actually right in front of you. When the angle first closes in, mild longing or vague boredom slips quietly into social and money choices. A purchase wrapped in a passing mood looks dull once it sits at home, or a polite smile hides a tiny pinch you hoped would vanish on its own. This minor rub rarely causes a big break, yet it brings a quiet wistfulness that snags on real-world details.\n\nClose ties and daily spending are the main spots where this gentle blur shows up. With friends or partners, unstated wishes can breed low-level friction when real actions fail to match a silent script. You might gloss over a mild quirk early on, only to feel faintly let down when the same quirk pops up again. Right when the alignment hits full strength, wishful bargains show their seams unmistakably, making plain talk far more useful than flattering guesses. With money, buying out of boredom or rosy nostalgia stings quickly when the bill lands, so checking real usefulness before paying keeps things smooth.\n\nCreative tastes can feel faintly restless too, pushing you to strip away pretty extras that look sweet from afar yet ring hollow up close. Small shared plans or quiet favors work best when everyone states their real wishes up front instead of hoping the other person will guess. Months rather than days define the pace here, with this rare stretch often running past a year. Because Neptune reverses course every year, an unfinished relational or spending question tends to loop back for a second look until the terms feel fair and plain.\n\nEventually, Neptune moves away and the contact loosens, letting your affections and tastes stand on solid ground again. Warmer, clearer eyes for real people and honest quality stay with you, free of glossy guesswork."
+  },
+  {
+    "id": "transit:neptune:quintile:venus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "venus",
+      "aspect": "quintile"
+    },
+    "atomIds": [
+      "transit:neptune~natal_venus:quintile"
+    ],
+    "text": "Taste and warmth pick up an inventive gleam, turning plain moments into small scenes people remember fondly. Instead of floating off into vague romance, this creative aspect sparks when you put real care into craft, beauty, music, food, or kind gestures. At the start, while Neptune closes in on your natal Venus, fresh tastes and curious visual pairings begin pulling you out of stale habits. Charm works with a light, easy touch now, rooted in real curiosity and a playful eye.\n\nClose ties and creative projects both thrive when you give this flair concrete work to do. Shared outings to concerts or galleries, small thoughtful gifts, or creative teamwork can refresh an old bond far better than big speeches. In friendships and love, subtle listening and playful kindness open doors that stiff politeness leaves shut. If you make visual art, clothes, music, meals, or warm rooms, you can hit a personal look that feels both refined and quietly original. Right at the tightest pass, inspiration turns smoothly into real grace, whether in a finished craft piece or an easy evening with people you love. Even daily money choices gain creative thrift, finding rich pleasure in a few well-picked items rather than pricey clutter.\n\nIts slow rhythm sets this period apart from brief moods: Neptune stays within range across changing seasons and often well over a year, reversing course each year to revisit what changed. When the planet stations retrograde and drifts back past the same spot, an artistic theme or warm social rhythm returns for fine-tuning. Each revisit lets you shape rough sparks into lasting style without feeling hurried, and small tastes you tried once often grow into steady favorites.\n\nIn the final months of the transit, the extra sparkle settles into quiet poise as Neptune moves off the angle. A freer creative eye stays with you, paired with a subtler sense of what makes love, friendship, and beauty feel truly satisfying."
+  },
+  {
+    "id": "transit:neptune:semisquare:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "mars",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "transit:neptune~natal_mars:semisquare"
+    ],
+    "text": "Straight-line effort keeps catching on minor delays, shifting specs, or odd dips in energy, testing how you deal with quiet drag. This minor rub does not throw up a solid wall, yet pushing harder with pure grit often feels like swimming in heavy weeds. Early in the approach, small snags and scattered drive ripple through busy weeks. You start a job full of brisk steam only to find the goal unclear, your focus thin, or side errands tugging you off track.\n\nPhysical pace, clear self-assertion, and competitive goals feel this slight friction first. Hard workouts or tight sprints do better with smart pacing and real rest than all-out force. In tense moments with others, mild annoyance can leak sideways as sarcasm or quiet stalling when one calm, direct sentence would fix the snag fast. During the sharpest phase of the contact, wasted motion becomes plain to see. Unclear aims or half-hearted motives drain your tank right when you need clean traction. Checking that a target is solid before throwing full force at it saves hours of spinning wheels and keeps frustration from turning into aimless restlessness.\n\nTime works in slow waves during a rare outer-planet contact like this one, lasting several seasons and sometimes stretching close to two years. Yearly retrograde loops reopen an unfinished task or old annoyance, giving you a fresh pass at whatever drained your momentum earlier. Those return visits help you spot exactly where effort leaks away so you can drop dead weight, trim unclear commitments, and tighten your aim. Choosing two or three solid targets instead of chasing six vague ones turns that mild drag into steady progress.\n\nBrisk traction returns to your daily work once Neptune clears the angle. Energy feels steadier and far less scattered, backed by sharper aim and a calmer sense of when to push and when to pace yourself."
+  },
+  {
+    "id": "transit:neptune:quintile:mars",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "mars",
+      "aspect": "quintile"
+    },
+    "atomIds": [
+      "transit:neptune~natal_mars:quintile"
+    ],
+    "text": "Stubborn physical tasks or tense group snags yield to nimble timing rather than raw muscle. Unlike quick inner-planet sparks that fade by Friday, this rare tide stays with you for a full season or two and often well past a year. As the transit first builds, curious urges to try gentler methods or smarter tools start nudging your normal pace. This inventive link wakes up through active motion, not idle wishing, turning stiff effort into smooth craft where a small shift in angle beats brute force.\n\nHands-on making and physical movement respond right away to this resourceful mix. Swimming, dance, music, woodwork, cooking, or studio craft feel fluid because rhythm and stamina pull together cleanly. Around the peak of the transit, sharp timing and physical follow-through click together cleanly, making it a strong stretch to learn a deft skill or build a hands-on project from scratch. Practice stops feeling like a dull grind because small rhythmic tweaks deliver visible progress right away. You also judge your physical limits better, knowing how to glide through busy weeks without burning through your energy too fast.\n\nIn group work or tough negotiations, you spot clever, low-heat ways around roadblocks, winning people over through timing and real results instead of loud arguments. Quiet confidence replaces stiff pushiness, which helps wary partners relax and meet you halfway. Even dull chores or tricky home fixes turn into neat puzzles when you bring playful skill to the table. Because Neptune stalls and backs up once a year, early trials get repeated rounds across later months to ripen into steady mastery. Even awkward setbacks turn useful when you treat them as practice runs rather than tests of grit.\n\nLittle by little, the angle widens and fades, leaving your way of taking action with a quieter poise. A surer feel for timing stays in your hands, pairing steady work with creative ease."
+  },
+  {
+    "id": "transit:neptune:semisquare:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "jupiter",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "transit:neptune~natal_jupiter:semisquare"
+    ],
+    "text": "Big plans brush against small factual snags that gently trim inflated hopes before they grow out of hand. Rather than crushing your spirit, this minor friction points out the thin spots where excitement ran past real proof. Everything here happens at an outer-planet tempo, taking months to build and crossing back again across more than a year when Neptune reverses direction.\n\nAs the angle first tightens, sunny assumptions gather steam alongside tiny doubts that are easy to shrug off. You feel drawn to sweeping promises, crowded travel plans, or grand theories that sound stirring out loud yet feel hazy up close. When the alignment hits full strength, a minor delay, budget gap, or plain fact shows which pieces of a big vision rest on thin air. Long-range study, trips, bold bets, and personal beliefs all get this gentle check. You might see where you promised more time or money than you really have, or trusted a slick pitch without reading the fine print.\n\nEven familiar beliefs can feel faintly out of step with daily life, prompting healthy doubt toward easy slogans and one-size answers. Social circles built on grand talk may lose a bit of shine if the everyday follow-through looks thin. Taking time to check costs, timelines, and actual skill before making big promises protects your good name and your peace of mind. Pairing warm curiosity with modest scale and simple math keeps growth solid instead of sprawling. Since Neptune reverses direction each year, follow-up retrograde rounds revisit those broader goals more than once. Each revisit invites you to shave off leftover hype and shore up the real floor beneath your wider plans.\n\nLater on, as Neptune eases clear of the contact, your sense of scale settles into a calmer beat. Hope stays bright and active, now anchored by honest math and clear-eyed judgment."
+  },
+  {
+    "id": "transit:neptune:quintile:jupiter",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "jupiter",
+      "aspect": "quintile"
+    },
+    "atomIds": [
+      "transit:neptune~natal_jupiter:quintile"
+    ],
+    "text": "Wide curiosity teams up with vivid craft, turning big questions into fresh stories, lessons, or projects people can actually grasp. Early in the build, fresh cultural interests and broad hunches begin pulling your sights toward wider ground. You read across two fields that rarely touch, spot a hidden link, and realize you can shape it into a class, essay, or venture with real flair. This creative contact sparks when you step out and explore actively rather than daydreaming from a chair.\n\nStudy, teaching, travel, and writing pick up lively momentum as the transit gathers full strength. Complex ideas grow clear and inviting when you pair wide scope with apt stories, art, or visual hooks. Right at the height of the alignment, scattered notes and inspirations knit cleanly into finished work with unmistakable style. Students, readers, or fellow travelers often respond warmly because your enthusiasm carries real craft rather than empty talk. Travel or cultural exchange feels especially rich when you leave space for unplanned finds alongside real study, letting everyday scenes feed your larger thinking.\n\nDeeper questions about meaning and culture take a hands-on turn too, showing up through music, books, design, or warm hospitality rather than stiff preachiness. Generosity works best through clever, practical gifts that truly fit what people need instead of vague grand offers. Patience fits the calendar here, since this rare alignment lasts well beyond a year and loops through Neptune's yearly retrograde. Those slower return seasons give you extra space to revise big drafts, expand a course, or let talks with mentors and readers pull an ambitious piece together.\n\nWhat remains after the link separates is a lasting breadth of mind that no longer depends on passing moods. Long-term perspective stays wider and more inventive, backed by real work shaped while the door stood open."
+  },
+  {
+    "id": "transit:neptune:semisquare:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "saturn",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "transit:neptune~natal_saturn:semisquare"
+    ],
+    "text": "Solid routines show tiny hairline cracks where strict rules meet changing facts that refuse to sit still. This eighth-harmonic rub does not topple your foundations, yet quiet doubts about stiff schedules begin flickering at the edge of busy weeks as the angle first tightens. A budget, timetable, or work standard that once felt crisp starts feeling faintly leaky, wasting small pockets of time and focus. You feel a mild tug between gripping tighter and admitting a worn method needs an update.\n\nWork habits, long duties, and material security feel this subtle friction directly. Trying to hammer certainty into fluid tasks creates dry fatigue, while ignoring details altogether spawns messy clutter. When the alignment hits full strength, rigid plans expose their limits without fanfare, pointing straight to small repairs you can no longer postpone. Minor paperwork snags, shifting timelines, or fuzzy expectations from groups remind you that sturdy plans still need bendable joints. Honest check-ins with collaborators clear up vague duties before tiny slips turn into wasted weeks.\n\nEven long-held personal standards benefit from quiet editing when they start serving pride instead of real output. Checking budgets with calm eyes and leaving small buffers in crowded calendars eases the rub before it turns into stale frustration. Seasons turn while this rare angle stays active, spanning a year or more and often nearing two years from start to finish. Because Neptune reverses course each year, repeat passes test whether your practical fixes actually hold up as real conditions shift. Reviewing duties calmly, trimming stale steps, and telling real duty apart from empty worry keep your ground firm.\n\nDaily discipline feels quieter and more durable after Neptune finally moves past your natal Saturn. You hold onto the habits that truly carry weight while dropping rigid rules that only added friction. Practical systems keep their backbone while gaining the slight give needed for real life."
+  },
+  {
+    "id": "transit:neptune:quintile:saturn",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "saturn",
+      "aspect": "quintile"
+    },
+    "atomIds": [
+      "transit:neptune~natal_saturn:quintile"
+    ],
+    "text": "Steady effort and subtle imagination strike a rare, productive bargain, building clean scaffolding around elusive ideas. This inventive link does not run on autopilot. It comes alive the moment you give steady hours and real craft to a quiet vision that matters to you. Early in the approach, rough sketches and patient long-term plans begin taking real shape on paper or in the studio. Saturn brings proportion and staying power while Neptune adds nuance, feel, and quiet originality.\n\nLong projects, fine craft, and tricky planning jobs thrive under this measured blend. Whether you are composing music, fixing up an old room, designing a clean system, or organizing deep research, you find original ways to hold delicate material together without crushing its spirit. At the height of the contact, form and intuition lock together tightly, letting you finish demanding pieces that might have stayed half-done in a notebook. Even plain daily duties feel less dry when you bring calm elegance to how you manage time and tools. People around you notice and value the mix of steady follow-through and quiet flair, often trusting you with work that demands both care and good taste.\n\nThis slow creative chapter rarely wraps up in a single crossing, often stretching across a year or two before Neptune clears your natal Saturn for good. Annual retrograde sweeps return Neptune to the same spot across more than one season. Those slower return passes give you ample time to test a frame, polish rough joints, and lock in lasting quality. Small refinements made on the second or third round often become the very details that make your work stand out.\n\nThat focused creative poise blends smoothly into your regular habits once Neptune eases clear of your natal Saturn. Projects completed during this stretch tend to hold up well because vision and steady craft pulled on the same rope."
+  },
+  {
+    "id": "transit:neptune:semisquare:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "uranus",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "transit:neptune~natal_uranus:semisquare"
+    ],
+    "text": "Restless urges to shake up routine run into a faint mist, making it harder to tell which sudden change is truly worth making. While the contact first gathers strength, odd daydreams and quiet impatience buzz beneath normal schedules. You feel cramped by stale tools, circles, or habits, yet abrupt leaps taken purely out of boredom land on shaky ground. This minor friction puts light static between your drive for clean freedom and stray distractions, nudging you to test eccentric hunches in plain daylight before tossing out things that still work.\n\nPersonal independence and tech or workflow trials feel this off-beat rub first. New tools or side experiments can hit puzzling little glitches caused by skipped basics rather than big flaws. When the transit reaches its sharpest stretch, sloppy follow-through catches up with bold ideas, showing exactly where an inventive plan needs firmer bolts. Even your own craving for novelty can tempt you to drop a strong project five minutes before it pays off. Running a modest trial before rewriting a whole routine keeps bright hunches practical. Checking whether a bold shift solves a real problem keeps novelty useful rather than distracting.\n\nIn clubs, friendships, or shared causes, lofty slogans can briefly hide plain disagreements about who does what, sparking mild friction once real teamwork starts. Far out past Saturn, transiting Neptune moves so slowly that this rare contact stretches across long seasons and often a year or two. Each yearly retrograde phase reopens the same question of independence, giving you time to tune a promising experiment or drop a shiny detour that never quite clicked. Slowing down just enough to tell real originality apart from passing whim keeps your freedom sharp.\n\nCalm clarity replaces that mild static as Neptune eases away from your natal Uranus. Change feels steadier and more deliberate, centered on new moves that truly hold together."
+  },
+  {
+    "id": "transit:neptune:quintile:uranus",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "uranus",
+      "aspect": "quintile"
+    },
+    "atomIds": [
+      "transit:neptune~natal_uranus:quintile"
+    ],
+    "text": "Inventive instinct clicks into a lively gear, joining sudden bright hunches with subtle artistic or symbolic feel. This creative angle rewards active tinkering instead of waiting for lightning to strike. Over the course of a year or more, forward motion and yearly retrograde returns weave this rare spark into ordinary life in gentle waves.\n\nEarly on, as Neptune inches closer to your natal Uranus, neat surprises and curious ideas start nudging you onto fresh ground. You link worlds that seldom talk, mixing tech know-how with poetic mood or turning a quirky hunch into a sleek working tool. Restlessness turns playful instead of scattered because your mind keeps spotting clever links hiding in plain sight. When the contact hits full strength, sudden flashes and steady craft snap into focus. Bold concepts stop floating in midair and turn into distinct models, art pieces, or clever routines you can actually use.\n\nCreative tools, solo research, offbeat art, and forward-looking group efforts catch this bright current right away. Friends and peers who prize originality spark your liveliest ideas now, as playful banter sharpens loose instincts into real prototypes. You may also invent a fresh way to share work online, update a tired process, or blend sound, image, and code into something genuinely fresh. Even daily routines open up to smart little tweaks that buy you extra breathing room and personal freedom. Side experiments started purely out of curiosity can surprise you by solving stubborn problems in your main work too. Annual retrograde turns swing Neptune back past the same spot in slow return loops, letting first-pass trials grow into polished, original methods without haste.\n\nWith Neptune eventually moving off the angle, those brisk flashes calm into a lasting inventive streak. Fresh thinking feels easier to trust, backed by a sharper hand for turning unusual sparks into real craft."
+  },
+  {
+    "id": "transit:neptune:semisquare:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "neptune",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "transit:neptune~natal_neptune:semisquare"
+    ],
+    "text": "Old ideals lose a touch of their shine, nudging you to inspect dreams and tastes you have carried on autopilot. Transiting Neptune touches its own natal spot at a crisp minor angle here, marking a quiet milepost inside its 165-year sweep. As the angle first builds, subtle shifts in cultural mood and private longing hum quietly in the background. Nothing breaks loudly, yet something that once felt magical can briefly seem thin, sparking honest curiosity about what truly moves you now.\n\nTastes in music, film, books, quiet reflection, and shared ideals all feel this gentle reset. You may notice mild impatience with soothing myths you no longer really buy, or feel ready to trade hazy nostalgia for quieter, truer pleasure. At the height of the contact, stale illusions lose their hold without drama, inviting calm edits to what you hope for and admire. Small escape habits, like endless scrolling or rosy delay, stand out faster because they stop giving the ease they used to offer. Quiet conversations with honest friends often mirror how much your sense of wonder has matured.\n\nEven social causes or artistic trends you once admired without question can look slightly worn around the edges, prompting you to choose your influences more deliberately. Most people meet this checkpoint only rarely, and it unfolds in slow chapters spanning a year or longer and up to roughly two years. Yearly retrograde turns return to the same threshold in quiet waves, letting worn-out fantasies dissolve gradually while sturdier values take root. Putting imagination into real craft, honest thought, or grounded kindness turns that faint unease into fresh clarity and keeps cynicism from filling the space.\n\nInner clarity grows noticeably crisper once Neptune clears this long checkpoint. Imagination feels cleaner and more honest, serving real life today rather than old daydreams."
+  },
+  {
+    "id": "transit:neptune:quintile:neptune",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "neptune",
+      "aspect": "quintile"
+    },
+    "atomIds": [
+      "transit:neptune~natal_neptune:quintile"
+    ],
+    "text": "Your native sense of imagination enters a rare season of deliberate craft, where quiet sympathies can be shaped with real skill. Inside Neptune's vast 165-year sweep, this creative milepost begins gently as fresh artistic pulls and quiet curiosities gather along the edges of regular weeks. Instead of keeping inspiration locked inside private daydreams, you feel ready to give it clear, active form. Ideas that once felt too faint to share pick up clean lines and quiet grace when you sit down and work with them directly.\n\nMusic, visual art, film, writing, and quiet service respond warmly whenever you show up with steady curiosity. When the transit reaches its fullest strength, inner feel and real craft pull together cleanly, letting long-held creative themes step into view. Rather than drifting passively with passing cultural fads, you distill your own tastes into something clear and unmistakably personal. Everyday chores, quiet walks, and simple sensory details all begin feeding original work with surprising steadiness. Even plain solitude turns productive, offering clear pictures and fresh angles that translate smoothly into finished work instead of floating away unspoken.\n\nGroup art or charitable projects feel rewarding too, especially ones that prize quiet care and atmosphere over loud show. Slowness is part of the gift here, since months stretch well past a year while Neptune lingers at this angle. Yearly retrograde stations bring earlier sketches back to the table across changing seasons, leaving unhurried room to refine a signature piece or deepen a reflective habit until it feels completely natural. Making room for regular creative sessions, however brief, keeps this rich inner stream tied to tangible results.\n\nOver the final stretch of separation, your inner life feels far more articulate and self-owned. The creative fluency built here stays with you as a calm, ready skill long after the sky moves on."
+  },
+  {
+    "id": "transit:neptune:semisquare:pluto",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "pluto",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "transit:neptune~natal_pluto:semisquare"
+    ],
+    "text": "Tightly held certainties meet a quiet mist that slips past brute control without ever picking a loud fight. As the contact first builds, faint doubts begin softening old assumptions about power, privacy, and safety. Trying to lock down every detail of a delicate plan runs into odd little delays, and minor grey areas refuse to stay boxed up. Rather than forcing a crisis, this minor friction pokes gently at places where strong resolve has stiffened into silent strain.\n\nShared money, deep private aims, and subtle power habits in close circles are where this quiet test shows up first. Half-clear deals or unspoken goals can stir low-level doubt unless plain facts go right on the table. When the alignment hits full strength, rigid willpower runs out of traction against fluid facts, pointing straight to small blind spots ready for calm adjustment. Clear numbers, direct questions, and open agreements calm private friction far better than guessing who holds the upper hand. You might also spot places where holding grudges or bracing for hidden motives takes far more energy than the situation deserves.\n\nInside, fierce all-or-nothing rules lose some of their bite, feeling oddly heavy when you try to enforce them by sheer will. Swapping silent control for plain terms and steady patience takes the sting out of small uncertainties. The calendar stretches wide on a rare outer-planet meeting like this, spanning several seasons and often nearing two years while Neptune drifts past, stalls, and doubles back. Yearly retrograde phases revisit stubborn control habits until they ease into steadier poise, letting small details stay flexible so real focus goes to the priorities that genuinely count.\n\nThat slow parting leaves your resolve cleaner and far less tense. Real strength stays right where it belongs, now paired with a calmer feel for what cannot be forced."
+  },
+  {
+    "id": "transit:neptune:quintile:pluto",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "pluto",
+      "aspect": "quintile"
+    },
+    "atomIds": [
+      "transit:neptune~natal_pluto:quintile"
+    ],
+    "text": "Deep focus and quiet artistry pull on the same line, giving private intensity a poised, inventive outlet. On the early approach, gripping questions and deeper creative pulls quietly draw your attention away from thin noise. Strong feelings no longer have to churn unseen below the surface; they find skilled shape through research, rich craft, restoration, or subtle behind-the-scenes work. This creative contact sparks when you engage thorny material directly, showing how a light, imaginative touch can remake stubborn forms better than heavy force. You notice how quiet persuasion, visual atmosphere, and sharp timing often move complicated situations faster than pressure ever could.\n\nDeep study, drama, music, visual craft, and careful stewardship of shared projects all shine under this steady current. You read beneath surface talk with keen human insight, catching hidden patterns or motives without growing cold or harsh. Right when the contact locks sharpest, concentration and imaginative flair work as one, letting you craft bold, focused pieces or reshape a tricky shared setup with grace. Creative projects exploring contrast, memory, or renewal gain striking poise and restraint, drawing viewers in through quiet honesty rather than loud shock. Subtle editing becomes a real superpower now, helping you strip away noisy filler until only the strongest core remains.\n\nEven practical jobs like revamping an old system or saving neglected resources run smoother when quiet grit meets clever framing. Collaborating with skilled peers who respect depth and privacy often lifts your best work even higher. Rare and unhurried, this alignment unfolds across changing seasons and often well over a year. Annual retrograde spells grant extra seasons to dig deeper into complex material, cut clutter, and sharpen every detail until it holds real weight.\n\nQuiet mastery lingers long after Neptune eases past the contact, leaving intensity calmer and better aimed. Deep focus now serves purposeful, original work instead of private strain."
+  },
+  {
+    "id": "transit:neptune:semisquare:chiron",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "chiron",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "transit:neptune~natal_chiron:semisquare"
+    ],
+    "text": "An old tender spot stirs quietly whenever rosy wishes try to paper over a plain, practical limit. While the angle first closes in, faint tenderness and mild doubt about easy cures pop up from time to time. This minor friction does not tear open heavy pain, yet it creates a recurring little snag around quick fixes, glossy promises, or quiet self-doubt. You might hope a glowing mentor, a neat shortcut, or sheer wishful grit will erase an awkward area of life, only to feel mildly let down when reality asks for plain upkeep instead.\n\nTeaching, daily body care, careful craft, and honest self-checks are the main areas touched by this gentle rub. When helping others, you may spot a quiet urge to give past your real limits out of sympathy, leaving yourself drained later. At the height of the contact, rosy avoidance stops working, making it plain what genuinely supports your daily steadiness. Giving practical attention to sleep, posture, tools, or simple pacing brings quiet relief faster than any dramatic fix. Respecting small physical or mental signals early keeps tiny strains from snowballing into stubborn discouragement.\n\nIn areas where you have long felt slightly out of step, vague discouragement creeps in if you stack real progress up against a spotless daydream. Honest peer advice and modest, steady care carry far more weight now than grand promises. Because transiting Neptune travels so far from the Sun, this rare link lingers through changing seasons, lasting a year or so and often close to two years. Yearly retrograde motion offers calm second looks at the same tender habits, letting half-measures give way to solid routines, fair pace, and plain feedback.\n\nThe mild haze lifts cleanly as Neptune separates from your natal Chiron. Down-to-earth respect for both your real limits and your hard-won skills stays right beside you."
+  },
+  {
+    "id": "transit:neptune:quintile:chiron",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "chiron",
+      "aspect": "quintile"
+    },
+    "atomIds": [
+      "transit:neptune~natal_chiron:quintile"
+    ],
+    "text": "Lived sensitivity turns unexpectedly resourceful, sparking fresh ways to make rough experience genuinely helpful to yourself and others. Passive wishing does little here, yet the moment you bring curiosity, craft, and quiet care to an area that once felt awkward, this inventive link comes alive. Across roughly a year to two years, the slow back-and-forth of Neptune's annual retrograde turns a passing hint into lasting craft.\n\nDuring the early buildup, gentle impulses to share what you know or test a kinder method begin gathering quietly. Subtle gut feel pairs up with real know-how, helping you invent neat workarounds, honest art, or thoughtful ways to teach. At the peak passes, hard-won wisdom and creative skill click into an unmistakable personal touch. Private lessons turn into clear, useful work that speaks directly to real life without preachiness or false polish. People often respond with genuine relief because your touch feels lived-in, practical, and free of stiff perfectionism.\n\nMentoring, hands-on craft, creative expression, and quiet everyday kindness all bloom under this inventive mix. You often hit on the exact story, small fix, or calming habit that helps a friend or peer handle a snag you once faced firsthand. In creative work, quirks and uneven edges stop feeling like faults to hide and start lending real voice and warmth. Even daily self-care grows smarter, blending calm atmosphere with simple habits built around how you truly live. Sharing a skill lightly, without trying to act spotless, draws people in and deepens your own confidence at the same time. Because Neptune returns across your natal Chiron during its yearly backward drift, early tries get unhurried seasons to ripen into steady competence.\n\nQuiet trust settles in during the closing stretch as the angle opens out. What once felt like an awkward spot now stands as an honest, repeatable skill."
+  },
+  {
+    "id": "transit:neptune:semisquare:true_node",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "true_node",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "transit:neptune~natal_true_node:semisquare"
+    ],
+    "text": "Forward aims run into a light crosswind, making certain invites, groups, or future plans look brighter from afar than they prove up close. As the aspect first builds, subtle second thoughts about long-term direction or group fit hum quietly beneath daily choices. This minor rub rarely knocks growth off track, yet inspiring circles or bold offers can sound grand in casual talk while staying oddly fuzzy about real next steps, nudging you to check the facts before jumping in.\n\nCommunity ties, joint projects, and shared ambitions feel this mild static most directly. New offers may arrive wrapped in warm flattery yet leave roles, timelines, or shared work half-defined. Right when the alignment peaks, shiny detours show their thin spots quickly, prompting small, smart shifts toward people and goals with real staying power. Taking time to see who actually shows up after the first enthusiastic pitch saves plenty of frustration. Honest check-ins about shared expectations also tell you quickly which group truly values your real contribution.\n\nMeanwhile, cozy old routines can feel gently out of step with where you want to go, causing a brief pause between safe habit and an unclear next step. Sorting out genuine shared values from polite hype takes patience, yet each honest check sharpens your aim. Few outer-planet angles wrap up quickly, and this uncommon contact lasts many months, often nearing two years in full. Yearly retrograde loops return an earlier invite or fork in the road for fresh review until wishful clutter clears out, while plain questions and small trial runs keep your compass true.\n\nForward steps feel crisp again once Neptune moves clear of the angle and the crosswind dies down. Choices about where to invest your time and trust feel steadier and far easier to weigh in plain daylight. Fewer detours lie ahead, backed by clear aims and company whose deeds match their words."
+  },
+  {
+    "id": "transit:neptune:quintile:true_node",
+    "family": "transit-aspect",
+    "when": {
+      "kind": "transit",
+      "transit": "neptune",
+      "natal": "true_node",
+      "aspect": "quintile"
+    },
+    "atomIds": [
+      "transit:neptune~natal_true_node:quintile"
+    ],
+    "text": "A stray introduction or playful side venture opens an unexpected lane along your forward path, bringing allies whose outlook clicks with yours in surprising ways. On the opening sweep, intriguing chats and fresh curiosities begin stretching your view of what comes next. Forward-looking aims catch a gentle creative tailwind here, yet the spark only answers when you stay active rather than waiting on the bench. Sharing work, exploring fresh circles, and testing new skills let imagination act as a practical guide between your personal knacks and the wider world.\n\nShared creative ventures, cultural groups, and forward-facing study thrive on this nimble timing. You cross paths with makers, thinkers, or helpful peers who spark original teamwork that strict plans would never have mapped out. When the transit reaches its peak, talent, timing, and community weave cleanly into tangible openings that move your trajectory forward in a distinctly personal style. Lucky breaks pay off because you meet them halfway with real work, turning a casual meeting into a real door forward.\n\nSolo goals pick up fresh lift too when you meet them with playful curiosity, folding aesthetic flair or intuitive framing into aims that used to feel purely dutiful. This rare Neptune transit unfolds in unhurried layers, spanning several seasons and often extending past a full year. Slow retrograde returns give promising links and creative plans extra seasons to take sturdy root, turning casual introductions into dependable alliances. Following through on a small joint project or creative invite often proves how much wider your circle can grow.\n\nBright timing settles into lasting stride during the gentle phase of separation. Connections made through shared craft and honest curiosity keep opening doors long after the subtle spark quiets down. Your longer road feels richer and more your own, shaped by original ties and real craft you actively built."
+  }
+]

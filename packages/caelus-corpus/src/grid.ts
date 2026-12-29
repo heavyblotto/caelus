@@ -348,10 +348,10 @@ const STATION_BODIES = [
 export function b2Grid(): GridCell[] {
   const cells: GridCell[] = [];
 
-  // transits by aspect: 11 transiting x 12 natal targets x 7 aspects (5 majors + 2 Tier A minors)
+  // transits by aspect: 12 transiting x 12 natal targets x 11 aspects (5 majors + 2 Tier A + 4 Tier B minors)
   for (const t of TRANSITING) {
     for (const n of TRANSIT_TARGETS) {
-      for (const aspect of TIER_A_ASPECTS) {
+      for (const aspect of ALL_NATAL_ASPECTS) {
         cells.push({
           id: `transit:${t}:${aspect}:${n}`,
           family: "transit-aspect",
