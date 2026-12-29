@@ -12,8 +12,14 @@ it, pinned by the golden.
 """
 import math
 
+from .chart import SIGNS
 from .core import DEG
 from .houses import gast
+
+ACG_BODIES = (
+    "sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn",
+    "uranus", "neptune", "pluto", "chiron", "true_node",
+)
 
 
 def _map_lon(deg):
@@ -58,3 +64,55 @@ def astrocartography(engine, jd_ut, bodies, lat_min=-85.0, lat_max=85.0,
         p = engine.position(b, jd_ut)
         out[b] = planet_lines(p["ra"], p["dec"], g, lat_min, lat_max, lat_step)
     return out
+
+
+def relocated_angles(relocated_chart):
+    """Relocated chart angles (`asc`, `dsc`, `mc`, `ic`) with longitudes and
+    signs (mirrors TS `interpretationContext(..., { relocated })`)."""
+    asc = relocated_chart["angles"]["asc"] % 360.0
+    mc = relocated_chart["angles"]["mc"] % 360.0
+    dsc = (asc + 180.0) % 360.0
+    ic = (mc + 180.0) % 360.0
+    return {
+        name: {"lon": lon, "sign": SIGNS[int(lon // 30) % 12]}
+        for name, lon in (("asc", asc), ("dsc", dsc), ("mc", mc), ("ic", ic))
+    }
+
+
+def relocated_angle_contacts(relocated_chart, max_orb=2.5, bodies=None):
+    """Astrocartography (planet-on-angle) contacts on a relocated chart within
+    ``max_orb`` degrees of ecliptic longitude (mirrors TS `acgMaxOrb`, default
+    2.5°). Returns ``[{"body", "angle", "orb"}]``."""
+    body_list = ACG_BODIES if bodies is None else bodies
+    ang = relocated_angles(relocated_chart)
+    angle_points = tuple((k, ang[k]["lon"]) for k in ("asc", "dsc", "mc", "ic"))
+    out = []
+    for body in body_list:
+        p = relocated_chart["bodies"].get(body)
+        if p is None:
+            continue
+        for angle_name, angle_lon in angle_points:
+            orb_raw = abs(((p["lon"] - angle_lon + 180.0) % 360.0) - 180.0)
+            if orb_raw > max_orb:
+                continue
+            out.append({
+                "body": body,
+                "angle": angle_name,
+                "orb": round(orb_raw, 2),
+            })
+    return out
+
+
+def relocated_chart_at(engine, natal_jd, lat, lon_east,
+                       house_system="whole_sign", zodiac="tropical",
+                       max_orb=2.5, bodies=None):
+    """Cast a relocated natal chart at ``(lat, lon_east)`` and compute its
+    relocated angles and ACG planet-on-angle contacts."""
+    chart = engine.chart_at(
+        natal_jd, lat, lon_east, house_system=house_system, zodiac=zodiac,
+    )
+    return {
+        "chart": chart,
+        "angles": relocated_angles(chart),
+        "contacts": relocated_angle_contacts(chart, max_orb=max_orb, bodies=bodies),
+    }

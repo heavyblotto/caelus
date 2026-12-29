@@ -24,6 +24,8 @@ import {
   lunarEclipses, solarEclipses, solarEclipseWhere, solarEclipseLocal, solarEclipseLimits,
   lunarEclipseLocal,
   ASPECTS, DEFAULT_ORBS, SIGNS as SIGN_NAMES, dignities, normalizeHouseSystem,
+  QUERY_ASPECTS,
+  transitAspects, transitHouses, synastryAspects, compositeAspects,
   solarPhase, planetaryHour, voidOfCourse,
   CAZIMI_DEG, COMBUST_DEG, UNDER_BEAMS_DEG,
   solarReturn, lunarReturn, progressedLongitude, directedLongitude,
@@ -54,6 +56,7 @@ import {
   sceneGeometry, verifyObservation, chronolocate, geolocate,
   chronosenseEnvelope, auditChronosenseCursor, photoperiodVector, phaseStratumKey,
   type SyntheticSystem, type CanonicalGrid, type RemainderGrid,
+  type BodyId, type FactKind,
   type SkyConstraint, type HeliacalKind,
   type ObservedConstraints, type ObservationTolerances,
   type ObservationVerification, type ChronolocateResult, type GeolocateResult,
@@ -154,7 +157,72 @@ function resolveLazy<T>(value: Lazy<T>): T {
 const ASPECT_POINTS = [...BODIES, "mean_lilith", "true_lilith", "asc", "mc"] as const;
 const FAST_BODIES = new Set(["moon", "mean_node", "true_node", "mean_lilith", "true_lilith"]);
 const MAX_CHARTS = 500;
-const aspectName = z.enum(["conjunction", "sextile", "square", "trine", "opposition"]);
+const MAJOR_ASPECT_NAMES = ["conjunction", "sextile", "square", "trine", "opposition"] as const;
+const ALL_ASPECT_NAMES = [
+  "conjunction", "semisextile", "semisquare", "sextile", "quintile",
+  "square", "trine", "sesquiquadrate", "biquintile", "quincunx", "opposition",
+] as const;
+const TIER_B_ASPECTS: Record<string, number> = {
+  conjunction: 0,
+  semisextile: 30,
+  semisquare: 45,
+  sextile: 60,
+  quintile: 72,
+  square: 90,
+  trine: 120,
+  sesquiquadrate: 135,
+  biquintile: 144,
+  quincunx: 150,
+  opposition: 180,
+};
+const MINOR_ASPECT_ORB = 2;
+const majorAspectName = z.enum(MAJOR_ASPECT_NAMES);
+export const aspectName = z.enum(ALL_ASPECT_NAMES);
+const ASPECT_PRESETS = ["major", "tier_a", "tier_b"] as const;
+const aspectSelectionSchema = z.union([
+  z.enum(ASPECT_PRESETS),
+  z.array(aspectName).min(1),
+]).optional().describe(
+  "Aspect set: 'major' (default: conjunction, sextile, square, trine, opposition), "
+  + "'tier_a' (majors + semisextile 30°, quincunx 150°), "
+  + "'tier_b' (majors + Tier A + semisquare 45°, quintile 72°, sesquiquadrate 135°, biquintile 144°), "
+  + "or an explicit list of aspect names",
+);
+type AspectSelection = z.infer<typeof aspectSelectionSchema>;
+
+function resolveAspectTable(selection: AspectSelection): Record<string, number> | undefined {
+  if (selection === undefined || selection === "major") return undefined;
+  if (selection === "tier_a") return QUERY_ASPECTS;
+  if (selection === "tier_b") return TIER_B_ASPECTS;
+  const out: Record<string, number> = {};
+  for (const name of selection) {
+    const angle = TIER_B_ASPECTS[name];
+    if (angle === undefined) throw new Error(`unknown aspect '${name}'`);
+    out[name] = angle;
+  }
+  return out;
+}
+
+function orbsForAspectTable(table: Record<string, number>): Record<string, number> {
+  const orbs: Record<string, number> = {};
+  for (const name of Object.keys(table)) {
+    orbs[name] = DEFAULT_ORBS[name] ?? MINOR_ASPECT_ORB;
+  }
+  return orbs;
+}
+
+const FACT_KINDS = [
+  "placement", "aspect", "pattern", "signature", "angle", "angleContact",
+  "dispositor", "reception", "star", "lot", "degree",
+  "transit", "transitHouse", "station",
+  "synastry", "composite", "compositeAspect", "timelord", "dignity",
+  "nakshatra", "varga", "yoga",
+  "parallel", "outOfBounds",
+  "return", "lunation", "solarPhase",
+  "returnChart", "locational",
+  "progression", "solarArc",
+] as const;
+
 const pointsSchema = z.array(z.enum(ASPECT_POINTS as unknown as [string, ...string[]])).min(1).max(20);
 const personSchema = z.object({
   date: z.string().describe("UTC ISO birth date-time (convert from local first)"),
@@ -172,7 +240,7 @@ const selectorSchema = z.union([z.string().max(60), z.array(z.string().max(60)).
 const clauseSchema = z.object({
   a: selectorSchema.optional().describe("One end: 'sun' (any chart), 'natal.sun', 'natal.*', '*', a list of these, or a variable '?x' / 'natal.?x'"),
   b: selectorSchema.optional().describe("The other end; a and b match either way round"),
-  aspect: z.union([aspectName, z.array(aspectName).min(1)]).optional().describe("Omit for any major aspect"),
+  aspect: z.union([majorAspectName, z.array(majorAspectName).min(1)]).optional().describe("Omit for any major aspect"),
   max_orb: z.number().min(0).max(10).optional(),
   phase: z.enum(["applying", "separating", "exact"]).optional(),
   absent: z.boolean().optional().describe("true: no aspect may fit this clause"),
@@ -584,6 +652,7 @@ export const compositeOut = z.object({
     angles: z.object({ asc: z.number(), ascPos: z.string(), mc: z.number(), mcPos: z.string() }),
   }),
   davison: chartOut,
+  composite_aspects: z.array(aspectOut).optional(),
 });
 const dignityBody = z.object({
   sign: z.string(),
@@ -1945,21 +2014,53 @@ export function buildServer(
 
   server.registerTool("transits", {
     description:
-      "Transiting planets vs natal chart: aspects within orb (applying/separating), natal house per transiting body.",
+      "Transiting planets vs natal chart: aspects within orb (applying/separating), natal house per transiting body. Optional `aspects` selects major (default), tier_a (adds semisextile/quincunx), tier_b (adds semisquare/quintile/sesquiquadrate/biquintile), or an explicit aspect list. Optional `include_node` uses engine transitAspects/transitHouses semantics (`true` includes one transiting lunar node without double-counting, `false` excludes transiting nodes; omit to preserve legacy all-BODIES output).",
     inputSchema: {
       ...birth,
       transit_date: z.string().optional().describe("UTC ISO date-time of transit moment (convert from local first); omit for now"),
       orb: z.number().min(0.5).max(10).default(3).describe("Max orb in degrees"),
       house_system: houseSys,
       zodiac: zodiacSchema,
+      aspects: aspectSelectionSchema,
+      include_node: z.boolean().optional().describe(
+        "Use engine transitAspects/transitHouses node policy: true includes a single transiting lunar node (true_node, else mean_node); false excludes transiting lunar nodes; omit for legacy all-BODIES output",
+      ),
     },
-  }, async ({ date, lat, lon, transit_date, orb, house_system, zodiac }) => {
-    const natal = chartPayload(engine, date, lat, lon, house_system, zodiac);
+  }, async ({ date, lat, lon, transit_date, orb, house_system, zodiac, aspects, include_node }) => {
     const tIso = transit_date ?? new Date().toISOString();
     const jdT = jdFromIso(tIso);
-    const ASP: Array<[string, number]> = [
-      ["conjunction", 0], ["sextile", 60], ["square", 90], ["trine", 120], ["opposition", 180],
-    ];
+    const aspectTable = resolveAspectTable(aspects);
+    if (include_node !== undefined) {
+      const natalChart = engine.chartAt(jdFromIso(date), lat, lon, {
+        houseSystem: normalizeHouseSystem(house_system), zodiac,
+      });
+      const tHouses = transitHouses(natalChart, engine, jdT, { zodiac, includeNode: include_node });
+      const transiting: Record<string, unknown> = {};
+      for (const th of tHouses) {
+        const tp = engine.position(th.body as Body, jdT, { zodiac });
+        transiting[th.body] = {
+          pos: fmt(th.lon),
+          natal_house: th.house,
+          ...(tp.retrograde ? { rx: true } : {}),
+        };
+      }
+      const tHits = transitAspects(natalChart, engine, jdT, {
+        maxOrb: orb,
+        zodiac,
+        ...(aspectTable ? { aspects: aspectTable } : {}),
+        includeNode: include_node,
+      });
+      const hits = tHits.map((h) => ({
+        t: h.transit,
+        n: h.natal,
+        aspect: h.aspect,
+        orb: r2(h.orb),
+        applying: h.phase === "applying",
+      }));
+      return text({ transit_utc: tIso, transiting, aspects_to_natal: hits });
+    }
+    const natal = chartPayload(engine, date, lat, lon, house_system, zodiac);
+    const ASP: Array<[string, number]> = Object.entries(aspectTable ?? ASPECTS);
     const hits: Array<{ t: string; n: string; aspect: string; orb: number; applying: boolean }> = [];
     const cusps = natal.cusps as number[];
     const houseOf = (bl: number) => {
@@ -1973,7 +2074,9 @@ export function buildServer(
       const tp = engine.position(tb as Body, jdT, { zodiac });
       transiting[tb] = { pos: fmt(tp.lon), natal_house: houseOf(tp.lon), ...(tp.retrograde ? { rx: true } : {}) };
       for (const nb of BODIES) {
-        const nLon = (natal.bodies as Record<string, { lon: number }>)[nb].lon;
+        const nBody = (natal.bodies as Record<string, { lon: number } | undefined>)[nb];
+        if (!nBody) continue;
+        const nLon = nBody.lon;
         const sep = Math.abs(mod(tp.lon - nLon + 180, 360) - 180);
         for (const [name, angle] of ASP) {
           const o = Math.abs(sep - angle);
@@ -1990,20 +2093,35 @@ export function buildServer(
 
   server.registerTool("synastry", {
     description:
-      "Compare two people's birth charts: inter-chart aspects with orbs, house overlays both ways, plus ranked citable fact atoms and a ready `brief` (synastry/composite ids for auditCitations). Each person needs date+lat+lon. House overlays always use Placidus (not configurable here).",
+      "Compare two people's birth charts: inter-chart aspects with orbs, house overlays both ways, plus ranked citable fact atoms and a ready `brief` (synastry/composite ids for auditCitations). Each person needs date+lat+lon. House overlays always use Placidus (not configurable here). Optional `aspects` enables minor aspects (tier_a/tier_b/list) for synastry and composite facts; `include_node: true` adds lunar-node inter-aspects (true_node, else mean_node).",
     inputSchema: {
       a: z.object(birth).describe("Person A birth data (UTC date, lat, lon)"),
       b: z.object(birth).describe("Person B birth data (UTC date, lat, lon)"),
       orb: z.number().min(0.5).max(10).default(4).describe("Max orb in degrees"),
       zodiac: zodiacSchema,
+      aspects: aspectSelectionSchema,
+      include_node: z.boolean().default(false).describe("Include lunar-node synastry inter-aspects (true_node per chart, else mean_node)"),
     },
-  }, async ({ a, b, orb, zodiac }) => {
+  }, async ({ a, b, orb, zodiac, aspects, include_node }) => {
     const jdA = jdFromIso(a.date);
     const jdB = jdFromIso(b.date);
     if (jdA === null || jdB === null) throw new Error("invalid birth date");
     const chartA = engine.chartAt(jdA, a.lat, a.lon, { houseSystem: "placidus", zodiac });
     const chartB = engine.chartAt(jdB, b.lat, b.lon, { houseSystem: "placidus", zodiac });
+    const aspectTable = resolveAspectTable(aspects);
     const syn = enrichSynastryOptions(engine, chartA, chartB, { orb, zodiac });
+    if (aspectTable !== undefined || include_node) {
+      syn.synastry!.aspects = synastryAspects(chartA, chartB, orb, DEFAULT_ORBS, {
+        ...(aspectTable ? { aspects: aspectTable } : {}),
+        ...(include_node ? { includeNode: true } : {}),
+      });
+    }
+    if (aspectTable !== undefined) {
+      syn.compositeAspects = compositeAspects(
+        engine, chartA.jdUt, chartB.jdUt, BODIES as unknown as BodyId[],
+        { zodiac, aspects: aspectTable },
+      );
+    }
     const inter = syn.synastry!.aspects!.map((h) => ({ a: h.a, b: h.b, aspect: h.aspect, orb: r2(h.orb) }));
     const aInB = syn.synastry!.overlays!.aInB;
     const bInA = syn.synastry!.overlays!.bInA;
@@ -2358,14 +2476,16 @@ export function buildServer(
 
   server.registerTool("composite", {
     description:
-      "Relationship charts for two people: the midpoint composite (each body and angle is the shorter-arc midpoint of the two natal positions) and the Davison chart (a real chart cast for the midpoint in time and place). Each person needs date+lat+lon.",
+      "Relationship charts for two people: the midpoint composite (each body and angle is the shorter-arc midpoint of the two natal positions) and the Davison chart (a real chart cast for the midpoint in time and place). Each person needs date+lat+lon. Pass `include_aspects: true` or `aspects` (major/tier_a/tier_b/list) to also compute `composite_aspects` among the composite bodies.",
     inputSchema: {
       a: z.object(birth).describe("Person A birth data (UTC date, lat, lon)"),
       b: z.object(birth).describe("Person B birth data (UTC date, lat, lon)"),
       house_system: houseSys,
       zodiac: zodiacSchema,
+      include_aspects: z.boolean().optional().describe("Include aspects among the midpoint composite bodies (`composite_aspects`); automatically enabled when `aspects` is provided"),
+      aspects: aspectSelectionSchema,
     },
-  }, async ({ a, b, house_system, zodiac }) => {
+  }, async ({ a, b, house_system, zodiac, include_aspects, aspects }) => {
     const jdA = jdFromIso(a.date);
     const jdB = jdFromIso(b.date);
     const compBodies = compositeLongitudes(engine, jdA, jdB, BODIES as unknown as Body[], zodiac);
@@ -2377,12 +2497,21 @@ export function buildServer(
     for (const body of BODIES) bodies[body] = { lon: r2(compBodies[body]), pos: fmt(compBodies[body]) };
     const [midJd, midLat, midLon] = davisonParams(jdA, jdB, a.lat, a.lon, b.lat, b.lon);
     const davison = chartPayload(engine, isoFromJd(midJd), midLat, midLon, house_system, zodiac);
+    const wantAspects = include_aspects ?? (aspects !== undefined);
+    const aspectTable = wantAspects ? resolveAspectTable(aspects) : undefined;
+    const compAspects = wantAspects
+      ? compositeAspects(
+        engine, jdA, jdB, BODIES as unknown as BodyId[],
+        { zodiac, ...(aspectTable ? { aspects: aspectTable } : {}) },
+      )
+      : undefined;
     return text({
       composite: {
         bodies,
         angles: { asc: r2(asc), ascPos: fmt(asc), mc: r2(mc), mcPos: fmt(mc) },
       },
       davison,
+      ...(compAspects !== undefined ? { composite_aspects: compAspects } : {}),
     });
   });
 
@@ -2838,13 +2967,82 @@ export function buildServer(
         + "separation3d (true great-circle separation)"),
       house_system: houseSys, zodiac: zodiacSchema,
       target_date: z.string().optional()
-        .describe("UTC ISO instant for transits and time-lords vs this natal chart; omit for natal-only facts"),
+        .describe("UTC ISO instant for transits, time-lords, returns, progressions, and solar arc vs this natal chart; omit for natal-only facts"),
       include_vedic: z.boolean().optional()
         .describe("With target_date: project nakshatra/varga/yoga (default true when zodiac is sidereal)"),
-      limit: z.number().int().min(1).max(60).default(24)
+      include_solar_return: z.boolean().optional()
+        .describe("With target_date: project active Solar Return chart (`returnChart` atoms for asc/sun/moon)"),
+      solar_return_lat: latSchema.optional()
+        .describe("Latitude for Solar Return chart (defaults to natal place)"),
+      solar_return_lon: lonSchema.optional()
+        .describe("Longitude (EAST positive) for Solar Return chart (defaults to natal place)"),
+      include_lunar_return: z.boolean().optional()
+        .describe("With target_date: project active Lunar Return chart (`returnChart` atoms for asc/moon)"),
+      lunar_return_lat: latSchema.optional()
+        .describe("Latitude for Lunar Return chart (defaults to natal place)"),
+      lunar_return_lon: lonSchema.optional()
+        .describe("Longitude (EAST positive) for Lunar Return chart (defaults to natal place)"),
+      relocated_lat: latSchema.optional()
+        .describe("Latitude for relocated natal chart & astrocartography lines (`locational` atoms); use with relocated_lon"),
+      relocated_lon: lonSchema.optional()
+        .describe("Longitude (EAST positive) for relocated natal chart & astrocartography lines (`locational` atoms); use with relocated_lat"),
+      acg_max_orb: z.number().min(0.1).max(10).optional()
+        .describe("Max ecliptic-longitude orb (degrees) for astrocartography planet-on-angle lines (default 2.5)"),
+      include_progressions: z.boolean().optional()
+        .describe("With target_date: project secondary-progressed Sun/Moon, lunation phase, and inner-planet aspects (`progression` atoms)"),
+      prog_max_orb: z.number().min(0.1).max(10).optional()
+        .describe("Max orb (degrees) for progressed-to-natal aspects (default 1.0)"),
+      include_solar_arc: z.boolean().optional()
+        .describe("With target_date: project solar-arc directed planets on natal angles and hard aspects to natal planets (`solarArc` atoms)"),
+      solar_arc_max_orb: z.number().min(0.1).max(10).optional()
+        .describe("Max orb (degrees) for solar-arc contacts (default 1.0)"),
+      include_south_node: z.boolean().optional()
+        .describe("Emit derived `placement:south_node` placement atom 180° opposite the lunar node"),
+      include_lilith_aspects: z.boolean().optional()
+        .describe("Load Black Moon Lilith (mean_lilith/true_lilith) and project natal Lilith aspects"),
+      lilith_aspects: aspectSelectionSchema
+        .describe("Aspect set for natal Black Moon Lilith aspects (implicitly enables include_lilith_aspects)"),
+      aspects: aspectSelectionSchema,
+      include_node_transits: z.boolean().optional()
+        .describe("With target_date: include transiting lunar node (true_node, else mean_node) in transitAspects and transitHouses"),
+      kinds: z.array(z.enum(FACT_KINDS)).min(1).optional()
+        .describe("Optional filter restricting returned facts to these atom kinds"),
+      limit: z.number().int().min(1).max(300).default(24)
         .describe("max facts to return, highest salience first (default 24)"),
     },
-  }, async ({ date, earliest, latest, when: whenInput, anchors, calendars, lat, lon, place, where: whereInput, realm, constraints, house_system, zodiac, target_date, include_vedic, limit }) => {
+  }, async ({
+    date, earliest, latest, when: whenInput, anchors, calendars,
+    lat, lon, place, where: whereInput, realm, constraints,
+    house_system, zodiac, target_date, include_vedic,
+    include_solar_return, solar_return_lat, solar_return_lon,
+    include_lunar_return, lunar_return_lat, lunar_return_lon,
+    relocated_lat, relocated_lon, acg_max_orb,
+    include_progressions, prog_max_orb,
+    include_solar_arc, solar_arc_max_orb,
+    include_south_node, include_lilith_aspects, lilith_aspects,
+    aspects, include_node_transits, kinds, limit,
+  }) => {
+    if ((solar_return_lat === undefined) !== (solar_return_lon === undefined)) {
+      throw new Error("chart_facts: give both solar_return_lat and solar_return_lon, or neither");
+    }
+    if ((lunar_return_lat === undefined) !== (lunar_return_lon === undefined)) {
+      throw new Error("chart_facts: give both lunar_return_lat and lunar_return_lon, or neither");
+    }
+    if ((relocated_lat === undefined) !== (relocated_lon === undefined)) {
+      throw new Error("chart_facts: give both relocated_lat and relocated_lon, or neither");
+    }
+    const wantSolarReturn = include_solar_return ?? (solar_return_lat !== undefined);
+    const wantLunarReturn = include_lunar_return ?? (lunar_return_lat !== undefined);
+    const wantProgressions = include_progressions === true;
+    const wantSolarArc = include_solar_arc === true;
+    const wantNodeTransits = include_node_transits === true;
+    if (!target_date) {
+      if (wantSolarReturn) throw new Error("chart_facts: include_solar_return requires target_date");
+      if (wantLunarReturn) throw new Error("chart_facts: include_lunar_return requires target_date");
+      if (wantProgressions) throw new Error("chart_facts: include_progressions requires target_date");
+      if (wantSolarArc) throw new Error("chart_facts: include_solar_arc requires target_date");
+      if (wantNodeTransits) throw new Error("chart_facts: include_node_transits requires target_date");
+    }
     const when = whenInput
       ?? (date ? { kind: "instant" as const, utc: date }
         : earliest && latest ? { kind: "range" as const, earliest, latest }
@@ -2872,9 +3070,17 @@ export function buildServer(
         : place !== undefined
           ? { kind: "named" as const, placeId: place }
           : { kind: "none" as const, reason: "intentionally_unset" as const });
+    const reqHs = normalizeHouseSystem(house_system);
+    const aspectTable = resolveAspectTable(aspects);
+    const wantLilith = include_lilith_aspects ?? (lilith_aspects !== undefined);
     const r = realize(engine, { realm, when, where, constraints },
       { instants, calendars: calendarFns, gazetteer: gazetteerLookup },
-      { houseSystem: normalizeHouseSystem(house_system), zodiac });
+      {
+        houseSystem: reqHs,
+        zodiac,
+        ...(wantLilith ? { bodies: ["mean_lilith", "true_lilith"] } : {}),
+        ...(aspectTable ? { aspects: aspectTable, orbs: orbsForAspectTable(aspectTable) } : {}),
+      });
     if (r.via === "ephemeris" && r.chart) {
       // Enrich the projection with the Part of Fortune and its companion lots,
       // and any tight conjunction to a bright fixed star (both ranked by
@@ -2886,19 +3092,97 @@ export function buildServer(
       const ctxOpts: Parameters<typeof interpretationContext>[1] = {
         provenance: { realm, certainty: r.time.certainty }, stars, lots,
       };
+      if (include_south_node) ctxOpts.includeSouthNode = true;
+      if (aspectTable !== undefined) ctxOpts.nodeAspects = aspectTable;
+      if (wantLilith) {
+        ctxOpts.includeLilithAspects = true;
+        const lilithTable = lilith_aspects !== undefined
+          ? resolveAspectTable(lilith_aspects)
+          : aspectTable;
+        if (lilithTable !== undefined) ctxOpts.lilithAspects = lilithTable;
+      }
+      const natalJd = r.time.jd!;
+      const baseLat = r.place.place?.lat ?? 0;
+      const baseLon = r.place.place?.lonEast ?? 0;
+      if (relocated_lat !== undefined && relocated_lon !== undefined) {
+        ctxOpts.relocated = engine.chartAt(natalJd, relocated_lat, relocated_lon, {
+          houseSystem: reqHs, zodiac,
+        });
+        if (acg_max_orb !== undefined) ctxOpts.acgMaxOrb = acg_max_orb;
+      }
       let targetUtc: string | undefined;
+      let solarReturnUtc: string | undefined;
+      let lunarReturnUtc: string | undefined;
+      let progressedJdUtc: string | undefined;
+      let solarArcDeg: number | undefined;
       if (target_date) {
         const targetJd = isoToJd(target_date);
         if (targetJd === null) throw new Error("invalid target_date");
         targetUtc = target_date;
-        if (lat !== undefined && lon !== undefined) {
+        if (r.place.place) {
           Object.assign(ctxOpts, enrichContextOptions(engine, r.chart, {
-            jd: targetJd, lat, lonEast: lon, zodiac,
+            jd: targetJd, lat: r.place.place.lat, lonEast: r.place.place.lonEast, zodiac,
           }, { vedic: include_vedic ?? zodiac.startsWith("sidereal") }));
+        }
+        if (r.place.place || wantNodeTransits || aspectTable !== undefined) {
+          if (aspectTable !== undefined || wantNodeTransits) {
+            ctxOpts.transits = transitAspects(r.chart, engine, targetJd, {
+              maxOrb: 3,
+              zodiac,
+              ...(aspectTable ? { aspects: aspectTable } : {}),
+              ...(wantNodeTransits ? { includeNode: true } : {}),
+            });
+          }
+          if (wantNodeTransits) {
+            ctxOpts.transitHouses = transitHouses(r.chart, engine, targetJd, {
+              zodiac,
+              includeNode: true,
+            }).map(({ body, house }) => ({ body, house }));
+          }
+        }
+        if (wantSolarReturn) {
+          const srHits = solarReturn(engine, natalJd, targetJd - 368, targetJd + 0.001, zodiac);
+          const srJd = srHits.filter((jd) => jd <= targetJd + 1e-4).at(-1) ?? srHits[0];
+          if (srJd !== undefined) {
+            const srLat = solar_return_lat ?? baseLat;
+            const srLon = solar_return_lon ?? baseLon;
+            ctxOpts.solarReturn = engine.chartAt(srJd, srLat, srLon, {
+              houseSystem: reqHs, zodiac,
+            });
+            solarReturnUtc = isoFromJd(srJd);
+          }
+        }
+        if (wantLunarReturn) {
+          const lrHits = lunarReturn(engine, natalJd, targetJd - 29, targetJd + 0.001, zodiac);
+          const lrJd = lrHits.filter((jd) => jd <= targetJd + 1e-4).at(-1) ?? lrHits[0];
+          if (lrJd !== undefined) {
+            const lrLat = lunar_return_lat ?? baseLat;
+            const lrLon = lunar_return_lon ?? baseLon;
+            ctxOpts.lunarReturn = engine.chartAt(lrJd, lrLat, lrLon, {
+              houseSystem: reqHs, zodiac,
+            });
+            lunarReturnUtc = isoFromJd(lrJd);
+          }
+        }
+        if (wantProgressions) {
+          const pJd = progressedJd(natalJd, targetJd);
+          ctxOpts.progressed = engine.chartAt(pJd, baseLat, baseLon, {
+            houseSystem: reqHs, zodiac,
+          });
+          if (prog_max_orb !== undefined) ctxOpts.progMaxOrb = prog_max_orb;
+          progressedJdUtc = isoFromJd(pJd);
+        }
+        if (wantSolarArc) {
+          solarArcDeg = solarArc(engine, natalJd, targetJd, undefined, zodiac);
+          ctxOpts.solarArcDeg = solarArcDeg;
+          if (solar_arc_max_orb !== undefined) ctxOpts.solarArcMaxOrb = solar_arc_max_orb;
         }
       }
       const ctx = interpretationContext(r.chart, ctxOpts);
-      const brief = chartBrief(ctx, { limit });
+      const brief = chartBrief(ctx, {
+        limit,
+        ...(kinds?.length ? { kinds: kinds as FactKind[] } : {}),
+      });
       const framing = realmFraming(realm, r.time.certainty);
       return text({
         realm, via: r.via, certainty: r.time.certainty,
@@ -2918,6 +3202,10 @@ export function buildServer(
         ...(zodiac !== "tropical" ? { zodiac } : {}),
         ...(framing ? { framing } : {}),
         ...(targetUtc ? { target_utc: targetUtc } : {}),
+        ...(solarReturnUtc ? { solar_return_utc: solarReturnUtc } : {}),
+        ...(lunarReturnUtc ? { lunar_return_utc: lunarReturnUtc } : {}),
+        ...(progressedJdUtc ? { progressed_jd_utc: progressedJdUtc } : {}),
+        ...(solarArcDeg !== undefined ? { solar_arc_deg: r2(solarArcDeg) } : {}),
         total_facts: ctx.atoms.length, facts: brief.facts, brief: brief.prompt,
       });
     }
@@ -3160,7 +3448,7 @@ export function buildServer(
       wanted: z.array(z.object({
         a: z.string().describe("first body, snake_case"),
         b: z.string().describe("second body, snake_case"),
-        aspect: aspectName,
+        aspect: majorAspectName,
       })).min(1).describe("aspects to reward when close to exact"),
       step_hours: z.number().positive().default(6).describe("sampling step in hours (default 6)"),
       avoid_void_moon: z.boolean().default(false).describe("penalize a void-of-course Moon"),

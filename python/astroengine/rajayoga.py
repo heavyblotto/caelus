@@ -134,3 +134,25 @@ def dhana_yogas_at(engine, natal_jd, lat, lon_east, zodiac="sidereal:lahiri"):
     """Dhana yogas of a natal chart."""
     signs, asc_sign = _signs_of(engine, natal_jd, lat, lon_east, zodiac)
     return dhana_yogas(signs, asc_sign)
+
+
+def raja_dhana_enrichment_at(engine, natal_jd, lat, lon_east,
+                             zodiac="sidereal:lahiri"):
+    """Combined Raja/Dhana yoga detection with deduplicated, sorted lord lists
+    for enrichment projection (mirrors TS `enrichContextOptions`)."""
+    signs, asc_sign = _signs_of(engine, natal_jd, lat, lon_east, zodiac)
+    raja = raja_yogas(signs, asc_sign)
+    dhana = dhana_yogas(signs, asc_sign)
+    yk = yogakarakas(asc_sign)
+    yogas = []
+    if raja:
+        yogas.append({
+            "yoga": "raja",
+            "planets": sorted({lord for y in raja for lord in y["lords"]}),
+        })
+    if dhana:
+        yogas.append({
+            "yoga": "dhana",
+            "planets": sorted({lord for y in dhana for lord in y["lords"]}),
+        })
+    return {"raja": raja, "dhana": dhana, "yogakarakas": yk, "yogas": yogas}

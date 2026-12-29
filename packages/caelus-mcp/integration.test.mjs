@@ -227,6 +227,177 @@ if (failures && !reference) console.error(`\nIf these changes are intended, re-m
 
   const badAuditCtx = await raw("audit_chronosense_cursor", { cursor: { clock_id: "deadbeef", turn: 1 } });
   assert(badAuditCtx.isError === true, "guard: audit_chronosense_cursor missing envelope and coords rejected");
+
+  // Waves 4-10 guards
+  const natalBase = { date: "1990-06-10T14:30:00Z", lat: 27.95, lon: -82.46 };
+  for (const flag of ["include_solar_return", "include_lunar_return", "include_progressions", "include_solar_arc", "include_node_transits"]) {
+    const missingTarget = await raw("chart_facts", { ...natalBase, [flag]: true });
+    assert(missingTarget.isError === true, `guard: chart_facts ${flag} without target_date rejected`);
+  }
+  const halfReloc = await raw("chart_facts", { ...natalBase, relocated_lat: 40.71 });
+  assert(halfReloc.isError === true, "guard: chart_facts relocated_lat without relocated_lon rejected");
+  const halfSr = await raw("chart_facts", { ...natalBase, target_date: "2026-08-01T00:00:00Z", solar_return_lat: 40.71 });
+  assert(halfSr.isError === true, "guard: chart_facts solar_return_lat without solar_return_lon rejected");
+  const halfLr = await raw("chart_facts", { ...natalBase, target_date: "2026-08-01T00:00:00Z", lunar_return_lat: 40.71 });
+  assert(halfLr.isError === true, "guard: chart_facts lunar_return_lat without lunar_return_lon rejected");
+  const badAspect = await raw("transits", { ...natalBase, transit_date: "2026-06-12T00:00:00Z", aspects: ["not_an_aspect"] });
+  assert(badAspect.isError === true, "guard: transits invalid aspect name rejected");
+}
+
+// --------------------------------------------------------- Waves 4-10 MCP parity
+{
+  const ada = { date: "1990-06-10T14:30:00Z", lat: 27.95, lon: -82.46 };
+  const ben = { date: "1988-03-21T06:00:00Z", lat: 40.71, lon: -74.01 };
+  const transitDate = "2026-06-12T00:00:00Z";
+  const nodalReturnDate = "2009-01-19T14:30:00Z";
+
+  // 1. transits: minor aspects (tier_a, tier_b, explicit list) + include_node + schema validation
+  const trDef = await call("transits", { ...ada, transit_date: transitDate });
+  const trMaj = await call("transits", { ...ada, transit_date: transitDate, aspects: "major" });
+  assert(deepEq(trDef, trMaj), "waves4-10 transits: aspects='major' deep-equals default");
+
+  for (const preset of ["tier_a", "tier_b", ["semisextile", "quincunx"]]) {
+    const tr = await call("transits", { ...ada, transit_date: transitDate, aspects: preset });
+    const parsed = OUTPUT_SCHEMAS.transits.safeParse(tr);
+    assert(parsed.success, `waves4-10 transits schema (${JSON.stringify(preset)}): ${parsed.success ? "" : JSON.stringify(parsed.error.issues)}`);
+  }
+  const trTierA = await call("transits", { ...ada, transit_date: transitDate, aspects: "tier_a" });
+  const trTierB = await call("transits", { ...ada, transit_date: transitDate, aspects: "tier_b" });
+  assert(trTierA.aspects_to_natal.length > trDef.aspects_to_natal.length, "waves4-10 transits: tier_a adds minor hits");
+  assert(trTierB.aspects_to_natal.length > trTierA.aspects_to_natal.length, "waves4-10 transits: tier_b adds more minor hits");
+  assert(trTierA.aspects_to_natal.some((h) => h.aspect === "semisextile" || h.aspect === "quincunx"), "waves4-10 transits: tier_a emits semisextile/quincunx");
+  assert(trTierB.aspects_to_natal.some((h) => ["semisquare", "quintile", "sesquiquadrate", "biquintile"].includes(h.aspect)),
+    "waves4-10 transits: tier_b emits Tier B minor aspects");
+
+  const trNodeTrue = await call("transits", { ...ada, transit_date: nodalReturnDate, orb: 5, include_node: true, aspects: "tier_a" });
+  const trNodeFalse = await call("transits", { ...ada, transit_date: nodalReturnDate, orb: 5, include_node: false, aspects: "tier_a" });
+  assert(OUTPUT_SCHEMAS.transits.safeParse(trNodeTrue).success, "waves4-10 transits include_node=true validates");
+  assert(OUTPUT_SCHEMAS.transits.safeParse(trNodeFalse).success, "waves4-10 transits include_node=false validates");
+  assert("true_node" in trNodeTrue.transiting && !("mean_node" in trNodeTrue.transiting),
+    "waves4-10 transits include_node=true: single true_node in transiting");
+  assert(trNodeTrue.aspects_to_natal.some((h) => h.t === "true_node" && h.n === "true_node" && h.aspect === "conjunction"),
+    "waves4-10 transits include_node=true: emits nodal return conjunction");
+  assert(!("true_node" in trNodeFalse.transiting) && !("mean_node" in trNodeFalse.transiting),
+    "waves4-10 transits include_node=false: excludes transiting nodes");
+  assert(!trNodeFalse.aspects_to_natal.some((h) => h.t === "true_node" || h.t === "mean_node"),
+    "waves4-10 transits include_node=false: no transiting node aspects");
+
+  // 2. synastry: minor aspects (tier_a, tier_b) + include_node + schema validation
+  const synDef = await call("synastry", { a: ada, b: ben });
+  const synMaj = await call("synastry", { a: ada, b: ben, aspects: "major", include_node: false });
+  assert(deepEq(synDef, synMaj), "waves4-10 synastry: major + include_node=false deep-equals default");
+
+  const synTierA = await call("synastry", { a: ada, b: ben, aspects: "tier_a" });
+  const synTierB = await call("synastry", { a: ada, b: ben, aspects: "tier_b" });
+  const synNode = await call("synastry", { a: ada, b: ben, include_node: true });
+  assert(OUTPUT_SCHEMAS.synastry.safeParse(synTierA).success, "waves4-10 synastry tier_a validates");
+  assert(OUTPUT_SCHEMAS.synastry.safeParse(synTierB).success, "waves4-10 synastry tier_b validates");
+  assert(OUTPUT_SCHEMAS.synastry.safeParse(synNode).success, "waves4-10 synastry include_node validates");
+  assert(synTierA.inter_aspects.length > synDef.inter_aspects.length
+    && synTierA.inter_aspects.some((h) => h.aspect === "semisextile" || h.aspect === "quincunx"),
+    "waves4-10 synastry: tier_a adds minor inter-aspects");
+  assert(synTierB.inter_aspects.length > synTierA.inter_aspects.length
+    && synTierB.inter_aspects.some((h) => ["semisquare", "quintile", "sesquiquadrate", "biquintile"].includes(h.aspect)),
+    "waves4-10 synastry: tier_b adds Tier B inter-aspects");
+  assert(synNode.inter_aspects.some((h) => h.a === "true_node" || h.b === "true_node")
+    && !synNode.inter_aspects.some((h) => h.a === "mean_node" || h.b === "mean_node"),
+    "waves4-10 synastry: include_node adds true_node without mean_node duplicate");
+  assert(synTierA.total_facts > synDef.total_facts && synNode.total_facts > synDef.total_facts,
+    "waves4-10 synastry: minor aspects and node expand total_facts");
+
+  // 3. composite: opt-in composite_aspects with major / tier_a / tier_b + schema validation
+  const compDef = await call("composite", { a: ada, b: ben });
+  assert(compDef.composite_aspects === undefined, "waves4-10 composite: default omits composite_aspects");
+  const compMaj = await call("composite", { a: ada, b: ben, include_aspects: true });
+  const compTierA = await call("composite", { a: ada, b: ben, aspects: "tier_a" });
+  const compTierB = await call("composite", { a: ada, b: ben, aspects: "tier_b" });
+  assert(OUTPUT_SCHEMAS.composite.safeParse(compMaj).success, "waves4-10 composite include_aspects validates");
+  assert(OUTPUT_SCHEMAS.composite.safeParse(compTierA).success, "waves4-10 composite tier_a validates");
+  assert(OUTPUT_SCHEMAS.composite.safeParse(compTierB).success, "waves4-10 composite tier_b validates");
+  assert(Array.isArray(compMaj.composite_aspects) && compMaj.composite_aspects.length > 0,
+    "waves4-10 composite: include_aspects returns composite_aspects");
+  assert(compTierA.composite_aspects.length > compMaj.composite_aspects.length
+    && compTierA.composite_aspects.some((h) => h.aspect === "semisextile" || h.aspect === "quincunx"),
+    "waves4-10 composite: tier_a adds minor composite_aspects");
+  assert(compTierB.composite_aspects.length > compTierA.composite_aspects.length
+    && compTierB.composite_aspects.some((h) => ["semisquare", "quintile", "sesquiquadrate", "biquintile"].includes(h.aspect)),
+    "waves4-10 composite: tier_b adds Tier B composite_aspects");
+
+  // 4. chart_facts: returnChart, locational, progression, solarArc, south_node, lilith, custom aspects, node transits
+  const cfBase = await call("chart_facts", { ...ada, limit: 200 });
+  assert(!cfBase.facts.some((f) => f.kind === "returnChart" || f.kind === "locational" || f.kind === "progression" || f.kind === "solarArc"),
+    "waves4-10 chart_facts: default omits Waves 4-10 projection kinds");
+  assert(!cfBase.facts.some((f) => f.id === "placement:south_node"), "waves4-10 chart_facts: default omits south_node");
+  assert(!cfBase.facts.some((f) => f.id.includes("lilith")), "waves4-10 chart_facts: default omits lilith");
+
+  // Solar + Lunar return charts
+  const cfRet = await call("chart_facts", {
+    ...ada,
+    target_date: "2026-08-01T00:00:00Z",
+    include_solar_return: true,
+    solar_return_lat: 51.5, solar_return_lon: -0.12,
+    include_lunar_return: true,
+    lunar_return_lat: 35.68, lunar_return_lon: 139.69,
+    kinds: ["returnChart"],
+    limit: 20,
+  });
+  assert(typeof cfRet.solar_return_utc === "string" && typeof cfRet.lunar_return_utc === "string",
+    "waves4-10 chart_facts: reports solar_return_utc and lunar_return_utc");
+  assert(cfRet.facts.length === 5
+    && ["returnChart:solar:asc", "returnChart:solar:sun", "returnChart:solar:moon", "returnChart:lunar:asc", "returnChart:lunar:moon"]
+      .every((id) => cfRet.facts.some((f) => f.id === id)),
+    `waves4-10 chart_facts: emits all 5 returnChart atoms (got ${cfRet.facts.map((f) => f.id).join(", ")})`);
+
+  // Locational (relocated + ACG lines)
+  const cfLoc = await call("chart_facts", {
+    ...ada,
+    relocated_lat: 40.71, relocated_lon: -74.01, acg_max_orb: 5,
+    kinds: ["locational"],
+    limit: 50,
+  });
+  assert(cfLoc.facts.some((f) => f.id === "locational:relocated:asc")
+    && cfLoc.facts.some((f) => f.id === "locational:relocated:mc"),
+    "waves4-10 chart_facts: emits relocated asc and mc atoms");
+
+  // Progressions + Solar Arc
+  const cfProgSa = await call("chart_facts", {
+    ...ada,
+    target_date: "2026-06-10T14:30:00Z",
+    include_progressions: true, prog_max_orb: 3,
+    include_solar_arc: true, solar_arc_max_orb: 3,
+    kinds: ["progression", "solarArc"],
+    limit: 100,
+  });
+  assert(typeof cfProgSa.progressed_jd_utc === "string" && typeof cfProgSa.solar_arc_deg === "number",
+    "waves4-10 chart_facts: reports progressed_jd_utc and solar_arc_deg");
+  assert(cfProgSa.facts.some((f) => f.id === "progression:sun")
+    && cfProgSa.facts.some((f) => f.id === "progression:moon")
+    && cfProgSa.facts.some((f) => f.id === "progression:lunation"),
+    "waves4-10 chart_facts: emits progression sun, moon, lunation");
+  assert(cfProgSa.facts.some((f) => f.kind === "solarArc"),
+    "waves4-10 chart_facts: emits solarArc atoms");
+
+  // South node + Lilith + Tier B aspects + node transits
+  const cfNodes = await call("chart_facts", {
+    ...ada,
+    target_date: nodalReturnDate,
+    include_south_node: true,
+    include_lilith_aspects: true,
+    lilith_aspects: "tier_b",
+    aspects: "tier_b",
+    include_node_transits: true,
+    limit: 300,
+  });
+  assert(cfNodes.facts.some((f) => f.id === "placement:south_node"),
+    "waves4-10 chart_facts: include_south_node emits placement:south_node");
+  assert(cfNodes.facts.some((f) => f.kind === "aspect" && f.id.includes("mean_lilith")),
+    "waves4-10 chart_facts: include_lilith_aspects emits mean_lilith aspect atoms");
+  assert(cfNodes.facts.some((f) => f.kind === "transit" && f.id.startsWith("transit:true_node~")),
+    "waves4-10 chart_facts: include_node_transits emits transiting true_node atoms");
+  assert(cfNodes.facts.some((f) => f.kind === "transitHouse" && f.id.startsWith("transitHouse:true_node:")),
+    "waves4-10 chart_facts: include_node_transits emits transitHouse:true_node atom");
+  assert(cfNodes.facts.some((f) => f.kind === "transit" && /(semisextile|quincunx|semisquare|quintile|sesquiquadrate|biquintile)$/.test(f.id)),
+    "waves4-10 chart_facts: aspects='tier_b' emits minor transit atoms");
 }
 
 // --------------------------------------------------------- chart widget (MCP Apps)

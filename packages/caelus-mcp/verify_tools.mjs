@@ -13,9 +13,11 @@ import { dirname, join } from "node:path";
 import { createRequire } from "node:module";
 import { writeFileSync } from "node:fs";
 import {
-  Engine, BODIES, julianDay, mod, aspectPhase, solarPhase, ASPECTS,
-  solarReturn, progressedLongitude, directedLongitude, solarArc,
-  compositeLongitudes, davisonParams, dignityOf, isDayChart, planetarySect, inSect,
+  Engine, BODIES, julianDay, mod, aspectPhase, solarPhase, ASPECTS, DEFAULT_ORBS, QUERY_ASPECTS,
+  solarReturn, lunarReturn, progressedLongitude, directedLongitude, solarArc, progressedJd,
+  compositeLongitudes, compositeAspects, davisonParams, dignityOf, isDayChart, planetarySect, inSect,
+  interpretationContext,
+  transitAspects, transitHouses,
   lots, HERMETIC_LOTS,
   profectionAt, firdaria, firdariaActive,
   zrRelease, zrAt, SIGNS, canonicalDigest, chartDigest,
@@ -1518,6 +1520,200 @@ const assertExactHits = (hits, body, targetLonAt, angle, label, tolDeg = 0.02) =
     arguments: { cursor: validCursor },
   });
   assert(missingCtx.isError === true, "audit_chronosense_cursor: missing envelope and date/lat/lon rejected");
+}
+
+// --------------------------------------------------- Waves 4-10 MCP parity oracle
+{
+  const TIER_B = {
+    conjunction: 0, semisextile: 30, semisquare: 45, sextile: 60, quintile: 72,
+    square: 90, trine: 120, sesquiquadrate: 135, biquintile: 144, quincunx: 150, opposition: 180,
+  };
+  const ada = { date: "1990-06-10T14:30:00Z", lat: 27.95, lon: -82.46 };
+  const ben = { date: "1988-03-21T06:00:00Z", lat: 40.71, lon: -74.01 };
+  const jdA = jdFromIso(ada.date);
+  const jdB = jdFromIso(ben.date);
+  const chartA = eng.chartAt(jdA, ada.lat, ada.lon, { houseSystem: "placidus" });
+  const chartB = eng.chartAt(jdB, ben.lat, ben.lon, { houseSystem: "placidus" });
+
+  // 1. transits oracle: include_node + custom aspects match transitAspects / transitHouses
+  {
+    const returnIso = "2009-01-19T14:30:00Z";
+    const returnJd = jdFromIso(returnIso);
+    const gotTrue = await call("transits", { ...ada, transit_date: returnIso, orb: 5, aspects: "tier_a", include_node: true });
+    const expAspects = transitAspects(chartA, eng, returnJd, { maxOrb: 5, aspects: QUERY_ASPECTS, includeNode: true });
+    const expHouses = transitHouses(chartA, eng, returnJd, { includeNode: true });
+    assert(Object.keys(gotTrue.transiting).length === expHouses.length
+      && expHouses.every((h) => gotTrue.transiting[h.body]?.natal_house === h.house),
+      "waves4-10 transits oracle: include_node=true transiting houses match transitHouses");
+    assert(gotTrue.aspects_to_natal.length === expAspects.length
+      && expAspects.every((e, i) => {
+        const g = gotTrue.aspects_to_natal[i];
+        return g.t === e.transit && g.n === e.natal && g.aspect === e.aspect
+          && Math.abs(g.orb - r2(e.orb)) < 1e-9 && g.applying === (e.phase === "applying");
+      }),
+      "waves4-10 transits oracle: include_node=true + tier_a hits match transitAspects");
+
+    const gotFalse = await call("transits", { ...ada, transit_date: returnIso, orb: 5, aspects: "tier_b", include_node: false });
+    const expFalse = transitAspects(chartA, eng, returnJd, { maxOrb: 5, aspects: TIER_B, includeNode: false });
+    assert(gotFalse.aspects_to_natal.length === expFalse.length,
+      `waves4-10 transits oracle: include_node=false + tier_b count (${gotFalse.aspects_to_natal.length} vs ${expFalse.length})`);
+  }
+
+  // 2. synastry oracle: aspects + include_node match synastryAspects
+  {
+    const sA = await call("synastry", { a: ada, b: ben, orb: 4, aspects: "tier_a", include_node: true });
+    const expA = synastryAspects(chartA, chartB, 4, DEFAULT_ORBS, { aspects: QUERY_ASPECTS, includeNode: true });
+    assert(sA.inter_aspects.length === expA.length
+      && expA.every((e, i) => sA.inter_aspects[i].a === e.a && sA.inter_aspects[i].b === e.b
+        && sA.inter_aspects[i].aspect === e.aspect && Math.abs(sA.inter_aspects[i].orb - r2(e.orb)) < 1e-9),
+      "waves4-10 synastry oracle: tier_a + include_node matches synastryAspects");
+
+    const sB = await call("synastry", { a: ada, b: ben, orb: 3, aspects: "tier_b" });
+    const expB = synastryAspects(chartA, chartB, 3, DEFAULT_ORBS, { aspects: TIER_B });
+    assert(sB.inter_aspects.length === expB.length,
+      `waves4-10 synastry oracle: tier_b count matches synastryAspects (${sB.inter_aspects.length} vs ${expB.length})`);
+  }
+
+  // 3. composite oracle: composite_aspects matches compositeAspects
+  {
+    const cMaj = await call("composite", { a: ada, b: ben, include_aspects: true });
+    const expMaj = compositeAspects(eng, jdA, jdB, BODIES);
+    assert(JSON.stringify(cMaj.composite_aspects) === JSON.stringify(expMaj),
+      "waves4-10 composite oracle: include_aspects matches compositeAspects (major)");
+
+    const cTierA = await call("composite", { a: ada, b: ben, aspects: "tier_a" });
+    const expTierA = compositeAspects(eng, jdA, jdB, BODIES, { aspects: QUERY_ASPECTS });
+    assert(JSON.stringify(cTierA.composite_aspects) === JSON.stringify(expTierA),
+      "waves4-10 composite oracle: tier_a matches compositeAspects(QUERY_ASPECTS)");
+
+    const cTierB = await call("composite", { a: ada, b: ben, aspects: "tier_b" });
+    const expTierB = compositeAspects(eng, jdA, jdB, BODIES, { aspects: TIER_B });
+    assert(JSON.stringify(cTierB.composite_aspects) === JSON.stringify(expTierB),
+      "waves4-10 composite oracle: tier_b matches compositeAspects(TIER_B)");
+  }
+
+  // 4. chart_facts oracle: returnChart (solar + lunar with custom coords)
+  {
+    const targetIso = "2026-08-01T00:00:00Z";
+    const targetJd = jdFromIso(targetIso);
+    const srLat = 51.5, srLon = -0.12;
+    const lrLat = 35.68, lrLon = 139.69;
+    const res = await call("chart_facts", {
+      ...ada,
+      target_date: targetIso,
+      include_solar_return: true, solar_return_lat: srLat, solar_return_lon: srLon,
+      include_lunar_return: true, lunar_return_lat: lrLat, lunar_return_lon: lrLon,
+      kinds: ["returnChart"], limit: 20,
+    });
+    const srJd = solarReturn(eng, jdA, targetJd - 368, targetJd + 0.001).filter((t) => t <= targetJd + 1e-4).at(-1);
+    const lrJd = lunarReturn(eng, jdA, targetJd - 29, targetJd + 0.001).filter((t) => t <= targetJd + 1e-4).at(-1);
+    const srChart = eng.chartAt(srJd, srLat, srLon, { houseSystem: "placidus" });
+    const lrChart = eng.chartAt(lrJd, lrLat, lrLon, { houseSystem: "placidus" });
+    const expCtx = interpretationContext(chartA, { solarReturn: srChart, lunarReturn: lrChart });
+    const expRc = expCtx.atoms.filter((a) => a.kind === "returnChart");
+    assert(res.facts.length === expRc.length
+      && expRc.every((e) => res.facts.some((g) => g.id === e.id && g.text === e.text)),
+      "waves4-10 chart_facts oracle: returnChart atoms match interpretationContext");
+  }
+
+  // 5. chart_facts oracle: locational (relocated chart putting natal Sun tightly on MC + acg_max_orb)
+  {
+    let bestLon = 0;
+    let bestOrb = 999;
+    const sunLon = chartA.bodies.sun.lon;
+    for (let lon = -180; lon < 180; lon += 0.5) {
+      const c = eng.chartAt(jdA, 40.71, lon, { houseSystem: "placidus" });
+      const orb = Math.abs(mod(sunLon - c.angles.mc + 180, 360) - 180);
+      if (orb < bestOrb) { bestOrb = orb; bestLon = lon; }
+    }
+    const relChart = eng.chartAt(jdA, 40.71, bestLon, { houseSystem: "placidus" });
+    const expCtx = interpretationContext(chartA, { relocated: relChart, acgMaxOrb: 1.5 });
+    const expLoc = expCtx.atoms.filter((a) => a.kind === "locational");
+    const res = await call("chart_facts", {
+      ...ada, relocated_lat: 40.71, relocated_lon: bestLon, acg_max_orb: 1.5,
+      kinds: ["locational"], limit: 50,
+    });
+    assert(res.facts.some((f) => f.id === "locational:line:sun:mc"),
+      "waves4-10 chart_facts oracle: relocated Sun MC line fires");
+    assert(res.facts.length === expLoc.length
+      && expLoc.every((e) => res.facts.some((g) => g.id === e.id && g.text === e.text)),
+      "waves4-10 chart_facts oracle: locational atoms match interpretationContext");
+  }
+
+  // 6. chart_facts oracle: progression + solarArc
+  {
+    const targetIso = "2026-06-10T14:30:00Z";
+    const targetJd = jdFromIso(targetIso);
+    const pChart = eng.chartAt(progressedJd(jdA, targetJd), ada.lat, ada.lon, { houseSystem: "placidus" });
+    const arcDeg = solarArc(eng, jdA, targetJd);
+    const expCtx = interpretationContext(chartA, {
+      progressed: pChart, progMaxOrb: 2.5,
+      solarArcDeg: arcDeg, solarArcMaxOrb: 2.5,
+    });
+    const expAtoms = expCtx.atoms.filter((a) => a.kind === "progression" || a.kind === "solarArc");
+    const res = await call("chart_facts", {
+      ...ada, target_date: targetIso,
+      include_progressions: true, prog_max_orb: 2.5,
+      include_solar_arc: true, solar_arc_max_orb: 2.5,
+      kinds: ["progression", "solarArc"], limit: 100,
+    });
+    assert(Math.abs(res.solar_arc_deg - r2(arcDeg)) < 1e-9,
+      "waves4-10 chart_facts oracle: solar_arc_deg matches solarArc()");
+    assert(res.facts.length === expAtoms.length
+      && expAtoms.every((e) => res.facts.some((g) => g.id === e.id && g.text === e.text)),
+      "waves4-10 chart_facts oracle: progression and solarArc atoms match interpretationContext");
+  }
+
+  // 7. chart_facts oracle: south_node + lilith_aspects + nodeAspects + include_node_transits
+  {
+    const returnIso = "2009-01-19T14:30:00Z";
+    const returnJd = jdFromIso(returnIso);
+    const chartWithLilith = eng.chartAt(jdA, ada.lat, ada.lon, {
+      houseSystem: "placidus",
+      bodies: ["mean_lilith", "true_lilith"],
+      aspects: QUERY_ASPECTS,
+      orbs: { ...DEFAULT_ORBS, semisextile: 2, quincunx: 2 },
+    });
+    const expCtx = interpretationContext(chartWithLilith, {
+      includeSouthNode: true,
+      nodeAspects: QUERY_ASPECTS,
+      includeLilithAspects: true,
+      lilithAspects: TIER_B,
+      transits: transitAspects(chartWithLilith, eng, returnJd, { maxOrb: 3, aspects: QUERY_ASPECTS, includeNode: true }),
+      transitHouses: transitHouses(chartWithLilith, eng, returnJd, { includeNode: true }).map(({ body, house }) => ({ body, house })),
+    });
+    const res = await call("chart_facts", {
+      ...ada,
+      target_date: returnIso,
+      include_south_node: true,
+      include_lilith_aspects: true,
+      lilith_aspects: "tier_b",
+      aspects: "tier_a",
+      include_node_transits: true,
+      limit: 300,
+    });
+    const expSn = expCtx.atoms.find((a) => a.id === "placement:south_node");
+    const gotSn = res.facts.find((f) => f.id === "placement:south_node");
+    assert(gotSn && gotSn.text === expSn.text,
+      `waves4-10 chart_facts oracle: placement:south_node matches (${gotSn?.text} vs ${expSn?.text})`);
+
+    const expLilith = expCtx.atoms.filter((a) => a.kind === "aspect" && a.bodies.includes("mean_lilith"));
+    const gotLilith = res.facts.filter((f) => f.kind === "aspect" && f.id.includes("mean_lilith"));
+    assert(expLilith.length > 0 && gotLilith.length === expLilith.length
+      && expLilith.every((e) => gotLilith.some((g) => g.id === e.id && g.text === e.text)),
+      `waves4-10 chart_facts oracle: mean_lilith aspects match (${gotLilith.length} vs ${expLilith.length})`);
+
+    const expTNode = expCtx.atoms.filter((a) => a.kind === "transit" && a.transit === "true_node");
+    const gotTNode = res.facts.filter((f) => f.kind === "transit" && f.id.startsWith("transit:true_node~"));
+    assert(expTNode.length > 0 && gotTNode.length === expTNode.length
+      && expTNode.every((e) => gotTNode.some((g) => g.id === e.id && g.text === e.text)),
+      `waves4-10 chart_facts oracle: transiting true_node atoms match (${gotTNode.length} vs ${expTNode.length})`);
+
+    const expTHNode = expCtx.atoms.find((a) => a.kind === "transitHouse" && a.body === "true_node");
+    const gotTHNode = res.facts.find((f) => f.kind === "transitHouse" && f.id.startsWith("transitHouse:true_node:"));
+    assert(gotTHNode && gotTHNode.id === expTHNode.id && gotTHNode.text === expTHNode.text,
+      "waves4-10 chart_facts oracle: transitHouse:true_node matches engine");
+  }
 }
 
 // ------------------------------------------------------------------- prompts

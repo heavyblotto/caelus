@@ -31,6 +31,42 @@ from .electional import aspect_phase, separation
 TRANSIT_ORB = 3.0
 SYNASTRY_ORB = 4.0
 
+# Named aspect tables and default minor orbs for custom `aspects` / `orbs`
+# callers (mirrors TS `QUERY_ASPECTS` and Wave 6-10 minor aspect support).
+QUERY_ASPECTS = {
+    "conjunction": 0.0,
+    "semisextile": 30.0,
+    "sextile": 60.0,
+    "square": 90.0,
+    "trine": 120.0,
+    "quincunx": 150.0,
+    "opposition": 180.0,
+}
+MINOR_ASPECTS = {
+    "semisextile": 30.0,
+    "semisquare": 45.0,
+    "quintile": 72.0,
+    "sesquiquadrate": 135.0,
+    "biquintile": 144.0,
+    "quincunx": 150.0,
+}
+EXTENDED_ASPECTS = {
+    **{k: float(v) for k, v in ASPECTS.items()},
+    **MINOR_ASPECTS,
+}
+DEFAULT_MINOR_ORBS = {
+    "semisextile": 2.0,
+    "semisquare": 2.0,
+    "quintile": 2.0,
+    "sesquiquadrate": 2.0,
+    "biquintile": 2.0,
+    "quincunx": 2.0,
+}
+EXTENDED_ORBS = {
+    **{k: float(v) for k, v in DEFAULT_ORBS.items()},
+    **DEFAULT_MINOR_ORBS,
+}
+
 _ANGLES = ("asc", "mc")
 _ASPECTABLE = [b for b in BODIES if b not in NOT_ASPECTABLE]
 _GROUPINGS = ("aspect", "pair", "kind", "point")
