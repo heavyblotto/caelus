@@ -858,14 +858,15 @@ export function b3Grid(): GridCell[] {
   }
 
   // composite aspects: unordered pairs of the composite chart's own bodies,
-  // 5 majors + 2 Tier A minors (semisextile, quincunx).
+  // 5 majors + 2 Tier A minors (semisextile, quincunx) + 4 Tier B minors
+  // (semisquare, quintile, sesquiquadrate, biquintile).
   // The relationship's chart has a geometry of its own, and it is read the
   // way a natal aspect is -- in the composite voice.
   for (let i = 0; i < PLACEMENT_BODIES.length; i++) {
     for (let j = i + 1; j < PLACEMENT_BODIES.length; j++) {
       const a = PLACEMENT_BODIES[i];
       const b = PLACEMENT_BODIES[j];
-      for (const aspect of TIER_A_ASPECTS) {
+      for (const aspect of ALL_NATAL_ASPECTS) {
         cells.push({
           id: `composite:aspect:${a}:${aspect}:${b}`,
           family: "composite-aspect",

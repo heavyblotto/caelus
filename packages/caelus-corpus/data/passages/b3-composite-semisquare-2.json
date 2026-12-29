@@ -1,0 +1,310 @@
+[
+  {
+    "id": "composite:aspect:mercury:semisquare:mars",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mercury",
+      "b": "mars",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mercury~mars:semisquare"
+    ],
+    "text": "Quick words and faster hands trip over each other in this connection. Ideas rarely finish settling before someone wants to act on them, and active chores have a knack for sparking sharp commentary mid-task. Inside the bond, thinking and pushing sit close enough to scrape. A routine question about directions, edits, or errands picks up a brisk edge that sounds like impatience even when nobody feels truly angry. Interrupting happens easily because the shared mind runs hot and expects immediate answers. Debates over method flare in small, crackling bursts: which route saves ten minutes, how a message should read, why a job took an extra step, or who forgot to send the confirmation. Rarely does that heat turn into a lasting rift. Instead, it lives as prickly micro-friction whenever the two of you rush a decision or talk past one another while busy. Humor often carries a dry, teasing bite, and playful banter can cross into brief defensiveness if someone feels rushed or corrected in front of others. Shared travel, group games, and deadline sprints all bring this rapid-fire rhythm to the surface fast. Yet the same restless grit gives the pairing real sharpness on tight projects and rapid troubleshooting. Sloppy logic gets spotted early, and vague talk rarely stalls a task for long. Friction eases once blunt phrasing stops being heard as hostility and quick action pauses long enough for one plain check-in. Naming who handles which step before anyone grabs the tools cuts out half the crosstalk. When your shared candor stays aimed at the actual snag rather than each other's tempo, crisp dialogue and brisk effort sharpen one another into nimble, high-energy teamwork."
+  },
+  {
+    "id": "composite:aspect:mercury:semisquare:jupiter",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mercury",
+      "b": "jupiter",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mercury~jupiter:semisquare"
+    ],
+    "text": "Sweeping claims bump right into sharp nitpicking whenever the two of you trade ideas. Big pictures and fine print sit at a restless angle inside this pairing, generating lively mental friction around scale, proof, and promises. One line of talk reaches for a bold theory, an ambitious trip, or an optimistic forecast; almost immediately, a tighter voice pokes at the math, the calendar, or the exact wording. The clash seldom feels mean. It reads more like intellectual static: mild exaggeration meeting stubborn fact-checking in the same conversation. Shared planning shows this pinch most plainly. A casual brainstorm gets mistaken for a firm commitment, or a sensible budget check sounds small-minded next to a bright mood. Swapping books, debating news, or sorting out travel logistics can bounce back and forth between breezy overconfidence and fussy corrections. Even telling a funny story to friends can spark minor side interruptions over whether an event happened in April or May, or whether a crowd numbered twenty people or fifty. Both instincts belong to the bond, which is why neither side wins for good. If broad enthusiasm runs unedited, small details slip through the cracks and create annoying cleanup later. If strict precision shuts down every big guess too early, conversation turns dry and cramped. The sweet spot is candid editing without smugness. Keeping rough brainstorming distinct from final commitments stops casual excitement from feeling like an empty promise. Across work projects, study, or ordinary kitchen-table debates, that tight rub between curiosity and scope keeps the pairing mentally awake. Your shared ideas grow stronger precisely because bold leaps have to survive plain questions, and plain facts keep getting stretched toward wider possibilities."
+  },
+  {
+    "id": "composite:aspect:mercury:semisquare:saturn",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mercury",
+      "b": "saturn",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mercury~saturn:semisquare"
+    ],
+    "text": "Plain conversation hits small, stubborn speed bumps inside this pairing. Casual remarks meet careful scrutiny, and spontaneous chatter can tighten up the moment schedules, standards, or serious choices enter the room. There is real respect for accuracy here, yet the bond also carries a dry, prickly streak around being misunderstood or caught out on a mistake. A quick check-in sometimes sounds like a cross-examination. A brief pause before replying can read as disapproval when the real cause is simply tired focus. Because this friction sits at close quarters, it shows up in minor habits rather than dramatic silences: double-checking a text for tone, repeating a point to be certain it landed, or getting irritated when an offhand guess is held to courtroom standards. Even sharing a new idea over coffee can draw an immediate list of risks before anyone says what works about it. Practical tasks like taxes, contracts, editing, and careful logistics actually suit this gritty mix well. Sloppy assumptions get caught early, and agreements tend to mean what they say. When a shared deadline or tricky paperwork lands on the table, both of you pull together with sober focus and little wasted talk. The snag arrives when caution crowds out lightness, making everyday chat feel like a committee meeting where every word goes on the record. Warmth returns fast whenever the two of you distinguish serious decisions from relaxed banter. Letting half-baked thoughts sit on the table without grading them right away takes much of the stiffness out of the air. Clear wording, modest humor, and honest pacing turn that nagging scrutiny into dependable clarity, giving joint plans a firm spine without freezing out easy company."
+  },
+  {
+    "id": "composite:aspect:mercury:semisquare:uranus",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mercury",
+      "b": "uranus",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mercury~uranus:semisquare"
+    ],
+    "text": "Just as a shared conversation settles into a straight line, a sharp left turn cuts across it. Conventional reasoning and restless originality rub against one another inside this bond, giving the two of you an alert, slightly jumpy mental rhythm. Sudden tangents, contrarian remarks, and unexpected flashes of insight pop up right in the middle of ordinary planning. On good days, that electric static makes talk riveting. Stale assumptions get punctured in five seconds, and stubborn puzzles yield to weird, clever shortcuts neither person might have spotted alone. Late-night brainstorming, fixing broken gear, or swapping odd articles brings out bright, quick laughter. On frayed days, the exact same snap turns tedious. Confirming a simple meeting time sparks a side debate about a better app, or an agreed plan gets scrapped at the last minute for a brighter notion. Neither side likes feeling pinned down by predictable scripts, yet constant pivots leave logistics half-finished and nerves slightly jangled. Clipped messages, erratic reply times, and devil's-advocate teasing can raise small spikes of irritation before anyone realizes how sharp the tone sounded. Sometimes a genuine point gets dismissed too quickly simply because it sounds conventional. What steadies the pairing is giving inventive riffs and basic logistics different lanes. Plain confirmation on dates, costs, and who brings what frees up the rest of the talk for wilder thinking without turning every errand into an experiment. Treating surprise ideas as raw material rather than a demand to overturn everything at once keeps this shared mind quick, candid, and inventive without rattling apart."
+  },
+  {
+    "id": "composite:aspect:mercury:semisquare:neptune",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mercury",
+      "b": "neptune",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mercury~neptune:semisquare"
+    ],
+    "text": "Clear statements have a knack for turning slippery in the space between the two of you. Straight facts and loose impressions brush against each other here, creating subtle, recurring snags around what was actually said versus what was assumed. A polite hint gets taken as a firm yes. A vague plan for later turns out to mean Tuesday to one side and next month to the other. None of this requires bad faith; the fog lives right inside the shared wiring, where imagination quietly fills in missing lines before anyone asks a follow-up question. Mild annoyance gathers when small mix-ups repeat around receipts, timings, or half-heard favors, especially if either side dodges a blunt correction to keep the mood gentle. A quick text can also carry twice the emotional static intended because tone is easy to misread when wording stays soft or indirect. At the same time, that porous edge brings real charm to creative projects, storytelling, music, and indirect humor. Subtle cues travel fast, and shared daydreams spark vivid riffs that a strictly literal pairing would miss. Listening closely to movies, books, or stray ideas often produces uncanny moments where both of you catch the same quiet undertone. Friction stays small once plain recaps become a normal part of shared life rather than a sign of distrust. Writing down exact numbers, dates, and terms keeps imaginative chatter from tripping over real-world errands. Checking whether a comment was a firm request or just thinking aloud clears up most static in ten seconds. Simple clarity handles the practical floor so imagination stays rich and playful without leaving annoying smudges on everyday trust."
+  },
+  {
+    "id": "composite:aspect:mercury:semisquare:pluto",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mercury",
+      "b": "pluto",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mercury~pluto:semisquare"
+    ],
+    "text": "Light remarks carry an unexpected hook in this bond. Everyday speech sits close to intense curiosity and guarded pride, so small questions often dig deeper than the moment called for. An offhand observation sounds pointed, or a casual shrug invites suspicion that something bigger is being held back. Inside the pairing, polite surface talk wears thin quickly. Both of you notice subtext, tone shifts, and small contradictions that other pairs glide right past. That keen radar shines during real research, honest problem-solving, or tough talks where fluff only wastes time. When a serious tangle needs sorting out, neither side settles for comforting excuses, and shared analysis often reaches the real root fast. It turns prickly, though, when ordinary errands or mild disagreements get pulled into a contest over who has the sharper read on the truth. Sarcasm lands heavier than meant, and a simple slip of the tongue can get dissected long after the topic should have closed. Quiet withholding creates just as much friction as blunt probing, because silence feels loaded rather than restful here. Even friendly gossip or family news can take on an oddly tense edge if someone feels pressed to reveal more than they meant to share. Proportion is what keeps this incisive edge constructive. Saying plainly what actually bothers you cuts through guesswork far faster than circling a topic with loaded hints. Likewise, letting a minor wording mistake pass without a full audit spares everyone unnecessary tension. Once depth is saved for issues that genuinely matter, conversation between the two of you gains rare honesty and piercing clarity without turning normal afternoons into an interrogation."
+  },
+  {
+    "id": "composite:aspect:mercury:semisquare:chiron",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mercury",
+      "b": "chiron",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mercury~chiron:semisquare"
+    ],
+    "text": "An ordinary choice of words can graze a tender nerve here without anyone aiming for it. Plain speech and an unguarded sore spot rub shoulders inside this bond, so small verbal slips sting sharper and linger longer than outside observers might guess. A hurried correction sounds dismissive. A clumsy joke lands too close to an old doubt about competence, voice, or being taken seriously. Sometimes the friction runs the opposite way: over-explaining every motive to prevent hurt feelings ends up making simple talks feel stiff and overly careful. Neither person wants cruelty, yet quick defensiveness can snap back the moment a phrase feels slightly off. Everyday tasks like editing a draft, reviewing a budget, or giving directions can abruptly lose their casual tone if someone hears criticism where only practical advice was meant. In shared projects, teaching, or candid check-ins, that acute sensitivity also holds real value. The pairing hears what is unspoken behind a hesitant remark and rarely settles for hollow cheerleading. Flippant fixes fall flat here; plain accuracy paired with steady patience works far better. When either of you has to name an awkward mistake or admit confusion, this bond rewards candor over polished fronts. Friction softens quickly when a clumsy remark can be owned directly without turning into a long trial, and when a stinging reply is recognized as a flinch rather than a calculated attack. Giving hard subjects a calm minute instead of firing off clipped replies keeps small misunderstandings from bruising deeper. Through ordinary honesty, the two of you shape a careful, unvarnished style of speech that names awkward truths clearly while treating raw spots with genuine steadiness."
+  },
+  {
+    "id": "composite:aspect:mercury:semisquare:true_node",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mercury",
+      "b": "true_node",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mercury~true_node:semisquare"
+    ],
+    "text": "Old conversational reflexes rarely fit where this pairing is actually heading. The quick shorthand the two of you rely on for daily facts, jokes, and routines sits at a slightly grating angle to the wider stretch of growth the bond invites. Small stalls show up whenever familiar banter nudges a real decision back into safe, well-worn grooves. A bold plan gets talked down into cautious trivia, or an unfamiliar social circle highlights habits of speaking that feel outdated the moment you step outside private shorthand. Nothing catastrophic happens in those moments; it is a nagging sense that your usual script is half a size too small for the room. Frustration also flickers when fresh ideas arrive faster than shared vocabulary can name them, producing awkward pauses or mildly impatient clarifying questions. One side may cling to a tidy label for a situation that has already changed, while the other grows restless with repeating the same tired recap. Yet that exact rub keeps the connection from coasting on stale inside jokes. Learning a new skill together, meeting outside perspectives, or updating how you sort practical choices wakes up the sharpest side of the bond. Curious questioning beats repeating old verdicts every time. Shared reading, travel, or tackling an unfamiliar project gives everyday talk fresh fuel so it stops circling familiar complaints. Whenever old phrasing stops matching current realities, revising the terms openly clears the static right away. Everyday talk stays alert, candid, and ready for wider rooms as soon as stale phrasing stops guarding old habits."
+  },
+  {
+    "id": "composite:aspect:venus:semisquare:mars",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "mars",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:venus~mars:semisquare"
+    ],
+    "text": "Warmth and friction share the same narrow hallway in what the two of you build together. Easy warmth sits right beside blunt appetite and competitive spark, creating a lively, slightly prickly charge across shared hours. Pleasure and urgency rarely ask for the same pace. One mood wants gracious comfort, good taste, and unhurried company; the next wants direct action, playful rivalry, or a crisp answer right now. Teasing holds real affection yet can clip half an inch too sharp when someone is tired or stressed. Choosing where to eat, splitting shared expenses, or collaborating on design work can turn into a quick tug-of-war over style and timing before both sides laugh it off. Even hosting guests or decorating a shared space brings out tiny clashes between wanting everything sleek and wanting it finished ten minutes ago. Because the heat is close-quarters rather than cold, sparks seldom signify deep dislike. Instead, minor irritation flares whenever courtesy feels slow or brisk initiative feels rough around the edges. That crackling edge also keeps dullness away. Shared outings, creative ventures, and ordinary errands stay animated, candid, and noticeably alive, with neither side drifting into polite boredom. Smooth sailing returns quickly when direct requests replace sulky hints and brisk moves leave a beat for basic warmth. Treating small clashes of taste or tempo as normal friction rather than personal slights keeps pride from hardening. Candid drive and genuine regard hold the floor together here, giving the bond real vitality and unmistakable warmth without flattening either side."
+  },
+  {
+    "id": "composite:aspect:venus:semisquare:jupiter",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "jupiter",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:venus~jupiter:semisquare"
+    ],
+    "text": "Too much of a good thing causes small, nagging snags inside this connection. Warmth, generosity, and big appetite crowd the same table here, nudging the pairing to overshoot comfort, budget, or plain proportion. A casual meal expands into an elaborate production with three extra dishes nobody asked for. A generous offer grows slightly lopsided when enthusiasm outruns what is easy to deliver later. Friction rarely arrives as stinginess or coldness; it shows up as mild clutter, stretched calendars, or quiet annoyance after cheerfulness glossed over a real preference. Both of you enjoy hospitality, lively culture, and big gestures, yet tastes and limits rub slightly out of tune whenever nobody calls a modest stop. One side may feel subtly pressured by grand plans, while the other feels pinched by practical trimming. Even praise and optimism can overshoot, leaving small daily kindnesses feeling oddly overshadowed by big promises or loud social plans. Shared trips, meals, and group dinners all show this upbeat wobble. High spirits carry the room right up until fatigue or the final bill brings a brief, prickly sigh. What keeps the atmosphere sweet is honest proportion rather than strict austerity. Saying plainly what actually fits the week, the wallet, or the mood spares everyone the mild hangover of overcommitment. Trimming an outing down by twenty percent often doubles the enjoyment. Across ordinary weekends, shared hospitality, or creative projects, that lighthearted rub teaches the bond where real abundance lives. Right-sized warmth spares the pair from chasing the grandest version of every moment, leaving generosity effortless and genuinely nourishing."
+  },
+  {
+    "id": "composite:aspect:venus:semisquare:saturn",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "saturn",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:venus~saturn:semisquare"
+    ],
+    "text": "Affection runs into a faint chill of restraint whenever practical pressures crowd the room. Warmth and strict accountability sit at a slightly scraping angle between the two of you. Care is genuine, and follow-through is steady, yet enjoyment can tighten up the second costs, rules, or unfinished obligations come into view. Praise gets rationed out carefully, as if too much softness might lower standards. A sensible concern about budgets or schedules lands cooler than intended, leaving a brief pinch of distance even when both sides mean well. Small habits show this friction clearly: hesitating to ask for a modest favor, keeping quiet score on effort, or letting tidy logistics squeeze out relaxed fun during busy stretches. Shared finances, household upkeep, or joint creative deadlines can make kindness feel oddly businesslike, as though appreciation only counts when it arrives wrapped in practical usefulness. None of that reduces how dependable the tie proves when plain support matters most. In hard stretches of ordinary life, reliability speaks loudly here. Its recurring snag is letting duty sound dry and treating leisure like a reward that must be earned twice over. Small, ungrudging gestures cut right through that stiffness. Naming appreciation out loud, instead of assuming reliable behavior says enough on its own, warms the air immediately. Setting aside plain, unhurried time without a checklist running underneath keeps closeness from feeling contractual. Reliability and warmth work far better as allies than rivals, lending loyalty an easy touch alongside its natural steadiness."
+  },
+  {
+    "id": "composite:aspect:venus:semisquare:uranus",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "uranus",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:venus~uranus:semisquare"
+    ],
+    "text": "Predictable routines make this pairing itch sooner than either person expects. Warm closeness and a sharp streak of independence sit at an edgy angle inside the bond, generating sudden little jolts whenever shared habits start feeling overly scripted. A cozy plan gets shaken up by an impulsive detour, a change of taste, or an abrupt wish for solo air. Nothing about that twitch signals indifference; it is the bond's reflex against going stale. Still, sudden shifts can pinch when one side expected quiet steadiness and got last-minute improvisation instead. Shared aesthetics, social circles, and spending habits carry an eclectic, slightly restless flair that refuses to follow standard templates. A predictable annual ritual or a fussy dress code can draw sharp resistance. By contrast, an unplanned stop at an odd market or a late dinner restores warmth in minutes. Closeness feels best when it stays voluntary and fresh rather than obligatory. Small irritations gather mostly around unspoken expectations: assuming every weekend looks identical, or disappearing without a quick note and calling it freedom. Clear signals solve far more here than tight rules ever could. Naming a wish for space plainly, without drama or sudden coldness, keeps autonomy from reading like rejection. Likewise, welcoming fresh venues, unusual hobbies, or flexible schedules feeds the bright side of the pairing's chemistry. Real breathing room beside genuine warmth turns novelty from a jolt into the very spark that keeps company vivid between the two of you."
+  },
+  {
+    "id": "composite:aspect:venus:semisquare:neptune",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "neptune",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:venus~neptune:semisquare"
+    ],
+    "text": "Sweet expectations quietly rub against ordinary reality across your shared hours. A gentle ideal of grace, beauty, and effortless rapport sits slightly out of alignment with daily logistics, bills, and plain human quirks. Because both sides dislike harshness, small letdowns tend to stay unspoken until a faint fog of disappointment settles in the corners. Someone hopes a preference will be intuited without asking. A shared purchase, trip, or social outing looks dreamy in theory and slightly messy in execution. Mild friction hides under polite smiles, showing up as subtle sulking, vague excuses, or fuzzy terms around favors and money. When nobody wants to break a soft mood by naming a plain limit, tiny resentments linger far longer than a clear five-minute talk would have lasted. Yet that same imaginative tenderness brings unmistakable poetry to the connection. Music, film, visual taste, and quiet kindness thrive in this soft light. They lend plain days an artistic glow that strictly practical bonds rarely touch. Shared meals, galleries, or quiet walks carry an easy sympathy that feels genuinely restorative. The catch is letting rosy wishes stand in for clear agreements. Plain, gentle honesty keeps enchantment from curdling into silent frustration. Asking directly for what feels good, and checking practical details like costs or timing before saying yes, protects the softer register instead of spoiling it. Meeting real-world imperfections with humor rather than quiet letdown turns appreciation into something sturdier than daydreaming: warm, imaginative, and grounded in what is actually present."
+  },
+  {
+    "id": "composite:aspect:venus:semisquare:pluto",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "pluto",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:venus~pluto:semisquare"
+    ],
+    "text": "Simple pleasures rarely stay light for long between the two of you. Warmth, taste, and shared resources sit close to intense stakes, so minor slights or everyday disagreements over value carry surprising sting. A small hesitation over a gift, a casual remark about someone else's approval, or an uneven split of shared costs can spark a quiet tug-of-war over control and loyalty. Neither side takes regard casually here. That gives the pairing keen focus, deep care, and real regard for what matters most. Those traits show up in creative work, family duties, and quiet hours alike. At close range, though, intensity breeds prickly micro-tests: checking whether care is fully reciprocated, guarding pride behind cool silence, or pushing a preference harder than the moment warrants. Possessiveness and stubborn taste show up in subtle ways long before anyone raises a voice. Even choosing music, splitting a check, or weighing in on an outside friendship can pick up a sharp undertone if old doubts about fairness creep in. Tension loosens whenever unspoken stakes get named plainly in daylight. Talking straight about money, favors, and expectations strips away the hidden pressure that makes small choices feel loaded. Letting minor preferences stay minor, instead of treating every dinner choice or creative edit as a referendum on regard, gives the room back its ease. Candor replaces quiet scorekeeping here, letting warmth carry real depth and fierce loyalty without cramping either person's freedom."
+  },
+  {
+    "id": "composite:aspect:venus:semisquare:chiron",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "chiron",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:venus~chiron:semisquare"
+    ],
+    "text": "Gestures meant to please sometimes miss by an inch and leave a sting behind. Warm regard and an unguarded tender place rub close together inside this pairing, making compliments, shared tastes, and small favors feel unexpectedly delicate. Praise can land awkwardly if either side quietly doubts whether it is fully meant. A casual decline of an invitation or a plain difference in taste pinches sharper than the moment deserves, stirring brief self-consciousness before anyone finds easy footing again. Buying gifts, splitting shared costs, or trading notes on a craft project can all spark tiny flinches around fairness and feeling valued. Because nobody wants to cause hurt, polite caution can creep in and make shared pleasure feel slightly rehearsed. Yet the very sensitivity that creates those small snags also cultivates rare perceptiveness. Both of you quickly notice when a room feels unfair, rushed, or performative, and hollow flattery holds zero appeal here. Real kindness in this bond is specific, modest, and unhurried: remembering a small detail, showing up cleanly, or admiring honest work without dressing it up. Friction fades fastest when awkward moments are met with plain warmth rather than embarrassed silence or dramatic apologies. Accepting that good intentions occasionally land clumsily takes the sharp edge off small missteps. Across ordinary meals, shared craft, or quiet support during rough weeks, steady candor replaces tiptoeing. In that honest space, regard between the two of you grows sturdy enough to welcome real imperfection without bruising every time a gesture comes out uneven."
+  },
+  {
+    "id": "composite:aspect:venus:semisquare:true_node",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "venus",
+      "b": "true_node",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:venus~true_node:semisquare"
+    ],
+    "text": "What feels easiest to enjoy together sits at a slightly awkward angle to what helps this tie mature. Cozy shared habits, polite harmony, and familiar pleasures tug gently against fresher aims and wider social horizons. Small friction pops up whenever keeping things smooth gets in the way of taking an unfamiliar step. An invitation into a new circle feels mildly inconvenient next to staying home with known comforts. A fairer split of resources or a bolder creative standard temporarily ruffles the easy grace both sides like to maintain. Neither impulse is wrong, yet staying purely inside comfortable routines leaves the pairing feeling slightly understretched, while forcing constant change dries out simple enjoyment. Minor irritation tends to show up around money, aesthetics, or social plans, where old preferences quietly resist updating. One side might hold onto a pleasant habit out of fondness while the shared situation quietly asks for wider reach, clearer terms, or different company. Adjusting those habits in modest steps works far better than waiting for restlessness to pile up. Fresh shared tastes, fairer arrangements, and occasional outings beyond the usual circuit keep affection connected to real growth rather than nostalgic repetition. Saying yes to a new spot or revising an old budget keeps the mood light. Neither shift has to feel like a slight. Warmth here does not have to stay frozen in whatever pattern felt pleasant at the start. Enjoyment stays graceful by adapting willingly alongside wider aims, steadily widening what the two of you value and shape together."
+  },
+  {
+    "id": "composite:aspect:mars:semisquare:jupiter",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mars",
+      "b": "jupiter",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mars~jupiter:semisquare"
+    ],
+    "text": "Restless ambition overshoots the mark in small, noisy ways whenever the two of you get moving. Raw drive and big confidence rub right against one another inside this bond, sparking brisk starts, bold wagers, and occasional collisions with plain limits. A weekend itinerary packs in two stops too many. A joint project launches at full sprint before anyone checks the supplies, the budget, or the calendar. Disagreements carry loud conviction, often blowing up briefly over principle, fairness, or the right strategy, then clearing just as fast once the steam vents. There is little petty malice here; the friction comes from impatience and scale. Both sides hate stalling, so enthusiasm easily outpaces preparation and leaves minor messes to mop up on the fly. Sports, travel, physical work, and lively debates all show this eager edge, where daring ideas rush straight into action and test the seams along the way. Yet that exact high-octane spark gives the pairing infectious courage and remarkable stamina for big pushes and competitive challenges. Sluggish doubts rarely survive five minutes in this atmosphere, and setbacks tend to spark a bolder second try rather than gloomy withdrawal. Friction turns productive as soon as bold aims get paired with one crisp checkpoint before launch. Picking a clear finish line, checking real capacity, and trimming the third extra side quest keeps vigorous energy from scattering in four directions at once. Concrete targets give vigorous drive real traction, pairing daring reach with steady follow-through for formidable results."
+  },
+  {
+    "id": "composite:aspect:mars:semisquare:saturn",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mars",
+      "b": "saturn",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mars~saturn:semisquare"
+    ],
+    "text": "Gas and brake press down within seconds of each other inside this pairing. Forward push meets strict limits at close quarters, producing dry, gritty friction around pacing, authority, and how much effort counts as enough. Just as momentum picks up on a chore, a deadline, or a plan, a practical obstacle or cautious objection slows the gears. Conversely, careful structure gets rattled by sudden bursts of clenched-jaw impatience when results feel too slow. Small bottlenecks stir outsized annoyance: waiting on an approval, arguing over the proper sequence of steps, or feeling boxed in by tedious rules during busy stretches. Shared repairs, tight work schedules, and long-term obligations all highlight this stubborn tug between speed and control. Rarely does this angle cause wild chaos; its signature is tight-lipped strain and stubborn persistence. That same tough grain is also the pairing's hidden asset. Heavy labor, complex projects, financial discipline, and demanding craft benefit enormously from drive that refuses to cut corners and caution that refuses to quit. When a tough task scares off looser teams, this bond quietly digs in and handles the unglamorous work. Friction eases dramatically once pace and roles are agreed up front rather than renegotiated mid-sprint. Breaking big workloads into visible chunks lets forward energy register real wins while keeping quality intact. Honest breaks matter too, since grinding past fatigue sharpens irritability fast. Push and patience work best as alternating gears, turning heavy workloads into durable, high-craft results for the two of you."
+  },
+  {
+    "id": "composite:aspect:mars:semisquare:uranus",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mars",
+      "b": "uranus",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mars~uranus:semisquare"
+    ],
+    "text": "Sudden bursts of impatience crackle across the ordinary pace of this connection. Direct drive and a fierce reflex for freedom sit close enough to throw sparks whenever routines turn tight or someone feels managed. Plans pivot without much warning. A quiet afternoon flips into an urgent sprint to rearrange a room, fix a stubborn snag, or bolt out the door for fresh air. Small clashes flare fast and cool almost as quickly, usually sparked by feeling hemmed in, slowed down, or nudged on someone else's schedule. Clumsy haste is a minor hazard here too: rushing a step, snapping out a sharp retort, or abandoning a dull task halfway through because a fresher problem grabbed attention. Even ordinary travel or shared errands can pick up a jumpy tempo if delays stack up and neither side tolerates waiting quietly. Yet in a crisis, an experiment, or any stale stalemate, that electric reflex is pure gold. The two of you cut through red tape fast, improvise boldly, and refuse to sit passively under broken habits. Unusual projects, active outdoor days, and brisk troubleshooting all let this spark shine without stepping on toes. Keeping everyday friction light takes clear autonomy inside shared work. Giving each person real ownership over a discrete piece of a task cuts out micromanaging and sharp backseat driving right away. Plain notice before changing shared plans spares bruised shins without killing spontaneity. Real outlets in invention, movement, and brisk problem-solving keep the bond's vitality crisp, original, and surprisingly agile."
+  },
+  {
+    "id": "composite:aspect:mars:semisquare:neptune",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mars",
+      "b": "neptune",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mars~neptune:semisquare"
+    ],
+    "text": "Effort has a habit of slipping sideways just as the two of you lean into a task. Direct push and drifting imagination rub against one another here, producing subtle, frustrating stalls where momentum leaks away without an obvious fight. One clear request meets a vague nod. Blunt energy meets passive hesitation, or irritation simmers indirectly through sighing, stalling, and quiet detours instead of landing cleanly in the open. Practical errands, physical chores, and tight deadlines highlight this slippery rub fast, because unspoken assumptions about who feels motivated rarely line up on autopilot. Sometimes one side pushes harder to compensate for fuzziness, which only prompts the other to go quieter and slower. At the same time, this pairing holds uncommon flair for subtle, imaginative action: music, film, cooking, design, swimming, or quiet acts of service where intuition guides the hand better than brute force. Shared creative work thrives when mood and movement stay loose enough to catch inspiration on the fly. Trying to bully vague moods into brisk marches usually backfires, while letting clear jobs dissolve into wishful thinking breeds nagging annoyance. Concrete checkpoints bridge the gap cleanly. Agreeing on one small, visible outcome before starting gives hazy enthusiasm something solid to grip. Saying straight out when energy is low beats pretending to push ahead and dropping the ball an hour later. Direct honesty handles plain logistics while subtle intuition guides creative flow, giving joint effort graceful, steady traction."
+  },
+  {
+    "id": "composite:aspect:mars:semisquare:pluto",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mars",
+      "b": "pluto",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mars~pluto:semisquare"
+    ],
+    "text": "Small contests of will pack surprising punch between the two of you. Everyday drive sits close to fierce determination, turning routine choices about method, timing, or turf into quiet tests of who blinks first. A minor disagreement over how to tackle a repair, split workload, or handle an outside challenge can tighten the air fast, even when nobody raises a voice. Stubbornness shows up as tight control, sharp pushback, or refusing to yield an inch once pride gets hooked. Because the friction is close-quarters and persistent, small grievances can smolder under polite surfaces if left unaddressed. Competitive streaks also flare quickly in games, work strategy, or shared finances, where neither side likes feeling pushed around or underestimated. Yet the same concentrated grit supplies extraordinary stamina when the bond faces demanding work, tough negotiations, or serious overhauls. Neither half folds easily under pressure, and half-measures rarely satisfy either person. Once both sides point in the same direction, obstacles that stall lighter teams tend to give way quickly. The pivot between sideways friction and formidable strength lies in choosing worthy targets. When routine chores stop serving as arenas for quiet dominance, all that coiled energy clears out real problems instead. Plain agreements on who holds final say over specific domains cut power struggles off at the pass. Direct airing of annoyance while it is still small prevents pressure from hardening into cold standoffs. Focused on shared goals that genuinely warrant deep stamina, your combined will proves remarkably resolute and clean."
+  },
+  {
+    "id": "composite:aspect:mars:semisquare:chiron",
+    "family": "composite-aspect",
+    "when": {
+      "kind": "compositeAspect",
+      "a": "mars",
+      "b": "chiron",
+      "aspect": "semisquare"
+    },
+    "atomIds": [
+      "composite:mars~chiron:semisquare"
+    ],
+    "text": "Taking direct action can bump a raw scrape inside this tie before anyone sees it coming. Assertive drive and a sensitive bruise sit at a prickly angle here, so brisk movement, playful rivalry, or firm disagreement occasionally stings deeper than the topic seems to warrant. Sometimes friction shows up as sharp defensiveness the moment competence or effort feels questioned. Other times, hesitation creeps in right when plain initiative is needed, because neither side wants to look clumsy or push too hard. Competitive games, learning new physical skills, fixing something under time pressure, or dividing tough chores can momentarily spotlight awkward edges around courage, anger, or getting things right on the first try. A sharp sigh or an impatient grab for the tools hurts far more here than in a thicker-skinned bond. Underneath the prickliness lies genuine care and a fierce dislike of bullying or cheap mockery. Neither person enjoys watching the other feel cornered or dismissed. Once teasing stays kind and clumsy early attempts get met with steady patience, the bond becomes an unusually honest workshop for growing real confidence. Directness works best when paired with plain respect: naming a snag cleanly without scorning the effort behind it. Letting small stings cool for a minute before firing back spares the pairing unnecessary bruises. With steady candor and zero contempt for human awkwardness, the two of you turn cautious grit into practical skill and quiet, reliable nerve."
+  }
+]

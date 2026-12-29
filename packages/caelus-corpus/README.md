@@ -3,7 +3,7 @@
 An original corpus of astrological readings, the writing pipeline that produced
 it, and the prose lints that gate it.
 
-**6,775 essays. ~2.15 million words. Median 322 words each.** Every essay is
+**7,039 essays. ~2.22 million words. Median 319 words each.** Every essay is
 bound to a fact the engine can compute, fired against a chart that carries
 that fact, and linted as prose before it ships. Coverage is a count against an
 enumerated grid, not a claim.
@@ -16,7 +16,7 @@ to npm; the corpus is published as a versioned download on the Caelus site.
 ```bash
 npm install          # pulls caelus >=0.25.0
 npm run build        # tsc
-npm test             # binding + firing + lints over all 6,775 entries
+npm test             # binding + firing + lints over all 7,039 entries
 ```
 
 `npm test` is the harness. For each entry it proves four things: the entry
@@ -29,8 +29,8 @@ any of those does not merge.
 
 | Path | What it is |
 |---|---|
-| `data/passages/` | 438 JSON files, the 6,775 essays |
-| `src/grid.ts` | the grid: 6,775 cells enumerated as a coverage contract (6,775 written) |
+| `data/passages/` | 450 JSON files, the 7,039 essays |
+| `src/grid.ts` | the grid: 7,039 cells enumerated as a coverage contract (7,039 written) |
 | `src/lint.ts` | the corpus lints, in order of subtlety |
 | `src/selectors.ts` | serializable selector specs → live engine selectors |
 | `src/compile.ts` | passages → rules → `InterpretationSource` |
@@ -46,7 +46,7 @@ any of those does not merge.
 |---|---|---|---|
 | B1 natal | 1,602 | sign, house, aspect (5 majors + Tier A/B minors + asteroid/Lilith aspects), extra bodies (Lilith, South Node, Ceres, Pallas, Juno, Vesta), rising, MC, angle contact, dignity, pattern, signature, out-of-bounds, retrograde | complete |
 | B2 transits | 1,170 | transit-aspect (12 bodies incl. Chiron & North Node, 5 majors + semisextile/quincunx), transit-house (12 bodies), station | complete |
-| B3 relationship | 1,902 | synastry-aspect (12x12 incl. Chiron & North Node, 5 majors + semisextile/quincunx), synastry-overlay (12x12), composite-aspect (5 majors + semisextile/quincunx), composite-placement, composite-house | complete |
+| B3 relationship | 2,166 | synastry-aspect (12x12 incl. Chiron & North Node, 5 majors + semisextile/quincunx), synastry-overlay (12x12), composite-aspect (5 majors + Tier A/B minors), composite-placement, composite-house | complete |
 | B4 timing | 976 | profection, ZR, firdaria, dasha, lunation, eclipse, return, solar phase, return-chart, progression (306/306), solar-arc (330/330) | complete |
 | B5 conditions | 729 | lot-sign, lot-house, dispositor, reception, star, star-contact, parallel, nakshatra-moon, nakshatra-pada, varga-d9, varga-frame, yoga, locational | complete |
 | B6 degree layer | 396 | ten-degree-face, degree-symbol | complete |
@@ -58,11 +58,11 @@ because the review consistently finds what no lint can: cycle-length errors,
 compatibility verdicts, conduct claims, essays that would serve as their own
 mirror.
 
-**Waves 6–14 additions:** B1 (1,602 cells) includes 144 Extra Body placements (`mean_lilith` mirrored to `true_lilith`, `south_node`, `ceres`, `pallas`, `juno`, `vesta`), 132 Tier A minor natal aspects (`semisextile` 30° and `quincunx` 150° across all 66 core pairs), 250 extra-body natal major aspects (`ceres`/`pallas`/`juno`/`vesta`/`mean_lilith` × 10 planets × 5 majors), and 264 Tier B minor natal aspects (`semisquare` 45°, `quintile` 72°, `sesquiquadrate` 135°, `biquintile` 144° across all 66 core pairs). B2 (1,170 cells) includes transiting Chiron and transiting North Node aspects/houses (`true_node` mirrored to `mean_node`) plus all Tier A minor transit aspects (`12` transiting bodies × `12` natal targets × `7` aspects). B3 (1,902 cells) includes 220 ordered synastry Chiron & North Node major aspect pairs, 24 Chiron & North Node house overlays, 132 Tier A minor composite aspects (`66` pairs × `2` minors), and 288 ordered Tier A minor synastry aspects (`12 × 12 × 2`, with `true_node` mirrored to `mean_node`). B4 (976 cells) includes 72 Solar and Lunar Return chart readings, 306 Secondary Progression readings (100% parity with `interpretationContext`), and 330 Solar Arc Direction readings (100% parity with `interpretationContext`). B5's 729 cells include the raja and dhana yoga framings, 55 declination contraparallels, and 72 astrocartography/relocation readings. B6's 396 cells (ten-degree faces and original degree symbols) were written and adversarially reviewed in four waves, 2026-08-20 to 2026-08-21.
+**Waves 6–16A additions:** B1 (1,602 cells) includes 144 Extra Body placements (`mean_lilith` mirrored to `true_lilith`, `south_node`, `ceres`, `pallas`, `juno`, `vesta`), 132 Tier A minor natal aspects (`semisextile` 30° and `quincunx` 150° across all 66 core pairs), 250 extra-body natal major aspects (`ceres`/`pallas`/`juno`/`vesta`/`mean_lilith` × 10 planets × 5 majors), and 264 Tier B minor natal aspects (`semisquare` 45°, `quintile` 72°, `sesquiquadrate` 135°, `biquintile` 144° across all 66 core pairs). B2 (1,170 cells) includes transiting Chiron and transiting North Node aspects/houses (`true_node` mirrored to `mean_node`) plus all Tier A minor transit aspects (`12` transiting bodies × `12` natal targets × `7` aspects). B3 (2,166 cells) includes 220 ordered synastry Chiron & North Node major aspect pairs, 24 Chiron & North Node house overlays, 132 Tier A and 264 Tier B minor composite aspects (`66` pairs × `11` total aspects, `composite-aspect: 726/726`), and 288 ordered Tier A minor synastry aspects (`12 × 12 × 2`, with `true_node` mirrored to `mean_node`). B4 (976 cells) includes 72 Solar and Lunar Return chart readings, 306 Secondary Progression readings (100% parity with `interpretationContext`), and 330 Solar Arc Direction readings (100% parity with `interpretationContext`). B5's 729 cells include the raja and dhana yoga framings, 55 declination contraparallels, and 72 astrocartography/relocation readings. B6's 396 cells (ten-degree faces and original degree symbols) were written and adversarially reviewed in four waves, 2026-08-20 to 2026-08-21.
 
 ## The pipeline
 
-The loop that produced 6,775 essays, in the order you run it:
+The loop that produced 7,039 essays, in the order you run it:
 
 ```bash
 node pipeline/gen-briefs.mjs                        # grid → per-slice work orders

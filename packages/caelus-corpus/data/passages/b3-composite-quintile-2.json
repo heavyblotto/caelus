@@ -1,0 +1,310 @@
+[
+ {
+  "id": "composite:aspect:mercury:quintile:mars",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mercury",
+   "b": "mars",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mercury~mars:quintile"
+  ],
+  "text": "An idea rarely sits on paper long between the two of you. Talk and action spark off each other here at a sharp, clever angle. One remark turns into a sketch, a phone call, or a real fix before most pairs finish debating the plan. Unlike smooth ease that coasts on its own, this link wakes up when there is a puzzle to crack or a job to move. Shared banter carries real bite and playful speed. Friends, coworkers, or kin watching from the side often notice how fast you invent shorthand for tricky tasks. A dull meeting, a messy move, or a stalled project comes alive once you start trading options and testing them on the fly. Even a flat tire or a blown budget turns into a brisk game of who spots the cleanest workaround first. Disputes inside this bond seldom sit in heavy silence. Quick wit breaks tension fast, and friendly rivalry often yields the smartest answer in the room. The same agile wiring has a clear catch, though. Speed can outrun care. A sharp joke sometimes cuts closer than meant, or a fast fix skips a boring step that later breaks. When stakes climb, the pair can slip into verbal fencing where scoring a point feels better than solving the real snag. Quiet stretches with nothing to build or fix may feel oddly flat, leaving restless energy poking at small gripes just to stir up motion. Real work is what turns that spark into something solid. Once a concrete project sits between you, strategy and nerve feed each other in crisp, original ways, turning plain talk into working tools and keeping your shared habits direct and nimble."
+ },
+ {
+  "id": "composite:aspect:mercury:quintile:jupiter",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mercury",
+   "b": "jupiter",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mercury~jupiter:quintile"
+  ],
+  "text": "Small facts and big hunches trade hats easily in this pairing. How the bond sorts details and how it looks for meaning work together with playful flair. A brief question over coffee can turn into a lively seminar, a trip outline, or a bright inside game that pulls nearby people into the laugh. Teaching, writing, study, and shared planning suit the two of you well because your curiosity seldom stays inside one lane. You spot odd links between far-flung subjects. A dry news note pairs up with an old folk tale, or a dull errand turns into a walk through a new part of town just to see what is there. Humor here runs wide and warm. Tall tales and playful leaps serve as real tools, letting the bond test bold angles without turning stiff or grim. Even when plans hit a wall, a clever change of frame usually opens a fresh route. Still, this angle asks for real use, and its gift comes with a quirk. The pair can spin ten witty theories while one plain answer sits right on the table. Lively riffs sometimes float past dry facts like costs, dates, or small errands that still need care. Because tossing ideas back and forth feels so good, plain upkeep can look dull next to the next big notion. The best results show up as soon as a real project gives that reach a container. Together you shine at turning thick material into clear, lively shapes, keeping your shared view generous and curious without losing touch with plain sense."
+ },
+ {
+  "id": "composite:aspect:mercury:quintile:saturn",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mercury",
+   "b": "saturn",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mercury~saturn:quintile"
+  ],
+  "text": "Limits act like drafting tools for how the two of you think together. Tight dates, thin budgets, or strict rules seldom crush this bond. Instead, they wake up a quiet, inventive streak. Speech and structure meet at a clean craft angle here, favoring trim design over loud noise. The relationship has a strong knack for cutting bloated plans down to working bone. Shared lists, home routines, editing drafts, or long work talks gain a calm polish that looks easy from outside yet comes from steady care. Humor inside the tie is often dry, deadpan, and timed to the second. One plain line can pop a stiff mood or untangle a messy week in short order. Because tough tasks get met with real skill rather than dread, heavy logistics rarely flood the room. Even a hard talk about money or duties can feel oddly crisp once both sides put the facts on the table. There is a clear counterweight to watch, though. Clean systems can grow too precious when a plain chat only asks for simple warmth. The bond may spend half an hour tuning a checklist or wording a note just right while a quiet hurt sits untouched nearby. Under strain, dry wit can cool into stiff reserve, making raw candor harder to reach than a neat rule. Where this link truly pays off is in sturdy handiwork. Across jobs, study, or daily upkeep, your joint thinking turns tight walls into smart, lasting habits that hold up under real wear."
+ },
+ {
+  "id": "composite:aspect:mercury:quintile:uranus",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mercury",
+   "b": "uranus",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mercury~uranus:quintile"
+  ],
+  "text": "Plain talks between you rarely take the straight road from point A to point B. Thought and surprise click into an inventive groove here, giving this bond a brisk, original mind of its own. Private jokes, odd images, and sharp side leaps pop up mid-sentence and make instant sense to both of you. People listening from the next chair may need a beat to catch up, because the pair skips three dull steps and lands right on a fresh point. That nimble wiring makes the bond strong at fixing stale routines. When an old method jams, you seldom stick with it out of habit. One person floats an odd workaround, the other trims the rough corners, and a clean new path shows up fast. Shared tinkering, quirky hobbies, media work, or lively debates thrive on this bright current. Even sorting out a cramped space or a tangled calendar can spark an offbeat trick neither person would try alone. Yet sharp novelty carries its own blind spots. Focus can jump to the next clever angle before the first plan has even landed. A brief chat about dinner or train times may drift down four fun side roads and end with nothing booked. The taste for surprise can also dodge plain, boring check-ins that keep shared life running smoothly. Curiosity earns its keep here whenever a concrete task gives it traction. The two of you keep each other wide awake, turning stiff ruts into lively tests and giving the bond a witty stamp all its own."
+ },
+ {
+  "id": "composite:aspect:mercury:quintile:neptune",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mercury",
+   "b": "neptune",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mercury~neptune:quintile"
+  ],
+  "text": "Hazy moods find clear shapes when the two of you trade notes. Plain speech and subtle fancy work as skilled partners inside this bond. Rather than fogging up the air, the link helps the pair turn half-formed impressions, dreams, songs, or visual hunches into words and images people can actually use. Writing stories, talking film, sketching plans, or finding the exact odd phrase for a strange week comes alive with easy grace. Shared talk often has a soft rhythm. You catch small pauses, shifts in voice, and quiet hints right away, then weave them back into speech with light wit. Around friends or shared work, the pair knows how to cool a tense room with an apt tale or a gentle shift in view. Even dull errands pick up color when you trade playful guesses about the people and storefronts along the street. The catch sits right next to that charm. Pretty phrasing can dress up a blunt snag until nobody knows what was truly agreed. When a bill, a late shift, or a real gripe calls for plain facts, smooth detours and poetic hints only stall the fix. Shared daydreams feel sweet, yet they still need clear steps to leave the sketchpad. At its best, this link gives the relationship a supple, vivid voice. Quiet feelings do not have to stay vague, and plain words do not have to sound dry; fancy and speech keep lending each other light and form."
+ },
+ {
+  "id": "composite:aspect:mercury:quintile:pluto",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mercury",
+   "b": "pluto",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mercury~pluto:quintile"
+  ],
+  "text": "Polite small talk holds little charm once the two of you dig into a real topic. Curiosity here runs deep, sharp, and oddly playful. How this bond questions, checks, and trims ideas links right up with a keen eye for hidden levers. Research, heavy editing, smart strategy, and frank late talks draw out a strong joint craft. You spot shaky claims fast and strip out fluff without waiting to be asked. Dark humor often acts as a clean vent, letting the pair look straight at hard or awkward truths without turning grim or loud. When a messy setup needs a full rebuild, your shared talks cut to the root and lay down a tougher frame from scratch. Outsiders often notice that neither of you buys easy spin for long. The shadow side shows up when sharp probing runs without a pause. Plain daily moments do not always hide deep plots, and reading five secret layers into a stray remark can turn banter into sly sparring. A pointed question meant to test a hunch may land like a sharp poke when the room only wanted easy rest. Winning a clever mind game gives a brief rush, yet it wears thin fast. Honest study, creative craft, and tough edits draw out the rarest clarity in this angle. Nothing stays fake or stale for long here, because shared talk turns blunt candor into crisp, usable insight."
+ },
+ {
+  "id": "composite:aspect:mercury:quintile:chiron",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mercury",
+   "b": "chiron",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mercury~chiron:quintile"
+  ],
+  "text": "Awkward topics tend to lose their sting when the two of you put plain words to them. Where many pairs freeze up or change the subject around an old bruise or a clumsy slip, this bond finds clever, gentle phrasing. Speech and tender spots meet at a handy angle that favors real tact over heavy lectures. You build custom ways to name a sore snag cleanly without turning it into a courtroom scene. Dry wit, sharp stories, or a quiet code word settled in advance often clear the air before shame sets in. Friends or coworkers may ask this pairing for frank advice, seeing how well you turn rough past lessons into clear, down-to-earth help. Writing, coaching, teaching, or plain kitchen-table candor all draw strength from this light touch. Even a botched plan or an honest blunder can turn into a useful rule of thumb once the pair laughs and sorts out what went wrong. Still, smart words can double as a shield. Explaining a sore spot neatly is not the same as pausing to sit with it for a quiet minute. A bright one-liner can skip right past a real ache that only wants calm ears. Now and then, the pair also slips into picking apart other people's messes rather than tending its own daily habits. When talk stays warm and plain, the gift is quiet and sturdy. Hard facts turn into workable craft here, reshaping old snags into fluent speech and clear, practical care."
+ },
+ {
+  "id": "composite:aspect:mercury:quintile:true_node",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mercury",
+   "b": "true_node",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mercury~true_node:quintile"
+  ],
+  "text": "Talking things out is often how the two of you step onto new ground. Daily chats inside this bond carry a quiet, inventive pull toward skills, crowds, or subjects neither person knew well before. Rather than looping over safe old scripts, shared speech works like a small bench for testing fresher ways to think and explain. Picking up a new tongue, writing a joint project, meeting fresh circles, or trying a blunter style of listening can open doors faster than either side expects. The pair shows real knack for shaping pitches, naming bold next steps, and linking distant groups through lively, clear talk. Even a stray question over lunch may nudge the bond toward a class, a trip, or a fresh gig that widens your usual map. You learn fast together when you trade notes out loud instead of staying locked in private thought. Still, this contact rewards active use rather than idle waiting. If dull habit takes charge, the bright spark shrinks down to endless talk about big plans that stay trapped in notebooks. There is also a sly pull to over-plan every new stretch, treating an unfamiliar path like a riddle to solve in theory before anyone takes one small step outside. Shared speech carries real leverage the moment those fresh notions meet plain action. Conversations here rarely leave the pair circling stale tracks; they sketch new routes and supply both of you with sharp tools for tackling unfamiliar ground side by side."
+ },
+ {
+  "id": "composite:aspect:venus:quintile:mars",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "venus",
+   "b": "mars",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:venus~mars:quintile"
+  ],
+  "text": "Charm and grit team up in a brisk, playful way inside this relationship. Warm regard and active drive link here not as lazy calm, and not as a blunt clash, but as lively give-and-take. Whether the two of you cook in a tight kitchen, trade teasing barbs, play a fast game, or shape a joint venture, grace and push move in step. Care tends to show up through motion and shared style rather than quiet sitting still. Fixing up a room, picking tracks for a long drive, hosting a bright evening, or taking on a physical task brings out clear flair. Friction rarely stays sour for long because lively sparks flip easily into humor, fresh motion, and smart trade-offs. Even a stubborn debate over taste often ends with a bolder choice than either side brought in. The catch sits in mistaking lively theater for real settlement. Style and spark can light up an afternoon while leaving a plain gripe tucked under the rug. Now and then, the pair may stir up mild mock rivalry just to keep the pulse high when plain calm would do more good. Joint work can also jam if both sides jockey for flair instead of splitting chores cleanly. Concrete projects, warm hosting, and active play bring out the sharpest pulse in this link. Drive and taste keep honing each other here, lending your shared hours real zest and clean artistic polish."
+ },
+ {
+  "id": "composite:aspect:venus:quintile:jupiter",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "venus",
+   "b": "jupiter",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:venus~jupiter:quintile"
+  ],
+  "text": "A plain afternoon can turn into a small feast once the two of you put your heads together. Taste, warmth, and an eye for wider horizons join here with bright, inventive sweep. This bond knows how to make simple days feel special without turning stiff or fussy. Shared meals, road trips, smart gifts, museum walks, and hosting guests all carry a distinct mark that people recall weeks later. You like to mix dishes, customs, or friend groups that rarely cross paths, pulling the blend off with easy charm and good cheer. Warmth runs strongest when the pair builds festive habits or explores new art, books, and crafts side by side. Even a grey, crowded week lifts fast when someone cooks up a tiny ritual that puts color back on the table. Because this lively streak feels so sweet, its soft edges are easy to miss. Flair can tip into excess, stretching the budget or stuffing a free weekend so full of treats that plain rest gets crowded out. At times the bond prefers polishing the bright surface over sorting a dull bill or naming a real letdown. Yet goodwill here is far deeper than gloss when paired with honest habits. Together you hold a vivid knack for welcome and delight, turning modest hours into warm, original gatherings that leave everyone at the table a bit richer than before."
+ },
+ {
+  "id": "composite:aspect:venus:quintile:saturn",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "venus",
+   "b": "saturn",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:venus~saturn:quintile"
+  ],
+  "text": "Good taste here favors what lasts over what only shines for a week. Warmth and steady order form a quiet creative pact inside this bond, giving care a crafted, solid weight. Rather than relying on big speeches, regard shows up through smart upkeep: a mended chair, a prompt check-in, a meal cooked with real care, or a small ritual kept across busy months. The two of you tend to prize clean lines, calm rooms, handmade goods, and understated wit. Shared budgets, home repairs, studio work, or long work ties do well because taste and plain realism sharpen each other instead of fighting. Loyalty feels chosen and firm, built out of small reliable acts rather than loud vows. Friends often sense a quiet poise in how the pair treats shared space and shared time. Still, crisp standards can pinch the room if left unchecked. When care gets tied too tightly to doing every piece right, loose warmth can start to feel out of place. A small mess or an unplanned mood may meet stiff polish when plain softness would help far more. High bars around taste or shared duties can also make a light evening feel strangely like a test. A supple touch keeps those standards from feeling cramped, revealing how much grace sits inside this angle. Care and restraint fit hand in glove here, yielding a tailored, sturdy warmth that holds steady under everyday weight."
+ },
+ {
+  "id": "composite:aspect:venus:quintile:uranus",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "venus",
+   "b": "uranus",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:venus~uranus:quintile"
+  ],
+  "text": "Standard scripts for spending time together seldom last long in this bond. Warmth and freedom pair up with lively wit here, letting the two of you invent custom habits that fit your real lives instead of stale rules. Shared tastes often run delightfully odd: strange records, offbeat diners, sudden side trips, or bright creative projects no guidebook would name. What keeps the tie fresh is how easily it enjoys quirks. Rather than smoothing out each other's odd streaks to look proper, the pairing treats difference as half the fun. Dinners or projects hosted by this duo tend to pull in lively, mixed crowds where nobody feels squeezed into a stiff mold. Even ordinary errands can turn brisk and funny once you bend the usual script by a few degrees. That playful streak cuts both ways, of course. A steady hunger for fresh angles can grow restless when plain, quiet repeat is what the week calls for. Calm evenings or basic chores may spark an urge to flip the schedule just for a hit of surprise. Warmth can also feel slightly cool at the rim if bright detachment steps in when someone is tired and simply wants steady nearness. Open air works best beside honest care, which is where this bond feels most alive. Space and fondness support each other here, giving your shared days an inventive, easy style that keeps company bright without shaking trust."
+ },
+ {
+  "id": "composite:aspect:venus:quintile:neptune",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "venus",
+   "b": "neptune",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:venus~neptune:quintile"
+  ],
+  "text": "Shared taste leans toward mood, light, and small touches most people walk right past. Care and fancy weave into a gentle craft here, giving this bond a quiet artistic pulse. Music, film, photos, plants, warm lamps, or simply catching the calm of a late walk brings out a rare shared eye. Kindness often moves through light hints rather than loud acts: recalling an old song someone loved, making a small gift by hand, or carving out a soft hour in the middle of a loud week. Creative work done by the two of you can carry genuine heart and clean grace, because visual feel flows fast once you put it to use on purpose. Outsiders stepping into your shared space or project often notice the easy mood before a single word is spoken. That tender streak also leaves soft blind spots. A love of calm and beauty can gloss over dry snags like split bills, firm dates, or plain upkeep. When a letdown hits, the pair can slip into polite mist or sweet wishes instead of naming what truly went wrong. Polishing the mood works wonders for art, yet real life still needs solid shoes on a Monday morning. Plain truth beside all that atmosphere brings out the finest side of this link. Fancy lends warmth an inventive, gentle touch, turning simple hours together into quietly crafted rooms you both want to return to."
+ },
+ {
+  "id": "composite:aspect:venus:quintile:pluto",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "venus",
+   "b": "pluto",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:venus~pluto:quintile"
+  ],
+  "text": "Halfhearted treats rarely hold the interest of the two of you for long. Regard and depth meet here through a rich creative pull, favoring stark truth, real craft, and bold renewal over polite gloss. Shared tastes tend to run deep, tactile, or dramatic: fixing worn things, digging into bold films or sound, or shaping a joint venture with real weight. When this bond commits to a space, a craft, or a shared ritual, it brings strong focus and unmistakable style. Loyalty carries plain heft, showing up not in sweet talk but in fierce support when days turn rough. Even money or material picks often reflect a sharp eye for hidden worth, spotting value in worn places other people pass by. That dense creative charge has an edge to mind. Small choices about decor, plans, or minor favors can pick up odd heat when strong will runs unchecked. Now and then, the pair may test care through quiet silence or dramatic turns instead of stating a plain wish out loud. Keeping light hours truly light takes real balance when deep currents sit so near the top. Joint craft, honest repair, and bold art show how much pull this angle carries. Care refuses to stay thin here, turning plain fondness into something rich, tough, and deeply made."
+ },
+ {
+  "id": "composite:aspect:venus:quintile:chiron",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "venus",
+   "b": "chiron",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:venus~chiron:quintile"
+  ],
+  "text": "Rough edges do not embarrass this bond; they often act as the seed for something kind. Where warmth meets an old tender spot, the result here is inventive, quiet grace rather than grim weight. The two of you hold a soft knack for making people feel at ease just as they are, scuffs and all. Simple meals, neat repairs, gentle jokes, and smart small favors carry a soothing touch that never feels stiff or preachy. You tend to spot charm in mismatched goods, second tries, and rough drafts, turning clumsy moments into warm stories you both smile over later. Creative or group work draws real force from that eye, because the pair knows how to make comfort without faking a spotless front. Even a tense gathering softens fast once your easy tact enters the room. There is a subtle snag tucked inside that skill. Smoothing over rough moods with charm can happen half a beat too soon, covering a real hurt before either side has named it cleanly. At times the bond also pours rich care into easing outsiders while leaving its own plain fairness unchecked. When regard stays frank as well as inventive, though, this link wears deeply well. Sore places are neither hidden nor staged for show here; they meet practical warmth and turn into a quiet, distinct brand of shared grace."
+ },
+ {
+  "id": "composite:aspect:venus:quintile:true_node",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "venus",
+   "b": "true_node",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:venus~true_node:quintile"
+  ],
+  "text": "What the two of you enjoy together tends to draw you into new rooms and fresher crowds. Shared taste acts as an inventive bridge here, nudging the bond past stale social ruts into broader, livelier ground. Trying a new craft, hosting mixed groups of friends, shaping a public project, or styling a joint venture gives the pairing brisk pull. Warmth and social tact open doors that blunt push would leave shut. People warm quickly to the distinct tone you set as a pair, often asking you into joint work, trips, or creative circles neither person would step into solo. Even plain daily picks around food, music, or free nights widen your shared world when you treat them with fresh eyes instead of habit. You learn what fits best by testing small creative steps together in real company. The flip side is chasing gloss over real fit. It is easy to spend time tuning a bright social front or chasing hot new scenes without asking whether they truly suit the bond. If ease stays locked inside safe old patterns, this bright angle simply sleeps in the back row. Active curiosity turns shared taste into a handy compass. Warmth and creative poise keep opening fresh social and artistic doors, letting the relationship grow wider and livelier through what you craft side by side."
+ },
+ {
+  "id": "composite:aspect:mars:quintile:jupiter",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mars",
+   "b": "jupiter",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mars~jupiter:quintile"
+  ],
+  "text": "Big goals pick up smart footwork whenever the two of you team up on a push. Drive and bold hope connect here in an upbeat, inventive rhythm that thrives on large tasks. Launching a side venture, mapping a long hike, running a lively group event, or jumping into friendly sport brings out nerve paired with playful skill. Snags tend to look like puzzles rather than stop signs. One person spots a bold shortcut, the other adds brisk muscle, and a sprawling job moves twice as fast as planned. Shared spirit stays high because plain humor and candor keep rough days from turning sour. People nearby often catch that lively wave, making this pair strong at rallying friends or coworkers around a daring aim. Even a dull weekend chore can turn into a spirited race against the clock just to see what you can pull off. That bold streak still needs a clear brake now and then. High spirit can spark three grand side quests in one stretch while the dishes, bills, or last tenth of the first job sit untouched. Overreach also slips in when one lucky win makes the pair skip basic prep on the next round. Plain pacing is what turns all that high spirit into real output. Nerve and vision keep sparking bright ventures here, shaping shared effort into lively, well-timed action with unmistakable flair."
+ },
+ {
+  "id": "composite:aspect:mars:quintile:saturn",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mars",
+   "b": "saturn",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mars~saturn:quintile"
+  ],
+  "text": "Raw sweat gives way to smart leverage when the two of you tackle hard work. Action and restraint sit at a sharp, practical craft angle here, favoring clean method over brute force. Rather than wrestling over the wheel, drive and patience join into sturdy skill: fixing up a flat, training for a tough race, building a neat tool, or running a tight week without wearing out the room. The bond excels at pacing. You sense when to push hard, when to pause and tune the gear, and how to split heavy chores so nobody wastes motion. Quiet pride grows around solving tough logistical knots cleanly. You often invent custom jigs, smart routines, or tidy workarounds that make hard recurring jobs look simple. Friends watching you pack a van or run a big dinner see crisp teamwork with very little noise. The quirk shows up when pure method invades free hours. A light day off can slowly morph into another neat drill, full of checklists and debates over the fastest road to the shop. Stubborn pride can also flare over craft when both sides feel sure their method is cleaner. Without real work to chew on, that tight drive may pick at small flaws around the room. Solid goals give that workmanlike streak its cleanest stage. Grit and structure back each other by design, yielding tough, clean work made to handle real strain."
+ },
+ {
+  "id": "composite:aspect:mars:quintile:uranus",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mars",
+   "b": "uranus",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mars~uranus:quintile"
+  ],
+  "text": "Stale habits crack open fast once the two of you decide to shake up a job. Drive and invention fuse here into quick, daring play. When travel plans fall apart, tools snap mid-task, or a rigid rule blocks the way, this bond hits its best gear. You cook up clever workarounds, rig fresh setups on the spot, and turn deadlocks into lively tests before worry has time to settle. Active outings, sudden day trips, hands-on tinkering, and sharp debates carry a bright, brisk wit. Room to move matters deeply to the pairing. Tight, rigid tracks chafe fast, while loose setups invite nimble teamwork and sudden leaps. Even a routine move or a dull party perks up once the pair tries an offbeat angle nobody else pictured. That quick voltage carries a plain snag, though. Scrapping a workable plan just for the kick of testing a wilder route can eat up hours and scatter effort. Haste sometimes comes out as sudden turns that leave friends or teammates wondering why the rules flipped mid-stream. Quiet days can also feel oddly jittery if every calm hour gets cut short by a fresh impulse. Real knots bring out the sharpest side of that nerve. Fast reflexes and bold flair keep the bond light on its feet, turning tight corners into crisp new starts without losing zest."
+ },
+ {
+  "id": "composite:aspect:mars:quintile:neptune",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mars",
+   "b": "neptune",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mars~neptune:quintile"
+  ],
+  "text": "Direct force rarely does as much here as timing, rhythm, and subtle aim. Drive and fancy team up in a fluid, inventive way inside this bond. Rather than pushing straight into a brick wall, the two of you find clever side doors: a light pivot, a well-timed sign, or an apt image that shifts the whole mood without a loud fight. Crafts that pair motion with mood, such as film, dance, music, cooking by feel, or sharp visual work, fit this pairing right away. Even in plain team jobs or kin plans, you often sense when to lean forward and when to let a tight knot loosen on its own. Quiet help, local causes, or kind favors behind the scenes also carry real reach when fancy guides the hand. Outsiders may wonder how a tough room turned calm so fast when barely a raised voice was heard. That fluid style has a clear blur to watch. When a snag truly calls for a plain no, a firm cut-off on time, or a clear date, soft detours can turn hazy and leave nobody sure where things stand. Bright creative bursts may also fade into idle drift once the fun spark cools and dull chores begin. Clear terms give that fluid style its surest footing. Effort moves with poise instead of strain, pairing keen timing with real follow-through to shape work that feels both artful and sharp."
+ },
+ {
+  "id": "composite:aspect:mars:quintile:pluto",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mars",
+   "b": "pluto",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mars~pluto:quintile"
+  ],
+  "text": "Focused will finds crisp channels when the two of you take on a tough job. Drive and deep grit meet here at an inventive angle that turns raw force into sharp craft. Fast crisis work, full overhauls, hard athletic goals, deep research, or building something tough from bare ground bring out strong teamwork. Instead of locking horns in blind pride, the bond funnels heavy push into smart plans and clean moves. You read high stakes calmly, cut out clutter fast, and spot the one firm step that breaks a stubborn jam. There is deep creative pride in handling rough material other people step past, leaving a space or project cleaner, tougher, and more real than you found it. Friends or coworkers often turn to this duo when polite half-measures have failed and real muscle with brains is needed. Still, high power asks for steady hands. Small choices over errands or dinner plans do not need deep tactics, yet the pair can now and then turn mild snags into quiet tests of will just to feel its own grip. Pushing straight past plain fatigue to prove a point is another sly snag during intense sprints. Shared aims give that deep drive far cleaner traction than pride ever does. Depth and nerve hone each other here, giving the bond tough craft and the poise to reshape hard hurdles into steady capability."
+ },
+ {
+  "id": "composite:aspect:mars:quintile:chiron",
+  "family": "composite-aspect",
+  "when": {
+   "kind": "compositeAspect",
+   "a": "mars",
+   "b": "chiron",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "composite:mars~chiron:quintile"
+  ],
+  "text": "Where a blunt push would stall, the two of you tend to invent a smarter route around the snag. Drive and old sore places meet here with quiet, hands-on nerve. Rather than freezing up near a weak spot, a rough past try, or a real limit, this bond treats a constraint as a bench for clever workarounds. You coach each other through clumsy first runs without teasing, trade handy fixes, and cheer plain progress over slick show. Home repairs, steady physical training, learning hard new crafts, or backing each other through rough weeks show this nimble grit at its best. Friction rarely turns harsh because the pair knows how a bruised spot feels and prefers making a better tool over laying blame. People around you often pick up quiet courage just watching how calmly you adjust a broken plan and keep moving. There is a subtle twist to keep in sight. Steady tinkering and brisk fixing can sometimes stand in for simply saying out loud that a snag stings or takes time. Filling the day with extra chores looks busy and brave while dodging an honest pause. Honest limits turn that resourceful streak into deep skill. Old hurdles stop setting the edge of what the pair can try, reshaping sore friction into steady craft, calm courage, and generous know-how."
+ }
+]

@@ -28,6 +28,9 @@ import b3CompositeAspectsUranus2 from "../data/passages/b3-composite-aspects-ura
 import b3CompositeAspectsVenus1 from "../data/passages/b3-composite-aspects-venus-1.json" with { type: "json" };
 import b3CompositeAspectsVenus2 from "../data/passages/b3-composite-aspects-venus-2.json" with { type: "json" };
 import b3CompositeAspectsVenus3 from "../data/passages/b3-composite-aspects-venus-3.json" with { type: "json" };
+import b3CompositeBiquintile1 from "../data/passages/b3-composite-biquintile-1.json" with { type: "json" };
+import b3CompositeBiquintile2 from "../data/passages/b3-composite-biquintile-2.json" with { type: "json" };
+import b3CompositeBiquintile3 from "../data/passages/b3-composite-biquintile-3.json" with { type: "json" };
 import b3CompositeChiron from "../data/passages/b3-composite-chiron.json" with { type: "json" };
 import b3CompositeHousesChiron from "../data/passages/b3-composite-houses-chiron.json" with { type: "json" };
 import b3CompositeHousesJupiter from "../data/passages/b3-composite-houses-jupiter.json" with { type: "json" };
@@ -54,7 +57,16 @@ import b3CompositeMinorVenus from "../data/passages/b3-composite-minor-venus.jso
 import b3CompositeMoon from "../data/passages/b3-composite-moon.json" with { type: "json" };
 import b3CompositeNeptune from "../data/passages/b3-composite-neptune.json" with { type: "json" };
 import b3CompositePluto from "../data/passages/b3-composite-pluto.json" with { type: "json" };
+import b3CompositeQuintile1 from "../data/passages/b3-composite-quintile-1.json" with { type: "json" };
+import b3CompositeQuintile2 from "../data/passages/b3-composite-quintile-2.json" with { type: "json" };
+import b3CompositeQuintile3 from "../data/passages/b3-composite-quintile-3.json" with { type: "json" };
 import b3CompositeSaturn from "../data/passages/b3-composite-saturn.json" with { type: "json" };
+import b3CompositeSemisquare1 from "../data/passages/b3-composite-semisquare-1.json" with { type: "json" };
+import b3CompositeSemisquare2 from "../data/passages/b3-composite-semisquare-2.json" with { type: "json" };
+import b3CompositeSemisquare3 from "../data/passages/b3-composite-semisquare-3.json" with { type: "json" };
+import b3CompositeSesquiquadrate1 from "../data/passages/b3-composite-sesquiquadrate-1.json" with { type: "json" };
+import b3CompositeSesquiquadrate2 from "../data/passages/b3-composite-sesquiquadrate-2.json" with { type: "json" };
+import b3CompositeSesquiquadrate3 from "../data/passages/b3-composite-sesquiquadrate-3.json" with { type: "json" };
 import b3CompositeSun from "../data/passages/b3-composite-sun.json" with { type: "json" };
 import b3CompositeTrueNode from "../data/passages/b3-composite-true-node.json" with { type: "json" };
 import b3CompositeUranus from "../data/passages/b3-composite-uranus.json" with { type: "json" };
@@ -167,6 +179,9 @@ export const passageSets: PassageSet[] = [
   set("b3-composite-aspects-venus-1", "composite-aspect", b3CompositeAspectsVenus1),
   set("b3-composite-aspects-venus-2", "composite-aspect", b3CompositeAspectsVenus2),
   set("b3-composite-aspects-venus-3", "composite-aspect", b3CompositeAspectsVenus3),
+  set("b3-composite-biquintile-1", "composite-aspect", b3CompositeBiquintile1),
+  set("b3-composite-biquintile-2", "composite-aspect", b3CompositeBiquintile2),
+  set("b3-composite-biquintile-3", "composite-aspect", b3CompositeBiquintile3),
   set("b3-composite-chiron", "composite-placement", b3CompositeChiron),
   set("b3-composite-houses-chiron", "composite-house", b3CompositeHousesChiron),
   set("b3-composite-houses-jupiter", "composite-house", b3CompositeHousesJupiter),
@@ -193,7 +208,16 @@ export const passageSets: PassageSet[] = [
   set("b3-composite-moon", "composite-placement", b3CompositeMoon),
   set("b3-composite-neptune", "composite-placement", b3CompositeNeptune),
   set("b3-composite-pluto", "composite-placement", b3CompositePluto),
+  set("b3-composite-quintile-1", "composite-aspect", b3CompositeQuintile1),
+  set("b3-composite-quintile-2", "composite-aspect", b3CompositeQuintile2),
+  set("b3-composite-quintile-3", "composite-aspect", b3CompositeQuintile3),
   set("b3-composite-saturn", "composite-placement", b3CompositeSaturn),
+  set("b3-composite-semisquare-1", "composite-aspect", b3CompositeSemisquare1),
+  set("b3-composite-semisquare-2", "composite-aspect", b3CompositeSemisquare2),
+  set("b3-composite-semisquare-3", "composite-aspect", b3CompositeSemisquare3),
+  set("b3-composite-sesquiquadrate-1", "composite-aspect", b3CompositeSesquiquadrate1),
+  set("b3-composite-sesquiquadrate-2", "composite-aspect", b3CompositeSesquiquadrate2),
+  set("b3-composite-sesquiquadrate-3", "composite-aspect", b3CompositeSesquiquadrate3),
   set("b3-composite-sun", "composite-placement", b3CompositeSun),
   set("b3-composite-true-node", "composite-placement", b3CompositeTrueNode),
   set("b3-composite-uranus", "composite-placement", b3CompositeUranus),
