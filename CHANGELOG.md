@@ -7,6 +7,56 @@ semver (currently 0.1.x). Numbers quoted here are as measured at release time;
 current figures live in `packages/caelus/accuracy.json` and on
 [ephemengine.com/validation](https://www.ephemengine.com/validation).
 
+## v0.29.0 - Timing and locational projections, custom minor aspects, and Python/MCP parity
+
+*2026-12-29*
+
+### Engine (`caelus`)
+
+- **Timing and locational projections in `interpretationContext`.** Added
+  `returnChart` (Solar and Lunar Return charts), `locational` (relocated
+  angles and astrocartography line contacts), `progression` (Secondary
+  Progressions including lunation phases and progressed-to-natal aspects),
+  and `solarArc` (Solar Arc Directions to natal bodies and angles), together
+  with matching selectors (`hasReturnChart`, `hasLocational`, `hasProgression`,
+  `hasSolarArc`).
+- **Custom aspects and expanded relational bodies.** `transitAspects`,
+  `synastryAspects`, and `compositeAspects` now accept custom `aspects`
+  (`QUERY_ASPECTS` including Tier A `semisextile`/`quincunx` and Tier B
+  `semisquare`/`quintile`/`sesquiquadrate`/`biquintile`), plus opt-in
+  `includeNode`, `includeSouthNode`, `nodeAspects`/`nodeOrbs`, and
+  `includeLilithAspects`/`lilithAspects`/`lilithOrbs`.
+- **Vedic yoga enrichment.** Extended `interpretation-enrich` with Raja and
+  Dhana yoga support.
+
+### Python reference (`caelus-engine`)
+
+- **Waves 4-10 parity and golden conformance.** Added matching Python
+  implementations across `astroengine.aspect_sets`, `astroengine.derived`,
+  `astroengine.astrocartography`, and `astroengine.rajayoga`, pinned to the
+  TypeScript engine by `wave10-parity-golden.json` (234 checks, worst diff
+  5.68e-14).
+
+### MCP server (`caelus-mcp`)
+
+- **Expanded interpretation and relational options.** Exposed `returnChart`,
+  `locational`, `progression`, `solarArc`, custom minor `aspects`,
+  `includeNode`, `includeSouthNode`, and `includeLilithAspects` across the
+  existing MCP tool surface while maintaining backwards compatibility with the
+  golden MCP fixtures.
+
+### Interpretation corpora (`caelus-delineations-pd`, `caelus-corpus`)
+
+- `caelus-delineations-pd` 0.1.10 accepts `caelus` 0.29. Its content is
+  unchanged.
+- `caelus-corpus` 0.2.0 expands from 3,656 to 8,191 essays (45 families, 498
+  sets, 9,086 live compiled rules, ~2.56M words): full 11-aspect symmetry
+  (5 majors plus Tier A and Tier B minors) across natal, transit, composite,
+  and synastry, extra body placements and aspects, Chiron and North Node
+  transits and synastry, Solar/Lunar Return charts, Secondary Progressions,
+  Solar Arc Directions, declination contraparallels, Raja/Dhana yogas, and
+  locational readings.
+
 ## v0.28.0 - Aspect search, tides, and a world almanac
 
 *2026-12-28*

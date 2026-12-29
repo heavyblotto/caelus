@@ -76,7 +76,8 @@ Every atom exposes five common properties:
   dispositor | reception | star | lot | degree | transit | transitHouse | station |
   synastry | composite | compositeAspect | timelord | dignity | nakshatra |
   varga | yoga |
-  parallel | outOfBounds | return | lunation | solarPhase`.
+  parallel | outOfBounds | return | lunation | solarPhase |
+  returnChart | locational | progression | solarArc`.
 - **`bodies`**: array of body IDs involved, for filtering and cross-reference.
 - **`salience`**: an overridable prominence score (detailed below).
 - **`text`**: a plain summary of the astronomical fact without interpretive
@@ -166,6 +167,16 @@ timestamps). `interpretationContext` derives these automatically as typed atoms:
   composite midpoint placements, capturing internal relationship geometry
   alongside individual `composite` placements. Selector:
   **`hasCompositeAspect`**.
+- **`returnChart`** (`returnChart:solar:asc:leo`): Solar and Lunar Return
+  chart angles and placements. Selector: **`hasReturnChart`**.
+- **`locational`** (`locational:jupiter:mc`): astrocartography angle line
+  contacts and relocated placements for a target location. Selector:
+  **`hasLocational`**.
+- **`progression`** (`progression:lunation:full`, `progression:sun~natal_venus:conjunction`):
+  Secondary Progression placements, progressed lunation phases, and
+  progressed-to-natal aspects. Selector: **`hasProgression`**.
+- **`solarArc`** (`solarArc:sun~natal_mc:conjunction`): Solar Arc directed
+  bodies aspecting natal planets or angles. Selector: **`hasSolarArc`**.
 
 To give rule authors consistent coverage, three projection behaviors diverge
 slightly from the raw calculation APIs: `interpretationContext` computes aspects
@@ -236,6 +247,7 @@ customize via `ContextOptions.salience`:
 | `vedic` | nakshatra, varga, or yoga fact |
 | `parallel` / `outOfBounds` | declination parallel / body outside ecliptic obliquity |
 | `planetReturn` / `lunation` / `solarPhase` | active return / nearby New or Full Moon (doubled on eclipses) / solar proximity state |
+| `returnChart` / `locational` / `progression` / `solarArc` | return chart placement / relocated angle or astrocartography line / secondary progression / solar arc contact |
 
 When supplying a full `SalienceWeights` literal rather than a `Partial<>`
 override, include `planetReturn`, `lunation`, and `solarPhase` (added in 0.25.0).

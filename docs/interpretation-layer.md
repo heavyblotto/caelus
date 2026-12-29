@@ -40,7 +40,8 @@ Every atom carries:
   dispositor | reception | star | lot | degree | transit | transitHouse | station |
   synastry | composite | compositeAspect | timelord | dignity | nakshatra |
   varga | yoga |
-  parallel | outOfBounds | return | lunation | solarPhase`.
+  parallel | outOfBounds | return | lunation | solarPhase |
+  returnChart | locational | progression | solarArc`.
   (`scripts/check-docs.mjs` asserts this list against the `FactKind` union
   in the source, in CI -- it drifted for two releases before that existed.)
 - `bodies` -- the body ids involved, for filtering and cross-reference.
@@ -85,6 +86,7 @@ asserting meaning. It is a sum of explicit, documented contributions
 | `vedic` | a nakshatra, varga, or yoga fact |
 | `parallel` / `outOfBounds` | a declination parallel / a body beyond the obliquity |
 | `planetReturn` / `lunation` / `solarPhase` | a return in progress / a New or Full Moon near the instant (an eclipse adds it again) / a solar-condition fact |
+| `returnChart` / `locational` / `progression` / `solarArc` | a Solar or Lunar Return chart placement / a relocated angle or astrocartography line contact / a secondary progression placement, phase, or aspect / a solar arc direction contact |
 
 No weight is magic; a caller who dislikes the defaults overrides them.
 
@@ -110,7 +112,11 @@ geometric, time-only `query` predicates cannot.
   at 14°30' Aries is in the 15th degree, the degree-symbol convention --
   and/or the ten-degree face index 1-3),
   `hasParallel({ body, between, declination, maxOrb })`,
-  `hasOutOfBounds({ body, minMargin })`.
+  `hasOutOfBounds({ body, minMargin })`,
+  `hasReturnChart({ returnType, facet, body, sign, house })`,
+  `hasLocational({ line, body, mode })`,
+  `hasProgression({ facet, body, natal, sign, house, aspect, lunationPhase })`,
+  `hasSolarArc({ directed, natal, angle, aspect })`.
 - combinators: `matchAll(...)` (every selector; unions atoms), `matchAny(...)`
   (any; unions the matched), `matchNone(sel)` (an absence test; no atoms).
 
