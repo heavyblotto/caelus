@@ -1,0 +1,362 @@
+[
+ {
+  "id": "synastry:moon:semisquare:sun",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "sun",
+   "aspect": "semisquare"
+  },
+  "atomIds": [
+   "synastry:moon~b_sun:semisquare"
+  ],
+  "text": "Their bright certainty often catches your private mood just half a beat off stride. With your Moon at a 45° semisquare to their Sun, their natural drive to take the floor and claim space rubs lightly against your quieter need to settle in before opening up. Nothing dramatic has to happen for this small hitch to show itself. They arrive full of purpose, eager to set the tone for an outing or a shared task, while your gut is still gauging the temperature of the room.\n\nFrom your side of the exchange, their visibility can feel bracing and slightly impatient at the same time. You admire how cleanly they state what they want, yet their forward stride sometimes leaves your slower emotional cues behind. A casual joke they toss out to warm up a crowd might graze a private feeling you have not sorted yet. You may pull back a fraction or turn brisk in response because your instincts want a steadier pace.\n\nIn return, your Moon brings an understated check on their shine. Because you sense small shifts in atmosphere long before they do, your quiet hesitation or pointed glance often slows them down right when they are tempted to rush ahead. They feel your warmth most vividly when you are comfortable, and they also notice immediately when your mood cools. That sensitivity nudges them to pay closer attention to the human weather around their ambitions.\n\nDay to day, this contact responds well to small, practical tweaks. They learn that checking in with you before launching a plan saves both of you an awkward pause, while you find that voicing a passing discomfort early keeps it from hardening into quiet annoyance. Those brief check-ins sharpen your mutual awareness and keep both your comfort and their initiative honest."
+ },
+ {
+  "id": "synastry:moon:quintile:sun",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "sun",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "synastry:moon~b_sun:quintile"
+  ],
+  "text": "Comfort and spotlight team up with unusual flair between your Moon and their Sun in a quintile. Their lively sense of self wakes up your gut instincts in a bright, playful way. Around them, your daily habits stop acting purely as armor and start serving as raw stuff for clever invention. You might improvise a fresh way to host a small group, turn a dull errand into a running game, or rework a shared plan so it fits everyone's real pace. Their warmth sparks real curiosity in your mood and pulls fresh playfulness out of your routine.\n\nWhat keeps this exchange vivid is the active give and take between your care and their pride. You read their vitality with sharp intuition. You spot the exact tone, timing, or small nod that helps their best side step forward without sounding fake or rehearsed. They feel seen in a way that feels fresh and specific. On their side, they catch your passing moods and answer with offbeat humor or crisp phrasing. They lift your spirits while still taking your actual feelings at face value, which makes you far bolder about sharing half-formed ideas.\n\nShared projects bring out the sharpest craftsmanship between you. You might sketch an offbeat weekend route, tune a joint presentation, cook up a surprise toast, or build playful customs that belong only to the two of you. Every time you pair your instinctive eye for atmosphere with their expressive nerve, ordinary gatherings pick up an unmistakable signature. People around the two of you often feel the difference right away in how warm and unexpectedly original the room feels."
+ },
+ {
+  "id": "synastry:moon:semisquare:moon",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "moon",
+   "aspect": "semisquare"
+  },
+  "atomIds": [
+   "synastry:moon~b_moon:semisquare"
+  ],
+  "text": "Two sets of daily instincts run at a slight angle here, creating tiny timing catches in how you and they look for ease. Your Moon semisquare their Moon pairs the same emotional faculty across both charts, yet your reflexes for winding down or handling stress rarely land on the same beat. One of you wants quiet to reset after a noisy hour. The other wants to talk the feeling straight out loud while it is still warm.\n\nBecause both of you act from gut habit, small rubs show up fast around simple plans. Picking a place to eat, setting how much notice a change of plans needs, or reading the mood in a shared room can stir brief flashes of fussiness. You may feel that their way of seeking ease looks restless or overly cautious. At the same time, your own familiar routines can strike them as slightly stiff or abrupt. Even minor details like noise level, timing, or how fast to leave a crowded event highlight how two separate comfort systems sit half a step out of sync.\n\nThat mild rub also brings a crisp dose of honesty to your ordinary exchanges. Neither of you can coast on quiet guesses that the other person feels the same way about rest, food, company, or privacy. Each small snag prompts a quick check on what both of you actually want right now. Plain questions clear the air long before silent annoyance gets a foothold.\n\nShared rhythms settle well here when both people keep their habits plain and concrete. Saying clearly that you need twenty quiet minutes, or accepting that they unwind differently than you do, turns small daily friction into brisk coordination. Your grasp of each other grows sharper precisely because neither person takes the other's comfort for granted."
+ },
+ {
+  "id": "synastry:moon:quintile:moon",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "moon",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "synastry:moon~b_moon:quintile"
+  ],
+  "text": "A 72° quintile between two Moons turns plain comfort into a lively space for shared craft. Your gut habits and theirs do not match on autopilot. Yet that slight gap between your two emotional styles sparks clever answers whenever you compare notes. You handle a tired afternoon one way, and they handle it another. Once both instincts sit openly on the table, a third habit often pops up that neither person would have dreamed up alone.\n\nYou feel this nimble play most clearly in the small customs you build side by side. Private jokes about everyday quirks, smart ways to pace a long trip, or fresh tweaks to how you both rest can appear with surprising speed. Your gut picks up the quiet mood shifts behind their small gestures, from the way they set down a bag to the tone they use when hungry. In turn, their feelings answer with an offbeat warmth that keeps your two moods light on their feet and alert to small delights.\n\nHands-on collaboration brings out the best in this angle. If both of you stay tucked inside solo routines, the creative current sits quietly unused without causing trouble or making much noise. It clicks into gear the second you share a practical puzzle around everyday comfort. Cooking a meal from odd pantry items, reworking a tight schedule so nobody feels stretched thin, or styling a room for a weekend gathering brings out real charm. Each person supplies a gut knack that meets the other's odd angle, yielding everyday customs that feel smart, playful, and unmistakably yours."
+ },
+ {
+  "id": "synastry:moon:semisquare:mercury",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "mercury",
+   "aspect": "semisquare"
+  },
+  "atomIds": [
+   "synastry:moon~b_mercury:semisquare"
+  ],
+  "text": "A quick remark from them can land straight on an unspoken feeling of yours before you have words for it. Their brisk habit of sorting facts, asking rapid questions, or naming details out loud catches against your slower gut reflex in this semisquare between your Moon and their Mercury. They may feel they are simply clearing up a point, making light chat, or solving a small snag. Meanwhile, your feelings hear the tone as a touch sharp, hasty, or oddly dry.\n\nFrom your chair, their mental pace often runs a step ahead of your comfort. While you are still soaking in how an event felt, they are already picking apart its logic, testing three angles on what took place, or jumping to a fresh topic. A blunt question asked purely out of curiosity can feel momentarily intrusive to your mood. Your Moon tugs back on their train of thought in its own clear way. A brief pause, a cool shift in your voice, or a quiet sigh breaks up their neat line of reasoning. It tells them right away that something personal got left out of the summary. They can feel mildly caught off guard when your mood colors a talk they thought would stay plain and cool.\n\nSmall snags like these sharpen how the two of you talk once you spot the gap between mood and wording. Your gut catches subtle shades that their quick mind skips past, nudging them to listen for tone as well as facts. At the same time, their crisp phrasing helps you put clear handles on hazy feelings that might otherwise sit unnamed. A quick check on whether you want a warm ear or a brisk brainstorm clears the static fast and makes your talks far more exact."
+ },
+ {
+  "id": "synastry:moon:quintile:mercury",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "mercury",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "synastry:moon~b_mercury:quintile"
+  ],
+  "text": "Your gut sense and their phrasing meet at a nimble quintile angle that makes talk feel lively and sharp. Their Mercury has a knack for naming things that sparks crisp light inside your Moon's private moods. They often hand you an exact, playful phrase for a feeling you only sensed in outline. Their mind tinkers with what you feel until a vague hunch turns into a clear story, a neat metaphor, or a clever plan.\n\nYour instincts answer their mind with texture that pure analysis never reaches on its own. Your gut timing feeds their thoughts with human weight, sensory cues, and lived detail that dry logic misses. Suppose they get stuck trying to frame a talk, draft a tricky note, or sort out a messy idea. Your candid first reaction works like a tuning fork. You spot right away which line rings hollow and which image hits home, helping their speech land with real warmth and precision.\n\nThis spark shines during shared puzzles and casual banter alike. The two of you may coin private shorthand for odd moments, trade crisp takes after a crowded event, or riff back and forth until a knotty schedule snaps into place. Dry humor does real work here. Their wordplay lifts your mood while still respecting what actually matters to you, so even a tense topic turns easier to handle.\n\nHanding them a half-formed feeling to play with, or testing their rough sketch against your first gut impression, brings out the cleanest work between you. That quick volley between feeling memory and sharp wording turns ordinary conversation into a small craft of its own."
+ },
+ {
+  "id": "synastry:moon:semisquare:venus",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "venus",
+   "aspect": "semisquare"
+  },
+  "atomIds": [
+   "synastry:moon~b_venus:semisquare"
+  ],
+  "text": "Small differences in taste and comfort sit half a step apart between your Moon and their Venus in a semisquare. Their social polish, eye for beauty, and warm style draw your interest right away. Yet little details in how they show regard can miss the exact thing your gut craves. They might bring a smart flourish when you simply wanted quiet, easy company. Or they may keep a gathering bright and breezy when your mood leans toward plain rest and fewer voices.\n\nMinor waves of fussiness or brief letdown tend to pop up around hospitality and small gestures. You may catch yourself wondering if an attentive move from them felt truly cozy or slightly staged, even when their goodwill is clear. Picking a spot to meet, choosing a gift, or setting the tone of an evening can bring out tiny pinches of mismatch. That light rub stays small and quiet, yet it can leave a thin layer of cool distance if you hide what puts you at ease.\n\nYour Moon pushes back on their Venus in a clear, quiet way too. Because your gut prizes plain truth over social gloss, your mild reaction to polite charm nudges them to drop any rehearsed script. They feel right away when their usual way of smoothing a room stops reaching you. That small jolt can make them briefly stiff before prompting a warmer, more specific effort that speaks straight to your real mood.\n\nSimple trade-offs clear this small rub without much fuss. Naming plain likes around noise, pace, and how you enjoy spending an hour keeps both people from guessing. Once your basic ease and their sense of grace meet in the open, plain warmth and smart style fit together cleanly."
+ },
+ {
+  "id": "synastry:moon:quintile:venus",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "venus",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "synastry:moon~b_venus:quintile"
+  ],
+  "text": "Between your Moon's instinct for ease and their Venus's eye for style sits a bright quintile spark. Their taste in color, music, food, or social grace wakes up a creative streak in your daily habits. Around them, you pay fresh heed to small sensory details like the light in a room, the flow of an afternoon, or the look of a simple table. Their charm sparks your own mood to answer with handmade touches. Even a brief catch-up can inspire you to bring along an odd snack, a new song, or a clever small tweak to the setting.\n\nTurning to what you offer them, you feed their aesthetic eye with real warmth and lived feeling. Their Venus knows how to arrange pleasing details and keep company gracious. Your Moon senses what makes a space or a small gift feel truly welcoming instead of merely pretty. You notice the tiny cue that puts people at ease, like the right chair, a softer lamp, or a thoughtful pause, and they see how cleanly your gut instinct adds depth to their taste. Together you often land on smart pairings, whether picking a cafe, crafting a playlist, or planning a light outing, that feel distinctly original.\n\nOrdinary routines get lively upgrades whenever the two of you tinker side by side. An unexpected venue for a chat, a fresh dish dreamed up on the spot, or a witty way to mark a small win shows this angle at full play. Neither person simply copies what the other likes. Instead, your comfort instincts and their eye for beauty trade cues back and forth until plain care turns into shared craft."
+ },
+ {
+  "id": "synastry:moon:semisquare:mars",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "mars",
+   "aspect": "semisquare"
+  },
+  "atomIds": [
+   "synastry:moon~b_mars:semisquare"
+  ],
+  "text": "Their haste meets your need for steady footing at a crisp, prickly angle. In this semisquare between your Moon and their Mars, their blunt drive, fast pace, and push to act right now can jostle your private mood before you feel settled. Even a small burst of impatience from them, like hurrying through a shared errand, walking half a block ahead, or cutting straight to a sharp point, can make your gut tense up faster than you expect.\n\nDuring everyday tasks, this angle shows up as brief sparks of irritation over speed and timing. You may feel crowded or prodded by how fast they push for a quick answer or a firm choice. Meanwhile, your instinctive pause, cautious question, or quiet sigh can read to them like needless drag. Your Moon answers their heat with clear weight of its own. When you pull back your warmth or dig in your heels, their forward push runs straight into quiet resistance. They feel that pushback right away and can grow even brisker unless both of you spot the gap in pace before tempers prickle.\n\nReal use hides inside this small rub. Their bias for action jolts you out of stale comfort habits when you have been putting off a clear choice, lending a brisk shot of nerve to your day. Sometimes a candid nudge from them gets a nagging task finished in ten minutes instead of sitting heavy on your mind all afternoon. In return, your gut radar slows their rush just enough for them to notice who else is in the room and what the moment needs. Short, plain check-ins on timing keep tiny sparks from stacking up and turn raw speed into nimble, useful traction."
+ },
+ {
+  "id": "synastry:moon:quintile:mars",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "mars",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "synastry:moon~b_mars:quintile"
+  ],
+  "text": "Action rarely feels so playful around your moods as it does with your Moon quintile their Mars. Their drive, physical pep, and taste for getting things done stir your gut instincts in a lively way. Their push prompts you to improvise, try a fresh route, or jump into a hands-on job with real zest. A flat mood often lifts fast the minute they suggest a brisk walk, a quick repair, or a fun challenge that gets both of you moving.\n\nYour emotional instincts reply to their Mars with smart timing and gut focus. Raw drive can easily scatter or burn hot with no clear aim on its own. Your instincts read the real pulse of a room and steer their push toward clever ends. You sense when a job needs a bold move and when a light touch wins the day. They enjoy how quickly you meet their energy without trying to flatten their direct streak, which encourages them to try bolder, smarter plays around you.\n\nThis link shines whenever the two of you tackle active, fast, or hands-on tasks side by side. Sorting out a messy room, improvising past a travel snag, trading laughs in a lively game, or pushing a rough draft across the line brings out crisp teamwork. Your gut sees their next move early, and their nerve gives your hunches swift physical shape.\n\nShared momentum turns even ordinary logistics into lively sport here. Once a real job, a spirited debate, or an active goal lands on the table, your intuitive pulse clicks right into their decisive stride and keeps the effort moving cleanly."
+ },
+ {
+  "id": "synastry:moon:semisquare:jupiter",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "jupiter",
+   "aspect": "semisquare"
+  },
+  "atomIds": [
+   "synastry:moon~b_jupiter:semisquare"
+  ],
+  "text": "Big gestures from them occasionally overshoot the quieter mark your gut prefers. Their high spirits, wide optimism, and taste for doing things large jostle your Moon's need for calm, grounded ease at this semisquare angle to their Jupiter. You may want a simple chat or a modest plan. Meanwhile, they are already mapping out a huge afternoon, promising more than the clock can hold, or waving off a small worry with breezy cheer.\n\nTheir upbeat style feels warm up to a point, then slightly tiring when it leaves little room for plain caution or a quiet mood. A brief pinch of annoyance can pop up if they treat your grounded care as small thinking, or if they expand a low-key outing into a crowded event without checking first. Even loud generosity can rub your habits the wrong way when your tank is half full and you wanted something simple and close.\n\nYour Moon answers by gently grounding their reach. A dry look or a plain note about time, rest, or budget brings their big sketch back down to earth. To their Jupiter, your gut realism can feel like a brief drag for a second, almost as if you tapped the brakes right as they hit full speed. Yet it also keeps them from taking on too much or skipping the human details inside a grand scheme. They spot right away when their bold claims stop landing with you.\n\nSmall course corrections keep this angle fresh and useful. Their upbeat reach nudges your comfort zone a bit wider, while your plain talk about what fits in one day keeps your shared scale honest. Both your calm footing and their warm spirit stay intact."
+ },
+ {
+  "id": "synastry:moon:quintile:jupiter",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "jupiter",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "synastry:moon~b_jupiter:quintile"
+  ],
+  "text": "Your quiet hunches catch a lively lift whenever they meet their Jupiter in a quintile. Their broad curiosity, warm humor, and taste for fresh ground wake up a playful streak inside your daily habits. Around them, you feel less tied to doing small things the old way and more eager to test clever twists. You might wander through a new part of town, cook up an offbeat theme for a small gathering, or turn a dull errand into a light adventure. Their open spirit invites your gut to experiment with far more confidence than you usually bring to unfamiliar plans.\n\nWhat travels back from your Moon to their Jupiter is grounded flair. Sweeping views and big plans often float too high until someone links them to daily life. Your gut instincts translate their wide lens into warm, clear details that people can actually feel. You catch the human story inside a broad idea and ask the sharp, plain question that makes a loose plan suddenly work. They take real joy in how your emotional wit adds color, warmth, and real weight to their sense of what is possible. A casual brainstorm between you often turns into a vivid, workable scheme.\n\nShared curiosity gives this link plenty of fuel in everyday life. Trading tall stories, sketching a fresh side venture, swapping odd books, or trying new foods and travel routes together brings out lively invention on both sides. Their bright outlook opens up extra room for your daily habits to stretch and play, while your emotional warmth keeps their big reach human and close."
+ },
+ {
+  "id": "synastry:moon:semisquare:saturn",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "saturn",
+   "aspect": "semisquare"
+  },
+  "atomIds": [
+   "synastry:moon~b_saturn:semisquare"
+  ],
+  "text": "At a 45° semisquare, their calm restraint and firm standards brush right against your Moon's softer gut reflexes. Their Saturn brings caution, dry realism, and a habit of pointing out rules or limits that can feel slightly chilly to your mood. Even polite, well-meant restraint can land with a faint chill on your feelings. A slow pause when you hoped for quick warmth, a practical tip tossed into a casual tale, or a crisp reminder about the clock can make your feelings pull back a step.\n\nYou exert a quiet, clear pull on their Saturn in return. Because your mood shows through in small shifts of tone, posture, and gaze, they see fast when their formal style or strict rule has made the room stiff. Your plain candor nudges them to tell the difference between helpful order and stiff distance. Now and then they may feel mildly impatient with what looks like extra sensitivity on your part, especially when they are focused on getting a task done cleanly. Yet your honesty also softens their reflex to treat every shared hour like a stern duty.\n\nSmall snags here stay plain and specific. They show up around clocks, chores, firm plans, budgets, or how gravely a passing worry gets met. Each tiny rub invites brisk fine-tuning. You get clearer about the exact kind of steady nod that helps you relax, while they see how a warm word before the checklist shifts the whole tone of a talk. That clear care for tone turns minor stiffness into solid, plainspoken footing where both comfort and structure hold their ground."
+ },
+ {
+  "id": "synastry:moon:quintile:saturn",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "saturn",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "synastry:moon~b_saturn:quintile"
+  ],
+  "text": "Practical structure turns oddly welcoming when your Moon connects to their Saturn in a quintile. Their knack for order, timing, and clear limits does not weigh down your gut instincts. Instead, it gives your daily habits a crisp frame to play inside. Around them, you often spot neat, simple ways to tidy a routine, pace your energy, or honor a real promise without feeling boxed in.\n\nAround them, a steady hand sparks quiet craft and inventive focus. When they name a firm constraint, such as a tight budget, a hard clock, or a tricky snag, your gut instinct jumps in with clever workarounds. You find small, thoughtful ways to keep everyone at ease while still hitting the mark. Serious efforts turn human, warm, and oddly fun, because you know how to weave real comfort right into a practical plan.\n\nIn return, your Moon brings supple insight to their Saturn. Many people see only their stern focus, dry humor, or careful reserve. You catch the quiet care hidden behind their steady habits and answer it with understated loyalty and smart timing. Your warmth shows them that sturdy systems can also be graceful, witty, and tuned to real moods. They notice how effortlessly your instincts take the stiffness out of careful planning.\n\nThis contact shows its true craft when the two of you build something real that calls for both heart and method. Setting up a tricky event, tuning a shared skill, or sorting a knotty practical plan brings out quiet mastery between you. Every shared project ends up looking well-made and feeling surprisingly humane."
+ },
+ {
+  "id": "synastry:moon:semisquare:uranus",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "uranus",
+   "aspect": "semisquare"
+  },
+  "atomIds": [
+   "synastry:moon~b_uranus:semisquare"
+  ],
+  "text": "Just as you settle into a cozy rhythm, a sudden pivot from them catches your instincts off guard. Their Uranus craves surprise, elbow room, and last-minute shifts, sending crisp little jolts into your Moon's need for steady ground at this semisquare angle. They might swap a plan on a whim, drop an odd view into a calm chat, or step off on their own right when you expected quiet company.\n\nQuick turns like these rarely register as giant shocks, yet they can leave a buzzing edge of restlessness in your gut. You may catch yourself waiting for the next twist or feeling mildly irked when a simple routine refuses to hold still around them. Your reflex to keep familiar ground steady runs straight into their urge to shake loose from anything that feels scripted. Even cheerful surprises can make you bristle for a beat if your mood wanted calm predictability.\n\nTheir Uranus feels your Moon's quiet gravity right back. When you ask for plain notice, stick to a small daily anchor, or show plainly that a sharp switch threw off your mood, they register the tug of expectation right away. Now and then they bristle at feeling pinned down or checked on. Yet your frank feedback also shows them that fresh moves land far better when the person beside them is not left guessing in the dark.\n\nSimple, clear ground rules handle this brisk voltage well. Leaving room for surprises next to a few reliable anchors keeps your comfort awake without wearing you thin. That nimble trade sharpens your range while keeping their eccentric streak tied to real care."
+ },
+ {
+  "id": "synastry:moon:quintile:uranus",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "uranus",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "synastry:moon~b_uranus:quintile"
+  ],
+  "text": "Originality slips straight into your daily moods when your Moon forms a quintile to their Uranus. Their offbeat angle, quick flashes of wit, and refusal to copy dull scripts tickle your gut instincts. Around them, you feel unusually game to test a strange shortcut, shake up a stale habit, or laugh at a rigid rule you have kept out of sheer force of habit. Their free streak opens a side window in your comfort zone and lets crisp air blow through. Even ordinary errands feel livelier when they point out an odd twist you never noticed.\n\nYour Moon hands their Uranus a matching gift in return: warm, plain translation. Wild or bright notions can easily feel distant until someone fits them into real life. Your gut sense has a crisp knack for turning their sudden sparks into livable, charming trials. When they pitch an odd way to run a project, host an outing, or crack a stale snag, you catch the human beat inside it right away and invent the missing link. They appreciate how cleanly you ground their flashes without sanding off what makes them fresh.\n\nShared play and curious tinkering show what this pair does best. The two of you may dream up quirky customs, toss bold guesses back and forth during a plain chore, or save a flat afternoon with an unplanned detour that beats the first scheme hands down. A light appetite for small experiments turns ordinary company between you into a steady stream of clever surprises."
+ },
+ {
+  "id": "synastry:moon:semisquare:neptune",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "neptune",
+   "aspect": "semisquare"
+  },
+  "atomIds": [
+   "synastry:moon~b_neptune:semisquare"
+  ],
+  "text": "Soft edges around their intent can leave your gut squinting for a clear signal. Their Neptune moves through hints, daydreams, and gentle impressions that catch slightly against your Moon's simple need to know where you stand in this semisquare. They might drift off mid-plan, drop a soft clue instead of a plain yes or no, or sketch a rosy vision of an afternoon that does not match the actual clock. Nothing looks hostile on the surface, yet your instincts pick up the missing anchor right away.\n\nThat light mist stirs small moments of uncertainty, especially when a shared plan depends on clear logistics or a firm answer. You may read too much into a far-off look, wonder if they really agreed to a detail, or feel mildly tired from trying to guess what mood sits behind polite softness. In return, your Moon acts like a quiet reality check on their Neptune. Your candid gut reflex senses right away when a sweet notion stops holding water. A small fidget, a raised brow, or a plain question from you gently pricks any soft daydream they hoped to glide past without checking the facts. They notice at once that vague charm slides right off your practical radar.\n\nBecause the rub stays subtle, tiny mix-ups clear fast once both of you trade vague hints for plain words. Stating exact times, naming simple wants, and checking if a remark was a real plan or a passing fancy cuts through the haze right away. Clear footing lets both of you enjoy their gentle imagination without leaving your everyday instincts guessing."
+ },
+ {
+  "id": "synastry:moon:quintile:neptune",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "neptune",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "synastry:moon~b_neptune:quintile"
+  ],
+  "text": "Quiet atmosphere takes on an inventive sheen when your Moon sits quintile to their Neptune. Their imagination, artistic hunch, and feel for soft tone wake up your gut instincts in a subtle, creative way. Around them, simple things like light in a room, a snatch of music, or the pace of a good tale carry extra color. You find yourself answering with creative touches you rarely bother with alone, turning plain moments into vivid small scenes.\n\nYour Moon supplies their Neptune with warm, hands-on shape. Pure fancy often slips away before anyone pins it down. Your gut feelings have a natural knack for turning their fleeting impressions into real moods, small rituals, or vivid daily touches. When they toss out a half-baked creative notion, an odd image, or a quiet wish, you catch its emotional pulse fast and reflect it back with clear, fresh warmth. They see right away that you hear the subtle melody under their words.\n\nThis subtle interplay shines in shared art, stories, music, film, or simply shaping a restful afternoon with real flair. You trade quiet cues without long explanations, tuning a mood or tweaking a setting until it feels wholly original. Light humor slips in gently too, turning shared daydreams into playful private worlds that stay light on their feet.\n\nLeft completely idle, this link can drift into pleasant haze where nothing gets built. Hands-on craft focuses the spark cleanly, whether you are writing, cooking, setting up a room, or mapping a thoughtful outing. Making something concrete together turns soft impressions into moments both of you remember vividly."
+ },
+ {
+  "id": "synastry:moon:semisquare:pluto",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "pluto",
+   "aspect": "semisquare"
+  },
+  "atomIds": [
+   "synastry:moon~b_pluto:semisquare"
+  ],
+  "text": "A casual remark from them can carry more weight than your everyday mood expected to lift. Their Pluto brings a sharp gaze, quiet intensity, and a habit of looking right past small talk, rubbing lightly against your Moon's wish for simple ease in this semisquare. Even during a plain chat, they may zero in on a hidden motive or toss out a pointed question that makes your gut tighten a bit.\n\nThe rub here feels crisp and watchful right under ordinary conversation. You sense right away that polite filler rarely fools them. That awareness can leave you briefly guarded about showing a messy mood or an unguarded habit. Small power tugs can pop up around minor choices, like who sets the mood of a talk, how much private detail comes out before you feel settled, or whether a passing subject gets turned into a deep probe.\n\nYour instinctive response sends an unmistakable signal back to their Pluto. Because your gut resists being cornered or picked apart like a puzzle, your sudden reserve or blunt candor tells them they pressed past a comfortable line. That crisp stop breaks their urge to dig deeper just for control and nudges them to meet you with plainer openness. They learn fast that honesty gets far further with you than quiet pressure ever does.\n\nDirect pacing handles this strong undercurrent well. Saying plainly when you want light company instead of a deep dig keeps small tensions from souring. At the same time, welcoming their steady focus when a real snag needs clearing out puts that depth to good use. Plain talk turns brief watchfulness into sturdy mutual respect."
+ },
+ {
+  "id": "synastry:moon:quintile:pluto",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "pluto",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "synastry:moon~b_pluto:quintile"
+  ],
+  "text": "Quiet depth turns into raw stuff for sharp craft when your Moon forms a quintile to their Pluto. Their keen eye, nerve around hard truths, and knack for spotting what hides below the surface wake up a clever, hardy streak in your instincts. Around them, you feel less eager to dodge sticky topics and more curious about turning complex feelings into something clear, useful, or boldly honest. Their focus invites your gut to work at full strength, peeling back polite habits to see what actually drives a choice or a mood.\n\nYour Moon answers their Pluto with supple warmth and inventive tact. Heavy focus on its own can grow grim or stiff. Your gut finds human, agile ways to handle intense subjects without making light of them. When they spot a knot in a plan, a silent strain in a group, or a tough personal question, you often improvise a clean move that shifts the whole room. A timely joke, a fresh angle, or a calm shift in routine loosens the jam right away. They notice at once that your comfort instincts are far tougher and sharper than they look at first glance.\n\nYou see the full strength of this contact whenever the two of you dig into research, restore something worn out, untangle a stubborn snag, or talk frankly about what makes people tick. Shared puzzles that ask for both emotional grit and fresh thinking bring out an unusual focus between you. Working side by side on hard material turns intense perception into clean, practical skill."
+ },
+ {
+  "id": "synastry:moon:semisquare:chiron",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "chiron",
+   "aspect": "semisquare"
+  },
+  "atomIds": [
+   "synastry:moon~b_chiron:semisquare"
+  ],
+  "text": "Small bits of candor can graze an unexpectedly tender edge between your Moon and their Chiron in a semisquare. Their sore spots, dry realism, and frank talk about rough corners in life occasionally catch against your gut wish for smooth, settled ease. A passing remark they drop about an old letdown, or a quick wince at a light phrase of yours, can bring a brief hush where neither person saw one coming. Even mild, ordinary exchanges carry that faint sting when a tender subject crosses the table.\n\nIn those moments, a quick flicker of unease can surface around how to offer warmth without poking a sore nerve. Your Moon naturally leans toward soothing awkward feelings or tidying up a rough moment with cheerful talk. Yet their Chiron often balks at neat comfort and prefers plain witness over bright fixes. A quick attempt to cheer them up can bounce right off and leave both of you slightly stiff. Your own emotional habits get nudged in return. Watching how bluntly they face an old bruise makes polite dodging feel thin, stirring brief flashes of impatience before candor catches up. Both of you feel the small hitch without needing to inflate it into a drama.\n\nPlain everyday tact handles this slight rub with ease. Brief pauses where you listen without rushing to smooth the rough spot, paired with their candor in naming when a casual line stung, clear the air fast. Your willingness to stay warm without fussing meets their plain realism halfway. In ordinary moments, those small honest shifts replace stiff tiptoeing with quiet kindness and real practical poise."
+ },
+ {
+  "id": "synastry:moon:quintile:chiron",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "chiron",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "synastry:moon~b_chiron:quintile"
+  ],
+  "text": "Oddly smart craft grows where your Moon meets their Chiron in a quintile. The exact spots where they learned through trial and error spark creative flair inside your gut habits. Their frank tales of past missteps do not weigh down your mood. Instead, your instincts pick up sharp workarounds, sturdy habits, and dry humor that make ordinary snags feel lighter and easier to handle.\n\nTheir plain wisdom lands as playful and right to the point, making it easy to hear without feeling judged. They rarely lecture or hand out stiff rules. They drop a shrewd tip or an honest take that helps you rethink a stubborn routine in five seconds flat. A quirk you used to hide or fuss over suddenly looks like raw material you can shape cleanly. Your instincts welcome that grounded knack and run with it, adapting their insight to fit your own rhythm.\n\nWhat your Moon gives their Chiron in return is warm, inventive regard that treats their rough spots as real craft. Many people either dodge someone's sore topics or tread around them far too gravely. Your gut humor and practical care invite them to put hard-earned skill to lively use, whether guiding someone, fixing a clunky habit, or turning an odd quirk into a real strength. They feel the lift of being met with easy skill instead of heavy sympathy.\n\nThis angle wakes up clearest on slightly messy tasks where polish counts less than wit. Trading frank notes, improvising a fix, or laughing through a rough first try turns tender lessons into shared resourcefulness."
+ },
+ {
+  "id": "synastry:moon:semisquare:true_node",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "true_node",
+   "aspect": "semisquare"
+  },
+  "atomIds": [
+   "synastry:moon~b_true_node:semisquare"
+  ],
+  "text": "The road they stretch toward pulls slightly across the grain of your familiar habits. Their North Node reaches for unfamiliar territory, creating crisp little rubs against your Moon's liking for what already feels known and calm in this semisquare. When they try on a bolder role, join a fresh crowd, or test an untried method, your instincts may show a quick twitch of doubt before curiosity catches up.\n\nTheir forward pull can feel mildly awkward in plain daily moments. Just as you want to stay with a steady routine, they are eager to step onto shaky ground and learn on the fly. That slight gap can spark brief flashes of fussiness. You feel tugged out of your comfort groove while they feel briefly slowed down by your careful reflex. Even small choices about where to go or how to spend a free hour can show that crisp tug between habit and stretch.\n\nYour Moon brings an honest, grounding weight to their North Node as well. Stretching into new ground makes anyone scatter their energy or skip basic needs like food, sleep, and quiet. Your gut spots right away what needs care on the ground. Plain questions from you about rest, timing, or real bandwidth keep their bold trials linked to daily life instead of spinning out too thin.\n\nSmall practical tweaks turn this slight tension into lively footing. Stepping a notch outside your usual groove to back one of their fresh tries, while staying frank when you need familiar ground, keeps both your calm and their new stretch moving in honest step."
+ },
+ {
+  "id": "synastry:moon:quintile:true_node",
+  "family": "synastry-aspect",
+  "when": {
+   "kind": "synastry",
+   "mode": "aspect",
+   "a": "moon",
+   "b": "true_node",
+   "aspect": "quintile"
+  },
+  "atomIds": [
+   "synastry:moon~b_true_node:quintile"
+  ],
+  "text": "Fresh ground looks far less daunting when your Moon sits quintile to their North Node. The new skills, rooms, and habits they are learning to claim wake up a bright curiosity inside your gut instincts. Instead of hugging stale routines when they branch out, you find playful ways to pitch in, test an odd angle, or turn a steep curve into lively sport. Their stretch sparks nimble ideas in your daily habits, showing you clever ways to update routines that had grown a bit too small.\n\nWhat your Moon gives back to their North Node is warm backing wrapped in smart craft. Stepping onto unpracticed ground can feel stiff or awkward on one's own. Your gut reads the room cleanly and invents small customs, easy icebreakers, or clever shortcuts that make strange territory feel livable. You help them test new roles without feeling they must get every move right on try one. They notice right away how lightly your intuition clears the air and takes the starch out of a brand-new setting, freeing them to learn at an honest pace.\n\nStepping into fresh projects, meeting new circles, or picking up an unfamiliar skill side by side puts this lively spark to immediate use. A tricky first day, an unfamiliar neighborhood, or a brand-new role turns into shared play once the two of you trade instincts along the way. Small detours become funny stories, and awkward beginnings loosen up fast. Together, your intuitive ease and their appetite for unfamiliar ground catch a brisk, inventive stride that neither person quite finds solo."
+ }
+]

@@ -827,10 +827,10 @@ export function b4Grid(): GridCell[] {
 export function b3Grid(): GridCell[] {
   const cells: GridCell[] = [];
 
-  // synastry by aspect: 12 of yours x 12 of theirs x 7 aspects (5 majors + 2 Tier A minors)
+  // synastry by aspect: 12 of yours x 12 of theirs x 11 aspects (5 majors + 2 Tier A + 4 Tier B minors)
   for (const a of PLACEMENT_BODIES) {
     for (const b of PLACEMENT_BODIES) {
-      for (const aspect of TIER_A_ASPECTS) {
+      for (const aspect of ALL_NATAL_ASPECTS) {
         cells.push({
           id: `synastry:${a}:${aspect}:${b}`,
           family: "synastry-aspect",
