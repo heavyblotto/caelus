@@ -14,6 +14,7 @@ import {
 import { stations } from "./events.js";
 import { vimshottariAt } from "./vedic.js";
 import { yogasAt } from "./yogas.js";
+import { rajaYogasAt, dhanaYogasAt } from "./rajayoga.js";
 
 export interface EnrichTarget {
   jd: number;
@@ -129,10 +130,25 @@ export function enrichContextOptions(
 
   const wantVedic = flags.vedic ?? zodiac.startsWith("sidereal");
   if (wantVedic) {
+    const yogas = [...yogasAt(engine, chart.jdUt, lat, lonEast, "sidereal:lahiri")];
+    const { raja } = rajaYogasAt(engine, chart.jdUt, lat, lonEast, "sidereal:lahiri");
+    if (raja.length > 0) {
+      yogas.push({
+        yoga: "raja",
+        planets: [...new Set(raja.flatMap((y) => y.lords))].sort(),
+      });
+    }
+    const dhana = dhanaYogasAt(engine, chart.jdUt, lat, lonEast, "sidereal:lahiri");
+    if (dhana.length > 0) {
+      yogas.push({
+        yoga: "dhana",
+        planets: [...new Set(dhana.flatMap((y) => y.lords))].sort(),
+      });
+    }
     out.vedic = {
       nakshatraBodies: ["moon", "sun", "mars", "mercury", "jupiter", "venus", "saturn"],
       vargas: [9],
-      yogas: yogasAt(engine, chart.jdUt, lat, lonEast, "sidereal:lahiri"),
+      yogas,
     };
   }
 

@@ -72,7 +72,9 @@ export type FactKind =
   | "synastry" | "composite" | "compositeAspect" | "timelord" | "dignity"
   | "nakshatra" | "varga" | "yoga"
   | "parallel" | "outOfBounds"
-  | "return" | "lunation" | "solarPhase";
+  | "return" | "lunation" | "solarPhase"
+  | "returnChart" | "locational"
+  | "progression" | "solarArc";
 
 interface FactAtomBase {
   /** Stable, content-addressable id, e.g. `"placement:mars"` or
@@ -369,6 +371,54 @@ export interface SolarPhaseAtom extends FactAtomBase {
   elongation: number;
 }
 
+/** A Solar or Lunar Return chart's Ascendant, Sun, or Moon placement. */
+export interface ReturnChartAtom extends FactAtomBase {
+  kind: "returnChart";
+  returnKind: "solar" | "lunar";
+  point: "asc" | "sun" | "moon";
+  sign?: string;
+  house?: number;
+}
+
+/** A relocated natal angle or astrocartography (planet-on-angle) line. */
+export interface LocationalAtom extends FactAtomBase {
+  kind: "locational";
+  mode: "line" | "relocatedAngle";
+  body?: string;
+  angle: "asc" | "dsc" | "mc" | "ic";
+  sign?: string;
+  orb?: number;
+}
+
+/** The eight 45-degree phases of the secondary-progressed lunation cycle. */
+export type ProgressedLunationPhase =
+  | "new" | "crescent" | "first_quarter" | "gibbous"
+  | "full" | "disseminating" | "last_quarter" | "balsamic";
+
+/** A secondary-progressed placement, lunation phase, or progressed-to-natal aspect. */
+export interface ProgressionAtom extends FactAtomBase {
+  kind: "progression";
+  mode: "placement" | "lunation" | "aspect";
+  body?: string;
+  sign?: string;
+  house?: number;
+  phase?: ProgressedLunationPhase;
+  natal?: string;
+  aspect?: string;
+  orb?: number;
+}
+
+/** A solar-arc directed planet on a natal angle or in hard aspect to a natal planet. */
+export interface SolarArcAtom extends FactAtomBase {
+  kind: "solarArc";
+  mode: "angle" | "aspect";
+  body: string;
+  angle?: "asc" | "dsc" | "mc" | "ic";
+  natal?: string;
+  aspect?: "conjunction" | "square" | "opposition";
+  orb: number;
+}
+
 export type FactAtom =
   | PlacementAtom | AspectAtom | PatternAtom | SignatureAtom | AngleAtom
   | AngleContactAtom | DispositorAtom | ReceptionAtom | StarAtom | LotAtom | DegreeAtom
@@ -376,7 +426,9 @@ export type FactAtom =
   | SynastryAtom | CompositeAtom | CompositeAspectAtom | TimelordAtom | DignityAtom
   | NakshatraAtom | VargaAtom | YogaAtom
   | ParallelAtom | OutOfBoundsAtom
-  | ReturnAtom | LunationAtom | SolarPhaseAtom;
+  | ReturnAtom | LunationAtom | SolarPhaseAtom
+  | ReturnChartAtom | LocationalAtom
+  | ProgressionAtom | SolarArcAtom;
 
 /** A chart as a flat, ranked list of {@link FactAtom}s. */
 export interface InterpretationContext {
@@ -448,6 +500,14 @@ export interface SalienceWeights {
   /** Added to a point's zodiacal-degree fact (degree symbols are
    *  subsidiary color, so the default sits below every other kind). */
   degreeSymbol: number;
+  /** Added to a Solar/Lunar Return chart placement atom. */
+  returnChart: number;
+  /** Added to a relocated angle or astrocartography line atom. */
+  locational: number;
+  /** Added to a secondary-progression atom. */
+  progression: number;
+  /** Added to a solar-arc direction atom. */
+  solarArc: number;
 }
 
 export const DEFAULT_SALIENCE: SalienceWeights = {
@@ -457,6 +517,7 @@ export const DEFAULT_SALIENCE: SalienceWeights = {
   synastry: 1, composite: 0.8, timelord: 2,
   dignityFine: 0.4, vedic: 1, parallel: 1.5, outOfBounds: 1.5,
   planetReturn: 2.5, lunation: 1.5, solarPhase: 0.8, degreeSymbol: 0.3,
+  returnChart: 2, locational: 2, progression: 2, solarArc: 2,
 };
 
 export interface ContextOptions {
@@ -523,6 +584,54 @@ export interface ContextOptions {
     vargas?: number[] | true;
     yogas?: { yoga: string; planets: string[] }[];
   };
+  /** Solar Return chart cast for the target year and place. Projected as
+   *  `returnChart` atoms (`asc`, `sun`, `moon`). */
+  solarReturn?: Chart;
+  /** Lunar Return chart cast for the target month and place. Projected as
+   *  `returnChart` atoms (`asc`, `moon`). */
+  lunarReturn?: Chart;
+  /** Relocated natal chart (same birth instant at a target location).
+   *  Projected as `locational` atoms (relocated `asc`/`mc` + ACG angle lines). */
+  relocated?: Chart;
+  /** Max ecliptic-longitude orb (degrees) for an ACG line on `relocated`.
+   *  Default 2.5. */
+  acgMaxOrb?: number;
+  /** Secondary-progressed chart evaluated at `progressedJd(...)`. Projected as
+   *  `progression` atoms (progressed Sun/Moon sign+natal house, lunation phase,
+   *  and inner-planet progressed-to-natal aspects). */
+  progressed?: Chart;
+  /** Max orb (degrees) for progressed-to-natal aspects. Default 1.0. */
+  progMaxOrb?: number;
+  /** Solar-arc direction angle (degrees, forward), e.g. from `solarArc(...)`.
+   *  Projected as `solarArc` atoms (directed planets on natal angles and hard
+   *  aspects to natal planets). */
+  solarArcDeg?: number;
+  /** Max orb (degrees) for solar-arc contacts. Default 1.0. */
+  solarArcMaxOrb?: number;
+  /** Emit a derived `placement:south_node` placement atom 180° opposite the
+   *  chart's lunar node (`true_node` if present, else `mean_node`). Skipped
+   *  when `chart.bodies.south_node` is already present. Default `false`. */
+  includeSouthNode?: boolean;
+  /** Custom aspect angle table for natal node aspects (default {@link ASPECTS}).
+   *  Pass e.g. `QUERY_ASPECTS` to project minor natal node aspects
+   *  (`semisextile`, `quincunx`). */
+  nodeAspects?: Record<string, number>;
+  /** Per-aspect orb overrides (degrees) for natal node aspects. Merged over
+   *  {@link DEFAULT_ORBS}; when `nodeAspects` is explicitly supplied, any
+   *  aspect absent from `nodeOrbs` and `DEFAULT_ORBS` defaults to `2°`. */
+  nodeOrbs?: Record<string, number>;
+  /** Emit natal aspects for Black Moon Lilith (`mean_lilith` if present on
+   *  `chart.bodies`, else `true_lilith`) against all aspectable chart bodies.
+   *  Automatically enabled when `lilithAspects` is supplied. Default `false`. */
+  includeLilithAspects?: boolean;
+  /** Custom aspect angle table for natal Black Moon Lilith aspects (default
+   *  {@link ASPECTS}). Supplying this implicitly enables Lilith aspects. */
+  lilithAspects?: Record<string, number>;
+  /** Per-aspect orb overrides (degrees) for natal Black Moon Lilith aspects.
+   *  Merged over {@link DEFAULT_ORBS}; when `lilithAspects` is explicitly
+   *  supplied, any aspect absent from `lilithOrbs` and `DEFAULT_ORBS` defaults
+   *  to `2°`. */
+  lilithOrbs?: Record<string, number>;
 }
 
 /** How much to keep of a time-sensitive atom's salience at each certainty -- the
@@ -605,6 +714,38 @@ export function interpretationContext(
     });
   }
 
+  // Derived South Node placement (opt-in): 180° opposite true_node (or
+  // mean_node fallback), with house computed from chart.cusps so quadrant
+  // house systems (Placidus, etc.) get exact cusp houses while whole-sign
+  // automatically lands in the opposite house. Skipped if chart.bodies
+  // already carries south_node.
+  if (opts.includeSouthNode && !chart.bodies.south_node) {
+    const north = chart.bodies.true_node ?? chart.bodies.mean_node;
+    if (north) {
+      const lon = mod(north.lon + 180, 360);
+      const sign = SIGNS[Math.floor(lon / 30)];
+      const signDeg = mod(lon, 30);
+      let house = ((north.house + 5) % 12) + 1;
+      if (chart.cusps.length === 12) {
+        house = 12;
+        for (let i = 0; i < 12; i++) {
+          if (mod(lon - chart.cusps[i], 360) < mod(chart.cusps[(i + 1) % 12] - chart.cusps[i], 360)) {
+            house = i + 1;
+            break;
+          }
+        }
+      }
+      const salience = w.base + (ANGULAR_HOUSES.has(house) ? w.angular : 0);
+      atoms.push({
+        id: "placement:south_node", kind: "placement", bodies: ["south_node"],
+        salience, body: "south_node", sign, signDeg, house,
+        retrograde: north.retrograde, dignities: [],
+        text: `South Node in ${sign}, house ${house}`
+          + (north.retrograde ? " (retrograde)" : ""),
+      });
+    }
+  }
+
   // Aspects: phase and strength come straight from the enriched chart aspect.
   for (const asp of chart.aspects) {
     let salience = w.base + asp.strength;
@@ -631,12 +772,15 @@ export function interpretationContext(
     : chart.bodies.mean_node ? "mean_node" : null;
   if (node) {
     const np = chart.bodies[node]!;
+    const nodeAspectTable = opts.nodeAspects ?? ASPECTS;
     for (const [body, p] of Object.entries(chart.bodies)) {
       if (!p || NOT_ASPECTABLE.has(body)) continue;
       const e = mod(np.lon - p.lon + 180, 360) - 180; // signed gap
       const sep = Math.abs(e);
-      for (const [asp, angle] of Object.entries(ASPECTS)) {
-        const limit = DEFAULT_ORBS[asp];
+      for (const [asp, angle] of Object.entries(nodeAspectTable)) {
+        const limit = opts.nodeOrbs?.[asp] ?? DEFAULT_ORBS[asp]
+          ?? (opts.nodeAspects ? 2 : undefined);
+        if (limit === undefined) continue;
         const orb = Math.abs(sep - angle);
         if (orb > limit) continue;
         const orbRounded = Math.round(orb * 100) / 100;
@@ -644,7 +788,7 @@ export function interpretationContext(
         const phase: AspectPhase = Math.abs(signedOrb) < 1e-9 ? "exact"
           : (signedOrb >= 0 ? 1 : -1) * (e >= 0 ? 1 : -1)
             * (np.speed - p.speed) < 0 ? "applying" : "separating";
-        const strength = Math.max(0, 1 - orbRounded / limit);
+        const strength = limit > 0 ? Math.max(0, 1 - orbRounded / limit) : 1;
         let salience = w.base + strength;
         if (HARD_ASPECTS.has(asp)) salience += w.hardAspect;
         if (LUMINARIES.has(body)) salience += w.luminary;
@@ -656,6 +800,48 @@ export function interpretationContext(
           text: `${title(node)} ${asp} ${title(body)} `
             + `(${phase}, orb ${orbRounded.toFixed(1)}°)`,
         });
+      }
+    }
+  }
+
+  // Black Moon Lilith natal aspects (opt-in via includeLilithAspects or
+  // lilithAspects): findAspects excludes mean_lilith / true_lilith via
+  // NOT_ASPECTABLE, so project one Lilith point (`mean_lilith` if present,
+  // else `true_lilith`) against all aspectable chart bodies.
+  if (opts.includeLilithAspects || opts.lilithAspects !== undefined) {
+    const lilith = chart.bodies.mean_lilith ? "mean_lilith"
+      : chart.bodies.true_lilith ? "true_lilith" : null;
+    if (lilith) {
+      const lp = chart.bodies[lilith]!;
+      const lilithAspectTable = opts.lilithAspects ?? ASPECTS;
+      for (const [body, p] of Object.entries(chart.bodies)) {
+        if (!p || NOT_ASPECTABLE.has(body)) continue;
+        const e = mod(lp.lon - p.lon + 180, 360) - 180;
+        const sep = Math.abs(e);
+        for (const [asp, angle] of Object.entries(lilithAspectTable)) {
+          const limit = opts.lilithOrbs?.[asp] ?? DEFAULT_ORBS[asp]
+            ?? (opts.lilithAspects ? 2 : undefined);
+          if (limit === undefined) continue;
+          const orb = Math.abs(sep - angle);
+          if (orb > limit) continue;
+          const orbRounded = Math.round(orb * 100) / 100;
+          const signedOrb = sep - angle;
+          const phase: AspectPhase = Math.abs(signedOrb) < 1e-9 ? "exact"
+            : (signedOrb >= 0 ? 1 : -1) * (e >= 0 ? 1 : -1)
+              * (lp.speed - p.speed) < 0 ? "applying" : "separating";
+          const strength = limit > 0 ? Math.max(0, 1 - orbRounded / limit) : 1;
+          let salience = w.base + strength;
+          if (HARD_ASPECTS.has(asp)) salience += w.hardAspect;
+          if (LUMINARIES.has(body)) salience += w.luminary;
+          const [x, y] = [lilith, body].sort();
+          atoms.push({
+            id: `aspect:${x}~${y}:${asp}`, kind: "aspect", bodies: [lilith, body],
+            salience, a: lilith, b: body, aspect: asp, orb: orbRounded,
+            phase, strength,
+            text: `${title(lilith)} ${asp} ${title(body)} `
+              + `(${phase}, orb ${orbRounded.toFixed(1)}°)`,
+          });
+        }
       }
     }
   }
@@ -1185,6 +1371,242 @@ export function interpretationContext(
         yoga: y.yoga, planets: y.planets,
         text: `Yoga ${y.yoga} (${y.planets.map(title).join(", ")})`,
       });
+    }
+  }
+
+  // Solar Return chart: Ascendant sign, Sun sign/house, Moon sign/house.
+  if (opts.solarReturn) {
+    const sr = opts.solarReturn;
+    const ascName = SIGNS[Math.floor(mod(sr.angles.asc, 360) / 30)];
+    atoms.push({
+      id: "returnChart:solar:asc", kind: "returnChart", bodies: [],
+      salience: w.base + w.returnChart + w.angular,
+      returnKind: "solar", point: "asc", sign: ascName.toLowerCase(),
+      text: `Solar Return Ascendant in ${ascName}`,
+    });
+    if (sr.bodies.sun) {
+      const sun = sr.bodies.sun;
+      atoms.push({
+        id: "returnChart:solar:sun", kind: "returnChart", bodies: ["sun"],
+        salience: w.base + w.returnChart + w.luminary,
+        returnKind: "solar", point: "sun", sign: sun.sign.toLowerCase(), house: sun.house,
+        text: `Solar Return Sun in ${sun.sign}, house ${sun.house}`,
+      });
+    }
+    if (sr.bodies.moon) {
+      const moon = sr.bodies.moon;
+      atoms.push({
+        id: "returnChart:solar:moon", kind: "returnChart", bodies: ["moon"],
+        salience: w.base + w.returnChart + w.luminary,
+        returnKind: "solar", point: "moon", sign: moon.sign.toLowerCase(), house: moon.house,
+        text: `Solar Return Moon in ${moon.sign}, house ${moon.house}`,
+      });
+    }
+  }
+
+  // Lunar Return chart: Ascendant sign, Moon sign/house.
+  if (opts.lunarReturn) {
+    const lr = opts.lunarReturn;
+    const ascName = SIGNS[Math.floor(mod(lr.angles.asc, 360) / 30)];
+    atoms.push({
+      id: "returnChart:lunar:asc", kind: "returnChart", bodies: [],
+      salience: w.base + w.returnChart + w.angular,
+      returnKind: "lunar", point: "asc", sign: ascName.toLowerCase(),
+      text: `Lunar Return Ascendant in ${ascName}`,
+    });
+    if (lr.bodies.moon) {
+      const moon = lr.bodies.moon;
+      atoms.push({
+        id: "returnChart:lunar:moon", kind: "returnChart", bodies: ["moon"],
+        salience: w.base + w.returnChart + w.luminary,
+        returnKind: "lunar", point: "moon", sign: moon.sign.toLowerCase(), house: moon.house,
+        text: `Lunar Return Moon in ${moon.sign}, house ${moon.house}`,
+      });
+    }
+  }
+
+  // Relocated chart & astrocartography (ACG) planet-on-angle lines.
+  if (opts.relocated) {
+    const rel = opts.relocated;
+    const ascName = SIGNS[Math.floor(mod(rel.angles.asc, 360) / 30)];
+    const mcName = SIGNS[Math.floor(mod(rel.angles.mc, 360) / 30)];
+    atoms.push({
+      id: "locational:relocated:asc", kind: "locational", bodies: [],
+      salience: w.base + w.locational + w.angular,
+      mode: "relocatedAngle", angle: "asc", sign: ascName.toLowerCase(),
+      text: `Relocated Ascendant in ${ascName}`,
+    });
+    atoms.push({
+      id: "locational:relocated:mc", kind: "locational", bodies: [],
+      salience: w.base + w.locational + w.angular,
+      mode: "relocatedAngle", angle: "mc", sign: mcName.toLowerCase(),
+      text: `Relocated Midheaven in ${mcName}`,
+    });
+    const acgMaxOrb = opts.acgMaxOrb ?? 2.5;
+    const acgBodies = [
+      "sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn",
+      "uranus", "neptune", "pluto", "chiron", "true_node",
+    ] as const;
+    const relAngles: Array<[LocationalAtom["angle"], number, string]> = [
+      ["asc", rel.angles.asc, "Ascendant"],
+      ["dsc", mod(rel.angles.asc + 180, 360), "Descendant"],
+      ["mc", rel.angles.mc, "Midheaven"],
+      ["ic", mod(rel.angles.mc + 180, 360), "IC"],
+    ];
+    for (const body of acgBodies) {
+      const p = rel.bodies[body];
+      if (!p) continue;
+      for (const [angle, lon, label] of relAngles) {
+        const orbRaw = Math.abs(mod(p.lon - lon + 180, 360) - 180);
+        if (orbRaw > acgMaxOrb) continue;
+        const orb = Math.round(orbRaw * 100) / 100;
+        let salience = w.base + w.locational + w.angular
+          + (acgMaxOrb > 0 ? (1 - orbRaw / acgMaxOrb) : 0);
+        if (LUMINARIES.has(body)) salience += w.luminary;
+        atoms.push({
+          id: `locational:line:${body}:${angle}`, kind: "locational",
+          bodies: [body], salience,
+          mode: "line", body, angle, orb,
+          text: `${title(body)} on relocated ${label} line (orb ${orb.toFixed(2)}°)`,
+        });
+      }
+    }
+  }
+
+  // Secondary progressions: progressed Sun/Moon sign + natal house, progressed
+  // lunation phase, and inner-planet progressed-to-natal aspects.
+  if (opts.progressed) {
+    const prog = opts.progressed;
+    const progMaxOrb = opts.progMaxOrb ?? 1.0;
+    const houseIndex = (lon: number, cusps: number[]): number => {
+      for (let i = 0; i < 12; i++) {
+        if (mod(lon - cusps[i], 360) < mod(cusps[(i + 1) % 12] - cusps[i], 360)) return i + 1;
+      }
+      return 12;
+    };
+    if (prog.bodies.sun) {
+      const pSun = prog.bodies.sun;
+      const house = houseIndex(pSun.lon, chart.cusps);
+      atoms.push({
+        id: "progression:sun", kind: "progression", bodies: ["sun"],
+        salience: w.base + w.progression + w.luminary,
+        mode: "placement", body: "sun", sign: pSun.sign.toLowerCase(), house,
+        text: `Progressed Sun in ${pSun.sign}, natal house ${house}`,
+      });
+    }
+    if (prog.bodies.moon) {
+      const pMoon = prog.bodies.moon;
+      const house = houseIndex(pMoon.lon, chart.cusps);
+      atoms.push({
+        id: "progression:moon", kind: "progression", bodies: ["moon"],
+        salience: w.base + w.progression + w.luminary,
+        mode: "placement", body: "moon", sign: pMoon.sign.toLowerCase(), house,
+        text: `Progressed Moon in ${pMoon.sign}, natal house ${house}`,
+      });
+    }
+    if (prog.bodies.sun && prog.bodies.moon) {
+      const lunationPhases: readonly ProgressedLunationPhase[] = [
+        "new", "crescent", "first_quarter", "gibbous",
+        "full", "disseminating", "last_quarter", "balsamic",
+      ];
+      const elongation = mod(prog.bodies.moon.lon - prog.bodies.sun.lon, 360);
+      const phase = lunationPhases[Math.floor(elongation / 45) % 8];
+      atoms.push({
+        id: "progression:lunation", kind: "progression", bodies: ["sun", "moon"],
+        salience: w.base + w.progression + w.luminary,
+        mode: "lunation", phase,
+        text: `Progressed lunation phase: ${title(phase)}`,
+      });
+    }
+    const progInner = ["sun", "moon", "mercury", "venus", "mars"] as const;
+    const progNatal = [
+      "sun", "moon", "mercury", "venus", "mars",
+      "jupiter", "saturn", "uranus", "neptune", "pluto",
+    ] as const;
+    for (const progBody of progInner) {
+      const pp = prog.bodies[progBody];
+      if (!pp) continue;
+      for (const natalBody of progNatal) {
+        const np = chart.bodies[natalBody];
+        if (!np) continue;
+        const sep = Math.abs(mod(pp.lon - np.lon + 180, 360) - 180);
+        for (const [asp, angle] of Object.entries(ASPECTS)) {
+          const orbRaw = Math.abs(sep - angle);
+          if (orbRaw > progMaxOrb) continue;
+          const orb = Math.round(orbRaw * 100) / 100;
+          let salience = w.base + w.progression
+            + (progMaxOrb > 0 ? (1 - orbRaw / progMaxOrb) : 0);
+          if (HARD_ASPECTS.has(asp)) salience += w.hardAspect;
+          if (LUMINARIES.has(progBody) || LUMINARIES.has(natalBody)) salience += w.luminary;
+          atoms.push({
+            id: `progression:aspect:${progBody}~natal_${natalBody}:${asp}`,
+            kind: "progression",
+            bodies: progBody === natalBody ? [progBody] : [progBody, natalBody],
+            salience, mode: "aspect", body: progBody, natal: natalBody,
+            aspect: asp, orb,
+            text: `Progressed ${title(progBody)} ${asp} natal ${title(natalBody)} (orb ${orb.toFixed(2)}°)`,
+          });
+        }
+      }
+    }
+  }
+
+  // Solar arc directions: directed planets on natal angles and in hard aspect
+  // to natal planets.
+  if (opts.solarArcDeg !== undefined) {
+    const arc = opts.solarArcDeg;
+    const saMaxOrb = opts.solarArcMaxOrb ?? 1.0;
+    const saPlanets = [
+      "sun", "moon", "mercury", "venus", "mars",
+      "jupiter", "saturn", "uranus", "neptune", "pluto",
+    ] as const;
+    const saAngles: Array<[NonNullable<SolarArcAtom["angle"]>, number, string]> = [
+      ["asc", chart.angles.asc, "Ascendant"],
+      ["dsc", mod(chart.angles.asc + 180, 360), "Descendant"],
+      ["mc", chart.angles.mc, "Midheaven"],
+      ["ic", mod(chart.angles.mc + 180, 360), "IC"],
+    ];
+    const saAspects: Array<[NonNullable<SolarArcAtom["aspect"]>, number]> = [
+      ["conjunction", 0], ["square", 90], ["opposition", 180],
+    ];
+    for (const body of saPlanets) {
+      const bp = chart.bodies[body];
+      if (!bp) continue;
+      const dirLon = mod(bp.lon + arc, 360);
+      for (const [angle, lon, label] of saAngles) {
+        const orbRaw = Math.abs(mod(dirLon - lon + 180, 360) - 180);
+        if (orbRaw > saMaxOrb) continue;
+        const orb = Math.round(orbRaw * 100) / 100;
+        let salience = w.base + w.solarArc + w.angular
+          + (saMaxOrb > 0 ? (1 - orbRaw / saMaxOrb) : 0);
+        if (LUMINARIES.has(body)) salience += w.luminary;
+        atoms.push({
+          id: `solarArc:angle:${body}:${angle}`, kind: "solarArc",
+          bodies: [body], salience, mode: "angle", body, angle, orb,
+          text: `Solar arc ${title(body)} on natal ${label} (orb ${orb.toFixed(2)}°)`,
+        });
+      }
+      for (const natalBody of saPlanets) {
+        const np = chart.bodies[natalBody];
+        if (!np) continue;
+        const sep = Math.abs(mod(dirLon - np.lon + 180, 360) - 180);
+        for (const [asp, angle] of saAspects) {
+          if (body === natalBody && asp === "conjunction") continue;
+          const orbRaw = Math.abs(sep - angle);
+          if (orbRaw > saMaxOrb) continue;
+          const orb = Math.round(orbRaw * 100) / 100;
+          let salience = w.base + w.solarArc + w.hardAspect
+            + (saMaxOrb > 0 ? (1 - orbRaw / saMaxOrb) : 0);
+          if (LUMINARIES.has(body) || LUMINARIES.has(natalBody)) salience += w.luminary;
+          atoms.push({
+            id: `solarArc:aspect:${body}~natal_${natalBody}:${asp}`,
+            kind: "solarArc",
+            bodies: body === natalBody ? [body] : [body, natalBody],
+            salience, mode: "aspect", body, natal: natalBody, aspect: asp, orb,
+            text: `Solar arc ${title(body)} ${asp} natal ${title(natalBody)} (orb ${orb.toFixed(2)}°)`,
+          });
+        }
+      }
     }
   }
 

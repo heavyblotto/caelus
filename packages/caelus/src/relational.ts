@@ -89,10 +89,11 @@ function aspectHits(
   lonA: number, speedA: number, labelA: string,
   lonB: number, speedB: number, labelB: string,
   maxOrb: number, orbs: Record<string, number>,
+  aspects: Record<string, number> = ASPECTS,
 ): Array<{ a: string; b: string; aspect: string; orb: number; phase: AspectPhase; strength: number }> {
   const sep = Math.abs(mod(lonA - lonB + 180, 360) - 180);
   const out: Array<{ a: string; b: string; aspect: string; orb: number; phase: AspectPhase; strength: number }> = [];
-  for (const [name, angle] of Object.entries(ASPECTS)) {
+  for (const [name, angle] of Object.entries(aspects)) {
     const limit = Math.min(maxOrb, orbs[name] ?? maxOrb);
     const orb = Math.abs(sep - angle);
     if (orb > limit) continue;
@@ -100,7 +101,7 @@ function aspectHits(
     out.push({
       a: labelA, b: labelB, aspect: name, orb: orbRounded,
       phase: aspectPhase(lonA, speedA, lonB, speedB, angle),
-      strength: Math.max(0, 1 - orbRounded / limit),
+      strength: limit > 0 ? Math.max(0, 1 - orbRounded / limit) : 1,
     });
   }
   return out;
@@ -109,32 +110,63 @@ function aspectHits(
 /**
  * Transiting bodies aspecting a natal chart at `transitJd`. Natal longitudes are
  * fixed; phase reflects the transiting body's motion toward the natal point.
+ *
+ * Pass `opts.aspects` to override the default Ptolemaic {@link ASPECTS} table
+ * (e.g. `QUERY_ASPECTS` to include semisextiles and quincunxes); aspect names
+ * absent from `opts.orbs` fall back to `opts.maxOrb` (default `3°`).
+ *
+ * Pass `opts.includeNode: true` to admit one transiting lunar node (`true_node`
+ * when present on `natal` and allowed by `bodies`, else `mean_node` — never
+ * both) so transiting node aspects to natal bodies (including the natal node)
+ * are emitted alongside planetary transits.
  */
 export function transitAspects(
   natal: Chart, engine: Engine, transitJd: number,
-  opts: { maxOrb?: number; zodiac?: Zodiac; orbs?: Record<string, number>; bodies?: BodyId[] } = {},
+  opts: {
+    maxOrb?: number;
+    zodiac?: Zodiac;
+    orbs?: Record<string, number>;
+    bodies?: BodyId[];
+    aspects?: Record<string, number>;
+    includeNode?: boolean;
+  } = {},
 ): TransitHit[] {
   const maxOrb = opts.maxOrb ?? 3;
   const orbs = opts.orbs ?? DEFAULT_ORBS;
+  const aspects = opts.aspects ?? ASPECTS;
   const zodiac = opts.zodiac ?? natal.zodiac;
   const bodies = opts.bodies ?? (BODIES as unknown as BodyId[]);
   const natalBodies = bodies.filter((b) => natal.bodies[b] && !NOT_ASPECTABLE.has(b));
   // The node as a natal *target*: NOT_ASPECTABLE keeps it out of the pair
-  // search (and out of the transiting set), but a transit to the natal node
-  // is standard doctrine, so one node joins the target list explicitly --
-  // the true node, or the mean node when it is the only one present, so a
-  // chart carrying both does not double up.
-  const node = natal.bodies.true_node ? "true_node"
+  // search (and out of the transiting set unless opts.includeNode is set), but
+  // a transit to the natal node is standard doctrine, so one node joins the
+  // target list explicitly -- the true node, or the mean node when it is the
+  // only one present, so a chart carrying both does not double up.
+  const node: BodyId | null = natal.bodies.true_node ? "true_node"
     : natal.bodies.mean_node ? "mean_node" : null;
-  if (node && bodies.includes(node)) natalBodies.push(node);
+  if (node && (bodies.includes(node) || opts.includeNode) && !natalBodies.includes(node)) {
+    natalBodies.push(node);
+  }
+  const transitingBodies: BodyId[] = bodies.filter((tb) => !NOT_ASPECTABLE.has(tb));
+  if (opts.includeNode) {
+    const hasTrue = bodies.includes("true_node");
+    const hasMean = bodies.includes("mean_node");
+    const tNode: BodyId = hasTrue && natal.bodies.true_node ? "true_node"
+      : hasMean && natal.bodies.mean_node ? "mean_node"
+      : natal.bodies.true_node ? "true_node"
+      : natal.bodies.mean_node ? "mean_node"
+      : hasTrue ? "true_node"
+      : hasMean ? "mean_node"
+      : "true_node";
+    if (!transitingBodies.includes(tNode)) transitingBodies.push(tNode);
+  }
   const out: TransitHit[] = [];
-  for (const tb of bodies) {
-    if (NOT_ASPECTABLE.has(tb)) continue;
+  for (const tb of transitingBodies) {
     const tp = engine.position(tb, transitJd, { zodiac });
     const natalHouse = houseIndex(tp.lon, natal.cusps);
     for (const nb of natalBodies) {
       const nLon = natal.bodies[nb]!.lon;
-      for (const hit of aspectHits(tp.lon, tp.speed, tb, nLon, 0, nb, maxOrb, orbs)) {
+      for (const hit of aspectHits(tp.lon, tp.speed, tb, nLon, 0, nb, maxOrb, orbs, aspects)) {
         out.push({
           transit: hit.a, natal: hit.b, aspect: hit.aspect,
           orb: hit.orb, phase: hit.phase, strength: hit.strength, natalHouse,
@@ -149,17 +181,30 @@ export function transitAspects(
  * Each transiting body's position in the natal houses at `transitJd` --
  * the "Saturn is moving through your 7th house" fact, independent of any
  * aspect being in orb. Bodies follow {@link transitAspects}' set (the
- * aspectable bodies by default).
+ * aspectable bodies by default; pass `opts.includeNode: true` to include one
+ * transiting lunar node).
  */
 export function transitHouses(
   natal: Chart, engine: Engine, transitJd: number,
-  opts: { zodiac?: Zodiac; bodies?: BodyId[] } = {},
+  opts: { zodiac?: Zodiac; bodies?: BodyId[]; includeNode?: boolean } = {},
 ): Array<{ body: string; house: number; lon: number }> {
   const zodiac = opts.zodiac ?? natal.zodiac;
   const bodies = opts.bodies ?? (BODIES as unknown as BodyId[]);
+  const transitingBodies: BodyId[] = bodies.filter((tb) => !NOT_ASPECTABLE.has(tb));
+  if (opts.includeNode) {
+    const hasTrue = bodies.includes("true_node");
+    const hasMean = bodies.includes("mean_node");
+    const tNode: BodyId = hasTrue && natal.bodies.true_node ? "true_node"
+      : hasMean && natal.bodies.mean_node ? "mean_node"
+      : natal.bodies.true_node ? "true_node"
+      : natal.bodies.mean_node ? "mean_node"
+      : hasTrue ? "true_node"
+      : hasMean ? "mean_node"
+      : "true_node";
+    if (!transitingBodies.includes(tNode)) transitingBodies.push(tNode);
+  }
   const out: Array<{ body: string; house: number; lon: number }> = [];
-  for (const tb of bodies) {
-    if (NOT_ASPECTABLE.has(tb)) continue;
+  for (const tb of transitingBodies) {
     const tp = engine.position(tb, transitJd, { zodiac });
     out.push({ body: tb, house: houseIndex(tp.lon, natal.cusps), lon: tp.lon });
   }
@@ -168,19 +213,41 @@ export function transitHouses(
 
 /**
  * Inter-chart aspects between two natal charts (static snapshot; both speeds 0).
+ * Pairs are ordered with `a` from `chartA` and `b` from `chartB`.
+ *
+ * By default tests aspectable bodies present in both charts (including `chiron`,
+ * excluding `NOT_ASPECTABLE` points such as the lunar nodes). Pass
+ * `opts.includeNode: true` to admit one lunar node per chart following
+ * {@link transitAspects}'s rule (`true_node` if present on that chart, else
+ * `mean_node` if present — never both on the same chart). Pass `opts.aspects`
+ * to override {@link ASPECTS}; aspect names absent from `orbs` fall back to
+ * `maxOrb`.
  */
 export function synastryAspects(
   chartA: Chart, chartB: Chart, maxOrb = 4, orbs: Record<string, number> = DEFAULT_ORBS,
+  opts: { aspects?: Record<string, number>; includeNode?: boolean; bodies?: BodyId[] } = {},
 ): SynastryAspectHit[] {
-  const bodies = (BODIES as unknown as BodyId[]).filter(
+  const aspects = opts.aspects ?? ASPECTS;
+  const sourceBodies = opts.bodies ?? (BODIES as unknown as BodyId[]);
+  const baseBodies = sourceBodies.filter(
     (b) => chartA.bodies[b] && chartB.bodies[b] && !NOT_ASPECTABLE.has(b),
   );
+  const bodiesA: BodyId[] = [...baseBodies];
+  const bodiesB: BodyId[] = [...baseBodies];
+  if (opts.includeNode) {
+    const nodeA: BodyId | null = chartA.bodies.true_node ? "true_node"
+      : chartA.bodies.mean_node ? "mean_node" : null;
+    const nodeB: BodyId | null = chartB.bodies.true_node ? "true_node"
+      : chartB.bodies.mean_node ? "mean_node" : null;
+    if (nodeA) bodiesA.push(nodeA);
+    if (nodeB) bodiesB.push(nodeB);
+  }
   const out: SynastryAspectHit[] = [];
-  for (const ba of bodies) {
+  for (const ba of bodiesA) {
     const la = chartA.bodies[ba]!.lon;
-    for (const bb of bodies) {
+    for (const bb of bodiesB) {
       const lb = chartB.bodies[bb]!.lon;
-      for (const hit of aspectHits(la, 0, ba, lb, 0, bb, maxOrb, orbs)) {
+      for (const hit of aspectHits(la, 0, ba, lb, 0, bb, maxOrb, orbs, aspects)) {
         out.push({ a: hit.a, b: hit.b, aspect: hit.aspect, orb: hit.orb, strength: hit.strength });
       }
     }
@@ -386,6 +453,12 @@ export interface CompositeAspectHit {
  * composite's bodies do not move, so no applying/separating phase is
  * reported. Pairs come back in body order with `a` before `b`.
  *
+ * Pass `opts.aspects` to override the default Ptolemaic {@link ASPECTS} table
+ * (e.g. `QUERY_ASPECTS` to include semisextiles and quincunxes). Any aspect
+ * name in an explicitly supplied `opts.aspects` table that has no entry in
+ * `opts.orbs` or {@link DEFAULT_ORBS} defaults to a `2°` minor-aspect orb;
+ * pass `opts.orbs` to override any aspect's orb explicitly.
+ *
  * The node rule follows {@link transitAspects}: the non-aspecting points sit
  * out as they do natally, except that one node is admitted (`true_node` when
  * `bodies` carries it, otherwise `mean_node`), because the composite node is
@@ -394,8 +467,9 @@ export interface CompositeAspectHit {
 export function compositeAspects(
   engine: Engine, jdA: number, jdB: number,
   bodies: BodyId[] = BODIES as unknown as BodyId[],
-  opts: { orbs?: Record<string, number>; zodiac?: Zodiac } = {},
+  opts: { orbs?: Record<string, number>; zodiac?: Zodiac; aspects?: Record<string, number> } = {},
 ): CompositeAspectHit[] {
+  const aspects = opts.aspects ?? ASPECTS;
   const orbs = { ...DEFAULT_ORBS, ...(opts.orbs ?? {}) };
   const lons = compositeLongitudes(engine, jdA, jdB, bodies, opts.zodiac ?? "tropical");
   const node = bodies.includes("true_node" as BodyId) ? "true_node"
@@ -408,15 +482,15 @@ export function compositeAspects(
       const a = names[i];
       const b = names[j];
       const sep = Math.abs(mod(lons[a] - lons[b] + 180, 360) - 180);
-      for (const [aspect, angle] of Object.entries(ASPECTS)) {
-        const limit = orbs[aspect];
+      for (const [aspect, angle] of Object.entries(aspects)) {
+        const limit = orbs[aspect] ?? (opts.aspects ? 2 : undefined);
         if (limit === undefined) continue;
         const orb = Math.abs(sep - angle);
         if (orb > limit) continue;
         const orbRounded = Math.round(orb * 100) / 100;
         out.push({
           a, b, aspect, orb: orbRounded,
-          strength: Math.max(0, 1 - orbRounded / limit),
+          strength: limit > 0 ? Math.max(0, 1 - orbRounded / limit) : 1,
         });
       }
     }

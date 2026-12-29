@@ -14,7 +14,9 @@
  * -- house, dignity, pattern membership, signature dominance, aspect phase and
  * strength -- which the geometric, time-only `query` predicates cannot.
  */
-import type { FactAtom, InterpretationContext } from "./interpretation.js";
+import type {
+  FactAtom, InterpretationContext, ProgressedLunationPhase,
+} from "./interpretation.js";
 
 /** The result of a {@link Selector}: did it match, and on which atoms. */
 export interface Match {
@@ -360,6 +362,83 @@ export function hasYoga(filter: { yoga?: string; body?: string } = {}): Selector
     a.kind === "yoga"
     && (filter.yoga === undefined || a.yoga === filter.yoga)
     && (filter.body === undefined || a.bodies.includes(filter.body))));
+}
+
+/** Matches a Solar or Lunar Return chart atom by returnKind, point, sign, and/or house. */
+export function hasReturnChart(filter: {
+  returnKind?: "solar" | "lunar";
+  point?: "asc" | "sun" | "moon";
+  sign?: string;
+  house?: number;
+} = {}): Selector {
+  const wantSign = filter.sign?.toLowerCase();
+  return (ctx) => hit(ctx.atoms.filter((a) =>
+    a.kind === "returnChart"
+    && (filter.returnKind === undefined || a.returnKind === filter.returnKind)
+    && (filter.point === undefined || a.point === filter.point)
+    && (wantSign === undefined || a.sign?.toLowerCase() === wantSign)
+    && (filter.house === undefined || a.house === filter.house)));
+}
+
+/** Matches a relocated angle or astrocartography planet-on-angle line atom. */
+export function hasLocational(filter: {
+  mode?: "line" | "relocatedAngle";
+  body?: string;
+  angle?: "asc" | "dsc" | "mc" | "ic";
+  sign?: string;
+  maxOrb?: number;
+} = {}): Selector {
+  const wantSign = filter.sign?.toLowerCase();
+  return (ctx) => hit(ctx.atoms.filter((a) =>
+    a.kind === "locational"
+    && (filter.mode === undefined || a.mode === filter.mode)
+    && (filter.body === undefined || a.body === filter.body)
+    && (filter.angle === undefined || a.angle === filter.angle)
+    && (wantSign === undefined || a.sign?.toLowerCase() === wantSign)
+    && (filter.maxOrb === undefined || (a.orb !== undefined && a.orb <= filter.maxOrb))));
+}
+
+/** Matches a secondary-progression placement, lunation phase, or aspect atom. */
+export function hasProgression(filter: {
+  mode?: "placement" | "lunation" | "aspect";
+  body?: string;
+  sign?: string;
+  house?: number;
+  phase?: ProgressedLunationPhase;
+  natal?: string;
+  aspect?: string;
+  maxOrb?: number;
+} = {}): Selector {
+  const wantSign = filter.sign?.toLowerCase();
+  return (ctx) => hit(ctx.atoms.filter((a) =>
+    a.kind === "progression"
+    && (filter.mode === undefined || a.mode === filter.mode)
+    && (filter.body === undefined || a.body === filter.body)
+    && (wantSign === undefined || a.sign?.toLowerCase() === wantSign)
+    && (filter.house === undefined || a.house === filter.house)
+    && (filter.phase === undefined || a.phase === filter.phase)
+    && (filter.natal === undefined || a.natal === filter.natal)
+    && (filter.aspect === undefined || a.aspect === filter.aspect)
+    && (filter.maxOrb === undefined || (a.orb !== undefined && a.orb <= filter.maxOrb))));
+}
+
+/** Matches a solar-arc directed planet-to-angle or hard-aspect-to-natal atom. */
+export function hasSolarArc(filter: {
+  mode?: "angle" | "aspect";
+  body?: string;
+  angle?: "asc" | "dsc" | "mc" | "ic";
+  natal?: string;
+  aspect?: "conjunction" | "square" | "opposition";
+  maxOrb?: number;
+} = {}): Selector {
+  return (ctx) => hit(ctx.atoms.filter((a) =>
+    a.kind === "solarArc"
+    && (filter.mode === undefined || a.mode === filter.mode)
+    && (filter.body === undefined || a.body === filter.body)
+    && (filter.angle === undefined || a.angle === filter.angle)
+    && (filter.natal === undefined || a.natal === filter.natal)
+    && (filter.aspect === undefined || a.aspect === filter.aspect)
+    && (filter.maxOrb === undefined || a.orb <= filter.maxOrb)));
 }
 
 // ----------------------------------------------------------------- combinators
