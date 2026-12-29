@@ -124,6 +124,14 @@ jobs:
       - run: node packages/caelus/dist/test/binary-eclipse-climate.test.js
       # equilibrium tide and World Almanac tables, TS/Python parity
       - run: node packages/caelus/dist/test/tide-almanac.test.js
+      # v0.29 return/locational/progression/solar-arc projections, custom aspects, node/Lilith, and TS/Python parity
+      - run: node packages/caelus/dist/test/return-locational.test.js
+      - run: node packages/caelus/dist/test/progression-solararc.test.js
+      - run: node packages/caelus/dist/test/rajayoga-enrich.test.js
+      - run: node packages/caelus/dist/test/relational-wave6.test.js
+      - run: node packages/caelus/dist/test/wave7-projection.test.js
+      - run: node packages/caelus/dist/test/wave10-engine.test.js
+      - run: node packages/caelus/dist/test/wave10-python-parity.test.js
       # every test/*.test.* file in the repo must be wired into this workflow;
       # four golden suites once sat dormant for ~11 releases because this list
       # is maintained by hand. The gate makes silent omission impossible.
